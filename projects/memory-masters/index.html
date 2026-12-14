@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Memory Masters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{background:#070b12}body{margin:0;font-family:Sora,system-ui,sans-serif;color:#eaf2ff;background:radial-gradient(900px 500px at 85% -10%,#123a4a 0,transparent 60%),radial-gradient(700px 500px at -10% 30%,#1c1740 0,transparent 55%),#070b12;min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1180px;margin:auto;padding:26px 20px 48px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:clamp(28px,4.5vw,46px);line-height:1.02;margin:0;letter-spacing:-.035em;max-width:560px}
+h1 em{font-style:normal;color:#2ee6c8}
+.sub{color:#9db0c7;margin:10px 0 0;line-height:1.55;max-width:560px;font-size:15px}
+.free{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#2ee6c8;border:1px solid #1e5a52;background:#0a2422;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+.panel{background:rgba(13,20,33,.88);border:1px solid #1e2c44;border-radius:20px;padding:18px}
+.panel h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7f93ad;margin:0 0 10px}
+.panel section+section{margin-top:20px}
+.seg{display:grid;gap:8px}
+.seg button,.lvl button{background:#101a2a;border:1px solid #223350;color:#c7d5e8;border-radius:12px;padding:10px 12px;text-align:left;font-weight:600;font-size:14px}
+.seg button small{display:block;color:#7f93ad;font-weight:400;margin-top:2px;font-size:12px}
+.seg button[aria-pressed=true],.lvl button[aria-pressed=true]{background:#0d2f2c;border-color:#2ee6c8;color:#fff}
+.lvl{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.lvl button{text-align:center;padding:9px 0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:1px solid #223350;background:#101a2a;color:#eaf2ff;border-radius:12px;padding:10px;font-weight:700;font-size:14px}
+.btn.primary{background:#2ee6c8;color:#04211c;border-color:#2ee6c8;grid-column:1/-1}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+.stat{background:rgba(13,20,33,.9);border:1px solid #1e2c44;border-radius:16px;padding:12px 14px}
+.stat span{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#7f93ad;font-weight:700}
+.stat b{font-family:"IBM Plex Mono",monospace;font-size:21px;display:block;margin-top:3px}
+.stat.hot b{color:#ffd166}
+.progress{height:8px;background:#132033;border-radius:99px;overflow:hidden;margin-bottom:14px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ee6c8,#5b8cff);transition:width .4s}
+.boardwrap{position:relative;background:rgba(10,16,27,.72);border:1px solid #1a2942;border-radius:22px;padding:16px}
+.board{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:12px}
+.card{aspect-ratio:.82;border:0;background:none;padding:0;perspective:800px;min-height:0}
+.inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.2,.7,.3,1.2)}
+.card.up .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
+.back{background:linear-gradient(145deg,#16263f,#0c1626);border:1px solid #2a4062;color:#3f6ea8;overflow:hidden}
+.back:before{content:"";position:absolute;inset:7px;border:1px solid rgba(91,140,255,.25);border-radius:11px;background:radial-gradient(circle at 50% 50%,rgba(46,230,200,.14),transparent 55%)}
+.back svg{width:34%;position:relative}
+.card:hover .back{border-color:#2ee6c8}
+.front{background:linear-gradient(160deg,#f4f8ff,#cfddf2);color:#0b1626;transform:rotateY(180deg);border:2px solid var(--c)}
+.front .ic{width:52px;height:52px;border-radius:15px;background:var(--c);display:grid;place-items:center;color:#fff}
+.front svg{width:30px;height:30px}
+.front b{font-size:12px;line-height:1.1;text-align:center;letter-spacing:-.01em}
+.card.matched{pointer-events:none}.card.matched .front{box-shadow:0 0 0 2px #2ee6c8,0 10px 28px rgba(46,230,200,.22)}
+.card.matched .inner{animation:pop .45s}
+@keyframes pop{40%{transform:rotateY(180deg) scale(1.07)}}
+.fact{min-height:58px;margin-top:14px;background:#0a1d24;border:1px solid #17414a;border-radius:14px;padding:12px 16px;color:#bfe9e1;line-height:1.5;font-size:14px}
+.fact b{color:#2ee6c8}
+.session{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.session div{background:#101a2a;border-radius:12px;padding:10px}.session span{color:#7f93ad;display:block;font-size:11px}.session b{font-family:"IBM Plex Mono",monospace;font-size:17px}
+details{color:#9db0c7;font-size:13.5px;line-height:1.65}summary{color:#eaf2ff;font-weight:700;cursor:pointer;min-height:36px}
+.overlay{position:absolute;inset:0;background:rgba(5,9,16,.86);backdrop-filter:blur(6px);border-radius:22px;display:none;place-items:center;text-align:center;padding:24px;z-index:5}
+.overlay.show{display:grid}
+.overlay h2{font-size:34px;margin:6px 0;letter-spacing:-.03em}.overlay p{color:#9db0c7;line-height:1.6}
+.stars{font-size:34px;letter-spacing:6px;color:#ffd166}
+.overlay .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.overlay .btn.primary{grid-column:auto;padding:12px 20px}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.panel{order:2}.board{grid-template-columns:repeat(var(--mcols,4),1fr);gap:8px}.front .ic{width:40px;height:40px;border-radius:11px}.front svg{width:23px;height:23px}.front b{font-size:10px}.boardwrap{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div><h1>Remember the board. <em>Beat the breach.</em></h1>
+    <p class="sub">A fast card-matching trainer built around real cybersecurity, technology and AI concepts. Preview the board, chain combos, and clear every pair in as few moves as you can.</p></div>
+    <span class="free">FREE · NO SIGN-UP</span>
+  </div>
+
+  <div class="layout">
+    <aside class="panel">
+      <section><h2>Theme</h2><div class="seg" id="themes"></div></section>
+      <section><h2>Level</h2><div class="lvl" id="levels"></div>
+      <p id="levelInfo" style="color:#7f93ad;font-size:12.5px;line-height:1.5"></p></section>
+      <section><h2>Game</h2><div class="actions">
+        <button class="btn primary" id="newGame">Shuffle &amp; start</button>
+        <button class="btn" id="hint">Hint (3)</button>
+        <button class="btn" id="pause">Pause</button>
+        <button class="btn" id="sound" aria-pressed="true">Sound on</button>
+        <button class="btn" id="peek">Preview</button>
+      </div></section>
+      <section><h2>This session</h2><div class="session">
+        <div><span>Best score</span><b id="best">—</b></div>
+        <div><span>Games won</span><b id="won">0</b></div>
+        <div><span>Best combo</span><b id="bestCombo">×0</b></div>
+        <div><span>Fastest clear</span><b id="fastest">—</b></div>
+      </div></section>
+      <section><details><summary>How scoring works</summary>
+        <p>Each pair is worth 100 points. Match pairs back-to-back to build a combo — every extra link adds 40 points. A miss costs 10 and breaks the chain. Hints cost 50. Finish with high accuracy and time to spare for three stars.</p>
+      </details></section>
+    </aside>
+
+    <div>
+      <div class="stats">
+        <div class="stat"><span>Score</span><b id="score">0</b></div>
+        <div class="stat hot"><span>Combo</span><b id="combo">×0</b></div>
+        <div class="stat"><span>Time</span><b id="time">0:00</b></div>
+        <div class="stat"><span>Moves</span><b id="moves">0</b></div>
+        <div class="stat"><span>Accuracy</span><b id="acc">—</b></div>
+        <div class="stat"><span>Pairs</span><b id="pairs">0/6</b></div>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="boardwrap">
+        <div class="board" id="board" aria-label="Memory card board"></div>
+        <div class="overlay" id="overlay"><div>
+          <div class="stars" id="stars">★★★</div><h2 id="ovTitle">Board cleared</h2>
+          <p id="ovText"></p>
+          <div class="row"><button class="btn primary" id="next">Next level</button><button class="btn" id="again">Play again</button></div>
+        </div></div>
+      </div>
+      <div class="fact" id="fact" aria-live="polite"><b>Memorise the board.</b> Cards flip over in a moment — then find the pairs and learn what each concept does as you match it.</div>
+    </div>
+  </div>
+</main>
+<script>
+var I={
+shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/>',
+key:'<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3M13.5 9.5l2 2"/>',
+eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+bug:'<ellipse cx="12" cy="13" rx="5" ry="6"/><path d="M12 7V4M8 5l2 2M16 5l-2 2M7 11H3M7 16H4M17 11h4M17 16h3M12 8v11"/>',
+radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="M12 12l6-6"/>',
+finger:'<path d="M6 20v-7a6 6 0 0 1 12 0v3M9 21v-8a3 3 0 0 1 6 0v6M12 21v-8"/>',
+wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5M15 5v5M6 10v5M12 10v5M18 10v5M9 15v4M15 15v4"/>',
+refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/>',
+cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8.5 4.5 4.5 0 0 0 7 18z"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+server:'<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/>',
+db:'<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+cpu:'<rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.5" y="10.5" width="3" height="3"/><path d="M9 7V3M15 7V3M9 21v-4M15 21v-4M7 9H3M7 15H3M21 9h-4M21 15h-4"/>',
+term:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12.5 15H17"/>',
+code:'<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>',
+wifi:'<path d="M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0"/><circle cx="12" cy="20" r="1"/>',
+zap:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',
+rocket:'<path d="M12 15c5-3 7-8 7-13-5 0-10 2-13 7l-3 1 4 4 1-3z"/><circle cx="14" cy="9" r="2"/><path d="M5 15c-1 2-1 4-1 5 1 0 3 0 5-1"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+brain:'<circle cx="7" cy="8" r="4"/><circle cx="17" cy="8" r="4"/><circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><path d="M12 4v16"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+nodes:'<circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7 7l3 3.5M7 17l3-3.5M14 10.5L17 7.5M14 13.5l3 3"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+spark:'<path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/>'};
+function svg(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>'}
+var THEMES={
+cyber:{name:'Cyber Defense',desc:'SOC, MFA, zero trust & more',items:[
+['wall','Firewall','Filters traffic between networks so only approved connections get through.'],
+['finger','MFA','Multi-factor authentication adds a second proof of identity beyond a password.'],
+['lock','Encryption','Scrambles data so only holders of the right key can read it.'],
+['eye','Phishing','Fraudulent messages that trick people into revealing credentials or money.'],
+['radar','SIEM','Collects logs from everywhere and flags suspicious patterns in one place.'],
+['shield','Zero Trust','Never trust by default — verify every user and device, every time.'],
+['refresh','Patching','Applying vendor fixes before attackers exploit known flaws.'],
+['bug','Malware','Malicious software such as ransomware, trojans and spyware.'],
+['cloud','Backup','A clean, tested copy of data is the fastest way back from ransomware.'],
+['globe','VPN','An encrypted tunnel that protects traffic on untrusted networks.'],
+['list','Audit Log','The tamper-evident record of who did what, and when.'],
+['key','Access Control','Least privilege: people get only the access their job needs.']]},
+tech:{name:'Tech Stack',desc:'APIs, cloud, servers & code',items:[
+['code','API','The contract that lets two systems talk to each other reliably.'],
+['db','Database','Structured storage built for fast, safe queries.'],
+['cloud','Cloud','Compute and storage rented on demand instead of owned.'],
+['server','Server','The machine that answers requests from every client.'],
+['cpu','CPU','The processor executing billions of instructions a second.'],
+['wifi','Network','How devices find each other and move packets.'],
+['term','Terminal','Direct command-line control of a system.'],
+['zap','Cache','Keeping hot data close so pages feel instant.'],
+['rocket','Deploy','Shipping a tested build to real users.'],
+['chart','Monitoring','Dashboards and alerts that catch trouble early.'],
+['globe','DNS','The internet phone book: names in, addresses out.'],
+['refresh','CI / CD','Automated build, test and release on every change.']]},
+ai:{name:'AI Lab',desc:'Agents, models & prompts',items:[
+['brain','Model','A system trained on data to spot patterns and predict.'],
+['chat','Prompt','The instruction that steers what a model produces.'],
+['bot','Agent','AI that plans, uses tools and finishes multi-step work.'],
+['db','Dataset','The examples a model learns from — quality in, quality out.'],
+['nodes','Neural Net','Layers of simple units that learn complex patterns.'],
+['zap','Inference','Running a trained model to get an answer.'],
+['radar','Vector Search','Finding meaning, not just keywords, in documents.'],
+['eye','Vision','Models that read images, charts and documents.'],
+['mic','Voice AI','Speech in, understanding and natural speech back.'],
+['spark','Automation','Handing repetitive work to software, with humans in control.'],
+['shield','Guardrails','Rules and checks that keep AI output safe and accurate.'],
+['chart','Evaluation','Measuring whether the AI actually improved.']]}
+};
+var COLORS=['#0e9f8a','#3d6fe0','#7c4de0','#e05a7a','#e07f1f','#1f9d55','#c9403d','#2273b8','#9a4de0','#b8860b','#0e7c86','#5a6b1f'];
+var LEVELS=[{pairs:6,cols:4,preview:2600,label:'Warm-up · 6 pairs'},{pairs:8,cols:4,preview:3000,label:'Analyst · 8 pairs'},{pairs:10,cols:5,preview:3400,label:'Specialist · 10 pairs'},{pairs:12,cols:6,preview:3800,label:'Incident lead · 12 pairs'},{pairs:12,cols:6,preview:1800,label:'Master · 12 pairs, short preview'}];
+var theme='cyber',level=0,open=[],lock=true,score=0,combo=0,moves=0,hits=0,matched=0,seconds=0,timer=null,hints=3,paused=false,soundOn=true,started=false;
+var session={best:null,won:0,bestCombo:0,fastest:null};
+var $=function(id){return document.getElementById(id)};
+var ctx=null;
+function beep(f,d){if(!soundOn)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(d||.15));o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(d||.15))}catch(e){}}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function renderControls(){
+ $('themes').innerHTML=Object.keys(THEMES).map(function(k){return '<button data-t="'+k+'" aria-pressed="'+(k===theme)+'">'+THEMES[k].name+'<small>'+THEMES[k].desc+'</small></button>'}).join('');
+ $('levels').innerHTML=LEVELS.map(function(l,i){return '<button data-l="'+i+'" aria-pressed="'+(i===level)+'">'+(i+1)+'</button>'}).join('');
+ $('levelInfo').textContent=LEVELS[level].label+' · preview '+(LEVELS[level].preview/1000)+'s';
+ [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){theme=b.dataset.t;start()}});
+ [].forEach.call(document.querySelectorAll('[data-l]'),function(b){b.onclick=function(){level=+b.dataset.l;start()}});
+}
+function update(){
+ $('score').textContent=score;$('combo').textContent='×'+combo;$('time').textContent=fmt(seconds);
+ $('moves').textContent=moves;$('acc').textContent=moves?Math.round(hits/moves*100)+'%':'—';
+ $('pairs').textContent=matched+'/'+LEVELS[level].pairs;$('bar').style.width=(matched/LEVELS[level].pairs*100)+'%';
+ $('hint').textContent='Hint ('+hints+')';$('hint').disabled=hints<=0;
+ $('best').textContent=session.best==null?'—':session.best;$('won').textContent=session.won;
+ $('bestCombo').textContent='×'+session.bestCombo;$('fastest').textContent=session.fastest==null?'—':fmt(session.fastest);
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(){
+ renderControls();clearInterval(timer);timer=null;
+ open=[];score=0;combo=0;moves=0;hits=0;matched=0;seconds=0;hints=3;paused=false;started=false;lock=true;
+ $('overlay').classList.remove('show');$('pause').textContent='Pause';
+ var L=LEVELS[level],items=THEMES[theme].items.slice(0,L.pairs);
+ var deck=shuffle(items.concat(items).map(function(it,i){return {it:it,idx:items.indexOf(it)}}));
+ var b=$('board');b.style.setProperty('--cols',L.cols);b.style.setProperty('--mcols',L.pairs>8?4:4);
+ b.innerHTML=deck.map(function(c,i){
+  return '<button class="card up" data-name="'+c.it[1]+'" aria-label="Card '+(i+1)+'"><span class="inner">'+
+  '<span class="face back">'+svg('shield')+'</span>'+
+  '<span class="face front" style="--c:'+COLORS[c.idx]+'"><span class="ic">'+svg(c.it[0])+'</span><b>'+c.it[1]+'</b></span></span></button>'}).join('');
+ [].forEach.call(b.children,function(card){card.onclick=function(){flip(card)}});
+ $('fact').innerHTML='<b>Memorise the board.</b> '+L.pairs+' pairs · '+THEMES[theme].name+'. Cards flip over in '+(L.preview/1000)+' seconds.';
+ update();
+ setTimeout(function(){if(started)return;[].forEach.call($('board').children,function(c){if(!c.classList.contains('matched'))c.classList.remove('up')});lock=false;started=true;startTimer();
+  $('fact').innerHTML='<b>Go.</b> Find a pair — back-to-back matches build your combo.'},L.preview);
+}
+function startTimer(){clearInterval(timer);timer=setInterval(function(){if(!paused){seconds++;$('time').textContent=fmt(seconds)}},1000)}
+function flip(card){
+ if(lock||paused||card.classList.contains('up'))return;
+ card.classList.add('up');beep(520,.08);open.push(card);
+ if(open.length<2)return;
+ moves++;lock=true;
+ var a=open[0],c=open[1];
+ if(a.dataset.name===c.dataset.name){
+  hits++;matched++;combo++;session.bestCombo=Math.max(session.bestCombo,combo);
+  var pts=100+(combo-1)*40;score+=pts;
+  a.classList.add('matched');c.classList.add('matched');beep(760,.14);setTimeout(function(){beep(980,.16)},90);
+  var item=THEMES[theme].items.filter(function(x){return x[1]===a.dataset.name})[0];
+  $('fact').innerHTML='<b>'+item[1]+' +'+pts+(combo>1?' · combo ×'+combo:'')+'.</b> '+item[2];
+  open=[];lock=false;update();
+  if(matched===LEVELS[level].pairs)win();
+ }else{
+  combo=0;score=Math.max(0,score-10);beep(200,.16);update();
+  setTimeout(function(){a.classList.remove('up');c.classList.remove('up');open=[];lock=false},780);
+ }
+}
+function win(){
+ clearInterval(timer);session.won++;
+ var acc=moves?hits/moves:1,par=LEVELS[level].pairs*14;
+ var bonus=Math.max(0,(par-seconds)*2);score+=bonus;
+ session.best=session.best==null?score:Math.max(session.best,score);
+ session.fastest=session.fastest==null?seconds:Math.min(session.fastest,seconds);
+ var stars=acc>=.65&&seconds<=par?3:acc>=.45?2:1;
+ $('stars').textContent='★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars);
+ $('ovTitle').textContent=level===4?'Memory Master':'Board cleared';
+ $('ovText').innerHTML='Level '+(level+1)+' · '+THEMES[theme].name+'<br><b style="color:#fff;font-size:22px">'+score+' points</b>'+(bonus?' (includes +'+bonus+' time bonus)':'')+'<br>'+fmt(seconds)+' · '+moves+' moves · '+Math.round(acc*100)+'% accuracy · best combo ×'+session.bestCombo;
+ $('next').textContent=level<4?'Next level':'Play level 5 again';
+ $('overlay').classList.add('show');beep(660,.15);setTimeout(function(){beep(880,.15)},140);setTimeout(function(){beep(1180,.25)},280);
+ update();
+}
+$('newGame').onclick=start;$('again').onclick=start;
+$('next').onclick=function(){if(level<4)level++;start()};
+$('pause').onclick=function(){if(!started)return;paused=!paused;this.textContent=paused?'Resume':'Pause';
+ $('fact').innerHTML=paused?'<b>Paused.</b> The clock is stopped — resume when you are ready.':'<b>Back in.</b> Find the next pair.'};
+$('sound').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'Sound on':'Sound off';this.setAttribute('aria-pressed',soundOn)};
+function reveal(ms){if(lock&&started)return;var cards=[].filter.call($('board').children,function(c){return !c.classList.contains('matched')});
+ cards.forEach(function(c){c.classList.add('up')});lock=true;
+ setTimeout(function(){cards.forEach(function(c){if(open.indexOf(c)<0)c.classList.remove('up')});lock=false},ms)}
+$('hint').onclick=function(){if(hints<=0||!started||paused)return;hints--;score=Math.max(0,score-50);update();reveal(1100);
+ $('fact').innerHTML='<b>Hint used (−50).</b> Lock in the positions you still need.'};
+$('peek').onclick=function(){start()};
+start();
+</script>
+</body>
+</html>
