@@ -17,6 +17,11 @@ Advanced small-business software, cybersecurity tools, and games — each benchm
 | Northbridge | Secure banking demo | — | https://northbridge-bank-demo-tope.netlify.app |
 | SentinelOps | SOC dashboard | Splunk/CrowdStrike consoles | https://sentinelops-tope.netlify.app |
 | Nova | Voice agent | — | https://nova-voice-agent-tope.netlify.app |
+| OpsMate | Slack AI Ops Agent | Slack AI / Rovo / Glean | https://slack-ops-agent-tope.netlify.app |
+| ResolveAI | AI Customer Support Agent | Intercom Fin / Zendesk AI | https://support-agent-tope.netlify.app |
+| PipelinePilot | AI Sales SDR Agent | 11x / Artisan / Apollo | https://sdr-agent-tope.netlify.app |
+| ShieldSOC | AI Security SOC Agent | Security Copilot / Charlotte AI | https://soc-agent-tope.netlify.app |
+| InsightAnalyst | AI Data Analyst Agent | ThoughtSpot Sage / Hex AI | https://data-analyst-agent-tope.netlify.app |
 
 Plus PayChase, ClinicShield, BookedSolid, StockAlert, CareShift, SiteLog, MenuMargin, RentLedger, TeamShield, Arena of Wits, and Tope Play games.
 
