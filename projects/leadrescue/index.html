@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>LeadRescue — Missed-Call Text-Back That Books the Job</title>
+<meta name="description" content="LeadRescue texts back every missed caller in seconds, answers their questions, books the appointment, and asks for the review. Start free, then $19/month." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#f3f6f8; --surface:#ffffff; --surface2:#eaf0f5; --ink:#0a1728; --muted:#55677c;
+    --line:#dce5ee; --accent:#ff4a24; --accent-ink:#c93212; --teal:#0b7a67; --teal-soft:#dff2ec;
+    --lime:#c9f16f; --navy:#071426; --navy2:#0d2139; --amber:#b97a08; --amber-soft:#fbf0d7;
+    --shadow:0 24px 60px -24px rgba(7,20,38,.28); --shadow-sm:0 10px 30px -14px rgba(7,20,38,.22);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#050d18; --surface:#0c1828; --surface2:#122136; --ink:#edf4fa; --muted:#9db0c3;
+      --line:#1e3047; --accent:#ff6a45; --accent-ink:#ff8a6b; --teal:#35c3a5; --teal-soft:#0e2e29;
+      --amber:#eec26a; --amber-soft:#2e2612;
+      --shadow:0 24px 60px -24px rgba(0,0,0,.7); --shadow-sm:0 10px 30px -14px rgba(0,0,0,.6);
+    }
+  }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Manrope",system-ui,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:"Bricolage Grotesque","Manrope",sans-serif; line-height:1.04; margin:0; letter-spacing:-.015em; }
+  p{ margin:0; }
+  a{ color:inherit; }
+  button{ font-family:inherit; cursor:pointer; }
+  :focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:8px; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 20px; }
+  .mono{ font-family:"IBM Plex Mono",monospace; }
+
+  /* ---------- nav ---------- */
+  .nav{ position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--navy) 92%, transparent); backdrop-filter:blur(12px); color:#eef4fa; border-bottom:1px solid rgba(255,255,255,.09); }
+  .nav-in{ display:flex; align-items:center; gap:18px; padding:12px 20px; max-width:1180px; margin:0 auto; }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.22rem; text-decoration:none; letter-spacing:-.02em; min-height:40px; }
+  .brand-mark{ width:34px; height:34px; border-radius:10px; background:var(--accent); display:grid; place-items:center; flex:none; }
+  .brand-mark svg{ width:19px; height:19px; }
+  .brand em{ font-style:normal; color:var(--lime); }
+  .nav-links{ display:flex; gap:4px; margin-left:auto; }
+  .nav-links a{ text-decoration:none; font-weight:700; font-size:.92rem; color:#c3d2e2; padding:10px 12px; border-radius:10px; display:inline-flex; align-items:center; min-height:40px; }
+  .nav-links a:hover{ color:#fff; background:rgba(255,255,255,.08); }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:13px; padding:13px 20px; font-weight:800; font-size:.98rem; text-decoration:none; min-height:48px; transition:transform .15s ease, background .15s ease; }
+  .btn:active{ transform:translateY(1px); }
+  .btn-accent{ background:var(--accent); color:#fff; }
+  .btn-accent:hover{ background:#e63e1b; }
+  .btn-lime{ background:var(--lime); color:#14240a; }
+  .btn-ghost{ background:transparent; color:#eef4fa; border:1.5px solid rgba(255,255,255,.28); }
+  .btn-ghost:hover{ border-color:rgba(255,255,255,.6); }
+  .btn-ink{ background:var(--ink); color:var(--bg); }
+  .btn-soft{ background:var(--surface2); color:var(--ink); border:1px solid var(--line); }
+  .nav .btn{ min-height:42px; padding:9px 16px; font-size:.92rem; white-space:nowrap; margin-left:auto; }
+  .nav-links + .btn{ margin-left:0; }
+
+  /* ---------- hero ---------- */
+  .hero{ background:
+      radial-gradient(900px 480px at 85% -10%, rgba(255,74,36,.22), transparent 60%),
+      radial-gradient(760px 460px at -10% 110%, rgba(11,122,103,.35), transparent 60%),
+      var(--navy);
+    color:#eef4fa; overflow:hidden; }
+  .hero-in{ display:grid; grid-template-columns:1.05fr .95fr; gap:52px; padding:64px 20px 72px; align-items:center; }
+  .pill{ display:inline-flex; align-items:center; gap:8px; background:rgba(201,241,111,.14); color:var(--lime); border:1px solid rgba(201,241,111,.35); font-weight:800; font-size:.82rem; padding:7px 13px; border-radius:999px; }
+  .pill .dot{ width:8px; height:8px; border-radius:50%; background:var(--lime); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.3} }
+  .hero h1{ font-size:clamp(2.5rem,5.4vw,4.15rem); font-weight:800; margin:20px 0 18px; }
+  .hero h1 .strike{ color:#7e93ab; text-decoration:line-through; text-decoration-color:var(--accent); text-decoration-thickness:5px; }
+  .hero h1 .hl{ color:var(--lime); }
+  .hero-sub{ font-size:1.13rem; color:#b9c9da; max-width:34rem; font-weight:500; }
+  .hero-sub strong{ color:#fff; }
+  .hero-ctas{ display:flex; flex-wrap:wrap; gap:12px; margin:28px 0 14px; }
+  .hero-note{ font-size:.88rem; color:#8ba1b8; font-weight:600; }
+  .hero-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:38px; max-width:540px; }
+  .hstat{ border-top:1px solid rgba(255,255,255,.16); padding-top:12px; }
+  .hstat b{ font-family:"Bricolage Grotesque",sans-serif; font-size:1.65rem; display:block; line-height:1; }
+  .hstat span{ font-size:.82rem; color:#8ba1b8; font-weight:700; }
+
+  /* phone demo */
+  .demo-col{ min-width:0; }
+  .industry-pills{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:16px; }
+  .industry-pills button{ border:1.5px solid rgba(255,255,255,.22); background:rgba(255,255,255,.05); color:#c3d2e2; font-weight:800; font-size:.88rem; padding:9px 15px; border-radius:999px; min-height:40px; }
+  .industry-pills button[aria-pressed="true"]{ background:var(--lime); color:#14240a; border-color:var(--lime); }
+  .phone{ max-width:392px; margin:0 auto; background:#0b0f16; border-radius:44px; padding:12px; box-shadow:0 40px 90px -30px rgba(0,0,0,.75), inset 0 0 0 1.5px rgba(255,255,255,.14); }
+  .screen{ background:#f2f5f8; border-radius:34px; overflow:hidden; display:flex; flex-direction:column; height:600px; color:#0a1728; }
+  .statusbar{ display:flex; justify-content:space-between; align-items:center; padding:12px 22px 4px; font-size:.8rem; font-weight:800; }
+  .notch{ width:96px; height:22px; background:#0b0f16; border-radius:999px; }
+  .chat-head{ display:flex; align-items:center; gap:11px; padding:10px 18px 12px; border-bottom:1px solid #e1e8ef; background:#fff; }
+  .avatar{ width:40px; height:40px; border-radius:13px; background:var(--navy2); color:var(--lime); display:grid; place-items:center; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; flex:none; }
+  .chat-head b{ display:block; font-size:.96rem; line-height:1.2; }
+  .chat-head span{ font-size:.78rem; color:#5b6d81; font-weight:700; }
+  .chat-head .live{ margin-left:auto; font-size:.72rem; font-weight:800; color:#0b7a67; background:#dff2ec; padding:5px 9px; border-radius:999px; white-space:nowrap; }
+  .chat{ flex:1; overflow-y:auto; padding:16px 14px 8px; display:flex; flex-direction:column; gap:9px; scrollbar-width:thin; }
+  .call-card{ background:#fff; border:1px solid #e1e8ef; border-radius:18px; padding:16px; text-align:center; box-shadow:0 8px 22px -14px rgba(7,20,38,.25); }
+  .call-card .ring{ width:56px; height:56px; margin:2px auto 10px; border-radius:50%; background:#ffe7e0; display:grid; place-items:center; }
+  .call-card .ring svg{ width:26px; height:26px; }
+  .ringing .ring{ animation:ringShake .9s infinite; }
+  @keyframes ringShake{ 0%,100%{transform:rotate(0)} 20%{transform:rotate(-9deg)} 40%{transform:rotate(9deg)} 60%{transform:rotate(-6deg)} 80%{transform:rotate(6deg)} }
+  .call-card b{ display:block; font-size:1rem; }
+  .call-card span{ font-size:.83rem; color:#5b6d81; font-weight:700; }
+  .call-card.missed{ border-color:#ffc9bb; background:#fff5f2; }
+  .sys{ align-self:center; font-size:.74rem; font-weight:800; color:#5b6d81; background:#e5ecf2; padding:5px 11px; border-radius:999px; text-align:center; }
+  .sys.good{ background:#dff2ec; color:#075e50; }
+  .msg{ max-width:84%; padding:11px 14px; border-radius:19px; font-size:.93rem; font-weight:550; line-height:1.45; animation:pop .25s ease; }
+  @keyframes pop{ from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+  .msg.biz{ background:#fff; border:1px solid #e1e8ef; border-bottom-left-radius:6px; align-self:flex-start; }
+  .msg.me{ background:#0d2139; color:#fff; border-bottom-right-radius:6px; align-self:flex-end; }
+  .msg .who{ display:block; font-size:.68rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#0b7a67; margin-bottom:3px; }
+  .typing{ align-self:flex-start; background:#fff; border:1px solid #e1e8ef; border-radius:19px; border-bottom-left-radius:6px; padding:13px 16px; display:flex; gap:5px; }
+  .typing i{ width:7px; height:7px; border-radius:50%; background:#93a7ba; animation:blink 1s infinite; }
+  .typing i:nth-child(2){ animation-delay:.15s } .typing i:nth-child(3){ animation-delay:.3s }
+  @keyframes blink{ 0%,100%{opacity:.25} 50%{opacity:1} }
+  .booked-card{ background:#071426; color:#eef4fa; border-radius:18px; padding:16px; animation:pop .3s ease; }
+  .booked-card .tag{ color:var(--lime); font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+  .booked-card b{ display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:1.12rem; margin:4px 0 2px; }
+  .booked-card span{ font-size:.84rem; color:#a9bdd1; font-weight:600; display:block; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; padding:10px 14px 4px; }
+  .chips button{ border:1.5px solid #0d2139; background:#fff; color:#0d2139; font-weight:800; font-size:.87rem; padding:10px 14px; border-radius:999px; min-height:42px; }
+  .chips button:hover{ background:#0d2139; color:#fff; }
+  .chips button.slot{ border-color:#0b7a67; color:#075e50; background:#e9f6f1; }
+  .chips button.slot:hover{ background:#0b7a67; color:#fff; }
+  .phone-foot{ padding:12px 14px 16px; background:#fff; border-top:1px solid #e1e8ef; }
+  .phone-foot .btn{ width:100%; }
+  .demo-note{ text-align:center; font-size:.8rem; color:#7e93ab; font-weight:600; margin-top:14px; }
+
+  /* ---------- sections ---------- */
+  section{ padding:76px 0; }
+  .sec-head{ max-width:720px; margin-bottom:36px; }
+  .sec-head h2{ font-size:clamp(1.9rem,3.6vw,2.7rem); font-weight:800; margin-bottom:12px; }
+  .sec-head p{ color:var(--muted); font-size:1.05rem; font-weight:550; }
+  .kicker{ font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink); display:block; margin-bottom:12px; }
+
+  /* pain strip */
+  .pain{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:-34px; position:relative; z-index:5; }
+  .pain-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow-sm); }
+  .pain-card svg{ width:24px; height:24px; margin-bottom:10px; }
+  .pain-card b{ display:block; font-size:1rem; margin-bottom:4px; }
+  .pain-card p{ font-size:.9rem; color:var(--muted); font-weight:550; }
+
+  /* ROI */
+  .roi{ display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:28px; box-shadow:var(--shadow-sm); }
+  .slider-row{ margin-bottom:24px; }
+  .slider-row:last-child{ margin-bottom:6px; }
+  .slider-top{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:8px; }
+  .slider-top label{ font-weight:800; font-size:.96rem; }
+  .slider-top output{ font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.3rem; color:var(--accent-ink); white-space:nowrap; }
+  .slider-hint{ font-size:.82rem; color:var(--muted); font-weight:600; margin-top:4px; }
+  input[type="range"]{ width:100%; -webkit-appearance:none; appearance:none; height:36px; background:transparent; margin:0; }
+  input[type="range"]::-webkit-slider-runnable-track{ height:8px; border-radius:999px; background:var(--surface2); border:1px solid var(--line); }
+  input[type="range"]::-webkit-slider-thumb{ -webkit-appearance:none; width:28px; height:28px; border-radius:50%; background:var(--accent); border:3.5px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,.25); margin-top:-11px; cursor:pointer; }
+  input[type="range"]::-moz-range-track{ height:8px; border-radius:999px; background:var(--surface2); border:1px solid var(--line); }
+  input[type="range"]::-moz-range-thumb{ width:22px; height:22px; border-radius:50%; background:var(--accent); border:3.5px solid #fff; cursor:pointer; }
+  .roi-out{ background:var(--navy); color:#eef4fa; border-color:var(--navy); display:flex; flex-direction:column; }
+  .roi-out .lbl{ font-size:.82rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:#8ba1b8; }
+  .roi-big{ font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(2.6rem,5vw,3.6rem); font-weight:800; line-height:1; margin:8px 0 4px; color:#ff7a5c; }
+  .roi-rec{ font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(1.9rem,3.4vw,2.5rem); font-weight:800; line-height:1; margin:8px 0 4px; color:var(--lime); }
+  .roi-out .sub{ color:#a9bdd1; font-weight:600; font-size:.92rem; }
+  .roi-divider{ height:1px; background:rgba(255,255,255,.14); margin:22px 0; }
+  .roi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:auto; padding-top:22px; }
+  .roi-cell{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:15px; padding:13px; }
+  .roi-cell b{ display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:1.18rem; }
+  .roi-cell span{ font-size:.76rem; color:#8ba1b8; font-weight:800; }
+  .formula{ font-size:.82rem; color:var(--muted); font-weight:600; margin-top:16px; }
+
+  /* inbox app */
+  .app{ background:var(--surface); border:1px solid var(--line); border-radius:26px; box-shadow:var(--shadow); overflow:hidden; }
+  .app-bar{ display:flex; align-items:center; gap:12px; padding:16px 22px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .app-bar b{ font-family:"Bricolage Grotesque",sans-serif; font-size:1.12rem; }
+  .app-bar .demo-tag{ font-size:.72rem; font-weight:800; background:var(--amber-soft); color:var(--amber); padding:4px 10px; border-radius:999px; letter-spacing:.04em; text-transform:uppercase; }
+  .kpis{ display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line); }
+  .kpi{ padding:18px 22px; border-right:1px solid var(--line); }
+  .kpi:last-child{ border-right:0; }
+  .kpi b{ font-family:"Bricolage Grotesque",sans-serif; font-size:1.7rem; display:block; line-height:1.05; }
+  .kpi span{ font-size:.8rem; color:var(--muted); font-weight:800; }
+  .kpi .up{ color:var(--teal); }
+  .app-body{ display:grid; grid-template-columns:360px 1fr; min-height:480px; }
+  .lead-col{ border-right:1px solid var(--line); display:flex; flex-direction:column; min-width:0; }
+  .filters{ display:flex; gap:6px; padding:14px 16px 10px; flex-wrap:wrap; }
+  .filters button{ border:1px solid var(--line); background:var(--surface); color:var(--muted); font-weight:800; font-size:.82rem; padding:8px 12px; border-radius:999px; min-height:38px; }
+  .filters button[aria-pressed="true"]{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .lead-list{ overflow-y:auto; padding:4px 10px 14px; max-height:520px; }
+  .lead{ width:100%; text-align:left; background:none; border:0; border-radius:16px; padding:13px 12px; display:flex; gap:11px; align-items:flex-start; color:var(--ink); }
+  .lead:hover{ background:var(--surface2); }
+  .lead[aria-current="true"]{ background:var(--surface2); box-shadow:inset 0 0 0 1.5px var(--line); }
+  .lead .avatar{ width:38px; height:38px; font-size:.85rem; border-radius:12px; }
+  .lead-main{ flex:1; min-width:0; }
+  .lead-top{ display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .lead-top b{ font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lead-top time{ font-size:.74rem; color:var(--muted); font-weight:800; white-space:nowrap; }
+  .lead p{ font-size:.85rem; color:var(--muted); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lead-meta{ display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
+  .tag{ font-size:.7rem; font-weight:800; padding:3px 9px; border-radius:999px; letter-spacing:.02em; }
+  .tag.new{ background:#ffe7e0; color:#b02e10; }
+  .tag.booked{ background:var(--teal-soft); color:var(--teal); }
+  .tag.followup{ background:var(--amber-soft); color:var(--amber); }
+  .tag.val{ background:var(--surface2); color:var(--muted); border:1px solid var(--line); }
+  @media (prefers-color-scheme: dark){ .tag.new{ background:#3a1a10; color:#ff9a7d; } }
+  .thread{ display:flex; flex-direction:column; min-width:0; }
+  .thread-head{ padding:18px 22px 14px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .thread-head b{ font-family:"Bricolage Grotesque",sans-serif; font-size:1.15rem; display:block; line-height:1.15; }
+  .thread-head span{ font-size:.84rem; color:var(--muted); font-weight:700; }
+  .thread-head .score{ margin-left:auto; text-align:right; }
+  .thread-head .score b{ color:var(--teal); }
+  .thread-msgs{ flex:1; padding:18px 22px; display:flex; flex-direction:column; gap:9px; overflow-y:auto; max-height:380px; background:color-mix(in srgb, var(--surface2) 45%, transparent); }
+  .thread-msgs .msg.biz{ background:var(--surface); border-color:var(--line); color:var(--ink); align-self:flex-end; border-radius:19px; border-bottom-right-radius:6px; }
+  .thread-msgs .msg.me{ background:var(--surface2); color:var(--ink); border:1px solid var(--line); align-self:flex-start; border-radius:19px; border-bottom-left-radius:6px; }
+  .thread-actions{ display:flex; gap:9px; padding:16px 22px; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .thread-actions .btn{ min-height:44px; padding:10px 16px; font-size:.9rem; }
+  .ai-note{ margin:0 22px 16px; background:var(--teal-soft); border-radius:15px; padding:13px 16px; font-size:.88rem; font-weight:650; }
+  .ai-note b{ color:var(--teal); }
+  .chart-card{ margin-top:22px; }
+  .chart{ display:grid; grid-template-columns:repeat(7,1fr); gap:10px; align-items:end; height:170px; margin-top:20px; }
+  .bar-col{ display:flex; flex-direction:column; align-items:center; gap:7px; height:100%; justify-content:flex-end; }
+  .bars{ display:flex; gap:4px; align-items:flex-end; height:128px; }
+  .bar{ width:16px; border-radius:6px 6px 3px 3px; }
+  .bar.missed{ background:color-mix(in srgb, var(--accent) 32%, transparent); }
+  .bar.rescued{ background:var(--teal); }
+  .bar-col span{ font-size:.76rem; font-weight:800; color:var(--muted); }
+  .legend{ display:flex; gap:18px; font-size:.84rem; font-weight:800; color:var(--muted); flex-wrap:wrap; }
+  .legend i{ width:12px; height:12px; border-radius:4px; display:inline-block; margin-right:6px; vertical-align:-1px; }
+
+  /* automations */
+  .auto-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:22px; align-items:start; }
+  .playbook{ display:flex; gap:14px; padding:17px 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+  .playbook:last-child{ border-bottom:0; padding-bottom:4px; }
+  .playbook:first-of-type{ padding-top:4px; }
+  .playbook .ic{ width:42px; height:42px; border-radius:13px; background:var(--surface2); display:grid; place-items:center; flex:none; }
+  .playbook .ic svg{ width:21px; height:21px; }
+  .playbook b{ display:block; font-size:1rem; }
+  .playbook p{ font-size:.9rem; color:var(--muted); font-weight:550; }
+  .switch{ margin-left:auto; flex:none; display:inline-flex; padding:6px; cursor:pointer; position:relative; }
+  .switch input{ position:absolute; inset:0; -webkit-appearance:none; appearance:none; background:transparent; border:0; width:100%; height:100%; margin:0; cursor:pointer; z-index:1; }
+  .switch .track{ width:52px; height:30px; border-radius:999px; background:var(--surface2); border:1.5px solid var(--line); position:relative; transition:background .18s; flex:none; }
+  .switch .track::after{ content:""; position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:#fff; box-shadow:0 2px 7px rgba(0,0,0,.25); transition:left .18s; }
+  .switch input:checked + .track{ background:var(--teal); border-color:var(--teal); }
+  .switch input:checked + .track::after{ left:24px; }
+  .switch input:focus-visible + .track{ outline:3px solid var(--accent); outline-offset:2px; }
+  textarea{ width:100%; border:1.5px solid var(--line); border-radius:15px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:.95rem; font-weight:600; padding:14px; min-height:104px; resize:vertical; }
+  .vars{ display:flex; gap:7px; flex-wrap:wrap; margin:10px 0 18px; }
+  .vars button{ font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600; border:1px solid var(--line); background:var(--surface2); color:var(--ink); border-radius:9px; padding:8px 11px; min-height:38px; }
+  .preview-bubble{ background:#f2f5f8; border:1px solid #e1e8ef; border-radius:18px; padding:16px; color:#0a1728; }
+  .preview-bubble .msg{ background:#fff; border:1px solid #e1e8ef; max-width:92%; }
+  .stars{ display:flex; gap:6px; margin:14px 0; }
+  .stars button{ background:none; border:0; font-size:2rem; line-height:1; padding:6px 4px; color:var(--line); min-width:44px; min-height:48px; }
+  .stars button.on{ color:#f2a81d; }
+  .review-out{ background:var(--surface2); border:1px solid var(--line); border-radius:15px; padding:15px 16px; font-size:.92rem; font-weight:620; min-height:76px; }
+  .review-out b{ display:block; margin-bottom:3px; }
+
+  /* comparison */
+  .compare{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+  .vs-card{ background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:26px; display:flex; flex-direction:column; }
+  .vs-card.us{ background:var(--navy); color:#eef4fa; border-color:var(--navy); box-shadow:var(--shadow); position:relative; }
+  .vs-card h3{ font-size:1.25rem; }
+  .vs-card .for{ font-size:.86rem; color:var(--muted); font-weight:700; margin:4px 0 16px; }
+  .vs-card.us .for{ color:#8ba1b8; }
+  .vs-price{ font-family:"Bricolage Grotesque",sans-serif; font-size:2.3rem; font-weight:800; line-height:1; }
+  .vs-price small{ font-size:.9rem; color:var(--muted); font-family:"Manrope",sans-serif; font-weight:800; }
+  .vs-card.us .vs-price{ color:var(--lime); } .vs-card.us .vs-price small{ color:#8ba1b8; }
+  .vs-card ul{ list-style:none; margin:20px 0 0; padding:0; display:flex; flex-direction:column; gap:11px; font-size:.92rem; font-weight:620; }
+  .vs-card li{ display:flex; gap:10px; align-items:flex-start; }
+  .vs-card li svg{ width:18px; height:18px; flex:none; margin-top:2px; }
+  .vs-card .foot{ margin-top:auto; padding-top:20px; font-size:.8rem; color:var(--muted); font-weight:650; }
+  .vs-card.us .foot{ color:#8ba1b8; }
+  .best-badge{ position:absolute; top:-13px; left:24px; background:var(--accent); color:#fff; font-size:.74rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:6px 13px; border-radius:999px; }
+  .sources{ font-size:.82rem; color:var(--muted); font-weight:600; margin-top:18px; }
+  .sources a{ color:var(--teal); font-weight:800; }
+
+  /* setup + pricing */
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:22px; }
+  .step{ background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:24px; }
+  .step .n{ font-family:"Bricolage Grotesque",sans-serif; font-size:2.2rem; font-weight:800; color:var(--accent); line-height:1; }
+  .step b{ display:block; margin:10px 0 5px; font-size:1.05rem; }
+  .step p{ font-size:.92rem; color:var(--muted); font-weight:550; }
+  .plans{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+  .plan{ background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:28px; display:flex; flex-direction:column; position:relative; }
+  .plan.pop{ border:2px solid var(--teal); box-shadow:var(--shadow); }
+  .plan h3{ font-size:1.2rem; }
+  .plan .for{ font-size:.88rem; color:var(--muted); font-weight:700; margin:4px 0 18px; }
+  .plan ul{ list-style:none; margin:20px 0 26px; padding:0; display:flex; flex-direction:column; gap:11px; font-size:.93rem; font-weight:620; }
+  .plan li{ display:flex; gap:10px; } .plan li svg{ width:18px; height:18px; flex:none; margin-top:2px; }
+  .plan .btn{ margin-top:auto; width:100%; }
+  .plan .pop-badge{ position:absolute; top:-13px; left:24px; background:var(--teal); color:#fff; font-size:.74rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:6px 13px; border-radius:999px; }
+
+  /* faq / cta / footer */
+  .faq{ max-width:800px; }
+  details{ background:var(--surface); border:1px solid var(--line); border-radius:17px; margin-bottom:11px; padding:4px 20px; }
+  summary{ font-weight:800; font-size:1rem; padding:15px 0; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:14px; align-items:center; }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{ content:"+"; font-family:"Bricolage Grotesque",sans-serif; font-size:1.4rem; color:var(--accent); flex:none; }
+  details[open] summary::after{ content:"–"; }
+  details p{ color:var(--muted); font-weight:580; font-size:.95rem; padding-bottom:18px; }
+  .cta{ background:radial-gradient(700px 360px at 80% 0%, rgba(255,74,36,.28), transparent 60%), var(--navy); color:#eef4fa; border-radius:30px; padding:52px 40px; text-align:center; }
+  .cta h2{ font-size:clamp(2rem,4vw,3rem); font-weight:800; max-width:640px; margin:0 auto 14px; }
+  .cta p{ color:#a9bdd1; font-weight:600; max-width:520px; margin:0 auto 28px; }
+  footer{ padding:44px 0 56px; color:var(--muted); font-size:.9rem; font-weight:650; }
+  .foot-in{ display:flex; gap:18px; flex-wrap:wrap; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:26px; }
+  .toast{ position:fixed; left:50%; transform:translate(-50%,140%); bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); background:var(--navy); color:#eef4fa; font-weight:800; font-size:.92rem; padding:14px 20px; border-radius:15px; box-shadow:var(--shadow); z-index:90; transition:transform .3s ease; max-width:calc(100vw - 32px); text-align:center; border:1px solid rgba(255,255,255,.15); }
+  .toast.show{ transform:translate(-50%,0); }
+
+  @media (max-width: 980px){
+    .hero-in{ grid-template-columns:1fr; gap:44px; padding-top:48px; }
+    .pain{ grid-template-columns:repeat(2,1fr); }
+    .roi,.auto-grid{ grid-template-columns:1fr; }
+    .compare,.plans,.steps{ grid-template-columns:1fr; max-width:560px; }
+    .app-body{ grid-template-columns:1fr; }
+    .lead-col{ border-right:0; border-bottom:1px solid var(--line); }
+    .lead-list{ max-height:320px; }
+    .kpis{ grid-template-columns:repeat(2,1fr); }
+    .kpi{ border-bottom:1px solid var(--line); }
+    .nav-links a:not(.keep){ display:none; }
+  }
+  @media (max-width: 560px){
+    section{ padding:56px 0; }
+    .pain{ grid-template-columns:1fr; margin-top:-26px; }
+    .hero-stats{ grid-template-columns:repeat(3,1fr); gap:10px; }
+    .hstat b{ font-size:1.3rem; }
+    .screen{ height:570px; }
+    .card{ padding:22px; }
+    .roi-grid{ grid-template-columns:1fr 1fr 1fr; gap:8px; }
+    .roi-cell{ padding:10px; } .roi-cell b{ font-size:1rem; }
+    .cta{ padding:40px 22px; }
+    .bar{ width:11px; }
+    .nav-links{ display:none; }
+    .thread-msgs,.thread-head,.thread-actions{ padding-left:16px; padding-right:16px; }
+    .ai-note{ margin-left:16px; margin-right:16px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+
+.adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.adv{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow-sm)}
+.adv h3{font-size:1.25rem;margin-bottom:6px}.adv .sub{color:var(--muted);font-size:.92rem;font-weight:600;margin-bottom:16px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.seg button{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;padding:9px 14px;border-radius:999px;min-height:40px}.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.transcript{background:var(--navy);color:#e8f0f8;border-radius:18px;padding:18px;min-height:220px;display:flex;flex-direction:column;gap:10px}
+.transcript p{font-size:.93rem;font-weight:600}.transcript b{color:var(--lime);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;display:block}
+.field{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;margin:6px 0 12px}
+label.fl{font-size:.82rem;font-weight:800;color:var(--muted)}
+.outbox{background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:15px;font-size:.92rem;font-weight:650;margin-top:14px;word-break:break-word}
+.int{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.int:last-child{border:0}
+.int b{display:block}.int span{font-size:.84rem;color:var(--muted);font-weight:650}
+.int button{border:1.5px solid var(--teal);background:transparent;color:var(--teal);font-weight:800;border-radius:999px;padding:8px 14px;min-height:40px;white-space:nowrap}
+.int button.on{background:var(--teal);color:#fff}
+.funnel{display:flex;flex-direction:column;gap:10px}.frow{display:grid;grid-template-columns:130px 1fr 64px;gap:10px;align-items:center;font-size:.88rem;font-weight:800}
+.ftrack{height:26px;background:var(--surface2);border-radius:8px;overflow:hidden}.fbar{height:100%;background:var(--teal);border-radius:8px;transition:width .4s}
+.tablewrap{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:8px 22px 18px;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:"Bricolage Grotesque",sans-serif}
+td.us{font-weight:800;color:var(--teal)}
+@media(max-width:900px){.adv-grid{grid-template-columns:1fr}table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:5px 0}td::before{content:attr(data-l) ": ";font-weight:800;color:var(--muted)}td:first-child{font-size:1.05rem;font-weight:800}td:first-child::before{content:""}}
+</style>
+
+<style>
+.skip{display:block;background:var(--navy2);color:#c3d2e2;padding:7px 20px;font-size:.8rem;font-weight:800;text-align:right;text-decoration:underline;text-underline-offset:3px}.skip:focus-visible{background:var(--lime);color:#14240a}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav-dd{position:relative}.nav-dd>button{border:0;background:none;font-weight:700;font-size:.92rem;color:#c3d2e2;padding:10px 12px;border-radius:10px;min-height:40px}.nav-dd>button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.menu{position:absolute;top:calc(100% + 8px);left:0;min-width:250px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--shadow);display:none;z-index:80}
+.menu.open{display:block}.menu a{display:block!important;color:var(--ink)!important;padding:11px 12px;border-radius:12px}.menu a:hover{background:var(--surface2)!important}.menu small{display:block;color:var(--muted);font-weight:650}
+.icon-btn{position:relative;border:1.5px solid rgba(255,255,255,.24);background:transparent;color:#eef4fa;border-radius:12px;min-width:42px;min-height:42px;font-weight:800;padding:8px 11px}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:.72rem;display:grid;place-items:center;padding:0 5px}
+#mobileMenu{display:none}
+.notif{position:fixed;top:72px;right:16px;width:min(380px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);z-index:120;padding:18px;display:none}.notif.open{display:block}
+.notif h2{font-size:1.2rem}.notif-item{width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:13px 2px}.notif-item b{display:block}.notif-item span{color:var(--muted);font-size:.88rem;font-weight:650}
+.analytics{background:var(--navy);color:#eef4fa;border-radius:30px;padding:34px;position:relative;overflow:hidden}
+.analytics:before{content:"";position:absolute;inset:0;background:radial-gradient(520px 260px at 92% 0%,rgba(201,241,111,.18),transparent 60%),radial-gradient(420px 240px at 0% 100%,rgba(255,74,36,.20),transparent 60%);pointer-events:none}
+.analytics>*{position:relative}.an-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.an-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:18px}.an-card b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.8rem;display:block}.an-card span{color:#a9bdd1;font-size:.82rem;font-weight:800}
+.insight{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px}
+.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:auto;background:conic-gradient(var(--lime) var(--pct,45%),rgba(255,255,255,.14) 0)}.donut i{width:108px;height:108px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-style:normal;font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:800}
+.insight ul{margin:8px 0 0;padding-left:20px;color:#c6d4e3;font-weight:650}.insight li{margin:7px 0}
+.ai-fab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:130;border:0;background:var(--accent);color:#fff;border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:var(--shadow);min-height:52px}
+.ai-panel{position:fixed;right:16px;bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:131;width:min(420px,calc(100vw - 32px));max-height:min(650px,calc(100vh - 120px));background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);display:none;flex-direction:column;overflow:hidden}.ai-panel.open{display:flex}
+.ai-head{background:var(--navy);color:#fff;padding:18px;display:flex;gap:12px;align-items:center}.ai-head b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}.ai-head span{font-size:.8rem;color:#a9bdd1;font-weight:700}.ai-orb{width:42px;height:42px;border-radius:14px;background:var(--lime);color:#14240a;display:grid;place-items:center;font-weight:800}
+.ai-msgs{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:180px}.ai-msg{max-width:90%;padding:11px 14px;border-radius:17px;font-size:.92rem;font-weight:620;white-space:pre-line}.ai-msg.bot{background:var(--surface2);align-self:flex-start}.ai-msg.user{background:var(--navy2);color:#fff;align-self:flex-end}
+.ai-prompts{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 12px}.ai-prompts button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 11px;font-weight:800;font-size:.8rem;min-height:38px}
+.ai-form{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line)}.ai-form input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:13px;padding:12px;background:var(--surface);color:var(--ink);font:inherit}
+.tour{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:140;width:min(520px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px;display:none}.tour.open{display:block}.tour h2{font-size:1.35rem;margin:6px 0}.tour p{color:var(--muted);font-weight:650}.tour-bar{height:7px;background:var(--surface2);border-radius:99px;overflow:hidden}.tour-bar i{display:block;height:100%;background:var(--teal)}
+.tour-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.tour-target{outline:4px solid var(--lime)!important;outline-offset:6px;border-radius:20px}
+@media(max-width:900px){.an-grid{grid-template-columns:1fr 1fr}.insight{grid-template-columns:1fr}}
+@media(max-width:760px){#mobileMenu{display:block}.nav-links{display:none;position:absolute;top:100%;left:12px;right:12px;background:var(--navy2);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:10px;flex-direction:column;box-shadow:var(--shadow)}.nav-links.open{display:flex}.nav-links a:not(.keep){display:flex}.menu{position:static;box-shadow:none;margin:4px 0 8px}.nav{position:sticky}.tour-btn{display:none}.analytics{padding:24px 18px}}
+@media(max-width:560px){.an-grid{grid-template-columns:1fr}.nav-in{gap:8px;padding:10px 12px}.brand{font-size:1.05rem}.nav .btn{padding:8px 11px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#roi">Skip to the revenue calculator</a>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="LeadRescue home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 2z"/></svg></span>
+      <span>Lead<em>Rescue</em></span>
+    </a>
+    <button class="icon-btn" id="mobileMenu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">☰</button>
+    <nav class="nav-links" id="mainNav" aria-label="Sections">
+      <div class="nav-dd"><button type="button" aria-expanded="false" aria-haspopup="true">Product ▾</button><div class="menu">
+        <a href="#demo">Missed-call rescue<small>Text-back in about 8 seconds</small></a>
+        <a href="#inbox">Lead inbox<small>Every conversation in one place</small></a>
+        <a href="#automations">Playbooks<small>Reviews, reminders, win-backs</small></a>
+        <a href="#advanced">Advanced layer<small>Voice, deposits, reactivation</small></a></div></div>
+      <div class="nav-dd"><button type="button" aria-expanded="false" aria-haspopup="true">Insights ▾</button><div class="menu">
+        <a href="#roi">Lost revenue<small>Your numbers, not industry stats</small></a>
+        <a href="#owner-analytics">Owner analytics<small>Live demo dashboard</small></a>
+        <a href="#compare">Vs. the giants<small>Podium · GoHighLevel · Birdeye</small></a></div></div>
+      <a class="keep" href="#pricing">Pricing</a>
+    </nav>
+    <button class="icon-btn tour-btn" id="tourStart" type="button">Tour</button>
+    <button class="icon-btn" id="bell" type="button" aria-expanded="false" aria-label="Open notifications">Alerts <span class="badge" id="bellBadge">3</span></button>
+    <a class="btn btn-lime" href="#demo">Start free</a>
+  </div>
+</header>
+
+<!-- ============ HERO + LIVE DEMO ============ -->
+<div class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="pill"><span class="dot"></span> Interactive demo · Free to start, no card</span>
+      <h1>The call you <span class="strike">missed</span> just <span class="hl">booked itself.</span></h1>
+      <p class="hero-sub">You're on a roof, with a client, or closed for the night — and the phone rings out. LeadRescue <strong>texts that caller back in about 8 seconds</strong>, answers their questions, books a real time slot, and asks for the review after the job. One recovered job can pay for the year.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent" href="#demo">Watch a lead get rescued</a>
+        <a class="btn btn-ghost" href="#roi">What are missed calls costing me?</a>
+      </div>
+      <p class="hero-note">Free for your first 25 rescued leads · then $19/month · cancel anytime</p>
+      <div class="hero-stats">
+        <div class="hstat"><b>~8 sec</b><span>missed call to text-back</span></div>
+        <div class="hstat"><b>24/7</b><span>nights, weekends, holidays</span></div>
+        <div class="hstat"><b>$19</b><span>a month, not $399</span></div>
+      </div>
+    </div>
+
+    <div class="demo-col" id="demo">
+      <div class="industry-pills" role="group" aria-label="Choose a business type for the demo">
+        <button type="button" data-industry="plumbing" aria-pressed="true">Plumber</button>
+        <button type="button" data-industry="salon" aria-pressed="false">Salon</button>
+        <button type="button" data-industry="dental" aria-pressed="false">Dental</button>
+        <button type="button" data-industry="contractor" aria-pressed="false">Contractor</button>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="notch" aria-hidden="true"></span><span>5G ▰</span></div>
+          <div class="chat-head">
+            <span class="avatar" id="bizAvatar">H</span>
+            <div><b id="bizName">Harbor Plumbing Co.</b><span id="bizLine">Business line · (617) 555-0148</span></div>
+            <span class="live">● LeadRescue on</span>
+          </div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="chips" id="chips"></div>
+          <div class="phone-foot">
+            <button class="btn btn-accent" id="simBtn" type="button">Simulate a missed call</button>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note">You're looking at the customer's phone. Demo messages stay on this page.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="pain">
+    <div class="pain-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z"/></svg>
+      <b>Speed wins the job</b><p>A caller who hits voicemail usually just dials the next business on Google. A text 8 seconds later stops that scroll.</p>
+    </div>
+    <div class="pain-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1L3 20l1.2-5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+      <b>It doesn't just text — it talks</b><p>The AI answers price and availability questions from your own playbook, then offers real open slots.</p>
+    </div>
+    <div class="pain-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+      <b>Booked, not "followed up"</b><p>The appointment lands on your calendar with the job details, address, and a reminder already scheduled.</p>
+    </div>
+    <div class="pain-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9 2.9-6z"/></svg>
+      <b>Then it earns the review</b><p>Two hours after the job, a friendly text asks for stars — happy customers go to Google, unhappy ones come to you first.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ROI ============ -->
+<section id="roi">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">The math owners actually care about</span>
+      <h2>How much revenue is ringing out?</h2>
+      <p>Drag the sliders to your real numbers. No industry "statistics," no funny business — just your missed calls, your job value, and your close rate.</p>
+    </div>
+    <div class="roi">
+      <div class="card">
+        <div class="slider-row">
+          <div class="slider-top"><label for="missed">Calls you miss each week</label><output id="missedOut">12</output></div>
+          <input type="range" id="missed" min="1" max="60" value="12" step="1">
+          <p class="slider-hint">After hours, on the job, line busy, spam-filtered real customers — count them all.</p>
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><label for="jobValue">Average job value</label><output id="jobValueOut">$450</output></div>
+          <input type="range" id="jobValue" min="40" max="5000" value="450" step="10">
+          <p class="slider-hint">A salon visit, a service call, a remodel deposit — whatever a won customer is worth.</p>
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><label for="closeRate">Callers who would have booked</label><output id="closeRateOut">35%</output></div>
+          <input type="range" id="closeRate" min="5" max="90" value="35" step="1">
+          <p class="slider-hint">If you'd picked up, how many become paying jobs?</p>
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><label for="recovery">Share a fast text-back wins back</label><output id="recoveryOut">40%</output></div>
+          <input type="range" id="recovery" min="10" max="80" value="40" step="1">
+          <p class="slider-hint">Be conservative. Even at 20%, run the numbers and see.</p>
+        </div>
+        <p class="formula mono">missed/mo × close rate × job value = revenue at risk</p>
+      </div>
+      <div class="card roi-out" aria-live="polite">
+        <span class="lbl">Revenue at risk every month</span>
+        <div class="roi-big" id="lostMonthly">$8,190</div>
+        <p class="sub" id="lostSub">That's about 18 jobs a month going to whoever answers first.</p>
+        <div class="roi-divider"></div>
+        <span class="lbl">LeadRescue could win back</span>
+        <div class="roi-rec" id="recMonthly">$3,276<span style="font-size:1rem;color:#8ba1b8"> /month</span></div>
+        <p class="sub" id="recSub">For $19 a month — after your free rescues run out.</p>
+        <div class="roi-grid">
+          <div class="roi-cell"><b id="recYearly">$39,312</b><span>won back / year</span></div>
+          <div class="roi-cell"><b id="roiMultiple">172×</b><span>return on $19</span></div>
+          <div class="roi-cell"><b id="payback">1 job</b><span>pays for…</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INBOX ============ -->
+<section id="inbox" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Your lead inbox</span>
+      <h2>Every rescued caller, in one place.</h2>
+      <p>No CRM to learn, no agency dashboard. Tap a lead to see the whole conversation, jump in yourself, or let the playbooks keep working. Try it — this inbox is live.</p>
+    </div>
+
+    <div class="app">
+      <div class="app-bar">
+        <b>Harbor Plumbing Co.</b>
+        <span class="demo-tag">Demo data</span>
+        <span style="margin-left:auto;font-size:.86rem;color:var(--muted);font-weight:800" id="appClock">This week</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b id="kpiRescued">38</b><span>leads rescued <span class="up">↑ this week</span></span></div>
+        <div class="kpi"><b id="kpiBooked">17</b><span>jobs booked by text</span></div>
+        <div class="kpi"><b id="kpiRevenue">$12,480</b><span>revenue protected</span></div>
+        <div class="kpi"><b>8 sec</b><span>median text-back time</span></div>
+      </div>
+      <div class="app-body">
+        <div class="lead-col">
+          <div class="filters" role="group" aria-label="Filter leads">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="new" aria-pressed="false">New</button>
+            <button type="button" data-filter="booked" aria-pressed="false">Booked</button>
+            <button type="button" data-filter="followup" aria-pressed="false">Needs follow-up</button>
+          </div>
+          <div class="lead-list" id="leadList"></div>
+        </div>
+        <div class="thread">
+          <div class="thread-head">
+            <span class="avatar" id="threadAvatar">M</span>
+            <div><b id="threadName">—</b><span id="threadMeta">—</span></div>
+            <div class="score"><b id="threadValue">—</b><span>estimated job</span></div>
+          </div>
+          <div class="thread-msgs" id="threadMsgs"></div>
+          <div class="ai-note" id="aiNote"></div>
+          <div class="thread-actions">
+            <button class="btn btn-ink" type="button" id="actBooking">Send booking link</button>
+            <button class="btn btn-soft" type="button" id="actReview">Request review</button>
+            <button class="btn btn-soft" type="button" id="actBooked">Mark booked</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline">
+        <div><h3 style="font-size:1.2rem">Missed vs. rescued, this week</h3><p style="color:var(--muted);font-size:.9rem;font-weight:600">Weekends are where the money leaks — and where text-back earns its keep.</p></div>
+        <div class="legend"><span><i style="background:color-mix(in srgb, var(--accent) 32%, transparent)"></i>Missed calls</span><span><i style="background:var(--teal)"></i>Rescued by text</span></div>
+      </div>
+      <div class="chart" id="chart" role="img" aria-label="Bar chart of missed and rescued calls for each day this week"></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="owner-analytics" style="padding-top:10px" aria-labelledby="anTitle"><div class="wrap">
+<div class="analytics">
+<span class="kicker" style="color:var(--lime)">Owner analytics · updates as you use the demo</span>
+<h2 id="anTitle" style="font-size:clamp(1.9rem,3.6vw,2.7rem)">Did the phone make money?</h2>
+<p style="color:#a9bdd1;font-weight:650;max-width:680px;margin-top:10px">Podium and GoHighLevel bury the answer in agency dashboards. This is the one screen a shop owner needs — calculated live from the inbox and your ROI sliders above.</p>
+<div class="an-grid">
+<div class="an-card"><b id="anRescued">—</b><span>leads rescued this week</span></div>
+<div class="an-card"><b id="anBooked">—</b><span>jobs booked by text</span></div>
+<div class="an-card"><b id="anRevenue">—</b><span>revenue protected</span></div>
+<div class="an-card"><b id="anRoi">—</b><span>return on $19 at your sliders</span></div>
+</div>
+<div class="insight"><div><div class="donut" id="anDonut" role="img" aria-label="Share of rescued leads booked"><i id="anPct">—</i></div><p style="text-align:center;color:#a9bdd1;font-size:.82rem;font-weight:800;margin-top:9px">rescued → booked</p></div>
+<div><h3 style="font-size:1.3rem">What needs you next</h3><ul id="anInsights"></ul>
+<button class="btn btn-lime" id="askAnalytics" type="button" style="margin-top:14px">Ask the assistant to explain this</button></div></div>
+<p style="font-size:.82rem;color:#8ba1b8;font-weight:650;margin-top:16px">Demo data on this page only — no real calls, texts, accounts, or payments are connected yet.</p>
+</div></div></section>
+
+<!-- ============ AUTOMATIONS ============ -->
+<section id="automations" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Playbooks, not workflows</span>
+      <h2>Flip a switch. That's the setup.</h2>
+      <p>The big platforms make you build workflow diagrams. LeadRescue ships the six automations a local business actually needs, already written in plain English. <strong id="activeCount">5 of 6 active</strong> in this demo.</p>
+    </div>
+    <div class="auto-grid">
+      <div class="card" id="playbooks"></div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div class="card">
+          <h3 style="font-size:1.2rem;margin-bottom:6px">Your text-back message</h3>
+          <p style="color:var(--muted);font-size:.92rem;font-weight:600;margin-bottom:14px">Edit it like you'd text a neighbor. Variables fill in automatically.</p>
+          <label for="template" class="mono" style="font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Message template</label>
+          <textarea id="template" style="margin-top:8px">Hi {first_name}, this is {business} — sorry we missed your call! Are you looking to book {service}, or did you have a quick question? Reply here and we'll sort it out.</textarea>
+          <div class="vars">
+            <button type="button" data-var="{first_name}">{first_name}</button>
+            <button type="button" data-var="{business}">{business}</button>
+            <button type="button" data-var="{service}">{service}</button>
+            <button type="button" data-var="{booking_link}">{booking_link}</button>
+          </div>
+          <div class="preview-bubble">
+            <span class="mono" style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#5b6d81;font-weight:600">What the caller sees · 8 seconds later</span>
+            <div class="msg biz" id="templatePreview" style="margin-top:10px"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.2rem;margin-bottom:6px">The review rescue</h3>
+          <p style="color:var(--muted);font-size:.92rem;font-weight:600">Two hours after the job, the customer gets one question. Tap the stars to see both paths.</p>
+          <div class="stars" id="stars" role="group" aria-label="Simulate a customer rating"></div>
+          <div class="review-out" id="reviewOut"><b>"How did we do today?"</b>Pick a rating above — 4–5 stars goes public, 1–3 comes to you privately first.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="advanced" style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><span class="kicker">The advanced benchmark · December 2026</span><h2>We benchmarked the giants. Then built past them.</h2>
+<p>Every LeadRescue release starts the same way: check the best-selling product doing this exact job, list what it charges for, then include it — plus what it leaves out — for one shop, free first, then $19/month. Podium lists Core at $399 and Pro at $599, with Phones and its AI Employee on top. GoHighLevel starts at $97 plus usage and AI fees. Birdeye doesn't publish prices; trackers report about $299–$449 per location. Try the advanced layer below — it's a working demo, with demo data.</p></div>
+<div class="adv-grid">
+<div class="adv"><h3>AI voice + text, in English or Spanish</h3><p class="sub">When texting isn't enough, the AI receptionist answers, qualifies, books, and texts the summary. Switch language and run the call.</p>
+<div class="seg" id="langSeg"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="es" aria-pressed="false">Español</button></div>
+<div class="transcript" id="transcript" aria-live="polite"><p><b>Ready</b> Sunday 9:41 PM · Harbor Plumbing · owner at dinner</p></div>
+<button class="btn btn-accent" id="voiceBtn" type="button" style="margin-top:14px">▶ Run the AI voice call</button></div>
+
+<div class="adv"><h3>Deposit payment link</h3><p class="sub">Booked jobs stick when a deposit is down. Generate the exact text a customer receives — no card details ever touch this demo.</p>
+<label class="fl" for="depJob">Job</label><select class="field" id="depJob"><option value="650">Water-heater repair · $650</option><option value="220">Salon balayage · $220</option><option value="8500">Kitchen remodel deposit base · $8,500</option><option value="380">Dental visit · $380</option></select>
+<label class="fl" for="depPct">Deposit</label><select class="field" id="depPct"><option value="20">20% to hold the slot</option><option value="50">50% up front</option><option value="100">Pay in full</option></select>
+<button class="btn btn-ink" id="depBtn" type="button">Create payment link</button><div class="outbox" id="depOut">Your payment text will appear here.</div></div>
+
+<div class="adv"><h3>Reactivation campaigns</h3><p class="sub">Past customers are the cheapest jobs you'll ever win. Pick an audience — consent and STOP handling built in.</p>
+<label class="fl" for="camp">Campaign</label><select class="field" id="camp"><option value="0">Quiet quotes · last 90 days</option><option value="1">Seasonal service reminder</option><option value="2">No visit in 12 months</option></select>
+<div class="outbox" id="campOut" style="margin-top:0"></div>
+<button class="btn btn-ink" id="campBtn" type="button" style="margin-top:14px">Preview &amp; queue campaign</button></div>
+
+<div class="adv"><h3>Analytics that answer one question</h3><p class="sub">Did the phone make money this week? Funnel from missed call to paid deposit — demo numbers.</p>
+<div class="seg" id="perSeg"><button type="button" data-p="7" aria-pressed="true">7 days</button><button type="button" data-p="30" aria-pressed="false">30 days</button></div>
+<div class="funnel" id="funnel"></div><div class="outbox" id="funnelOut"></div></div>
+
+<div class="adv"><h3>Integrations panel</h3><p class="sub">Connect the tools a shop already uses. Toggling here updates the CRM sync log.</p><div id="ints"></div></div>
+
+<div class="adv"><h3>CRM sync + review funnel</h3><p class="sub">Every rescue becomes a contact, a job, and — after the work — a review request. 4–5 stars to Google, 1–3 to you first (try the stars above).</p>
+<div class="outbox" id="syncLog" style="margin-top:0;min-height:180px"></div>
+<button class="btn btn-soft" id="syncBtn" type="button" style="margin-top:14px">Sync latest rescued lead</button></div>
+</div></div></section>
+
+<!-- ============ COMPARE ============ -->
+<section id="compare" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Benchmarked against the best-sellers</span>
+      <h2>The giants charge agency prices. You run a shop.</h2>
+      <p>Podium, GoHighLevel, and Birdeye proved missed-call text-back works — then wrapped it in contracts, usage meters, and dashboards built for marketing agencies. LeadRescue is the same rescue, sized for one business.</p>
+    </div>
+    <div class="compare" id="compareGrid"></div>
+<div class="tablewrap"><h3 style="font-size:1.3rem;padding:18px 10px 4px">The benchmark table — visible, always</h3>
+<table><thead><tr><th>What a shop needs</th><th>LeadRescue</th><th>Podium</th><th>GoHighLevel</th><th>Birdeye</th></tr></thead><tbody>
+<tr><td>Starting price</td><td class="us" data-l="LeadRescue">Free first, then $19/mo</td><td data-l="Podium">$399 Core · $599 Pro</td><td data-l="GoHighLevel">$97 Starter + usage</td><td data-l="Birdeye">Not published; ~$299–$449/location reported</td></tr>
+<tr><td>Missed-call text-back</td><td class="us" data-l="LeadRescue">Included, ~8 seconds</td><td data-l="Podium">Phones add-on $30/user + $500/location fee reported</td><td data-l="GoHighLevel">Included; texts metered</td><td data-l="Birdeye">Messaging-focused; plan-dependent</td></tr>
+<tr><td>AI voice + text booking</td><td class="us" data-l="LeadRescue">Included in Rescue</td><td data-l="Podium">AI Employee add-on, price unpublished</td><td data-l="GoHighLevel">AI Employee extra / per use</td><td data-l="Birdeye">Chatbot &amp; AI coworkers, higher plans</td></tr>
+<tr><td>Spanish conversations</td><td class="us" data-l="LeadRescue">Built in, one tap</td><td data-l="Podium">Varies by setup</td><td data-l="GoHighLevel">Configure it yourself</td><td data-l="Birdeye">Varies by plan</td></tr>
+<tr><td>Deposit payment link</td><td class="us" data-l="LeadRescue">Included</td><td data-l="Podium">Payments included, fees apply</td><td data-l="GoHighLevel">Via payment integration</td><td data-l="Birdeye">Payments add-on reported</td></tr>
+<tr><td>Review funnel</td><td class="us" data-l="LeadRescue">Included, private rescue first</td><td data-l="Podium">Included</td><td data-l="GoHighLevel">Build the workflow</td><td data-l="Birdeye">Core strength</td></tr>
+<tr><td>Reactivation campaigns</td><td class="us" data-l="LeadRescue">Included playbooks</td><td data-l="Podium">Bulk credits capped by plan</td><td data-l="GoHighLevel">Powerful, DIY + usage</td><td data-l="Birdeye">Marketing automation add-on</td></tr>
+<tr><td>CRM sync &amp; integrations</td><td class="us" data-l="LeadRescue">Calendar, CRM, payments, reviews</td><td data-l="Podium">200+ integrations</td><td data-l="GoHighLevel">Full agency CRM</td><td data-l="Birdeye">Listings + CRM integrations</td></tr>
+<tr><td>Contract &amp; setup</td><td class="us" data-l="LeadRescue">No contract · no card to start · ~10 min</td><td data-l="Podium">Sales-led, annual terms reported</td><td data-l="GoHighLevel">14-day trial, DIY setup</td><td data-l="Birdeye">Quote + annual term reported</td></tr>
+</tbody></table></div>
+
+    <p class="sources">Competitor prices from published pricing pages as reported December 2026:
+<a href="https://oziscale.com/guides/podium-pricing/" target="_blank" rel="noopener">Podium pricing, checked Nov 2026</a> ·
+      <a href="https://newfacedesign.com/blog/gohighlevel-pricing" target="_blank" rel="noopener">GoHighLevel pricing, checked Oct 2026</a> ·
+      <a href="https://runonbackbone.com/playbooks/birdeye-pricing/" target="_blank" rel="noopener">Birdeye reported pricing, Dec 2026</a>. Birdeye does not publish prices, so its range is reported, not official.
+      Prices change — check before you buy anyone's plan, including ours.</p>
+  </div>
+</section>
+
+<!-- ============ SETUP + PRICING ============ -->
+<section id="pricing" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Live in about ten minutes</span>
+      <h2>Keep your number. Keep your phone.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Connect your business line</b><p>Forward unanswered calls to LeadRescue, or bring your existing number. No new phone system, no porting headache, no hardware.</p></div>
+      <div class="step"><div class="n">2</div><b>Pick your playbook</b><p>Plumber, salon, clinic, contractor, restaurant — your services, prices, and hours pre-filled. Edit the words until they sound like you.</p></div>
+      <div class="step"><div class="n">3</div><b>Stop losing callers</b><p>The next missed call gets a text in seconds, a real conversation, and a booked slot on your calendar. You just show up.</p></div>
+    </div>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3><p class="for">Prove it on your own phone line</p>
+        <div class="vs-price">$0 <small>· no card</small></div>
+        <ul data-checks>
+          <li>First 25 rescued leads</li>
+          <li>Instant missed-call text-back</li>
+          <li>Lead inbox on phone &amp; desktop</li>
+          <li>Spam &amp; robocall shield</li>
+          <li>One business line</li>
+        </ul>
+        <a class="btn btn-soft" href="#demo">Run the free demo</a>
+      </div>
+      <div class="plan pop">
+        <span class="pop-badge">Recommended for one shop</span>
+        <h3>Rescue</h3><p class="for">The whole rescue, one flat price</p>
+        <div class="vs-price">$19 <small>/month</small></div>
+        <ul data-checks>
+          <li>Unlimited text-backs, 24/7</li>
+          <li>AI chat that answers &amp; books</li>
+          <li>Calendar slots + reminders</li>
+          <li>Review requests after every job</li>
+          <li>Quiet-lead &amp; win-back follow-ups</li>
+          <li>AI voice + text in English &amp; Spanish</li><li>Deposit payment links</li><li>Reactivation campaigns + CRM sync</li><li>Revenue-protected analytics</li>
+          <li>Month to month, cancel anytime</li>
+        </ul>
+        <a class="btn btn-accent" href="#demo">Start free, then $19</a>
+      </div>
+      <div class="plan">
+        <h3>Rescue Pro</h3><p class="for">Crews and multi-location owners</p>
+        <div class="vs-price">$39 <small>/month</small></div>
+        <ul data-checks>
+          <li>Everything in Rescue</li>
+          <li>Up to 5 locations &amp; lines</li>
+          <li>Team inbox with assignments</li>
+          <li>Custom playbooks per service</li>
+          <li>Call recording &amp; AI summaries</li>
+          <li>Priority support from a human</li>
+        </ul>
+        <a class="btn btn-soft" href="#inbox">See the team inbox</a>
+      </div>
+    </div>
+    <p class="formula" style="margin-top:18px">One recovered $228 job would cover a full year of Rescue. Run your own numbers above — that's the whole idea.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ + CTA ============ -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Straight answers</h2></div>
+    <div class="faq">
+      <details><summary>Do I need a new phone number or phone system?</summary><p>No. LeadRescue is designed around the line you already advertise — unanswered calls forward to us, we text the caller back, and the conversation shows up in your inbox. Podium's missed-call automation, by contrast, lives in its paid Phones add-on.</p></details>
+      <details><summary>What about spam and robocalls?</summary><p>The spam shield screens known robocall patterns and numbers that can't receive texts, so your inbox only fills with humans. Repeat callers get one thoughtful thread, not a text per ring.</p></details>
+      <details><summary>Will the AI say something I wouldn't?</summary><p>It only answers from your playbook — your services, your price ranges, your hours. Anything outside it ("can you do it for half price?") gets a polite "let me check with the owner" and pings you. You can jump into any thread and take over instantly.</p></details>
+      <details><summary>Why is this $19 when Podium is $399?</summary><p>Because you're not buying a 200-integration agency platform, a sales team, and a 12-month contract. You're buying the one automation that pays for itself — text-back, booking, reviews — built lean by a small team. If you outgrow us, we'll shake your hand.</p></details>
+      <details><summary>What does "free first" actually mean?</summary><p>Your first 25 rescued leads are free, with no card on file. If LeadRescue hasn't booked you real work by then, don't pay us. That's the deal.</p></details>
+      <details><summary>Is texting customers like this allowed?</summary><p>Replying to someone who just called you is a conversation they started. LeadRescue is built for registered business texting (A2P 10DLC), honors STOP instantly, and never blasts marketing lists.</p></details>
+    </div>
+    <div class="cta" style="margin-top:56px">
+      <h2>Your next missed call is already on its way.</h2>
+      <p>It'll come during dinner, on a ladder, or at 9:40 on a Sunday night. The only question is whether it books with you or with the next name on Google.</p>
+      <a class="btn btn-lime" href="#demo" style="font-size:1.05rem;padding:16px 28px">Rescue my first lead — free</a>
+      <p style="margin:16px auto 0;font-size:.86rem">No card · No contract · $19/month if it earns it</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><strong style="color:var(--ink)">LeadRescue</strong> — missed-call text-back that books the job.</span>
+    <span>Built by Tope Badejo · Malden, MA</span>
+    <span class="mono" style="font-size:.8rem">Free first · $19/mo · No contracts</span>
+  </div>
+</footer>
+
+
+<div class="notif" id="notifPanel" role="dialog" aria-label="Notifications">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2>Notifications</h2><button class="btn btn-soft" id="markRead" type="button" style="min-height:40px;padding:8px 12px">Mark all read</button></div>
+<div id="notifList"></div><p style="font-size:.8rem;color:var(--muted);font-weight:650;margin-top:10px">Demo alerts from this page. Real SMS/email/push need connected accounts.</p></div>
+
+<button class="ai-fab" id="aiFab" type="button" aria-expanded="false" aria-controls="aiPanel">✦ Ask LeadRescue</button>
+<div class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle">
+<div class="ai-head"><span class="ai-orb" aria-hidden="true">✦</span><div><b id="aiTitle">LeadRescue assistant</b><span>Answers from this demo's live numbers</span></div>
+<button class="icon-btn" id="aiClose" type="button" aria-label="Close assistant" style="margin-left:auto">×</button></div>
+<div class="ai-msgs" id="aiMsgs" aria-live="polite"></div>
+<div class="ai-prompts" id="aiPrompts" aria-label="Suggested questions"></div>
+<form class="ai-form" id="aiForm"><label class="sr-only" for="aiInput">Ask a question</label><input id="aiInput" autocomplete="off" placeholder="Ask about leads, ROI, bookings…"><button class="btn btn-accent" type="submit">Ask</button></form>
+</div>
+
+<div class="tour" id="tour" role="dialog" aria-labelledby="tourTitle">
+<div class="tour-bar"><i id="tourBar"></i></div><span class="kicker" id="tourStep" style="margin:14px 0 0"></span>
+<h2 id="tourTitle"></h2><p id="tourText"></p>
+<div class="tour-actions"><button class="btn btn-soft" id="tourBack" type="button">Back</button><button class="btn btn-accent" id="tourNext" type="button">Next</button><button class="btn btn-soft" id="tourSkip" type="button">Skip tour</button></div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var money = function(n){ return "$" + Math.round(n).toLocaleString("en-US"); };
+  var toastTimer = null;
+  function toast(text){
+    var t = $("#toast"); t.textContent = text; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+  /* ================= industry data ================= */
+  var INDUSTRIES = {
+    plumbing: {
+      biz:"Harbor Plumbing Co.", short:"Harbor Plumbing", line:"Business line · (617) 555-0148", initial:"H",
+      service:"a water-heater repair", value:650, caller:"Maya",
+      greeting:"Hi, this is Harbor Plumbing — sorry we missed your call, we're out on a job. Is this urgent, or can we help with a quote?",
+      urgent:{ chip:"My water heater is leaking", reply:"Okay — first, if you can, turn the valve on top of the tank clockwise to stop the water. We have a tech in your area today. Want me to grab you a slot?" },
+      price:{ chip:"What does a visit cost?", reply:"A diagnostic visit is $89, and it's waived if we do the repair. Most water-heater fixes land between $350–$750. Want me to book a look?" },
+      book:{ chip:"I need someone this week", reply:"You got it. Here are the next open slots with our licensed techs — tap one and it's yours." },
+      slots:["Today · 2:30 PM","Today · 4:15 PM","Tomorrow · 9:00 AM"],
+      confirm:"Licensed tech, text when he's 20 minutes out. Diagnostic fee waived with repair."
+    },
+    salon: {
+      biz:"Lumen Hair Studio", short:"Lumen Hair", line:"Studio line · (781) 555-0119", initial:"L",
+      service:"a balayage appointment", value:220, caller:"Sofia",
+      greeting:"Hi! This is Lumen Hair Studio — sorry we missed you, all our stylists are with clients. Looking to book, or have a question?",
+      urgent:{ chip:"I need hair done before Saturday", reply:"We can absolutely make Saturday happen. Balayage with Dana takes about 2.5 hours — here are her open chairs before then:" },
+      price:{ chip:"How much is balayage?", reply:"Balayage starts at $185 including toner and a blowout, depending on length. A free 10-minute consult locks in your exact quote. Want a slot?" },
+      book:{ chip:"Book me an appointment", reply:"Love it. These are the next openings — tap one and we'll hold the chair for you." },
+      slots:["Thu · 11:00 AM","Thu · 3:30 PM","Fri · 10:00 AM"],
+      confirm:"Chair held with Dana. We'll text a reminder the day before — no deposit needed."
+    },
+    dental: {
+      biz:"North Shore Dental", short:"North Shore Dental", line:"Office line · (978) 555-0162", initial:"N",
+      service:"a dental visit", value:380, caller:"James",
+      greeting:"Hello, this is North Shore Dental — sorry we missed your call. Are you in pain, or looking to schedule a visit?",
+      urgent:{ chip:"I have a bad toothache", reply:"I'm sorry, that sounds rough. We keep same-day emergency slots open for exactly this. Can you make one of these?" },
+      price:{ chip:"Do you take my insurance?", reply:"We work with most major PPO plans, and a new-patient exam + X-rays is $99 without insurance. Want me to hold a slot while we verify your plan?" },
+      book:{ chip:"I need a cleaning", reply:"Of course. Here are the next hygiene openings — tap one and you're on the schedule." },
+      slots:["Today · 1:20 PM","Today · 3:40 PM","Tomorrow · 8:00 AM"],
+      confirm:"Intake form texted to you. Please arrive 10 minutes early — parking is behind the building."
+    },
+    contractor: {
+      biz:"Beacon Remodeling", short:"Beacon Remodeling", line:"Office line · (617) 555-0173", initial:"B",
+      service:"a kitchen remodel estimate", value:8500, caller:"Priya",
+      greeting:"Hi, this is Beacon Remodeling — sorry we missed your call, the crew's on site. Are you planning a project we can price for you?",
+      urgent:{ chip:"Kitchen remodel, want a quote", reply:"Great project. A free in-home estimate takes about 45 minutes and you get a written, line-item quote within 3 days. When works?" },
+      price:{ chip:"What does a kitchen run?", reply:"Most of our kitchens land between $38k–$75k depending on cabinets and layout changes. The in-home estimate is free and exact. Want one?" },
+      book:{ chip:"Book me an estimate", reply:"Done deal. Here are our next estimate visits — tap one and we'll bring the samples." },
+      slots:["Wed · 5:30 PM","Thu · 9:00 AM","Sat · 10:30 AM"],
+      confirm:"Free in-home estimate, written quote within 3 days. We'll text before we head over."
+    }
+  };
+  var current = "plumbing";
+  var simState = "idle"; // idle | running | done
+  var simTimers = [];
+  function later(fn, ms){ simTimers.push(setTimeout(fn, ms)); }
+  function clearTimers(){ simTimers.forEach(clearTimeout); simTimers = []; }
+
+  var chat = $("#chat"), chips = $("#chips"), simBtn = $("#simBtn");
+  function scrollChat(){ chat.scrollTop = chat.scrollHeight; }
+  function addSys(text, good){ var s = el("div", "sys" + (good ? " good" : ""), text); chat.appendChild(s); scrollChat(); return s; }
+  function addMsg(who, text, label){
+    var m = el("div", "msg " + who);
+    if(label){ m.appendChild(el("span", "who", label)); }
+    m.appendChild(document.createTextNode(text));
+    chat.appendChild(m); scrollChat(); return m;
+  }
+  function typing(ms, then){
+    var t = el("div", "typing"); t.setAttribute("aria-hidden","true");
+    t.innerHTML = "<i></i><i></i><i></i>"; chat.appendChild(t); scrollChat();
+    later(function(){ t.remove(); then(); }, ms);
+  }
+  function setChips(list){
+    chips.innerHTML = "";
+    list.forEach(function(c){
+      var b = el("button", c.slot ? "slot" : "", c.label); b.type = "button";
+      b.addEventListener("click", c.onClick); chips.appendChild(b);
+    });
+  }
+  var phoneSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#ff4a24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 2z"/></svg>';
+
+  function resetSim(){
+    clearTimers(); simState = "idle";
+    var d = INDUSTRIES[current];
+    $("#bizName").textContent = d.biz;
+    $("#bizLine").textContent = d.line;
+    $("#bizAvatar").textContent = d.initial;
+    chat.innerHTML = ""; chips.innerHTML = "";
+    var card = el("div", "call-card");
+    card.innerHTML = '<div class="ring">' + phoneSVG + '</div>';
+    card.appendChild(el("b", "", "Sunday, 9:41 PM"));
+    card.appendChild(el("span", "", d.short + " is closed. The owner is at dinner. A customer is about to call…"));
+    chat.appendChild(card);
+    addSys("Tap below — you play the customer");
+    simBtn.textContent = "Simulate a missed call";
+    simBtn.disabled = false;
+  }
+
+  function startSim(){
+    if(simState === "running") return;
+    if(simState === "done"){ resetSim(); return; }
+    simState = "running";
+    var d = INDUSTRIES[current];
+    chat.innerHTML = ""; chips.innerHTML = "";
+    simBtn.disabled = true; simBtn.textContent = "Rescue in progress…";
+    var card = el("div", "call-card ringing");
+    card.innerHTML = '<div class="ring">' + phoneSVG + '</div>';
+    var title = el("b", "", "Incoming call…");
+    var sub = el("span", "", d.caller + " · mobile · ringing");
+    card.appendChild(title); card.appendChild(sub); chat.appendChild(card);
+    later(function(){
+      card.classList.remove("ringing"); card.classList.add("missed");
+      title.textContent = "Missed call";
+      sub.textContent = "Rang 18 seconds · nobody picked up · voicemail ignored";
+      addSys("Without LeadRescue, this lead is gone");
+    }, 1500);
+    later(function(){
+      typing(750, function(){
+        addMsg("biz", d.greeting, d.short + " · auto text-back");
+        addSys("Text sent 8 seconds after the missed call", true);
+        setChips([
+          { label:d.urgent.chip, onClick:function(){ answer(d.urgent); } },
+          { label:d.price.chip, onClick:function(){ answer(d.price); } },
+          { label:d.book.chip, onClick:function(){ answer(d.book); } }
+        ]);
+        scrollChat();
+      });
+    }, 2300);
+  }
+
+  function answer(path){
+    var d = INDUSTRIES[current];
+    chips.innerHTML = "";
+    addMsg("me", path.chip);
+    typing(900, function(){
+      addMsg("biz", path.reply, d.short + " · AI assistant");
+      setChips(d.slots.map(function(s){
+        return { label:s, slot:true, onClick:function(){ book(s, path); } };
+      }).concat([{ label:"Just have them call me", onClick:function(){ callback(path); } }]));
+      scrollChat();
+    });
+  }
+
+  function book(slot, path){
+    var d = INDUSTRIES[current];
+    chips.innerHTML = "";
+    addMsg("me", slot + " works for me");
+    typing(850, function(){
+      addMsg("biz", "Perfect, " + d.caller + " — you're booked. " + d.confirm, d.short + " · AI assistant");
+      var card = el("div", "booked-card");
+      card.appendChild(el("span", "tag", "✓ Job booked · " + money(d.value) + " protected"));
+      card.appendChild(el("b", "", slot + " — " + d.short));
+      card.appendChild(el("span", "", "Confirmation + reminder scheduled · Review request queued for 2 hrs after the job"));
+      chat.appendChild(card);
+      addSys("Missed call → booked job in under a minute", true);
+      scrollChat();
+      finishSim();
+      addRescuedLead(d, slot, path.chip);
+      toast("Lead rescued and booked — it's now in the inbox below.");
+    });
+  }
+
+  function callback(path){
+    var d = INDUSTRIES[current];
+    chips.innerHTML = "";
+    addMsg("me", "Just have them call me");
+    typing(800, function(){
+      addMsg("biz", "Absolutely — I've flagged you as first call tomorrow morning, with a note about " + d.service + ". Anything else I can answer meanwhile?", d.short + " · AI assistant");
+      addSys("Owner pinged · callback task created for 8:00 AM", true);
+      scrollChat();
+      finishSim();
+      toast("Callback queued — no lead left in voicemail limbo.");
+    });
+  }
+
+  function finishSim(){
+    simState = "done";
+    simBtn.disabled = false;
+    simBtn.textContent = "Run it again";
+  }
+  simBtn.addEventListener("click", startSim);
+  $$(".industry-pills button").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$(".industry-pills button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      current = b.dataset.industry;
+      resetSim(); renderTemplate();
+    });
+  });
+
+  /* ================= ROI ================= */
+  var roiInputs = { missed:$("#missed"), jobValue:$("#jobValue"), closeRate:$("#closeRate"), recovery:$("#recovery") };
+  function renderROI(){
+    var missed = +roiInputs.missed.value, value = +roiInputs.jobValue.value;
+    var close = +roiInputs.closeRate.value / 100, rec = +roiInputs.recovery.value / 100;
+    $("#missedOut").textContent = missed;
+    $("#jobValueOut").textContent = money(value);
+    $("#closeRateOut").textContent = roiInputs.closeRate.value + "%";
+    $("#recoveryOut").textContent = roiInputs.recovery.value + "%";
+    var missedMo = missed * 4.33;
+    var jobsAtRisk = missedMo * close;
+    var lost = jobsAtRisk * value;
+    var won = lost * rec;
+    $("#lostMonthly").textContent = money(lost);
+    $("#lostSub").textContent = "That's about " + Math.max(1, Math.round(jobsAtRisk)) + " job" + (Math.round(jobsAtRisk) === 1 ? "" : "s") + " a month going to whoever answers first (" + Math.round(missedMo) + " missed calls).";
+    $("#recMonthly").innerHTML = "";
+    $("#recMonthly").appendChild(document.createTextNode(money(won)));
+    var small = el("span", "", " /month"); small.style.cssText = "font-size:1rem;color:#8ba1b8";
+    $("#recMonthly").appendChild(small);
+    $("#recSub").textContent = "About " + Math.max(1, Math.round(jobsAtRisk * rec)) + " extra jobs a month — for $19, after your free rescues.";
+    $("#recYearly").textContent = money(won * 12);
+    $("#roiMultiple").textContent = Math.max(1, Math.round(won / 19)) + "×";
+    var months = value / 19;
+    $("#payback").textContent = months >= 12 ? (months / 12).toFixed(1).replace(/\.0$/,"") + " yrs" : Math.round(months) + " mo";
+    $("#payback").nextElementSibling.textContent = "of LeadRescue per job";
+  }
+  Object.keys(roiInputs).forEach(function(k){ roiInputs[k].addEventListener("input", renderROI); });
+
+  /* ================= inbox ================= */
+  var leads = [
+    { id:1, name:"Maya Chen", time:"9:41 PM", status:"new", value:650, service:"Water-heater leak", channel:"Missed call · Sunday night",
+      note:"Urgent language + after-hours call. AI offered today's slots; she's one tap from booked.",
+      msgs:[["biz","Hi, this is Harbor Plumbing — sorry we missed your call, we're out on a job. Is this urgent, or can we help with a quote?"],
+            ["me","Water heater is leaking into the basement 😬"],
+            ["biz","Okay — turn the valve on top of the tank clockwise to stop the water. We have a tech nearby today at 2:30 or 4:15. Want one?"]] },
+    { id:2, name:"Jordan Ellis", time:"6:12 PM", status:"booked", value:420, service:"Kitchen sink re-pipe", channel:"Missed call · line busy",
+      note:"Booked for tomorrow 9:00 AM. Reminder + review request already scheduled.",
+      msgs:[["biz","Hi, Harbor Plumbing here — sorry, our line was busy. What can we fix for you?"],
+            ["me","Sink drain is leaking under the cabinet"],
+            ["biz","Classic. We can re-pipe that tomorrow at 9:00 AM — most run $320–$480 all-in. Shall I book it?"],
+            ["me","Yes please"],
+            ["biz","Booked ✓ We'll text when the tech is 20 minutes out."]] },
+    { id:3, name:"Rosa Alvarez", time:"2:05 PM", status:"followup", value:1150, service:"Bathroom rough-in quote", channel:"Missed call · on a job",
+      note:"Went quiet after the price range. Quiet-lead playbook nudges her tomorrow at 10 AM — or jump in now.",
+      msgs:[["biz","Hi, this is Harbor Plumbing — sorry we missed your call. Planning a project we can price?"],
+            ["me","Adding a bathroom in the basement, need rough-in pricing"],
+            ["biz","Rough-ins typically run $2,800–$4,500 depending on the slab. A free site visit gets you an exact number — want one this week?"]] },
+    { id:4, name:"Sam Okafor", time:"11:48 AM", status:"booked", value:285, service:"Running toilet ×2", channel:"Missed call · lunch rush",
+      note:"Two toilets, one visit. AI upsold the second repair politely — owner approved the playbook.",
+      msgs:[["biz","Hi, Harbor Plumbing — sorry we missed you! What's going on?"],
+            ["me","Toilet won't stop running"],
+            ["biz","Easy fix, usually $165–$220. While we're there, any other slow drains or running toilets? Second fix is half the trip fee."],
+            ["me","Actually yes, upstairs one too"],
+            ["biz","Smart. Booked for Thursday 1:00 PM, both toilets ✓"]] },
+    { id:5, name:"Ellen Brooks", time:"8:17 AM", status:"new", value:540, service:"No hot water", channel:"Missed call · before opening",
+      note:"Called before opening, texted back in 7 seconds. Waiting on her slot pick.",
+      msgs:[["biz","Good morning, this is Harbor Plumbing — we open at 8:30 but I can help now. What's up?"],
+            ["me","No hot water since last night"],
+            ["biz","Brr. Pilot or element, most likely — we can be there today at 10:30 or 12:15. Which suits?"]] },
+    { id:6, name:"Tom Reilly", time:"Yesterday", status:"followup", value:890, service:"Sewer camera inspection", channel:"Missed call · weekend",
+      note:"Asked for a callback instead of texting. Task created for the owner, 8:00 AM Monday.",
+      msgs:[["biz","Hi, Harbor Plumbing — sorry we missed your call this weekend. How can we help?"],
+            ["me","Prefer to talk it through. Sewer line backing up."],
+            ["biz","Of course — you're first call Monday 8:00 AM, with a note about the sewer line. If it gets worse, reply URGENT here."]] }
+  ];
+  var filter = "all", selectedId = 1, nextId = 100;
+  var kpis = { rescued:38, booked:17, revenue:12480 };
+  var statusLabel = { new:"New", booked:"Booked", followup:"Needs follow-up" };
+
+  function renderKPIs(){
+    $("#kpiRescued").textContent = kpis.rescued;
+    $("#kpiBooked").textContent = kpis.booked;
+    $("#kpiRevenue").textContent = money(kpis.revenue);
+  }
+  function initials(name){ return name.split(" ").map(function(w){ return w[0]; }).slice(0,2).join("").toUpperCase(); }
+  function renderLeads(){
+    var list = $("#leadList"); list.innerHTML = "";
+    var shown = leads.filter(function(l){ return filter === "all" || l.status === filter; });
+    if(!shown.length){
+      var p = el("p", "", "No leads here — and that's a good problem."); p.style.cssText = "padding:18px;color:var(--muted);font-weight:700;font-size:.92rem";
+      list.appendChild(p); return;
+    }
+    shown.forEach(function(l){
+      var b = el("button", "lead"); b.type = "button";
+      b.setAttribute("aria-current", l.id === selectedId ? "true" : "false");
+      b.appendChild(el("span", "avatar", initials(l.name)));
+      var main = el("div", "lead-main");
+      var top = el("div", "lead-top");
+      top.appendChild(el("b", "", l.name)); top.appendChild(el("time", "", l.time));
+      main.appendChild(top);
+      main.appendChild(el("p", "", l.msgs[l.msgs.length - 1][1]));
+      var meta = el("div", "lead-meta");
+      meta.appendChild(el("span", "tag " + l.status, statusLabel[l.status]));
+      meta.appendChild(el("span", "tag val", money(l.value) + " · " + l.service));
+      main.appendChild(meta);
+      b.appendChild(main);
+      b.addEventListener("click", function(){ selectedId = l.id; renderLeads(); renderThread(); });
+      list.appendChild(b);
+    });
+  }
+  function selectedLead(){ return leads.filter(function(l){ return l.id === selectedId; })[0] || leads[0]; }
+  function renderThread(){
+    var l = selectedLead(); if(!l) return;
+    $("#threadAvatar").textContent = initials(l.name);
+    $("#threadName").textContent = l.name;
+    $("#threadMeta").textContent = l.channel + " · " + l.service;
+    $("#threadValue").textContent = money(l.value);
+    var box = $("#threadMsgs"); box.innerHTML = "";
+    l.msgs.forEach(function(m){
+      var d = el("div", "msg " + m[0]);
+      if(m[0] === "biz") d.appendChild(el("span", "who", "LeadRescue"));
+      d.appendChild(document.createTextNode(m[1]));
+      box.appendChild(d);
+    });
+    box.scrollTop = box.scrollHeight;
+    var note = $("#aiNote"); note.innerHTML = "";
+    note.appendChild(el("b", "", "AI summary · "));
+    note.appendChild(document.createTextNode(l.note));
+    $("#actBooked").disabled = l.status === "booked";
+    $("#actBooked").textContent = l.status === "booked" ? "Booked ✓" : "Mark booked";
+  }
+  $$(".filters button").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$(".filters button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      filter = b.dataset.filter; renderLeads();
+    });
+  });
+  $("#actBooking").addEventListener("click", function(){
+    var l = selectedLead();
+    l.msgs.push(["biz", "Here's my calendar — grab whatever time suits you and it's locked in: leadrescue.co/book/harbor"]);
+    if(l.status === "new") l.status = "followup";
+    l.note = "Booking link sent. If she doesn't pick a slot in 4 hours, the quiet-lead playbook follows up once — politely.";
+    renderLeads(); renderThread(); toast("Booking link sent to " + l.name.split(" ")[0] + " (demo).");
+  });
+  $("#actReview").addEventListener("click", function(){
+    var l = selectedLead();
+    l.msgs.push(["biz", "Thanks for having us out! Quick one — how did we do today? Tap a star: ★★★★★"]);
+    l.note = "Review request sent. 4–5 stars routes to Google; 1–3 opens a private thread with you first.";
+    renderLeads(); renderThread(); toast("Review request sent (demo).");
+  });
+  $("#actBooked").addEventListener("click", function(){
+    var l = selectedLead();
+    if(l.status === "booked") return;
+    l.status = "booked";
+    l.msgs.push(["biz", "You're all set — confirmation and a reminder are on the way. See you soon!"]);
+    l.note = "Booked. Reminder scheduled for the day before; review request queued for 2 hours after the job.";
+    kpis.booked++; kpis.revenue += l.value;
+    renderKPIs(); renderLeads(); renderThread();
+    toast(l.name + " booked — " + money(l.value) + " protected.");
+  });
+  function addRescuedLead(d, slot, asked){
+    var lead = {
+      id: nextId++, name: d.caller + " (just rescued)", time: "Now", status: "booked",
+      value: d.value, service: d.service.replace(/^an? /, "").replace(/^./, function(c){ return c.toUpperCase(); }),
+      channel: "Missed call · " + d.short + " demo",
+      note: "Rescued live in the demo above. Texted back in 8 seconds, booked " + slot + ", review request queued.",
+      msgs: [["biz", d.greeting], ["me", asked], ["biz", "Booked for " + slot + " ✓ " + d.confirm]]
+    };
+    leads.unshift(lead); selectedId = lead.id; filter = "all";
+    $$(".filters button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.filter === "all" ? "true" : "false"); });
+    kpis.rescued++; kpis.booked++; kpis.revenue += d.value;
+    renderKPIs(); renderLeads(); renderThread();
+  }
+
+  /* chart */
+  var week = [["Mon",7,6],["Tue",6,5],["Wed",8,7],["Thu",7,6],["Fri",9,8],["Sat",12,11],["Sun",10,9]];
+  var chart = $("#chart");
+  week.forEach(function(d){
+    var col = el("div", "bar-col");
+    var bars = el("div", "bars");
+    var m = el("div", "bar missed"); m.style.height = (d[1] / 12 * 128) + "px"; m.title = d[0] + ": " + d[1] + " missed";
+    var r = el("div", "bar rescued"); r.style.height = (d[2] / 12 * 128) + "px"; r.title = d[0] + ": " + d[2] + " rescued";
+    bars.appendChild(m); bars.appendChild(r);
+    col.appendChild(bars); col.appendChild(el("span", "", d[0]));
+    chart.appendChild(col);
+  });
+
+  /* ================= playbooks ================= */
+  var icons = {
+    bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z"/></svg>',
+    moon:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>',
+    cal:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    star:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9 2.9-6z"/></svg>',
+    bell:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10.3 21a2 2 0 0 0 3.4 0"/></svg>',
+    shield:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 11.5l2 2 4-4.5"/></svg>'
+  };
+  var playbooks = [
+    ["bolt","Instant text-back","Every missed, busy, or declined call gets a personal text in about 8 seconds — before they dial your competitor.",true],
+    ["moon","After-hours concierge","Nights and weekends, the AI answers from your playbook, books real slots, and flags true emergencies to your phone.",true],
+    ["cal","Booking + no-show reminders","Confirmation now, reminder the day before, \"tech is 20 minutes out\" on the day. Fewer empty slots, fewer angry calls.",true],
+    ["star","Review rescue","Two hours after the job: happy customers go to Google, unhappy ones come to you privately first.",true],
+    ["bell","Quiet-lead & win-back nudges","Went silent after a quote? One polite nudge at 4 hours, one at 3 days. Past customers get a seasonal check-in.",true],
+    ["shield","Spam & robocall shield","Robocalls and text-proof numbers never reach your inbox. Repeat callers get one thread, not five texts.",false]
+  ];
+  var pbBox = $("#playbooks");
+  playbooks.forEach(function(p, i){
+    var row = el("div", "playbook");
+    var ic = el("span", "ic"); ic.innerHTML = icons[p[0]]; row.appendChild(ic);
+    var mid = el("div");
+    mid.appendChild(el("b", "", p[1])); mid.appendChild(el("p", "", p[2]));
+    row.appendChild(mid);
+    var lab = el("label", "switch");
+    var input = document.createElement("input");
+    input.type = "checkbox"; input.checked = p[3];
+    input.setAttribute("aria-label", p[1]);
+    input.addEventListener("change", function(){
+      updateActive();
+      toast(p[1] + (input.checked ? " on — working for you 24/7." : " off. Your call, literally."));
+    });
+    lab.appendChild(input); lab.appendChild(el("span", "track"));
+    row.appendChild(lab);
+    pbBox.appendChild(row);
+  });
+  function updateActive(){
+    var n = $$("#playbooks input:checked").length;
+    $("#activeCount").textContent = n + " of 6 active";
+  }
+
+  /* template */
+  function renderTemplate(){
+    var d = INDUSTRIES[current];
+    var text = $("#template").value
+      .split("{first_name}").join(d.caller)
+      .split("{business}").join(d.short)
+      .split("{service}").join(d.service)
+      .split("{booking_link}").join("leadrescue.co/book/" + d.short.split(" ")[0].toLowerCase());
+    $("#templatePreview").textContent = text || "Your message will appear here…";
+  }
+  $("#template").addEventListener("input", renderTemplate);
+  $$(".vars button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ta = $("#template");
+      var start = ta.selectionStart || ta.value.length;
+      ta.value = ta.value.slice(0, start) + b.dataset.var + ta.value.slice(ta.selectionEnd || start);
+      ta.focus(); renderTemplate();
+    });
+  });
+
+  /* review stars */
+  var starsBox = $("#stars");
+  for(var i = 1; i <= 5; i++){
+    (function(n){
+      var b = el("button", "", "★"); b.type = "button";
+      b.setAttribute("aria-label", n + " star" + (n > 1 ? "s" : ""));
+      b.addEventListener("click", function(){
+        $$("#stars button").forEach(function(x, idx){ x.classList.toggle("on", idx < n); });
+        var out = $("#reviewOut"); out.innerHTML = "";
+        if(n >= 4){
+          out.appendChild(el("b", "", n + " stars → public review"));
+          out.appendChild(document.createTextNode("\"You just made our day. Mind pasting that on Google? It takes 20 seconds and keeps a small shop busy: g.page/harbor-plumbing/review\""));
+        } else {
+          out.appendChild(el("b", "", n + " star" + (n > 1 ? "s" : "") + " → private rescue"));
+          out.appendChild(document.createTextNode("\"I'm really sorry — that's not the job we aim for. Tell me what happened here and the owner will make it right today.\" You're pinged instantly; nothing goes public until you've had the chance to fix it."));
+        }
+      });
+      starsBox.appendChild(b);
+    })(i);
+  }
+
+  /* ================= comparison ================= */
+  var check = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var checkLime = '<svg viewBox="0 0 24 24" fill="none" stroke="#c9f16f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var cross = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  var vs = [
+    { name:"Podium", who:"Built for multi-location brands", price:"$399", per:"/month Core, + $30/user Phones", us:false,
+      items:[[1,"Missed-call automation — in the paid Phones add-on"],[1,"One inbox, reviews, 200+ integrations"],[0,"12-month contract, sold through a sales call"],[0,"$500 per-location phone setup fee"],[0,"AI concierge only on the $599 Pro plan"]],
+      foot:"Excellent product. Priced like a second employee." },
+    { name:"LeadRescue", who:"Built for one busy shop", price:"$19", per:"/month · free first", us:true,
+      items:[[1,"Instant text-back + AI chat that books"],[1,"Reviews, reminders, win-backs included"],[1,"No contract, no sales call, no setup fee"],[1,"Keep your number and your phone"],[1,"Live in about ten minutes, plain English"]],
+      foot:"First 25 rescued leads free. One job covers the year." },
+    { name:"GoHighLevel", who:"Built for marketing agencies", price:"$97", per:"/month Starter, + usage", us:false,
+      items:[[1,"Missed-call text-back in the phone system"],[1,"CRM, funnels, calendars, automations"],[0,"You build the workflows yourself"],[0,"Texts, calls & AI metered on top"],[0,"Agency dashboard, sub-accounts, learning curve"]],
+      foot:"Powerful — if you want a second job configuring it." }
+  ];
+  var grid = $("#compareGrid");
+  vs.forEach(function(c){
+    var card = el("div", "vs-card" + (c.us ? " us" : ""));
+    if(c.us) card.appendChild(el("span", "best-badge", "Same rescue · 1/20th the price"));
+    card.appendChild(el("h3", "", c.name));
+    card.appendChild(el("p", "for", c.who));
+    var price = el("div", "vs-price");
+    price.appendChild(document.createTextNode(c.price + " "));
+    price.appendChild(el("small", "", c.per));
+    card.appendChild(price);
+    var ul = el("ul");
+    c.items.forEach(function(it){
+      var li = el("li");
+      var icon = el("span"); icon.innerHTML = it[0] ? (c.us ? checkLime : check) : cross;
+      icon.style.display = "contents";
+      li.appendChild(icon);
+      li.appendChild(el("span", "", it[1]));
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    card.appendChild(el("p", "foot", c.foot));
+    grid.appendChild(card);
+  });
+  /* plan checkmarks */
+  $$("ul[data-checks] li").forEach(function(li){
+    var icon = el("span"); icon.innerHTML = check; icon.style.display = "contents";
+    li.insertBefore(icon, li.firstChild);
+  });
+
+  /* init */
+  resetSim(); renderROI(); renderKPIs(); renderLeads(); renderThread(); renderTemplate(); updateActive();
+})();
+</script>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var lang="en",timers=[];
+var scripts={
+en:[["AI receptionist","Thanks for calling Harbor Plumbing — the crew is on a job, but I can book you right now. What's going on?"],["Maya · caller","My water heater is leaking into the basement."],["AI receptionist","I'm sorry — first, turn the valve on top of the tank clockwise. I have today at 2:30 or 4:15. Which works?"],["Maya · caller","2:30, please."],["AI receptionist","Booked. I just texted your confirmation, a $130 deposit link to hold the slot, and the tech's arrival window."]],
+es:[["Recepcionista IA","Gracias por llamar a Harbor Plumbing — el equipo está en un trabajo, pero puedo reservar su cita ahora. ¿Qué está pasando?"],["Maya · clienta","Mi calentador de agua está goteando en el sótano."],["Recepcionista IA","Lo siento — primero, cierre la válvula encima del tanque. Tengo hoy a las 2:30 o 4:15. ¿Cuál le conviene?"],["Maya · clienta","A las 2:30, por favor."],["Recepcionista IA","Reservado. Le envié la confirmación, un enlace de depósito de $130 y el horario de llegada por mensaje de texto."]]};
+$$("#langSeg button").forEach(function(b){b.onclick=function(){lang=b.dataset.l;$$("#langSeg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});$("#transcript").innerHTML="<p><b>"+(lang==="es"?"Listo":"Ready")+"</b>"+(lang==="es"?"Domingo 9:41 PM · Harbor Plumbing":"Sunday 9:41 PM · Harbor Plumbing")+"</p>"}});
+$("#voiceBtn").onclick=function(){timers.forEach(clearTimeout);timers=[];var box=$("#transcript");box.innerHTML="";scripts[lang].forEach(function(l,i){timers.push(setTimeout(function(){var p=document.createElement("p");var b=document.createElement("b");b.textContent=l[0];p.appendChild(b);p.appendChild(document.createTextNode(l[1]));box.appendChild(p);if(i===scripts[lang].length-1)log("AI voice call booked ("+(lang==="es"?"Español":"English")+") → contact + job created, summary texted to owner")},i*850))})};
+$("#depBtn").onclick=function(){var sel=$("#depJob"),amt=Math.round(+sel.value*+$("#depPct").value/100),name=sel.options[sel.selectedIndex].text.split(" ·")[0];$("#depOut").textContent="Text to customer: “You're booked for "+name.toLowerCase()+". A $"+amt.toLocaleString()+" deposit holds your slot — pay securely here: leadrescue.co/pay/demo-"+amt+" · No card details by text, ever.”";log("Deposit link created · $"+amt.toLocaleString()+" · "+name)};
+var camps=[["Quiet quotes",42,"Hi {name}, still thinking about that quote? I can hold this week's slot — no pressure either way."],["Seasonal service",318,"Hi {name}, it's water-heater season. Want us to check yours before the cold snap?"],["12-month win-back",196,"Hi {name}, it's been a year since we helped. Anything dripping, running, or overdue?"]];
+function camp(){var c=camps[+$("#camp").value];$("#campOut").textContent=c[1]+" consented past customers · “"+c[2]+"” · STOP honored instantly."}
+$("#camp").onchange=camp;camp();
+$("#campBtn").onclick=function(){var c=camps[+$("#camp").value];$("#campOut").textContent="✓ Demo campaign queued: "+c[0]+" to "+c[1]+" customers, sent in small batches during business hours. Replies land in your lead inbox.";log("Reactivation queued · "+c[0]+" · "+c[1]+" recipients")};
+var data={"7":[["Missed calls",59],["Texted back",57],["Replied",41],["Booked",17],["Deposits paid",12]],"30":[["Missed calls",238],["Texted back",229],["Replied",164],["Booked",71],["Deposits paid",49]]};
+function funnel(p){var d=data[p],max=d[0][1];$("#funnel").innerHTML=d.map(function(r){return '<div class="frow"><span>'+r[0]+'</span><div class="ftrack"><div class="fbar" style="width:'+Math.round(r[1]/max*100)+'%"></div></div><span>'+r[1]+'</span></div>'}).join("");$("#funnelOut").textContent=Math.round(d[3][1]/d[0][1]*100)+"% of missed calls became booked jobs in this demo period — median text-back 8 seconds."}
+$$("#perSeg button").forEach(function(b){b.onclick=function(){$$("#perSeg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});funnel(b.dataset.p)}});funnel("7");
+var logs=["Maya Chen → CRM contact created · job $650 · source: missed call","Jordan Ellis → calendar event + reminder synced","Sam Okafor → review request queued 2 hrs after job"];
+function renderLog(){$("#syncLog").innerHTML=logs.slice(0,6).map(function(l){return "<p style='margin-bottom:9px'>✓ "+l+"</p>"}).join("")}
+function log(t){logs.unshift(t);renderLog()} renderLog();
+$("#syncBtn").onclick=function(){log("Latest rescued lead synced → CRM, calendar, and review funnel ("+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+")")};
+var ints=[["Google Calendar","Real slots, no double-booking",1],["QuickBooks","Jobs become invoices",0],["Stripe","Deposit payment links",1],["HubSpot / CRM","Contacts & pipeline sync",0],["Google Business Profile","Review funnel destination",1],["Zapier","1,000s of extra tools",0]];
+$("#ints").innerHTML=ints.map(function(x,i){return '<div class="int"><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div><button type="button" data-i="'+i+'" class="'+(x[2]?"on":"")+'">'+(x[2]?"Connected ✓":"Connect")+'</button></div>'}).join("");
+$$("#ints button").forEach(function(b){b.onclick=function(){var on=b.classList.toggle("on");b.textContent=on?"Connected ✓":"Connect";log(ints[+b.dataset.i][0]+(on?" connected":" disconnected")+" (demo)")}});
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+function txt(id){var e=document.getElementById(id);return e?e.textContent.trim():""}
+function num(id){return parseFloat(txt(id).replace(/[^0-9.]/g,""))||0}
+function leads(){return $$("#leadList .lead").map(function(b){return {name:b.querySelector(".lead-top b").textContent,meta:b.querySelector(".lead-meta").textContent.replace(/\s+/g," ").trim()}})}
+function data(){return {rescued:num("kpiRescued"),booked:num("kpiBooked"),revenue:txt("kpiRevenue"),missed:$("#missed").value,job:txt("jobValueOut"),lost:txt("lostMonthly"),rec:txt("recMonthly"),roi:txt("roiMultiple"),year:txt("recYearly"),active:txt("activeCount"),funnel:txt("funnelOut")}}
+function analytics(){var d=data(),pct=d.rescued?Math.round(d.booked/d.rescued*100):0;
+$("#anRescued").textContent=d.rescued;$("#anBooked").textContent=d.booked;$("#anRevenue").textContent=d.revenue;$("#anRoi").textContent=d.roi;
+$("#anPct").textContent=pct+"%";$("#anDonut").style.setProperty("--pct",pct+"%");
+$("#anInsights").innerHTML="";
+["At your sliders, "+d.missed+" missed calls a week put "+d.lost+" a month at risk; a fast text-back could win back "+d.rec+".",
+"Weekends leak most in this demo — Saturday had 12 missed calls, 11 rescued. Keep after-hours concierge on.",
+d.active+" playbooks are on. Check follow-ups first: a quiet quote is cheaper to win than a new ad click.",
+"Reactivation is ready: 42 quiet quotes, 318 seasonal customers, or 196 win-backs — consent and STOP handling included."
+].forEach(function(t){var li=document.createElement("li");li.textContent=t;$("#anInsights").appendChild(li)});return d}
+analytics();
+["missed","jobValue","closeRate","recovery"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){setTimeout(analytics,0)})});
+new MutationObserver(function(){analytics()}).observe($("#kpiRescued"),{childList:true});
+new MutationObserver(function(){analytics()}).observe($("#kpiBooked"),{childList:true});
+document.addEventListener("change",function(e){if(e.target.closest&&e.target.closest("#playbooks"))setTimeout(analytics,0)});
+
+/* dropdowns + mobile */
+$$(".nav-dd").forEach(function(dd){var b=dd.querySelector("button"),m=dd.querySelector(".menu");
+b.onclick=function(){var open=m.classList.contains("open");closeMenus();if(!open){m.classList.add("open");b.setAttribute("aria-expanded","true")}};
+m.addEventListener("click",function(){closeMenus();$("#mainNav").classList.remove("open")})});
+function closeMenus(){$$(".menu").forEach(function(m){m.classList.remove("open")});$$(".nav-dd>button").forEach(function(b){b.setAttribute("aria-expanded","false")})}
+document.addEventListener("click",function(e){if(!e.target.closest(".nav-dd"))closeMenus()});
+$("#mobileMenu").onclick=function(){var n=$("#mainNav"),o=n.classList.toggle("open");this.setAttribute("aria-expanded",o)};
+
+/* notifications */
+var notes=[
+["Urgent lead waiting","Maya's water heater is leaking — slots offered, one tap from booked.","#inbox"],
+["Quiet quote needs a nudge","Rosa went silent after a $1,150 bathroom quote. Follow-up is queued.","#inbox"],
+["Weekend leak spotted","Saturday was your biggest missed-call day. After-hours cover is earning its keep.","#owner-analytics"]];
+function renderNotes(){var box=$("#notifList");box.innerHTML="";notes.forEach(function(n){var b=document.createElement("button");b.className="notif-item";b.type="button";b.innerHTML="<b></b><span></span>";b.querySelector("b").textContent=n[0];b.querySelector("span").textContent=n[1];b.onclick=function(){$("#notifPanel").classList.remove("open");document.querySelector(n[2]).scrollIntoView({behavior:"smooth"})};box.appendChild(b)});
+var badge=$("#bellBadge");badge.textContent=notes.length;badge.style.display=notes.length?"grid":"none"}
+renderNotes();
+$("#bell").onclick=function(){var o=$("#notifPanel").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+$("#markRead").onclick=function(){notes=[];renderNotes();$("#notifList").innerHTML="<p style='padding:16px 0;color:var(--muted);font-weight:700'>All caught up. New rescues will appear here.</p>"};
+var lastBooked=num("kpiBooked");
+new MutationObserver(function(){var b=num("kpiBooked");if(b>lastBooked){notes.unshift(["New job booked","Bookings are now "+b+" this week, with "+txt("kpiRevenue")+" protected.","#owner-analytics"]);renderNotes()}lastBooked=b}).observe($("#kpiBooked"),{childList:true});
+
+/* assistant — rule-based over live page data, honestly labelled */
+var panel=$("#aiPanel"),msgs=$("#aiMsgs"),greeted=false;
+function add(t,who){var d=document.createElement("div");d.className="ai-msg "+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function openAI(q){panel.classList.add("open");$("#aiFab").setAttribute("aria-expanded","true");
+if(!greeted){greeted=true;var d=data();add("Hi — I'm the LeadRescue assistant. I answer from the live numbers on this page: "+d.rescued+" leads rescued, "+d.booked+" booked, "+d.revenue+" protected this week.\n\nHonest limit: I'm a built-in demo assistant, not a live AI model, and no real phone line is connected yet.","bot")}
+if(q)ask(q);setTimeout(function(){$("#aiInput").focus()},50)}
+function answer(q){q=q.toLowerCase();var d=data(),L=leads(),pct=d.rescued?Math.round(d.booked/d.rescued*100):0;
+if(/follow|quiet|hot|urgent|next|priority/.test(q))return "Start with urgency, then money:\n• Maya Chen — leaking water heater, slots already offered.\n• Rosa Alvarez — $1,150 bathroom quote gone quiet; one polite nudge is queued.\n• Tom Reilly — asked for a human callback about a sewer line.\nOpen the lead inbox and tap a name to act.";
+if(/lead|inbox|who/.test(q))return "The inbox is showing "+L.length+" leads right now: "+L.slice(0,5).map(function(x){return x.name+" ("+x.meta+")"}).join("; ")+".\nThis week: "+d.rescued+" rescued, "+d.booked+" booked ("+pct+"%).";
+if(/missed|call|weekend/.test(q))return "Your slider says "+d.missed+" missed calls a week at "+d.job+" average job value. In the demo week, Saturday was worst (12 missed, 11 rescued) and median text-back was 8 seconds. "+d.funnel;
+if(/roi|cost|revenue|money|worth|lost|pay/.test(q))return "At your current sliders:\n• "+d.lost+" a month is at risk\n• "+d.rec+" could be won back ("+d.year+" a year)\n• That's "+d.roi+" return on $19\nDrag the ROI sliders and ask me again — I recalculate from the page.";
+if(/book|appointment|slot|calendar/.test(q))return d.booked+" jobs are booked from "+d.rescued+" rescued leads ("+pct+"%), protecting "+d.revenue+". Try the phone demo at the top: pick a trade, simulate a missed call, choose a slot — the booking lands in the inbox and analytics update live.";
+if(/reactivat|campaign|past|win.?back|seasonal/.test(q))return "Three reactivation playbooks are ready in the Advanced layer: 42 quiet quotes from 90 days, 318 seasonal-service customers, and 196 people not seen in 12 months. Consent only, small batches in business hours, STOP honored instantly.";
+if(/review|google|star/.test(q))return "Two hours after a job, the customer gets one question. 4–5 stars routes to Google; 1–3 opens a private thread with the owner first. Try the stars in the Playbooks section.";
+if(/price|pricing|19|free|plan/.test(q))return "Free first: your first 25 rescued leads, no card. Then Rescue is $19/month, month to month; Pro is $39 for crews and up to 5 locations. One recovered $228 job covers a year of Rescue.";
+if(/podium|gohigh|birdeye|compare|giant|competitor/.test(q))return "Benchmark, December 2026: Podium lists $399 Core / $599 Pro plus Phones; GoHighLevel starts $97 plus usage and DIY workflows; Birdeye doesn't publish prices (trackers report ~$299–$449/location). LeadRescue keeps the rescue — text-back, booking, reviews, reactivation — at $19 for one shop. Full table is under Vs. the giants.";
+if(/spanish|voice|language/.test(q))return "The Advanced layer runs the same AI voice call in English or Spanish: answer, make the leak safe, offer slots, book, and text confirmation plus a deposit link. In this demo it's a scripted transcript, not a real call.";
+if(/deposit|stripe|payment/.test(q))return "Booked jobs stick when a deposit is down. The deposit tool creates the exact customer text (20%, 50%, or in full). No card details by text, and no real payment is processed in this demo.";
+if(/integrat|quickbooks|hubspot|crm|zapier/.test(q))return "The integrations panel covers Google Calendar, QuickBooks, Stripe, HubSpot/CRM, Google Business Profile, and Zapier. Toggling one updates the sync log — real connections need your accounts.";
+if(/playbook|automation|active/.test(q))return d.active+" playbooks right now: instant text-back, after-hours concierge, booking reminders, review rescue, quiet-lead nudges, and the spam shield. Flip any switch in Playbooks and I'll see the new count.";
+if(/setup|start|number|how.*work/.test(q))return "Designed for about ten minutes: forward unanswered calls (keep your number), pick your trade playbook, edit the words until they sound like you. Real texting needs registered business messaging (A2P 10DLC) and a connected line — that part isn't live in this demo.";
+if(/demo|real|limit|account|data/.test(q))return "Straight answer: this is a working demo with demo data on this page only. No real calls, texts, logins, saved data, or payments yet. The workflows, math, and interface are real; connecting a phone line, accounts, and payments is the next build.";
+if(/analytics|dashboard|explain|screen/.test(q))return "This week: "+d.rescued+" rescued → "+d.booked+" booked ("+pct+"%), "+d.revenue+" protected, "+d.roi+" return at your sliders. Weekends leak most, and your cheapest next job is a quiet quote, not a new ad.";
+if(/tour/.test(q)){setTimeout(startTour,350);return "Starting the guided tour — six stops, skip anytime."}
+return "I can answer from this page's live data: missed calls, leads and follow-ups, bookings, ROI at your sliders, reactivation, reviews, pricing, or how we compare with Podium, GoHighLevel, and Birdeye. Try one of the suggested questions below."}
+function ask(q){add(q,"user");setTimeout(function(){add(answer(q),"bot")},180)}
+["What needs me next?","What's my ROI?","Show my leads","How are bookings doing?","Reactivation ideas","Vs. Podium?"].forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q;b.onclick=function(){ask(q)};$("#aiPrompts").appendChild(b)});
+$("#aiFab").onclick=function(){panel.classList.contains("open")?($("#aiClose").click()):openAI()};
+$("#aiClose").onclick=function(){panel.classList.remove("open");$("#aiFab").setAttribute("aria-expanded","false");$("#aiFab").focus()};
+$("#aiForm").onsubmit=function(e){e.preventDefault();var v=$("#aiInput").value.trim();if(!v)return;$("#aiInput").value="";ask(v)};
+$("#askAnalytics").onclick=function(){openAI("Explain my analytics")};
+
+/* onboarding tour */
+var steps=[
+["#demo","Watch a lead get rescued","Pick a trade and simulate a Sunday-night missed call. You play the customer; LeadRescue texts back in about 8 seconds and books a real slot."],
+["#roi","Your math, not marketing stats","Drag the sliders to your missed calls and job value. The assistant and analytics recalculate from these exact numbers."],
+["#inbox","One inbox, no CRM to learn","Tap any lead, send a booking link, request a review, or mark it booked — KPIs and notifications update live."],
+["#owner-analytics","Did the phone make money?","Rescued, booked, revenue protected, and what needs you next — the screen the giants bury in agency dashboards."],
+["#advanced","The advanced layer","AI voice in English or Spanish, deposit links, reactivation campaigns, integrations, and CRM sync."],
+["#pricing","Free first, then $19","First 25 rescued leads free, no card, no contract. If it hasn't booked real work, don't pay."]];
+var ti=0;
+function showTour(){$$(".tour-target").forEach(function(e){e.classList.remove("tour-target")});
+var st=steps[ti],el=document.querySelector(st[0]);$("#tour").classList.add("open");
+$("#tourStep").textContent="Step "+(ti+1)+" of "+steps.length;$("#tourTitle").textContent=st[1];$("#tourText").textContent=st[2];
+$("#tourBar").style.width=((ti+1)/steps.length*100)+"%";$("#tourBack").disabled=ti===0;$("#tourNext").textContent=ti===steps.length-1?"Finish":"Next";
+if(el){el.classList.add("tour-target");el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}$("#tourNext").focus()}
+function endTour(){$("#tour").classList.remove("open");$$(".tour-target").forEach(function(e){e.classList.remove("tour-target")})}
+function startTour(){ti=0;panel.classList.remove("open");showTour()}
+$("#tourStart").onclick=startTour;
+$("#tourNext").onclick=function(){ti>=steps.length-1?endTour():(ti++,showTour())};
+$("#tourBack").onclick=function(){if(ti>0){ti--;showTour()}};
+$("#tourSkip").onclick=endTour;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMenus();endTour();$("#notifPanel").classList.remove("open");panel.classList.remove("open")}});
+})();
+</script>
+</body>
+</html>

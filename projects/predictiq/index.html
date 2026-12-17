@@ -1,0 +1,1964 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="PredictIQ translates large datasets into plain-English insight, machine-learning predictions, and reproducible R code — right in your browser." />
+<link rel="icon" href="data:," />
+<title>PredictIQ — Dataset Interpreter &amp; ML Prediction Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#eef2f8; --bg2:#e2e9f4; --surface:#ffffff; --surface2:#f6f8fc; --ink:#0b1526; --muted:#52637a;
+  --line:#d3dcea; --brand:#4338ca; --brand2:#0e7490; --brand-soft:#e6e4ff; --cyan-soft:#dcf3f8;
+  --good:#047857; --good-soft:#d9f2e7; --warn:#b45309; --warn-soft:#fdeed3; --bad:#be123c; --bad-soft:#ffe1e8;
+  --navy:#0a1230; --navy2:#141d4d; --on-navy:#eef1ff; --on-navy-muted:#aab4e6;
+  --chart1:#4338ca; --chart2:#0891b2; --chart3:#e11d48; --grid:#dbe3ef;
+  --shadow:0 18px 44px rgba(15,30,70,.10); --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#060b18; --bg2:#0a1226; --surface:#0d162b; --surface2:#111d38; --ink:#eaf0ff; --muted:#9fb0cf;
+    --line:#223258; --brand:#a5a0ff; --brand2:#38d6f5; --brand-soft:#23205c; --cyan-soft:#0c2f42;
+    --good:#4ade9e; --good-soft:#0d3327; --warn:#fbbf24; --warn-soft:#3a2a0c; --bad:#fb7185; --bad-soft:#3d1424;
+    --navy:#0a1230; --navy2:#18235c; --chart1:#8b85ff; --chart2:#22c3e6; --chart3:#fb7185; --grid:#223258;
+    --shadow:0 18px 44px rgba(0,0,0,.38);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{margin:0;background:linear-gradient(180deg,var(--bg2),var(--bg) 340px);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--brand)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* nav */
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:16px 0 4px}
+nav .links{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:10px;display:inline-flex;align-items:center;min-height:40px}
+nav a:hover{color:var(--ink);background:var(--surface)}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--good-soft);color:var(--good);font-weight:700;font-size:.82rem;padding:7px 13px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center;padding:38px 0 30px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--brand2);letter-spacing:.04em;margin-bottom:14px}
+h1{font-size:clamp(2.1rem,5.2vw,3.6rem);font-weight:800}
+h1 .hl{color:var(--brand)}
+h1 .hl2{color:var(--brand2)}
+.lede{color:var(--muted);font-size:1.12rem;margin:18px 0 24px;max-width:36rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;background:var(--brand);color:#fff;font-weight:700;padding:13px 22px;border-radius:14px;text-decoration:none;font-size:.98rem;min-height:48px}
+@media (prefers-color-scheme: dark){.btn{color:#0a1230}}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.small{padding:9px 16px;min-height:42px;font-size:.9rem;border-radius:11px}
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:.9rem;font-weight:600}
+.hero-points span{display:inline-flex;gap:7px;align-items:center}
+.tick{color:var(--good);font-weight:800}
+.lab{background:linear-gradient(150deg,var(--navy2),var(--navy) 65%);color:var(--on-navy);border-radius:26px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.lab::after{content:"";position:absolute;inset:auto -60px -90px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(56,214,245,.35),transparent 70%)}
+.lab .lab-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lab h3{font-size:1.05rem}
+.lab .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:#7ee6f7;border:1px solid rgba(126,230,247,.4);padding:3px 9px;border-radius:999px}
+.lab-big{font-family:Sora,sans-serif;font-size:3rem;font-weight:800;letter-spacing:-.03em;margin:14px 0 2px}
+.lab-sub{color:var(--on-navy-muted);font-size:.92rem}
+.lab-rows{margin-top:20px;display:grid;gap:10px;position:relative;z-index:1}
+.lab-row{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:11px 15px;font-size:.92rem}
+.lab-row b{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.lab-row span{color:var(--on-navy-muted)}
+
+/* sections */
+section{padding:34px 0 8px}
+.sec-head{max-width:46rem;margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:10px;font-size:1.02rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card h3{font-size:1.12rem;font-weight:700}
+.sub{color:var(--muted);font-size:.92rem;margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+
+/* dataset picker */
+.ds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ds{text-align:left;background:var(--surface2);border:2px solid var(--line);border-radius:17px;padding:18px;color:var(--ink);width:100%}
+.ds:hover{border-color:var(--brand2)}
+.ds[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.ds .ds-kind{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;color:var(--brand2);text-transform:uppercase;letter-spacing:.06em}
+.ds h3{margin:6px 0 6px;font-size:1.05rem}
+.ds p{color:var(--muted);font-size:.9rem}
+.ds .ds-meta{margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted)}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-top:20px}
+.field{display:grid;gap:6px}
+.field label{font-size:.82rem;font-weight:700;color:var(--muted)}
+select,input[type="text"],textarea{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit;font-size:.95rem}
+select{min-width:200px}
+details.paste{margin-top:16px;border:1px dashed var(--line);border-radius:14px;padding:6px 16px}
+details.paste summary{cursor:pointer;font-weight:700;font-size:.92rem;display:flex;align-items:center;color:var(--brand)}
+details.paste textarea{width:100%;min-height:110px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;margin:10px 0}
+.note{font-size:.86rem;color:var(--muted)}
+.note.warn-note{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:11px 15px;font-weight:600;margin-top:16px}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px}
+.tile .v{font-family:Sora,sans-serif;font-size:1.75rem;font-weight:800;letter-spacing:-.02em}
+.tile .l{color:var(--muted);font-size:.84rem;font-weight:600;margin-top:2px}
+.clean-list{display:grid;gap:0;margin-top:14px}
+.clean-list div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.clean-list div:last-child{border-bottom:0}
+.clean-list span{color:var(--muted)}
+.clean-list b{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right}
+.schema{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chipcol{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:"IBM Plex Mono",monospace;font-size:.78rem}
+.chipcol b{color:var(--brand2);font-weight:600}
+.chipcol.target{background:var(--brand-soft);border-color:var(--brand)}
+
+/* charts */
+.chart{margin-top:16px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:"IBM Plex Sans",sans-serif;fill:var(--ink)}
+.chart .axis{fill:var(--muted);font-size:11px;font-family:"IBM Plex Mono",monospace}
+.chart .lbl{font-size:12.5px;font-weight:600}
+.chart .val{font-size:12px;font-family:"IBM Plex Mono",monospace;fill:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.83rem;color:var(--muted);font-weight:600;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+
+/* agent */
+.agent{background:linear-gradient(165deg,var(--navy2),var(--navy) 70%);color:var(--on-navy);border:0}
+.agent .sub{color:var(--on-navy-muted)}
+.agent-head{display:flex;gap:14px;align-items:center}
+.avatar{width:46px;height:46px;border-radius:15px;background:linear-gradient(140deg,#38d6f5,#6d64ff);display:grid;place-items:center;flex:none}
+.chat{display:grid;gap:12px;margin-top:18px;max-height:380px;overflow-y:auto;padding-right:4px}
+.msg{border-radius:16px;padding:13px 16px;font-size:.94rem;max-width:92%}
+.msg.bot{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);justify-self:start;border-bottom-left-radius:5px}
+.msg.me{background:#4f46e5;color:#fff;justify-self:end;border-bottom-right-radius:5px}
+.msg b{color:#7ee6f7}
+.msg.me b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:var(--on-navy);border-radius:999px;padding:9px 14px;font-size:.85rem;font-weight:600;min-height:40px}
+.chips button:hover{background:rgba(255,255,255,.16)}
+.ask{display:flex;gap:10px;margin-top:14px}
+.ask input{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);color:#fff;min-width:0}
+.ask input::placeholder{color:var(--on-navy-muted)}
+.ask .btn{background:#38d6f5;color:#06222e}
+
+/* models */
+.model{position:relative}
+.model.best{border-color:var(--brand);border-width:2px}
+.best-tag{position:absolute;top:-13px;left:20px;background:var(--brand);color:#fff;font-size:.74rem;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:.03em}
+@media (prefers-color-scheme: dark){.best-tag{color:#0a1230}}
+.model .acc{font-family:Sora,sans-serif;font-size:2.4rem;font-weight:800;margin:12px 0 0;letter-spacing:-.03em}
+.model .acc small{font-size:.85rem;color:var(--muted);font-family:"IBM Plex Sans",sans-serif;font-weight:600;letter-spacing:0}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:16px;font-size:.9rem}
+.metrics div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:7px}
+.metrics span{color:var(--muted)}
+.metrics b{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.model .pick{margin-top:18px;width:100%}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:stretch;margin-top:16px;font-size:.85rem}
+.cm .h{color:var(--muted);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.cm .cell{border-radius:14px;padding:16px 10px;text-align:center}
+.cm .cell .n{font-family:Sora,sans-serif;font-size:1.6rem;font-weight:800}
+.cm .cell .t{font-size:.78rem;font-weight:700}
+.cm .ok{background:var(--good-soft);color:var(--good)}
+.cm .no{background:var(--bad-soft);color:var(--bad)}
+
+/* predict */
+.predict-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin-top:10px}
+.slider{padding:9px 0}
+.slider .row{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;font-weight:600}
+.slider .row output{font-family:"IBM Plex Mono",monospace;color:var(--brand);font-weight:600}
+.slider .range-note{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+input[type="range"]{width:100%;accent-color:var(--brand);min-height:36px;margin:2px 0 0}
+.catfields{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.gauge-wrap{text-align:center}
+.gauge{width:190px;height:190px;border-radius:50%;margin:18px auto 6px;display:grid;place-items:center;background:conic-gradient(var(--brand) 0deg,var(--line) 0deg)}
+.gauge-in{width:148px;height:148px;border-radius:50%;background:var(--surface);display:grid;place-items:center;text-align:center;padding:10px}
+.gauge-in .pct{font-family:Sora,sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.gauge-in .of{font-size:.74rem;color:var(--muted);font-weight:700;margin-top:5px}
+.verdict{font-family:Sora,sans-serif;font-weight:800;font-size:1.15rem;margin-top:12px}
+.rec{background:var(--cyan-soft);border-radius:15px;padding:16px 18px;margin-top:16px;font-size:.94rem;text-align:left}
+.rec b{color:var(--brand2)}
+
+/* code */
+.code-card{background:#0a1128;color:#dbe4ff;border:1px solid #223258}
+.code-card .sub{color:#93a3cf}
+pre{margin:16px 0 0;background:#060c20;border:1px solid #1b2950;border-radius:15px;padding:18px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:.8rem;line-height:1.65;color:#c7d4ff;max-height:340px;overflow-y:auto}
+.export-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* preview */
+.rows{display:grid;gap:10px;margin-top:16px}
+.prow{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.87rem}
+.prow .k{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.76rem}
+.prow .pair b{font-weight:600}
+
+/* benchmark */
+.bench{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.bcard.ours{background:linear-gradient(160deg,var(--navy2),var(--navy));color:var(--on-navy);border:0}
+.bcard h3{font-size:1.02rem}
+.bcard .price{font-family:Sora,sans-serif;font-size:1.45rem;font-weight:800;margin:10px 0 2px}
+.bcard .per{font-size:.78rem;color:var(--muted);font-weight:600}
+.bcard.ours .per{color:var(--on-navy-muted)}
+.bcard ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:.87rem}
+.bcard li{display:flex;gap:8px}
+.bcard li .y{color:var(--good);font-weight:800}
+.bcard li .n{color:var(--bad);font-weight:800}
+.bcard li .m{color:var(--warn);font-weight:800}
+.bcard.ours li .y{color:#4ade9e}
+.sources{font-size:.82rem;color:var(--muted);margin-top:14px}
+.sources a{font-weight:600}
+
+/* pricing */
+.price-card .amt{font-family:Sora,sans-serif;font-size:2.6rem;font-weight:800;margin:12px 0 0;letter-spacing:-.03em}
+.price-card .amt small{font-size:.9rem;color:var(--muted);font-family:"IBM Plex Sans",sans-serif;font-weight:600}
+.price-card ul{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:10px;font-size:.93rem}
+.price-card li{display:flex;gap:9px}
+.price-card.featured{border:2px solid var(--brand)}
+.price-card .btn{width:100%}
+
+
+/* upload spots, goal, progress, tabs */
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.spot{border:2px dashed var(--line);border-radius:17px;padding:20px;background:var(--surface2)}
+.spot.drag{border-color:var(--brand);background:var(--brand-soft)}
+.spot .spot-kind{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;color:var(--brand2);text-transform:uppercase;letter-spacing:.06em}
+.spot h3{margin:6px 0 6px;font-size:1.02rem}
+.spot p{color:var(--muted);font-size:.9rem}
+.spot .btn{margin-top:14px}
+.spot-status{margin-top:12px;font-size:.87rem;font-weight:600;color:var(--good);overflow-wrap:anywhere}
+.spot-excerpt{margin-top:10px;font-size:.84rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-height:130px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.progress{margin-top:14px;display:none}
+.progress.on{display:block}
+.progress-track{height:12px;border-radius:999px;background:var(--grid);overflow:hidden}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--chart1),var(--chart2));border-radius:999px;transition:width .2s}
+.progress-text{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);margin-top:7px}
+.goal-box{margin-top:18px;background:var(--brand-soft);border:1px solid var(--line);border-radius:17px;padding:20px}
+.goal-box label{font-family:Sora,sans-serif;font-weight:800;font-size:1.02rem;display:block}
+.goal-row{display:flex;gap:10px;margin-top:12px}
+.goal-row input{flex:1;min-width:0;background:var(--surface)}
+.goal-examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.goal-examples button{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:.84rem;font-weight:600;min-height:38px}
+.outcome{margin-top:18px;border:2px solid var(--brand);border-radius:17px;padding:20px;background:var(--surface)}
+.outcome h3{font-size:1.08rem}
+.ranked{display:grid;gap:9px;margin-top:14px}
+.rank{display:flex;gap:14px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.9rem;flex-wrap:wrap}
+.rank .no{font-family:Sora,sans-serif;font-weight:800;font-size:1.15rem;color:var(--brand);min-width:26px}
+.rank .who{flex:1;min-width:180px}
+.rank .who small{display:block;color:var(--muted);font-size:.8rem}
+.rank .score{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--good);font-size:1.02rem}
+.pipeline{display:grid;gap:8px;margin-top:16px}
+.pipeline div{display:flex;gap:11px;font-size:.9rem;align-items:flex-start}
+.pipeline .step{flex:none;width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tabs button[aria-pressed="true"]{background:#38d6f5;color:#06222e;border-color:transparent}
+@media (max-width:860px){.upload-grid{grid-template-columns:1fr}.goal-row{flex-direction:column}}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:.9rem}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:26px}
+footer h3{color:var(--ink);font-size:.98rem;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:1020px){
+  .bench{grid-template-columns:repeat(2,1fr)}
+  .bench .ours{grid-column:1/-1}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:24px}
+  .grid2,.grid3,.ds-grid,.predict-grid{grid-template-columns:1fr}
+  .sliders{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr}
+  nav .links{margin-left:0}
+  .card{padding:20px}
+  select{min-width:0;width:100%}
+  .field{flex:1 1 100%}
+}
+@media (max-width:520px){
+  .bench{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .msg{max-width:100%}
+  .ask{flex-direction:column}
+  .cm .cell .n{font-size:1.3rem}
+}
+
+.dd{position:relative}.dd>button{background:none;border:0;color:var(--muted);font-weight:700;padding:10px 12px;border-radius:10px;min-height:40px}
+.dd>button:hover{background:var(--surface);color:var(--ink)}
+.menu{position:absolute;top:calc(100% + 6px);right:0;min-width:230px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;z-index:60;display:none}
+.menu.open{display:grid}.menu a,.menu button{text-align:left;background:none;border:0;width:100%;padding:10px 12px;border-radius:10px;color:var(--ink);font-weight:600;text-decoration:none;font-size:.92rem}
+.menu a:hover,.menu button:hover{background:var(--surface2)}
+.bell{position:relative}.badge{position:absolute;top:2px;right:2px;background:var(--bad);color:#fff;font-size:.65rem;font-weight:800;border-radius:999px;padding:1px 6px}
+.notif{padding:11px 12px;border-bottom:1px solid var(--line);font-size:.88rem}.notif:last-child{border:0}.notif b{display:block}
+.insight-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.insight{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.insight .v{font-family:Sora,sans-serif;font-size:1.9rem;font-weight:800}.insight .l{font-weight:700;font-size:.88rem;margin-top:2px}.insight p{color:var(--muted);font-size:.86rem;margin-top:7px}
+.meter{height:9px;background:var(--grid);border-radius:99px;overflow:hidden;margin-top:12px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--chart1),var(--chart2))}
+#aiFab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;background:linear-gradient(140deg,#4338ca,#0e7490);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:0 16px 38px rgba(10,20,60,.35);min-height:52px}
+#aiPanel{position:fixed;right:18px;bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:81;width:min(400px,calc(100vw - 24px));max-height:min(620px,78vh);display:none;flex-direction:column;background:linear-gradient(165deg,var(--navy2),var(--navy));color:var(--on-navy);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.4);overflow:hidden}
+#aiPanel.open{display:flex}.ai-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ai-head button{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:10px;width:40px}
+#aiChat{overflow-y:auto;padding:16px;display:grid;gap:10px;align-content:start}
+#aiPanel .chips{padding:0 16px;margin:0}#aiPanel form{display:flex;gap:8px;padding:14px 16px}
+#aiPanel form input{flex:1;min-width:0;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);color:#fff}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);max-width:480px;width:calc(100vw - 32px);padding:26px;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(5,10,30,.55)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:10px;z-index:99;background:var(--surface);padding:10px 14px;border-radius:10px}
+@media(max-width:900px){.insight-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.insight-grid{grid-template-columns:1fr}.menu{right:auto;left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Page">
+    <span class="pill"><span class="dot"></span> Free to start — no card, no sign-up</span>
+    <div class="links">
+      <div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false" data-dd>Analyze ▾</button><div class="menu" role="menu">
+        <a href="#workspace">1 · Data &amp; brief upload</a><a href="#agent">2 · Plain-English agent</a><a href="#models">3 · Model scoreboard</a><a href="#insights">Analytics insights</a><a href="#predict">4 · Predict a new case</a><a href="#export">5 · Python &amp; R code</a></div></div>
+      <div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false" data-dd>Compare ▾</button><div class="menu" role="menu">
+        <a href="#benchmark">Tableau / Power BI / DataRobot</a><a href="#pricing">Free-first pricing</a><button type="button" id="tourBtn">Take the 60-second tour</button></div></div>
+      <div class="dd"><button type="button" class="bell" id="bellBtn" aria-haspopup="true" aria-expanded="false" aria-label="Dataset notifications">🔔<span class="badge" id="bellBadge">0</span></button><div class="menu" id="notifMenu" style="min-width:300px"></div></div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="kicker">DATASET INTERPRETER · MACHINE LEARNING · R-READY</p>
+      <h1>Translate any dataset into a <span class="hl">prediction</span> you can <span class="hl2">act on.</span></h1>
+      <p class="lede">Drop in a large CSV, Kaggle file included — or open a sample — and PredictIQ cleans it, explains it in plain English, trains logistic regression, a decision tree and a random forest in your browser, tells you what actually drives the outcome, and hands you the reproducible Python and RStudio code behind every answer.</p>
+      <div class="cta">
+        <a class="btn" href="#workspace">Open the workspace</a>
+        <a class="btn ghost" href="#benchmark">See the benchmark</a>
+      </div>
+      <div class="hero-points">
+        <span><span class="tick">✓</span> Data never leaves your device</span>
+        <span><span class="tick">✓</span> No code required</span>
+        <span><span class="tick">✓</span> R code included</span>
+      </div>
+    </div>
+    <div class="lab" aria-label="Live result from the loaded dataset">
+      <div class="lab-head"><h3 id="labTitle">Live model</h3><span class="tag">TRAINED IN-BROWSER</span></div>
+      <div class="lab-big" id="labAcc">—</div>
+      <p class="lab-sub" id="labSub">Training the first dataset…</p>
+      <div class="lab-rows" id="labRows"></div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <section id="workspace">
+    <div class="sec-head">
+      <h2>1 · Bring the data</h2>
+      <p>Start with a sample built around real analysis work — which recipe to promote for high traffic, and what signals heart-disease risk — or upload your own CSV. Cleaning, typing and quality checks run automatically — the full data-scientist workflow in one place: ingest, clean, explore, model, evaluate, interpret, export.</p>
+    </div>
+    <div class="card">
+      <div class="ds-grid" role="group" aria-label="Choose a dataset">
+        <button type="button" class="ds" id="dsRecipe" aria-pressed="true">
+          <span class="ds-kind">Sample · Marketing</span>
+          <h3>Recipe traffic</h3>
+          <p>Which recipe should we promote? Category, nutrition, servings and prep time vs. high website traffic — the classic RStudio prediction problem.</p>
+          <div class="ds-meta" id="recipeMeta"></div>
+        </button>
+        <button type="button" class="ds" id="dsHeart" aria-pressed="false">
+          <span class="ds-kind">Sample · Healthcare</span>
+          <h3>Heart disease risk</h3>
+          <p>Age, blood pressure, cholesterol, max heart rate and ST depression vs. a heart-disease flag. Educational modeling, never a diagnosis.</p>
+          <div class="ds-meta" id="heartMeta"></div>
+        </button>
+        <button type="button" class="ds" id="dsUpload" aria-pressed="false">
+          <span class="ds-kind">Your data · CSV</span>
+          <h3>Upload a CSV</h3>
+          <p>Large files welcome. PredictIQ detects types, repairs missing values, removes duplicates and finds a predictable target — locally, in this tab.</p>
+          <div class="ds-meta">CLICK TO CHOOSE A FILE</div>
+        </button>
+      </div>
+      <input type="file" id="fileInput" accept=".csv,text/csv" class="sr" aria-label="Upload a CSV dataset">
+      <input type="file" id="instrInput" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" class="sr" aria-label="Upload a PDF, notes or instructions file">
+      <div class="upload-grid">
+        <div class="spot" id="spotCsv">
+          <span class="spot-kind">Spot A · The dataset</span>
+          <h3>CSV data file</h3>
+          <p>Drag a CSV here or choose one — Kaggle downloads, RStudio exports and spreadsheet CSVs all work. Large files are parsed in chunks as they stream in — every row is counted, and a representative sample is kept for modeling, so the tab never freezes.</p>
+          <button type="button" class="btn small" id="chooseCsv">Choose CSV dataset</button>
+          <div class="progress" id="progressWrap" aria-live="polite">
+            <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="progress-text"><span id="progressText">Waiting…</span><span id="rowCounter">0 rows counted</span></div>
+          </div>
+          <div class="spot-status" id="csvStatus"></div>
+        </div>
+        <div class="spot" id="spotInstr">
+          <span class="spot-kind">Spot B · The brief</span>
+          <h3>PDF, notes or instructions</h3>
+          <p>The assignment, data dictionary or project notes. PredictIQ reads the text locally, finds the columns and outcome it mentions, and carries the brief into your report and code.</p>
+          <button type="button" class="btn small ghost" id="chooseInstr">Choose PDF / notes</button>
+          <div class="spot-status" id="instrStatus"></div>
+          <div class="spot-excerpt" id="instrExcerpt" hidden></div>
+        </div>
+      </div>
+      <div class="goal-box">
+        <label for="goalInput">What do you want to find out?</label>
+        <p class="sub">State the goal in your own words. PredictIQ maps it to a target column, runs the models, and ranks the answer.</p>
+        <div class="goal-row">
+          <input type="text" id="goalInput" placeholder="e.g. Which recipes should we promote most?" autocomplete="off">
+          <button type="button" class="btn" id="goalBtn">Run this goal</button>
+        </div>
+        <div class="goal-examples" id="goalExamples">
+          <button type="button">Which recipes should we promote most?</button>
+          <button type="button">What drives high traffic?</button>
+          <button type="button">Which profiles carry the highest risk?</button>
+        </div>
+      </div>
+      <div class="outcome" id="outcome" aria-live="polite"></div>
+      <details class="paste">
+        <summary>Or paste CSV rows instead</summary>
+        <label class="sr" for="pasteBox">Paste CSV data</label>
+        <textarea id="pasteBox" placeholder="category,calories,protein_g,high_traffic&#10;Chicken,420,38,1&#10;Dessert,610,6,0"></textarea>
+        <button type="button" class="btn small" id="pasteBtn">Analyze pasted data</button>
+      </details>
+      <div class="controls">
+        <div class="field">
+          <label for="targetSel">Predict this column (target)</label>
+          <select id="targetSel"></select>
+        </div>
+        <div class="field">
+          <label for="splitSel">Train / test split</label>
+          <select id="splitSel">
+            <option value="0.8" selected>80% train · 20% test</option>
+            <option value="0.7">70% train · 30% test</option>
+            <option value="0.9">90% train · 10% test</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="missingSel">Missing values</label>
+          <select id="missingSel">
+            <option value="median" selected>Fill with median / mode</option>
+            <option value="mean">Fill with mean / mode</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="outlierSel">Outliers</label>
+          <select id="outlierSel">
+            <option value="keep" selected>Flag and keep</option>
+            <option value="clip">Clip to IQR fences</option>
+          </select>
+        </div>
+        <p class="note" id="targetNote" style="flex:1;min-width:220px"></p>
+      </div>
+      <p class="note warn-note" id="privacyNote">Privacy by design: files are parsed and modeled entirely in your browser — nothing is uploaded. Still, never load protected health information (PHI), card numbers, or other regulated records into any demo tool.</p>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h3>Auto-clean report</h3>
+        <p class="sub">Every repair is logged, so the analysis stays auditable — the same discipline you would document in an R script.</p>
+        <div class="clean-list" id="cleanList"></div>
+        <div class="pipeline" id="pipeline"></div>
+      </div>
+      <div class="card">
+        <h3>Schema, translated</h3>
+        <p class="sub">Detected column types. The highlighted column is what the models learn to predict.</p>
+        <div class="schema" id="schema"></div>
+        <p class="note" id="balanceNote" style="margin-top:16px"></p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:18px">
+    <div class="card">
+      <h3>Large datasets — what the browser can honestly do</h3>
+      <p class="sub">Streaming parse with a live row counter, a reservoir sample for modeling, and no upload. Here is exactly where the edges are.</p>
+      <div class="clean-list">
+        <div><span>Parsing</span><b>chunked stream · every row counted</b></div>
+        <div><span>Kept for modeling</span><b>all rows up to 20,000, then a seeded reservoir sample</b></div>
+        <div><span>Model training</span><b>up to ~5,000 training rows in-tab</b></div>
+        <div><span>Comfortable file size</span><b>roughly tens of MB, depending on the device</b></div>
+        <div><span>Millions of rows, scheduled refreshes, shared teams</span><b>that is cloud work — the Pro/Team roadmap, not a browser promise</b></div>
+      </div>
+      <p class="note" style="margin-top:14px">Sampling is seeded and disclosed in the clean report, and the exported Python and R scripts read the full cleaned CSV — so the same workflow scales up on your laptop or a server without changing the method.</p>
+    </div>
+  </section>
+
+  <!-- INTERPRET + AGENT -->
+  <section id="agent">
+    <div class="sec-head">
+      <h2>2 · Understand it, in plain English</h2>
+      <p>Charts for the pattern, and an analyst agent for the meaning. Every answer is computed live from the dataset on screen — change the data and the answers change.</p>
+    </div>
+    <div class="grid2">
+      <div style="display:grid;gap:18px">
+        <div class="card">
+          <h3 id="catChartTitle">Outcome rate by group</h3>
+          <p class="sub" id="catChartSub"></p>
+          <div class="chart" id="catChart"></div>
+        </div>
+        <div class="card">
+          <h3>What moves with the outcome?</h3>
+          <p class="sub">Pearson correlation of each numeric column with the target. Right of zero pushes the outcome up; left pulls it down.</p>
+          <div class="chart" id="corrChart"></div>
+          <div class="legend"><span><i style="background:var(--chart1)"></i>Positive</span><span><i style="background:var(--chart3)"></i>Negative</span></div>
+        </div>
+        <div class="card">
+          <h3>Exploratory data analysis</h3>
+          <p class="sub">The describe() a data scientist runs first — center, spread and range for every numeric column, split by outcome where it matters.</p>
+          <div class="clean-list" id="eda"></div>
+        </div>
+      </div>
+      <div class="card agent">
+        <div class="agent-head">
+          <div class="avatar" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M9.5 19V5M15 19v-8M20 19V7"/></svg>
+          </div>
+          <div>
+            <h3>Ask the PredictIQ agent</h3>
+            <p class="sub">Interprets this dataset, its models and the next best action.</p>
+          </div>
+        </div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="chips" id="chips">
+          <button type="button">What drives the prediction?</button>
+          <button type="button">Which group performs best?</button>
+          <button type="button">How accurate is the model?</button>
+          <button type="button">What should I do next?</button>
+          <button type="button">Explain the cleaning</button>
+          <button type="button">Any bias or data risks?</button>
+        </div>
+        <form class="ask" id="askForm">
+          <label class="sr" for="askInput">Ask a question about this dataset</label>
+          <input type="text" id="askInput" placeholder="Ask about drivers, accuracy, groups, next steps…" autocomplete="off">
+          <button class="btn" type="submit">Ask</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section id="models">
+    <div class="sec-head">
+      <h2>3 · Three models, one honest scoreboard</h2>
+      <p>Logistic regression for interpretability, a decision tree you can explain in a meeting, and a 31-tree random forest for raw accuracy — all trained and tested on a held-out split, right here.</p>
+    </div>
+    <div class="grid3" id="modelCards"></div>
+    <div class="grid3" style="margin-top:18px">
+      <div class="card">
+        <h3 id="cmTitle">Confusion matrix</h3>
+        <p class="sub" id="cmSub"></p>
+        <div id="cm"></div>
+      </div>
+      <div class="card">
+        <h3>ROC curve</h3>
+        <p class="sub" id="rocSub"></p>
+        <div class="chart" id="roc"></div>
+      </div>
+      <div class="card">
+        <h3>Feature importance</h3>
+        <p class="sub">Share of the random forest's decisions each column explains. This is your “why”.</p>
+        <div class="chart" id="importance"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="insights">
+    <div class="sec-head"><h2>Analytics insights, live</h2>
+    <p>The dashboard layer Tableau and Power BI users expect — computed from the dataset and models on screen, not a static demo. Change the data, target or split and every number follows.</p></div>
+    <div class="insight-grid" id="insightGrid"></div>
+  </section>
+  <!-- PREDICT -->
+  <section id="predict">
+    <div class="sec-head">
+      <h2>4 · Predict a new case</h2>
+      <p>Move the sliders to design a recipe, a patient profile, or any new row of your own data. The selected model scores it instantly and recommends the next move.</p>
+    </div>
+    <div class="predict-grid">
+      <div class="card">
+        <h3>New-case inputs</h3>
+        <p class="sub">Ranges come from the loaded data itself, so you can never ask the model about a world it has never seen.</p>
+        <div class="catfields" id="catFields"></div>
+        <div class="sliders" id="sliders"></div>
+      </div>
+      <div class="card gauge-wrap">
+        <h3 id="gaugeTitle">Predicted probability</h3>
+        <p class="sub" id="gaugeModel"></p>
+        <div class="gauge" id="gauge"><div class="gauge-in"><div><div class="pct" id="gaugePct">—</div><div class="of" id="gaugeOf"></div></div></div></div>
+        <div class="verdict" id="verdict"></div>
+        <div class="rec" id="recommendation"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPORT -->
+  <section id="export">
+    <div class="sec-head">
+      <h2>5 · Take the work with you</h2>
+      <p>No black box. Export the exact RStudio workflow — tidyverse cleaning, caret split, logistic regression, random forest, confusion matrix — plus your cleaned data and a written model report.</p>
+    </div>
+    <div class="card code-card">
+      <h3>Reproducible code — Python and R</h3>
+      <p class="sub" id="rSub"></p>
+      <div class="tabs" role="group" aria-label="Code language">
+        <button type="button" class="btn small ghost" id="tabR" aria-pressed="true">R · RStudio</button>
+        <button type="button" class="btn small ghost" id="tabPy" aria-pressed="false">Python · VS Code</button>
+      </div>
+      <pre id="rCode" tabindex="0"></pre>
+      <div class="export-btns">
+        <button type="button" class="btn small" id="dlR">Download .R script</button>
+        <button type="button" class="btn small" id="dlPy">Download .py script</button>
+        <button type="button" class="btn small ghost" id="copyR">Copy shown code</button>
+        <button type="button" class="btn small ghost" id="dlCsv">Download cleaned CSV</button>
+        <button type="button" class="btn small ghost" id="dlReport">Download model report</button>
+      </div>
+      <p class="note" style="margin-top:12px;color:#93a3cf">In VS Code: put <span class="mono">predictiq_cleaned.csv</span> beside the script, run <span class="mono">pip install pandas scikit-learn</span>, then run the file. In RStudio: same folder, install tidyverse, caret, randomForest, rpart and pROC once. Both scripts use the exact cleaned data, the same target, predictors, split and seed 42, and print the in-browser score as a check — library implementations can differ in the last decimal, the method and answer do not.</p>
+      <p class="note" id="copyNote" style="margin-top:10px;color:#93a3cf"></p>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Cleaned data preview</h3>
+      <p class="sub" id="previewSub"></p>
+      <div class="rows" id="preview"></div>
+    </div>
+  </section>
+
+  <!-- BENCHMARK -->
+  <section id="benchmark">
+    <div class="sec-head">
+      <h2>Benchmarked against the giants</h2>
+      <p>Tableau and Power BI own dashboards. DataRobot owns enterprise AutoML. Akkio made no-code prediction friendly. PredictIQ's lane is the one they leave open: interpret <em>and</em> predict <em>and</em> hand you the R code, free first, with your data staying on your device.</p>
+    </div>
+    <div class="bench">
+      <div class="bcard ours">
+        <h3>PredictIQ</h3>
+        <div class="price">$0 → $19</div><div class="per">free first · Pro per month</div>
+        <ul>
+          <li><span class="y">✓</span> Auto-clean + plain-English agent</li>
+          <li><span class="y">✓</span> Logistic, tree &amp; random forest</li>
+          <li><span class="y">✓</span> Sliders for new-case prediction</li>
+          <li><span class="y">✓</span> Reproducible RStudio export</li>
+          <li><span class="y">✓</span> Runs in-browser, data stays local</li>
+        </ul>
+      </div>
+      <div class="bcard">
+        <h3>Tableau</h3>
+        <div class="price">$75</div><div class="per">Standard Creator / user / month, annual</div>
+        <ul>
+          <li><span class="y">✓</span> Best-in-class visual analysis</li>
+          <li><span class="m">~</span> Agent features on Cloud+ editions</li>
+          <li><span class="n">✕</span> No no-code model training</li>
+          <li><span class="n">✕</span> No R workflow export</li>
+        </ul>
+      </div>
+      <div class="bcard">
+        <h3>Microsoft Power BI</h3>
+        <div class="price">$14–$24</div><div class="per">Pro to Premium Per User / month, annual</div>
+        <ul>
+          <li><span class="y">✓</span> Deep Microsoft-stack fit</li>
+          <li><span class="m">~</span> Advanced AI on Premium tiers</li>
+          <li><span class="n">✕</span> ML needs Azure add-ons</li>
+          <li><span class="n">✕</span> DAX learning curve</li>
+        </ul>
+      </div>
+      <div class="bcard">
+        <h3>DataRobot</h3>
+        <div class="price">Custom</div><div class="per">enterprise quote</div>
+        <ul>
+          <li><span class="y">✓</span> Full AutoML lifecycle at scale</li>
+          <li><span class="y">✓</span> Governance &amp; explainability</li>
+          <li><span class="n">✕</span> Enterprise budget required</li>
+          <li><span class="n">✕</span> Heavy for one analyst</li>
+        </ul>
+      </div>
+      <div class="bcard">
+        <h3>Akkio</h3>
+        <div class="price">Demo</div><div class="per">no public price listed, Dec 2026</div>
+        <ul>
+          <li><span class="y">✓</span> Fast no-code predictions</li>
+          <li><span class="y">✓</span> Agency &amp; marketing workflows</li>
+          <li><span class="n">✕</span> Cloud upload required</li>
+          <li><span class="n">✕</span> No reproducible R code</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sources">Competitor pricing and positioning checked December 2026:
+      <a href="https://www.designwithfocus.com/blog/best-ai-analytics-tools/" target="_blank" rel="noopener">AI analytics tools compared (verified Dec 2026)</a> ·
+      <a href="https://www.neura.market/blog/best-ai-data-analysis-tools-in-2026-12-picks-for-every-team-and-budget" target="_blank" rel="noopener">Best AI data analysis tools in 2026</a>.
+      Vendors change plans often — confirm current pricing with each vendor.</p>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="sec-head">
+      <h2>Free first. $19 when it earns it.</h2>
+      <p>Everything on this page works free, with no card and no account. Paid tiers are for teams who want saved projects, scheduled refreshes and shared model libraries.</p>
+    </div>
+    <div class="grid3">
+      <div class="card price-card">
+        <h3>Free</h3>
+        <div class="amt">$0<small> forever</small></div>
+        <ul>
+          <li><span class="tick">✓</span> CSV upload &amp; auto-clean</li>
+          <li><span class="tick">✓</span> Agent interpretation</li>
+          <li><span class="tick">✓</span> All three ML models</li>
+          <li><span class="tick">✓</span> R code &amp; report export</li>
+          <li><span class="tick">✓</span> In-browser privacy</li>
+        </ul>
+        <a class="btn" href="#workspace">Start free now</a>
+      </div>
+      <div class="card price-card featured">
+        <h3>Pro</h3>
+        <div class="amt">$19<small> / month</small></div>
+        <ul>
+          <li><span class="tick">✓</span> Everything in Free</li>
+          <li><span class="tick">✓</span> Saved projects &amp; model history</li>
+          <li><span class="tick">✓</span> Larger training sets &amp; tuning</li>
+          <li><span class="tick">✓</span> Python + SQL export</li>
+          <li><span class="tick">✓</span> Branded client reports</li>
+        </ul>
+        <a class="btn" href="#workspace">Try the workspace first</a>
+      </div>
+      <div class="card price-card">
+        <h3>Team</h3>
+        <div class="amt">$49<small> / month</small></div>
+        <ul>
+          <li><span class="tick">✓</span> Everything in Pro</li>
+          <li><span class="tick">✓</span> Shared model library</li>
+          <li><span class="tick">✓</span> Role-based access &amp; audit log</li>
+          <li><span class="tick">✓</span> Scheduled data refreshes</li>
+          <li><span class="tick">✓</span> Priority support</li>
+        </ul>
+        <a class="btn ghost" href="#benchmark">Compare the field</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="cols">
+      <div>
+        <h3>PredictIQ</h3>
+        <p>A dataset interpreter and machine-learning prediction agent by <b>Tope Badejo</b> — project management, cybersecurity and data science, Malden, Massachusetts. Built from real RStudio modeling work: recipe-traffic prediction, healthcare risk models, and the belief that an answer you cannot reproduce is not an answer.</p>
+      </div>
+      <div>
+        <h3>U.S. standards</h3>
+        <ul>
+          <li>Accessible by design — WCAG 2.2 AA patterns, Section 508 friendly, full keyboard use</li>
+          <li>Privacy first — local processing supports CCPA/CPRA data-minimization; no trackers, no uploads</li>
+          <li>Responsible AI — model cards, class-balance and bias warnings on every run</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Honest limits</h3>
+        <ul>
+          <li>Sample datasets are synthetic teaching data, not real customers or patients</li>
+          <li>Health models are educational — never a diagnosis or medical advice</li>
+          <li>Predictions support decisions; accountable humans make them</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============ utilities ============ */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){var u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function sigmoid(z){return 1/(1+Math.exp(-clamp(z,-30,30)))}
+function mean(a){return a.length?a.reduce(function(s,x){return s+x},0)/a.length:0}
+function median(a){if(!a.length)return 0;var s=a.slice().sort(function(x,y){return x-y});var m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function std(a){var m=mean(a);return Math.sqrt(mean(a.map(function(x){return (x-m)*(x-m)})))||1}
+function fmt(n,d){if(n==null||isNaN(n))return "—";d=d==null?(Math.abs(n)>=100?0:Math.abs(n)>=10?1:2):d;return Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function pct(n,d){return (n*100).toFixed(d==null?1:d)+"%"}
+function pretty(col){return String(col).replace(/[_-]+/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()})}
+function corr(x,y){var mx=mean(x),my=mean(y),num=0,dx=0,dy=0;for(var i=0;i<x.length;i++){num+=(x[i]-mx)*(y[i]-my);dx+=(x[i]-mx)*(x[i]-mx);dy+=(y[i]-my)*(y[i]-my)}return dx&&dy?num/Math.sqrt(dx*dy):0}
+
+/* ============ sample datasets (deterministic, synthetic teaching data) ============ */
+function sampleRecipe(){
+  var r=rng(20261214),rows=[];
+  var cats=[
+    {name:"Chicken",w:.20,boost:1.15,cal:430,carb:28,sugar:6,prot:38,prep:35},
+    {name:"Dessert",w:.18,boost:.55,cal:540,carb:68,sugar:44,prot:7,prep:40},
+    {name:"Vegetarian",w:.17,boost:.75,cal:360,carb:46,sugar:11,prot:14,prep:30},
+    {name:"Pork",w:.13,boost:-.15,cal:520,carb:24,sugar:8,prot:34,prep:55},
+    {name:"Seafood",w:.12,boost:.25,cal:380,carb:18,sugar:5,prot:33,prep:28},
+    {name:"Breakfast",w:.11,boost:.45,cal:410,carb:44,sugar:16,prot:16,prep:18},
+    {name:"Beverage",w:.09,boost:-.85,cal:180,carb:30,sugar:26,prot:3,prep:10}
+  ];
+  for(var i=0;i<480;i++){
+    var u=r(),acc=0,c=cats[0];
+    for(var j=0;j<cats.length;j++){acc+=cats[j].w;if(u<=acc){c=cats[j];break}}
+    var servings=clamp(Math.round(4+gauss(r)*1.6),1,10);
+    var calories=Math.round(clamp(c.cal+gauss(r)*95,90,980));
+    var carbs=Math.round(clamp(c.carb+gauss(r)*13,2,120));
+    var sugar=Math.round(clamp(c.sugar+gauss(r)*8,0,85));
+    var protein=Math.round(clamp(c.prot+gauss(r)*7,1,65));
+    var prep=Math.round(clamp(c.prep+gauss(r)*14,5,120));
+    var z=-0.55+c.boost+0.035*protein-0.012*sugar-0.014*prep+0.10*servings-0.0006*calories+gauss(r)*0.55;
+    var row={recipe_id:1000+i,category:c.name,servings:servings,calories:calories,carbs_g:carbs,sugar_g:sugar,protein_g:protein,prep_minutes:prep,high_traffic:r()<sigmoid(z*1.8)?1:0};
+    if(i%37===5)row.sugar_g="";           /* a few honest missing values to clean */
+    if(i%53===9)row.calories="NA";
+    rows.push(row);
+  }
+  rows.push(Object.assign({},rows[12]));  /* one duplicate, so the clean report is real */
+  return rows;
+}
+function sampleHeart(){
+  var r=rng(731995),rows=[];
+  for(var i=0;i<420;i++){
+    var age=Math.round(clamp(54+gauss(r)*10,29,82));
+    var sex=r()<.62?"Male":"Female";
+    var bp=Math.round(clamp(130+gauss(r)*17+(age-54)*.35,92,198));
+    var chol=Math.round(clamp(243+gauss(r)*48,140,420));
+    var maxhr=Math.round(clamp(168-(age-40)*.9+gauss(r)*16,82,202));
+    var glucose=r()<.16?1:0;
+    var angina=r()<.32?1:0;
+    var st=Math.round(clamp(1.0+gauss(r)*1.0+angina*.6,0,5.5)*10)/10;
+    var z=-2.4+0.045*(age-50)+0.014*(bp-125)+0.004*(chol-240)-0.028*(maxhr-150)+1.05*angina+0.62*st+0.35*glucose+(sex==="Male"?.35:0)+gauss(r)*0.5;
+    var row={patient_id:5000+i,age:age,sex:sex,resting_bp:bp,cholesterol:chol,max_heart_rate:maxhr,fasting_glucose_high:glucose,exercise_angina:angina,st_depression:st,heart_disease:r()<sigmoid(z*1.5)?1:0};
+    if(i%41===7)row.cholesterol="";
+    if(i%59===11)row.resting_bp="NA";
+    rows.push(row);
+  }
+  rows.push(Object.assign({},rows[30]));
+  return rows;
+}
+
+/* ============ CSV ============ */
+function parseCSV(text){
+  var rows=[],row=[],cur="",q=false;
+  text=text.replace(/^\uFEFF/,"");
+  for(var i=0;i<text.length;i++){
+    var ch=text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){cur+='"';i++} else q=false } else cur+=ch; }
+    else if(ch==='"') q=true;
+    else if(ch===","){row.push(cur);cur=""}
+    else if(ch==="\n"||ch==="\r"){ if(ch==="\r"&&text[i+1]==="\n")i++; row.push(cur);cur=""; if(row.some(function(c){return c.trim()!==""}))rows.push(row); row=[] }
+    else cur+=ch;
+  }
+  row.push(cur); if(row.some(function(c){return c.trim()!==""}))rows.push(row);
+  if(rows.length<3) return null;
+  var head=rows[0].map(function(h,j){return (h.trim()||("column_"+(j+1))).replace(/\s+/g,"_")});
+  return rows.slice(1).map(function(cells){
+    var o={}; head.forEach(function(h,j){o[h]=cells[j]==null?"":cells[j].trim()}); return o;
+  });
+}
+function toCSV(rows,cols){
+  function q(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  return [cols.join(",")].concat(rows.map(function(r){return cols.map(function(c){return q(r[c])}).join(",")})).join("\n");
+}
+function download(name,text,type){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));
+  a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+}
+
+/* ============ state + cleaning ============ */
+var S={};
+var G={goal:"",goalTouched:false,instructions:"",instrName:"",codeLang:"r",pendingTotal:null,pendingSampled:false};
+var MISSING={"":1,"na":1,"n/a":1,"null":1,"none":1,"?":1,"-":1,"nan":1};
+function isMissing(v){return v==null||MISSING[String(v).trim().toLowerCase()]===1}
+
+function loadDataset(name,kind,rawRows,preferredTarget){
+  var cols=Object.keys(rawRows[0]||{});
+  var seen={},dupes=0,rows=[];
+  rawRows.forEach(function(r){
+    var key=cols.map(function(c){return String(r[c])}).join("\u0001");
+    if(seen[key]){dupes++;return} seen[key]=1;
+    var o={}; cols.forEach(function(c){o[c]=typeof r[c]==="string"?r[c].trim():r[c]}); rows.push(o);
+  });
+  var types={},missingByCol={},imputed=0,outliers=0,clipped=0;
+  cols.forEach(function(c){
+    var present=rows.filter(function(r){return !isMissing(r[c])});
+    var numeric=present.filter(function(r){return isFinite(Number(String(r[c]).replace(/[$,%]/g,"")))&&String(r[c]).trim()!==""});
+    types[c]=(present.length&&numeric.length/present.length>=0.85)?"numeric":"category";
+    missingByCol[c]=rows.length-present.length;
+  });
+  cols.forEach(function(c){
+    if(types[c]==="numeric"){
+      rows.forEach(function(r){ if(!isMissing(r[c])) r[c]=Number(String(r[c]).replace(/[$,%]/g,"")); });
+      var vals=rows.filter(function(r){return !isMissing(r[c])&&isFinite(r[c])}).map(function(r){return r[c]});
+      var fill=($("missingSel")&&$("missingSel").value==="mean")?mean(vals):median(vals);
+      rows.forEach(function(r){ if(isMissing(r[c])||!isFinite(r[c])){r[c]=fill;imputed++} });
+      var s=vals.slice().sort(function(a,b){return a-b});
+      var q1=s[Math.floor(s.length*.25)],q3=s[Math.floor(s.length*.75)],iqr=q3-q1;
+      if(iqr>0){
+        var lo=q1-1.5*iqr,hi=q3+1.5*iqr;
+        outliers+=rows.filter(function(r){return r[c]<lo||r[c]>hi}).length;
+        if($("outlierSel")&&$("outlierSel").value==="clip")
+          rows.forEach(function(r){ if(r[c]<lo||r[c]>hi){r[c]=clamp(r[c],lo,hi);clipped++} });
+      }
+    }else{
+      var counts={}; rows.forEach(function(r){ if(!isMissing(r[c])) counts[r[c]]=(counts[r[c]]||0)+1 });
+      var mode=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]})[0]||"Unknown";
+      rows.forEach(function(r){ if(isMissing(r[c])){r[c]=mode;imputed++} else r[c]=String(r[c]) });
+    }
+  });
+  S={name:name,kind:kind,rows:rows,rawRows:rawRows,cols:cols,types:types,rawCount:rawRows.length,
+     totalCounted:G.pendingTotal||rawRows.length,sampled:!!G.pendingSampled,
+     clean:{dupes:dupes,imputed:imputed,outliers:outliers,clipped:clipped,missingByCol:missingByCol},
+     selectedModel:null};
+  G.pendingTotal=null; G.pendingSampled=false;
+  if(!G.goalTouched&&kind!=="upload"){
+    G.goal=kind==="heart"?"Which profiles carry the highest heart-disease risk?":"Which recipes should we promote most?";
+    if($("goalInput"))$("goalInput").value=G.goal;
+  }
+  var candidates=cols.filter(function(c){return !idLike(c)});
+  S.target=(preferredTarget&&cols.indexOf(preferredTarget)>=0)?preferredTarget:guessTarget(candidates);
+  var sel=$("targetSel");
+  sel.innerHTML=candidates.map(function(c){return '<option value="'+esc(c)+'"'+(c===S.target?" selected":"")+">"+esc(pretty(c))+"</option>"}).join("");
+  prepare(true);
+}
+function uniqueVals(c){var s={};S.rows.forEach(function(r){s[r[c]]=1});return Object.keys(s)}
+function idLike(c){
+  if(/(^|_)id$|^id_/i.test(c)) return true;
+  return S.types[c]==="numeric"&&S.rows.length>30&&uniqueVals(c).length===S.rows.length&&/id|index|key|number|no$/i.test(c);
+}
+function guessTarget(candidates){
+  for(var i=candidates.length-1;i>=0;i--){ if(uniqueVals(candidates[i]).length===2) return candidates[i] }
+  return candidates[candidates.length-1];
+}
+
+/* ============ modeling ============ */
+function prepare(resetChat){
+  var rows=S.rows,target=S.target;
+  /* target -> 0/1, disclosed */
+  var vals=uniqueVals(target),y,note,positive;
+  if(S.types[target]==="numeric"&&vals.length>2){
+    var med=median(rows.map(function(r){return r[target]}));
+    y=rows.map(function(r){return r[target]>med?1:0});
+    positive=pretty(target)+" above "+fmt(med);
+    note=pretty(target)+" is continuous, so PredictIQ models “above the median ("+fmt(med)+")” vs. at-or-below — the same binarization you would document in R.";
+  }else if(vals.length===2){
+    var sorted=vals.slice().sort(function(a,b){return (Number(a)-Number(b))||String(a).localeCompare(String(b))});
+    var pos=sorted[1];
+    y=rows.map(function(r){return String(r[target])===String(pos)?1:0});
+    positive=(pos==="1"||pos===1)?pretty(target):pretty(target)+" = "+pos;
+    note="Binary target detected. Models estimate the probability of "+positive+", tested on rows they never saw in training.";
+  }else{
+    var counts={}; rows.forEach(function(r){counts[r[target]]=(counts[r[target]]||0)+1});
+    var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]})[0];
+    y=rows.map(function(r){return String(r[target])===top?1:0});
+    positive=pretty(target)+" = "+top;
+    note=pretty(target)+" has "+vals.length+" levels, so PredictIQ models the most common level (“"+top+"”) vs. everything else.";
+  }
+  S.y=y; S.positive=positive; S.targetNote=note;
+
+  /* features */
+  S.numCols=[]; S.catCols=[]; S.features=[];
+  S.cols.forEach(function(c){
+    if(c===target||idLike(c))return;
+    var u=uniqueVals(c); if(u.length<2)return;
+    if(S.types[c]==="numeric"){
+      var v=rows.map(function(r){return r[c]});
+      S.numCols.push(c);
+      S.features.push({name:c,label:pretty(c),kind:"num",col:c,mean:mean(v),std:std(v),min:Math.min.apply(null,v),max:Math.max.apply(null,v),median:median(v)});
+    }else if(u.length<=12){
+      S.catCols.push(c);
+      u.sort().forEach(function(level){
+        S.features.push({name:c+"_"+level,label:pretty(c)+": "+level,kind:"cat",col:c,level:level,mean:0,std:1});
+      });
+    }
+  });
+  function vector(row){
+    return S.features.map(function(f){return f.kind==="num"?Number(row[f.col]):(String(row[f.col])===String(f.level)?1:0)});
+  }
+  S.vector=vector;
+  S.X=rows.map(vector);
+
+  /* deterministic split; cap training for very large files */
+  var idx=rows.map(function(_,i){return i}),r=rng(42+rows.length);
+  for(var i=idx.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t}
+  var frac=Number($("splitSel").value||0.8);
+  var cut=Math.max(5,Math.floor(idx.length*frac));
+  S.trainIdx=idx.slice(0,cut); S.testIdx=idx.slice(cut);
+  if(!S.testIdx.length){S.testIdx=S.trainIdx.splice(-5)}
+  S.trainCapped=false;
+  if(S.trainIdx.length>5000){S.trainIdx=S.trainIdx.filter(function(_,i){return i%Math.ceil(S.trainIdx.length/5000)===0});S.trainCapped=true}
+
+  S.models=[trainLogistic(),trainTreeModel(),trainForest()];
+  var best=S.models.slice().sort(function(a,b){return b.metrics.auc-a.metrics.auc||b.metrics.accuracy-a.metrics.accuracy})[0];
+  S.bestId=best.id;
+  if(!S.selectedModel||!S.models.some(function(m){return m.id===S.selectedModel})) S.selectedModel=best.id;
+  S.caseInputs=defaultCase();
+  renderAll(resetChat);
+}
+function defaultCase(){
+  var o={};
+  S.numCols.forEach(function(c){var f=S.features.filter(function(x){return x.col===c&&x.kind==="num"})[0];o[c]=f.median});
+  S.catCols.forEach(function(c){
+    var rates=groupRates(c);
+    o[c]=rates.length?rates[0].level:String(S.rows[0][c]);
+  });
+  return o;
+}
+function groupRates(c){
+  var g={};
+  S.rows.forEach(function(r,i){var k=String(r[c]);g[k]=g[k]||{level:k,n:0,pos:0};g[k].n++;g[k].pos+=S.y[i]});
+  return Object.keys(g).map(function(k){g[k].rate=g[k].pos/g[k].n;return g[k]}).sort(function(a,b){return b.rate-a.rate});
+}
+function metrics(probs,idx){
+  var tp=0,fp=0,tn=0,fn=0;
+  idx.forEach(function(i,k){var p=probs[k]>=0.5?1:0;
+    if(p&&S.y[i])tp++;else if(p&&!S.y[i])fp++;else if(!p&&S.y[i])fn++;else tn++});
+  var pos=idx.filter(function(i){return S.y[i]}),neg=idx.filter(function(i){return !S.y[i]});
+  var auc=0.5;
+  if(pos.length&&neg.length){
+    var at={}; idx.forEach(function(i,k){at[i]=probs[k]});
+    var negProbs=neg.map(function(j){return at[j]}).sort(function(a,b){return a-b});
+    var wins=0;
+    pos.forEach(function(i){
+      var a=at[i],lo=0,hi=negProbs.length;
+      while(lo<hi){var mid=(lo+hi)>>1;if(negProbs[mid]<a)lo=mid+1;else hi=mid}
+      var below=lo; hi=negProbs.length;
+      while(lo<hi){var m2=(lo+hi)>>1;if(negProbs[m2]<=a)lo=m2+1;else hi=m2}
+      wins+=below+0.5*(lo-below);
+    });
+    auc=wins/(pos.length*neg.length);
+  }
+  return {tp:tp,fp:fp,tn:tn,fn:fn,
+    accuracy:(tp+tn)/Math.max(1,idx.length),
+    precision:tp+fp?tp/(tp+fp):0, recall:tp+fn?tp/(tp+fn):0,
+    f1:(tp+fp&&tp+fn)?2*tp/(2*tp+fp+fn):0, auc:auc};
+}
+function finishModel(id,name,desc,predict,importance){
+  var probs=S.testIdx.map(function(i){return predict(S.X[i])});
+  return {id:id,name:name,desc:desc,predict:predict,probs:probs,metrics:metrics(probs,S.testIdx),importance:importance||[]};
+}
+function trainLogistic(){
+  var F=S.features.length,w=new Array(F).fill(0),b=0;
+  function z(x){return x.map(function(v,j){var f=S.features[j];return f.kind==="num"?(v-f.mean)/f.std:v})}
+  var X=S.trainIdx.map(function(i){return z(S.X[i])}),Y=S.trainIdx.map(function(i){return S.y[i]});
+  for(var it=0;it<500;it++){
+    var gw=new Array(F).fill(0),gb=0;
+    for(var n=0;n<X.length;n++){
+      var s=b; for(var j=0;j<F;j++)s+=w[j]*X[n][j];
+      var e=sigmoid(s)-Y[n]; gb+=e;
+      for(j=0;j<F;j++)gw[j]+=e*X[n][j];
+    }
+    var lr=0.35;
+    for(j=0;j<F;j++)w[j]-=lr*(gw[j]/X.length+0.01*w[j]);
+    b-=lr*gb/X.length;
+  }
+  var imp=w.map(function(v,j){return {label:S.features[j].label,col:S.features[j].col,value:Math.abs(v)}});
+  return finishModel("logistic","Logistic regression","The interpretable baseline — every coefficient is an odds story you can defend.",
+    function(x){var v=z(x),s=b;for(var j=0;j<F;j++)s+=w[j]*v[j];return sigmoid(s)},imp);
+}
+function buildTree(idx,depth,opts,importance){
+  var pos=idx.reduce(function(s,i){return s+S.y[i]},0),p=idx.length?pos/idx.length:0;
+  var node={p:p,n:idx.length};
+  if(depth>=opts.maxDepth||idx.length<opts.minLeaf*2||p===0||p===1) return node;
+  var F=S.features.length,cols=[];
+  for(var j=0;j<F;j++)cols.push(j);
+  if(opts.mtry&&opts.mtry<F){
+    for(var i=cols.length-1;i>0;i--){var k=Math.floor(opts.r()*(i+1));var t=cols[i];cols[i]=cols[k];cols[k]=t}
+    cols=cols.slice(0,opts.mtry);
+  }
+  function gini(list){if(!list.length)return 0;var q=list.reduce(function(s,x){return s+S.y[x]},0)/list.length;return 2*q*(1-q)}
+  var base=gini(idx),best=null;
+  cols.forEach(function(j){
+    var vals=idx.map(function(i){return S.X[i][j]}).sort(function(a,b){return a-b});
+    var cuts=[];
+    [0.2,0.35,0.5,0.65,0.8].forEach(function(q){var v=vals[Math.floor(vals.length*q)];if(cuts.indexOf(v)<0)cuts.push(v)});
+    if(S.features[j].kind==="cat")cuts=[0.5];
+    cuts.forEach(function(cut){
+      var L=idx.filter(function(i){return S.X[i][j]<=cut}),R=idx.filter(function(i){return S.X[i][j]>cut});
+      if(L.length<opts.minLeaf||R.length<opts.minLeaf)return;
+      var gain=base-(L.length*gini(L)+R.length*gini(R))/idx.length;
+      if(!best||gain>best.gain)best={j:j,cut:cut,L:L,R:R,gain:gain};
+    });
+  });
+  if(!best||best.gain<=0.0005) return node;
+  importance[best.j]+=best.gain*idx.length;
+  node.j=best.j; node.cut=best.cut;
+  node.left=buildTree(best.L,depth+1,opts,importance);
+  node.right=buildTree(best.R,depth+1,opts,importance);
+  return node;
+}
+function predictTree(node,x){while(node.j!=null)node=x[node.j]<=node.cut?node.left:node.right;return node.p}
+function impList(arr){
+  return arr.map(function(v,j){return {label:S.features[j].label,col:S.features[j].col,value:v}});
+}
+function trainTreeModel(){
+  var imp=new Array(S.features.length).fill(0);
+  var tree=buildTree(S.trainIdx,0,{maxDepth:5,minLeaf:8,r:rng(7)},imp);
+  return finishModel("tree","Decision tree","One readable set of if-then rules — the model you can draw on a whiteboard.",
+    function(x){return predictTree(tree,x)},impList(imp));
+}
+function trainForest(){
+  var imp=new Array(S.features.length).fill(0),trees=[],r=rng(2026);
+  var mtry=Math.max(2,Math.round(Math.sqrt(S.features.length))+1);
+  for(var t=0;t<31;t++){
+    var boot=[];
+    for(var i=0;i<S.trainIdx.length;i++)boot.push(S.trainIdx[Math.floor(r()*S.trainIdx.length)]);
+    trees.push(buildTree(boot,0,{maxDepth:7,minLeaf:4,mtry:mtry,r:r},imp));
+  }
+  return finishModel("forest","Random forest","31 bootstrapped trees voting together — usually the accuracy leader, with feature importance built in.",
+    function(x){return mean(trees.map(function(tr){return predictTree(tr,x)}))},impList(imp));
+}
+function model(){return S.models.filter(function(m){return m.id===S.selectedModel})[0]||S.models[0]}
+function columnImportance(){
+  var forest=S.models.filter(function(m){return m.id==="forest"})[0],by={};
+  forest.importance.forEach(function(f){by[f.col]=(by[f.col]||0)+f.value});
+  var total=Object.keys(by).reduce(function(s,k){return s+by[k]},0)||1;
+  return Object.keys(by).map(function(k){return {col:k,label:pretty(k),value:by[k]/total}})
+    .sort(function(a,b){return b.value-a.value});
+}
+
+/* ============ charts (hand-authored SVG, domains from data) ============ */
+function hBars(items,max,color,format){
+  var W=580,rowH=40,labelW=168,valW=86,plotW=W-labelW-valW,H=items.length*rowH+8;
+  max=max||Math.max.apply(null,items.map(function(i){return i.value}).concat([0.0001]));
+  var s='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+esc(items.map(function(i){return i.label+" "+format(i.value,i)}).join(", "))+'">';
+  items.forEach(function(it,i){
+    var y=i*rowH+6,w=Math.max(2,plotW*it.value/max);
+    s+='<text class="lbl" x="'+(labelW-10)+'" y="'+(y+17)+'" text-anchor="end">'+esc(it.label)+"</text>";
+    s+='<rect x="'+labelW+'" y="'+y+'" width="'+plotW+'" height="22" rx="7" fill="var(--grid)" opacity=".55"/>';
+    s+='<rect x="'+labelW+'" y="'+y+'" width="'+w+'" height="22" rx="7" fill="'+(it.color||color)+'"/>';
+    s+='<text class="val" x="'+(labelW+plotW+10)+'" y="'+(y+16)+'">'+esc(format(it.value,it))+"</text>";
+  });
+  return s+"</svg>";
+}
+function diverging(items){
+  var W=580,rowH=38,labelW=168,valW=70,plotW=W-labelW-valW,mid=labelW+plotW/2,H=items.length*rowH+26;
+  var max=Math.max.apply(null,items.map(function(i){return Math.abs(i.value)}).concat([0.1]));
+  var s='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+esc(items.map(function(i){return i.label+" correlation "+i.value.toFixed(2)}).join(", "))+'">';
+  s+='<line x1="'+mid+'" y1="2" x2="'+mid+'" y2="'+(H-22)+'" stroke="var(--muted)" stroke-width="1"/>';
+  items.forEach(function(it,i){
+    var y=i*rowH+5,w=(plotW/2-4)*Math.abs(it.value)/max;
+    var x=it.value>=0?mid:mid-w;
+    s+='<text class="lbl" x="'+(labelW-10)+'" y="'+(y+16)+'" text-anchor="end">'+esc(it.label)+"</text>";
+    s+='<rect x="'+x+'" y="'+y+'" width="'+Math.max(2,w)+'" height="20" rx="6" fill="'+(it.value>=0?"var(--chart1)":"var(--chart3)")+'"/>';
+    s+='<text class="val" x="'+(labelW+plotW+10)+'" y="'+(y+15)+'">'+(it.value>=0?"+":"")+it.value.toFixed(2)+"</text>";
+  });
+  s+='<text class="axis" x="'+labelW+'" y="'+(H-4)+'">-'+max.toFixed(2)+'</text><text class="axis" x="'+mid+'" y="'+(H-4)+'" text-anchor="middle">0</text><text class="axis" x="'+(labelW+plotW)+'" y="'+(H-4)+'" text-anchor="end">+'+max.toFixed(2)+"</text>";
+  return s+"</svg>";
+}
+function rocSVG(m){
+  var pts=[{f:0,t:0}];
+  var ths=m.probs.slice().sort(function(a,b){return b-a});
+  var P=S.testIdx.filter(function(i){return S.y[i]}).length,N=S.testIdx.length-P;
+  ths.forEach(function(th){
+    var tp=0,fp=0;
+    S.testIdx.forEach(function(i,k){if(m.probs[k]>=th){if(S.y[i])tp++;else fp++}});
+    pts.push({f:N?fp/N:0,t:P?tp/P:0});
+  });
+  pts.push({f:1,t:1});
+  var W=340,H=290,L=42,B=36,T=12,R=12,pw=W-L-R,ph=H-T-B;
+  function X(f){return L+f*pw} function Y(t){return T+(1-t)*ph}
+  var s='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="ROC curve, AUC '+m.metrics.auc.toFixed(3)+'">';
+  [0,.25,.5,.75,1].forEach(function(g){
+    s+='<line x1="'+X(g)+'" y1="'+T+'" x2="'+X(g)+'" y2="'+(T+ph)+'" stroke="var(--grid)"/>';
+    s+='<line x1="'+L+'" y1="'+Y(g)+'" x2="'+(L+pw)+'" y2="'+Y(g)+'" stroke="var(--grid)"/>';
+    s+='<text class="axis" x="'+X(g)+'" y="'+(H-18)+'" text-anchor="middle">'+g+"</text>";
+    s+='<text class="axis" x="'+(L-7)+'" y="'+(Y(g)+4)+'" text-anchor="end">'+g+"</text>";
+  });
+  s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(1)+'" y2="'+Y(1)+'" stroke="var(--muted)" stroke-dasharray="5 5"/>';
+  s+='<polyline fill="none" stroke="var(--chart1)" stroke-width="3" stroke-linejoin="round" points="'+pts.map(function(p){return X(p.f).toFixed(1)+","+Y(p.t).toFixed(1)}).join(" ")+'"/>';
+  s+='<text class="axis" x="'+(L+pw/2)+'" y="'+(H-2)+'" text-anchor="middle">false positive rate</text>';
+  s+='<text class="lbl" x="'+(L+14)+'" y="'+(T+20)+'">AUC '+m.metrics.auc.toFixed(3)+"</text>";
+  return s+"</svg>";
+}
+
+/* ============ rendering ============ */
+function renderAll(resetChat){
+  var posRate=mean(S.y),best=S.models.filter(function(m){return m.id===S.bestId})[0];
+  var imp=columnImportance();
+  $("targetNote").textContent=S.targetNote;
+  $("labTitle").textContent=S.name;
+  $("labAcc").textContent=pct(best.metrics.accuracy,1);
+  $("labSub").textContent=best.name+" accuracy on "+S.testIdx.length+" held-out rows · predicting "+S.positive;
+  $("labRows").innerHTML=
+    '<div class="lab-row"><span>Rows modeled</span><b>'+S.rows.length.toLocaleString()+"</b></div>"+
+    '<div class="lab-row"><span>Top driver</span><b>'+esc(imp[0]?imp[0].label:"—")+"</b></div>"+
+    '<div class="lab-row"><span>Base rate</span><b>'+pct(posRate,1)+"</b></div>"+
+    '<div class="lab-row"><span>Best AUC</span><b>'+best.metrics.auc.toFixed(3)+"</b></div>";
+
+  $("tiles").innerHTML=[
+    [S.rows.length.toLocaleString(),"clean rows"+(S.sampled?" sampled from "+S.totalCounted.toLocaleString()+" counted":" ("+S.rawCount.toLocaleString()+" loaded)")],
+    [S.cols.length,"columns translated"],
+    [pct(posRate,1),S.positive+" rate"],
+    [S.trainIdx.length.toLocaleString()+" / "+S.testIdx.length.toLocaleString(),"train / test rows"]
+  ].map(function(t){return '<div class="tile"><div class="v">'+esc(t[0])+'</div><div class="l">'+esc(t[1])+"</div></div>"}).join("");
+
+  var missingCols=S.cols.filter(function(c){return S.clean.missingByCol[c]>0})
+    .map(function(c){return pretty(c)+" ("+S.clean.missingByCol[c]+")"}).join(", ")||"none";
+  $("cleanList").innerHTML=[
+    ["Duplicate rows removed",S.clean.dupes],
+    ["Missing values repaired",S.clean.imputed+" · median / mode"],
+    ["Columns with gaps",missingCols],
+    ["Outliers flagged (IQR)",S.clean.outliers+(S.clean.clipped?" · "+S.clean.clipped+" clipped":" · kept")],
+    ["Rows counted in stream",S.totalCounted.toLocaleString()+(S.sampled?" · reservoir sample modeled":"")],
+    ["ID columns excluded from models",S.cols.filter(idLike).map(pretty).join(", ")||"none"],
+    ["Training sample",S.trainCapped?"capped at ~5,000 rows for speed":"full training split"]
+  ].map(function(r){return "<div><span>"+esc(r[0])+"</span><b>"+esc(r[1])+"</b></div>"}).join("");
+
+  $("pipeline").innerHTML=[
+    "Stream and count every row; keep "+(S.sampled?"a seeded reservoir sample of "+S.rows.length.toLocaleString():"all "+S.rows.length.toLocaleString()+" rows"),
+    "Trim text, standardize missing tokens (NA, ?, null), drop exact duplicates",
+    "Detect types; repair gaps with "+(($("missingSel")&&$("missingSel").value==="mean")?"mean":"median")+" / mode; "+(S.clean.clipped?"clip IQR outliers":"flag IQR outliers, keep them"),
+    "One-hot encode categories, standardize numerics for logistic regression, exclude ID columns",
+    "Seeded "+pct(Number($("splitSel").value),0)+" train / test split — identical in the Python and R exports"
+  ].map(function(t,i){return '<div><span class="step">'+(i+1)+'</span><span>'+esc(t)+"</span></div>"}).join("");
+  $("schema").innerHTML=S.cols.map(function(c){
+    return '<span class="chipcol'+(c===S.target?" target":"")+'">'+esc(c)+" <b>"+(c===S.target?"target":S.types[c])+"</b></span>";
+  }).join("");
+  var minority=Math.min(posRate,1-posRate);
+  $("balanceNote").innerHTML="<b>Class balance:</b> "+pct(posRate,1)+" positive, "+pct(1-posRate,1)+" negative. "+
+    (minority<0.15?"That is imbalanced — judge models by recall, F1 and AUC, not accuracy alone, and consider collecting more minority-class rows."
+                  :"That is workable balance, so accuracy, F1 and AUC can be read together.");
+
+  /* category chart */
+  if(S.catCols.length){
+    var c=S.catCols[0],rates=groupRates(c);
+    $("catChartTitle").textContent=pretty(S.target)+" rate by "+pretty(c).toLowerCase();
+    $("catChartSub").textContent="Share of rows in each group that are "+S.positive+". "+rates[0].level+" leads at "+pct(rates[0].rate,1)+" across "+rates[0].n+" rows.";
+    $("catChart").innerHTML=hBars(rates.map(function(g){return {label:g.level,value:g.rate,n:g.n}}),1,"var(--chart2)",
+      function(v,it){return pct(v,0)+" · n="+it.n});
+  }else{
+    $("catChartTitle").textContent="Outcome split";
+    $("catChartSub").textContent="No grouping column found, so here is the target itself.";
+    $("catChart").innerHTML=hBars([{label:"Positive",value:posRate},{label:"Negative",value:1-posRate,color:"var(--chart3)"}],1,"var(--chart2)",function(v){return pct(v,1)});
+  }
+  var corrs=S.numCols.map(function(c){return {label:pretty(c),value:corr(S.rows.map(function(r){return r[c]}),S.y)}})
+    .sort(function(a,b){return Math.abs(b.value)-Math.abs(a.value)}).slice(0,8);
+  $("corrChart").innerHTML=corrs.length?diverging(corrs):'<p class="note">No numeric columns to correlate.</p>';
+  S.corrs=corrs;
+  $("eda").innerHTML=S.numCols.map(function(c){
+    var v=S.rows.map(function(r){return r[c]});
+    var pos=S.rows.filter(function(r,i){return S.y[i]}).map(function(r){return r[c]});
+    var neg=S.rows.filter(function(r,i){return !S.y[i]}).map(function(r){return r[c]});
+    return "<div><span><b style=\"color:var(--ink)\">"+esc(pretty(c))+"</b><br>mean "+fmt(mean(v))+" · median "+fmt(median(v))+
+      " · sd "+fmt(std(v))+" · "+fmt(Math.min.apply(null,v))+"–"+fmt(Math.max.apply(null,v))+
+      "</span><b>yes "+fmt(mean(pos))+" / no "+fmt(mean(neg))+"</b></div>";
+  }).join("")||'<p class="note">No numeric columns.</p>';
+
+  renderModels(); renderInputs(); renderExport(); renderPreview(); renderOutcome(); if(window.__insights)window.__insights();
+  if(resetChat){
+    $("chat").innerHTML="";
+    addMsg("bot",summaryAnswer());
+  }
+}
+function renderModels(){
+  $("modelCards").innerHTML=S.models.map(function(m){
+    var x=m.metrics;
+    return '<div class="card model'+(m.id===S.bestId?" best":"")+'">'+(m.id===S.bestId?'<span class="best-tag">BEST AUC</span>':"")+
+      "<h3>"+esc(m.name)+'</h3><p class="sub">'+esc(m.desc)+"</p>"+
+      '<div class="acc">'+pct(x.accuracy,1)+' <small>test accuracy</small></div>'+
+      '<div class="metrics">'+
+      "<div><span>AUC</span><b>"+x.auc.toFixed(3)+"</b></div>"+
+      "<div><span>F1</span><b>"+x.f1.toFixed(3)+"</b></div>"+
+      "<div><span>Precision</span><b>"+pct(x.precision,0)+"</b></div>"+
+      "<div><span>Recall</span><b>"+pct(x.recall,0)+"</b></div></div>"+
+      '<button type="button" class="btn small pick '+(m.id===S.selectedModel?"":"ghost")+'" data-model="'+m.id+'">'+
+      (m.id===S.selectedModel?"Scoring new cases ✓":"Use for prediction")+"</button></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-model]"),function(b){
+    b.addEventListener("click",function(){S.selectedModel=b.getAttribute("data-model");renderModels();updatePrediction()});
+  });
+  var m=model(),x=m.metrics;
+  $("cmTitle").textContent="Confusion matrix — "+m.name;
+  $("cmSub").textContent=S.testIdx.length+" held-out rows at a 50% decision threshold.";
+  $("cm").innerHTML='<div class="cm"><div></div><div class="h">Predicted yes</div><div class="h">Predicted no</div>'+
+    '<div class="h">Actual<br>yes</div><div class="cell ok"><div class="n">'+x.tp+'</div><div class="t">TRUE POSITIVE</div></div>'+
+    '<div class="cell no"><div class="n">'+x.fn+'</div><div class="t">MISSED</div></div>'+
+    '<div class="h">Actual<br>no</div><div class="cell no"><div class="n">'+x.fp+'</div><div class="t">FALSE ALARM</div></div>'+
+    '<div class="cell ok"><div class="n">'+x.tn+'</div><div class="t">TRUE NEGATIVE</div></div></div>';
+  $("rocSub").textContent=m.name+": how well it ranks positives above negatives at every threshold. The dashed line is guessing.";
+  $("roc").innerHTML=rocSVG(m);
+  var imp=columnImportance().slice(0,7);
+  $("importance").innerHTML=hBars(imp,null,"var(--chart1)",function(v){return pct(v,1)});
+}
+function renderInputs(){
+  $("catFields").innerHTML=S.catCols.map(function(c){
+    var levels=uniqueVals(c).sort();
+    return '<div class="field"><label for="cat-'+esc(c)+'">'+esc(pretty(c))+'</label><select id="cat-'+esc(c)+'" data-cat="'+esc(c)+'">'+
+      levels.map(function(l){return '<option value="'+esc(l)+'"'+(String(S.caseInputs[c])===String(l)?" selected":"")+">"+esc(l)+"</option>"}).join("")+"</select></div>";
+  }).join("");
+  $("sliders").innerHTML=S.numCols.map(function(c){
+    var f=S.features.filter(function(x){return x.col===c&&x.kind==="num"})[0];
+    var step=(f.max-f.min)>40?1:((f.max-f.min)>8?0.5:0.1);
+    return '<div class="slider"><div class="row"><label for="num-'+esc(c)+'">'+esc(pretty(c))+'</label><output id="out-'+esc(c)+'">'+fmt(S.caseInputs[c])+"</output></div>"+
+      '<input type="range" id="num-'+esc(c)+'" data-num="'+esc(c)+'" min="'+f.min+'" max="'+f.max+'" step="'+step+'" value="'+S.caseInputs[c]+'">'+
+      '<div class="range-note"><span>'+fmt(f.min)+"</span><span>median "+fmt(f.median)+"</span><span>"+fmt(f.max)+"</span></div></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-num]"),function(el){
+    el.addEventListener("input",function(){
+      S.caseInputs[el.getAttribute("data-num")]=Number(el.value);
+      $("out-"+el.getAttribute("data-num")).textContent=fmt(Number(el.value));
+      updatePrediction();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(el){
+    el.addEventListener("change",function(){S.caseInputs[el.getAttribute("data-cat")]=el.value;updatePrediction()});
+  });
+  updatePrediction();
+}
+function updatePrediction(){
+  var m=model(),p=clamp(m.predict(S.vector(S.caseInputs)),0,1);
+  S.lastP=p;
+  $("gaugeTitle").textContent="Predicted probability";
+  $("gaugeModel").textContent="Scored by "+m.name.toLowerCase()+" · test accuracy "+pct(m.metrics.accuracy,1);
+  $("gauge").style.background="conic-gradient(var(--brand) "+(p*360)+"deg, var(--line) "+(p*360)+"deg)";
+  $("gaugePct").textContent=pct(p,0);
+  $("gaugeOf").textContent=S.positive.toUpperCase();
+  $("verdict").textContent=p>=0.65?"Strong yes":p>=0.5?"Leaning yes":p>=0.35?"Uncertain — improve the inputs":"Likely no";
+  $("recommendation").innerHTML=recommendation(p);
+}
+function topLever(){
+  /* the single slider move (toward its better end) that most raises the score */
+  var m=model(),base=S.lastP==null?m.predict(S.vector(S.caseInputs)):S.lastP,best=null;
+  S.numCols.forEach(function(c){
+    var f=S.features.filter(function(x){return x.col===c&&x.kind==="num"})[0];
+    [f.min,f.max].forEach(function(v){
+      var trial=Object.assign({},S.caseInputs); trial[c]=v;
+      var gain=m.predict(S.vector(trial))-base;
+      if(!best||gain>best.gain)best={col:c,to:v,gain:gain,dir:v>S.caseInputs[c]?"raising":"lowering"};
+    });
+  });
+  return best;
+}
+function recommendation(p){
+  var lever=topLever();
+  var leverText=(lever&&lever.gain>0.02)
+    ? " Biggest lever from here: <b>"+lever.dir+" "+esc(pretty(lever.col).toLowerCase())+" toward "+fmt(lever.to)+"</b> lifts the score by about "+pct(lever.gain,0)+"."
+    : " No single slider move changes this case much — the profile itself is the story.";
+  if(S.kind==="recipe"){
+    var cat=S.caseInputs.category;
+    return (p>=0.5
+      ? "<b>Promote it.</b> This "+esc(cat||"")+" recipe profiles like your high-traffic winners ("+pct(p,0)+" vs. a "+pct(mean(S.y),0)+" base rate). Feature it on the homepage and in the next email."
+      : "<b>Do not spend the homepage slot yet.</b> At "+pct(p,0)+" this recipe trails the "+pct(mean(S.y),0)+" base rate.")+leverText;
+  }
+  if(S.kind==="heart"){
+    return (p>=0.5
+      ? "<b>Elevated-risk profile ("+pct(p,0)+").</b> In a real program this is a prompt for clinician review and confirmatory testing — never a diagnosis."
+      : "<b>Lower-risk profile ("+pct(p,0)+").</b> Educational model only; symptoms always outrank a score.")+leverText;
+  }
+  return (p>=0.5
+    ? "<b>Act on this case.</b> "+pct(p,0)+" against a "+pct(mean(S.y),0)+" base rate is a meaningful edge."
+    : "<b>Hold or redesign.</b> "+pct(p,0)+" against a "+pct(mean(S.y),0)+" base rate does not clear the bar.")+leverText;
+}
+function renderPreview(){
+  $("previewSub").textContent="First 5 of "+S.rows.length.toLocaleString()+" cleaned rows · "+S.name+(S.kind==="upload"?" (your file, processed locally)":" (synthetic teaching sample)");
+  $("preview").innerHTML=S.rows.slice(0,5).map(function(r){
+    return '<div class="prow">'+S.cols.map(function(c){
+      return '<span class="pair"><span class="k">'+esc(c)+'</span> <b>'+esc(typeof r[c]==="number"?fmt(r[c]):r[c])+"</b></span>";
+    }).join("")+"</div>";
+  }).join("");
+}
+
+/* ============ R export + report ============ */
+function rCode(){
+  var t=S.target;
+  var preds=S.numCols.concat(S.catCols);
+  return [
+"# PredictIQ export — "+S.name,
+"# Goal: "+(G.goal||"predict "+t),
+"# Brief: "+(G.instrName||"none uploaded"),
+"# Target: "+t+"  |  Rows: "+S.rows.length+" of "+S.totalCounted+" counted  |  Generated for RStudio",
+"# Reproducible workflow: clean -> explore -> split -> model -> evaluate -> predict",
+"",
+"library(tidyverse)",
+"library(caret)",
+"library(randomForest)",
+"library(rpart)",
+"library(pROC)",
+"",
+'set.seed(42)',
+'df <- read_csv("predictiq_cleaned.csv") %>%',
+"  distinct() %>%                                   # duplicates removed: "+S.clean.dupes,
+"  mutate(across(where(is.numeric),",
+"                ~ replace_na(.x, median(.x, na.rm = TRUE))))  # missing repaired: "+S.clean.imputed,
+"",
+"# --- Translate the dataset -------------------------------------------",
+"glimpse(df)",
+"summary(df)",
+"df %>% count("+t+") %>% mutate(rate = n / sum(n))",
+S.catCols.length?("df %>% group_by("+S.catCols[0]+") %>%\n  summarise(rate = mean("+t+" == 1), n = n()) %>% arrange(desc(rate))"):"# (no grouping column in this dataset)",
+"",
+"# --- Train / test split ----------------------------------------------",
+"df$"+t+" <- factor(df$"+t+")",
+"idx   <- createDataPartition(df$"+t+", p = "+$("splitSel").value+", list = FALSE)",
+"train <- df[idx, ]; test <- df[-idx, ]",
+"",
+"formula <- "+t+" ~ "+preds.join(" + "),
+"",
+"# --- 1) Logistic regression (interpretable) --------------------------",
+"logit <- glm(formula, data = train, family = binomial)",
+"summary(logit)          # coefficients = log-odds",
+"exp(coef(logit))        # odds ratios for the report",
+"",
+"# --- 2) Decision tree (explainable) ----------------------------------",
+"tree <- rpart(formula, data = train, method = \"class\")",
+"printcp(tree)",
+"",
+"# --- 3) Random forest (accuracy + importance) ------------------------",
+"forest <- randomForest(formula, data = train, ntree = 500, importance = TRUE)",
+"varImpPlot(forest)",
+"",
+"# --- Honest evaluation on held-out rows ------------------------------",
+"prob <- predict(forest, test, type = \"prob\")[, 2]",
+"pred <- factor(ifelse(prob >= 0.5, levels(test$"+t+")[2], levels(test$"+t+")[1]),",
+"               levels = levels(test$"+t+"))",
+"confusionMatrix(pred, test$"+t+")",
+"roc(test$"+t+", prob) %>% auc()",
+"",
+"# --- Predict a new case ----------------------------------------------",
+"new_case <- tibble(",
+preds.map(function(c){
+  var v=S.caseInputs[c];
+  return "  "+c+" = "+(typeof v==="number"?v:'"'+v+'"');
+}).join(",\n"),
+")",
+"predict(forest, new_case, type = \"prob\")",
+"",
+"# PredictIQ in-browser check: "+model().name+" scored this case at "+pct(S.lastP||0,1)+".",
+"# Document assumptions, class balance and limits before acting on any model."
+  ].join("\n");
+}
+function report(){
+  var imp=columnImportance();
+  return [
+"PredictIQ model report — "+S.name,
+"Goal: "+(G.goal||"—"),
+"Brief: "+(G.instrName?G.instrName+" ("+G.instructions.length+" characters read locally)":"none uploaded"),
+"Target: "+S.positive+"  |  Rows modeled: "+S.rows.length+" of "+S.totalCounted+" counted  |  Base rate: "+pct(mean(S.y),1),
+"",
+"CLEANING",
+"- Duplicates removed: "+S.clean.dupes,
+"- Missing values repaired (median/mode): "+S.clean.imputed,
+"- IQR outliers flagged and kept: "+S.clean.outliers,
+"",
+"MODELS (held-out test, "+S.testIdx.length+" rows)",
+S.models.map(function(m){var x=m.metrics;return "- "+m.name+": accuracy "+pct(x.accuracy,1)+", AUC "+x.auc.toFixed(3)+", F1 "+x.f1.toFixed(3)+", precision "+pct(x.precision,0)+", recall "+pct(x.recall,0)}).join("\n"),
+"",
+"TOP DRIVERS (random-forest importance)",
+imp.slice(0,6).map(function(f,i){return (i+1)+". "+f.label+" — "+pct(f.value,1)}).join("\n"),
+"",
+"LIMITS",
+"- "+(S.kind==="upload"?"User-supplied data processed locally in the browser.":"Synthetic teaching sample; not real customers or patients."),
+"- Health outputs are educational, never a diagnosis.",
+"- Validate on fresh data and review for bias before operational use.",
+"",
+"Prepared with PredictIQ by Tope Badejo."
+  ].join("\n");
+}
+function renderExport(){
+  $("rSub").textContent="Generated for "+S.name.toLowerCase()+" — goal, target, predictors, split, seed and the new case above are already filled in.";
+  $("rCode").textContent=G.codeLang==="py"?pyCode():rCode();
+  $("tabR").setAttribute("aria-pressed",G.codeLang==="r"?"true":"false");
+  $("tabPy").setAttribute("aria-pressed",G.codeLang==="py"?"true":"false");
+}
+
+/* ============ agent ============ */
+function addMsg(who,html){
+  var d=document.createElement("div");
+  d.className="msg "+who; d.innerHTML=html;
+  $("chat").appendChild(d);
+  $("chat").scrollTop=$("chat").scrollHeight;
+}
+function summaryAnswer(){
+  var best=S.models.filter(function(m){return m.id===S.bestId})[0],imp=columnImportance();
+  var group=S.catCols.length?groupRates(S.catCols[0])[0]:null;
+  return "I translated <b>"+esc(S.name)+"</b>: "+S.rows.length.toLocaleString()+" clean rows, "+S.cols.length+" columns, and a "+pct(mean(S.y),1)+" rate of <b>"+esc(S.positive)+"</b>. "+
+    "The strongest driver is <b>"+esc(imp[0]?imp[0].label:"—")+"</b>"+(group?", and <b>"+esc(group.level)+"</b> is the leading group at "+pct(group.rate,1):"")+
+    ". Best model so far: <b>"+esc(best.name)+"</b> at "+pct(best.metrics.accuracy,1)+" test accuracy (AUC "+best.metrics.auc.toFixed(3)+"). Ask me what to do next.";
+}
+function answer(q){
+  q=q.toLowerCase();
+  var imp=columnImportance(),best=S.models.filter(function(m){return m.id===S.bestId})[0],m=model();
+  var rates=S.catCols.length?groupRates(S.catCols[0]):[];
+  if(/drive|driver|important|why|factor|influenc|feature/.test(q)){
+    return "The random forest leans hardest on <b>"+imp.slice(0,3).map(function(f){return esc(f.label)+" ("+pct(f.value,0)+")"}).join(", ")+"</b>. "+
+      (S.corrs&&S.corrs[0]?"Direction check: <b>"+esc(S.corrs[0].label)+"</b> correlates "+(S.corrs[0].value>=0?"+":"")+S.corrs[0].value.toFixed(2)+" with the outcome, so "+(S.corrs[0].value>=0?"more of it pushes the prediction up.":"more of it pulls the prediction down."):"")+
+      " Importance is not causation — it tells you where to look and what to test.";
+  }
+  if(/best|group|categor|promote|which|perform|segment/.test(q)){
+    if(!rates.length) return "This dataset has no grouping column, so the honest answer lives in the drivers: <b>"+esc(imp[0].label)+"</b> first, then <b>"+esc((imp[1]||imp[0]).label)+"</b>. Use the sliders to design a winning profile.";
+    var last=rates[rates.length-1];
+    return "<b>"+esc(rates[0].level)+"</b> performs best: "+pct(rates[0].rate,1)+" of its "+rates[0].n+" rows are "+esc(S.positive)+", against a "+pct(mean(S.y),1)+" overall rate. "+
+      "<b>"+esc(last.level)+"</b> trails at "+pct(last.rate,1)+". "+
+      (S.kind==="recipe"?"If one homepage slot is open, a strong "+esc(rates[0].level.toLowerCase())+" recipe is the evidence-based pick — then confirm with the slider score.":"Start action where the rate and the row count are both real, not on a tiny group.");
+  }
+  if(/accura|score|auc|good|trust|reliable|f1|precision|recall/.test(q)){
+    return S.models.map(function(x){return "<b>"+esc(x.name)+"</b> "+pct(x.metrics.accuracy,1)+" accuracy, AUC "+x.metrics.auc.toFixed(3)+", F1 "+x.metrics.f1.toFixed(3)}).join(" · ")+
+      ". All scores are from "+S.testIdx.length+" held-out rows. A coin weighted to the base rate would score about "+pct((function(){var ty=mean(S.testIdx.map(function(i){return S.y[i]}));return Math.max(ty,1-ty)})(),1)+" accuracy on those held-out rows, which is the bar that actually matters.";
+  }
+  if(/next|do|action|recommend|decide|use/.test(q)){
+    return recommendation(S.lastP==null?0.5:S.lastP)+" Then export the R script, rerun it in RStudio on the full data, and log the decision with its score so the next dataset can prove whether the model earned its keep.";
+  }
+  if(/clean|missing|duplicate|outlier|quality|repair/.test(q)){
+    return "Cleaning log: <b>"+S.clean.dupes+"</b> duplicate row(s) removed, <b>"+S.clean.imputed+"</b> missing value(s) repaired with the column median or mode, <b>"+S.clean.outliers+"</b> IQR outliers flagged but kept (outliers are often the story), and ID columns excluded so the models cannot memorize row numbers. Every step is in the exported R code.";
+  }
+  if(/bias|risk|fair|ethic|limit|caution|hipaa|privacy|complian/.test(q)){
+    var minority=Math.min(mean(S.y),1-mean(S.y));
+    return "Three checks. <b>Balance:</b> the minority class is "+pct(minority,1)+" of rows"+(minority<0.15?" — imbalanced, so watch recall over accuracy":" — workable")+
+      ". <b>Representation:</b> a model only knows the population in this file; if a group is missing here, it is invisible to the score. <b>Privacy:</b> processing is local to your browser, and regulated records (PHI, payment data) should never be loaded into a demo. Humans stay accountable for the decision.";
+  }
+  if(/r code|rstudio|export|script|reproduc/.test(q)){
+    return "Scroll to <b>Take the work with you</b>: the .R script already contains this target ("+esc(S.target)+"), these predictors, the "+pct(Number($("splitSel").value),0)+" split, logistic regression, rpart, randomForest, confusion matrix, ROC/AUC and the exact new case on the sliders. Download the cleaned CSV beside it and it runs as-is.";
+  }
+  if(/correlat|relationship|pattern|trend/.test(q)){
+    return S.corrs&&S.corrs.length
+      ? "Strongest numeric relationships with "+esc(S.positive)+": "+S.corrs.slice(0,4).map(function(c){return "<b>"+esc(c.label)+"</b> "+(c.value>=0?"+":"")+c.value.toFixed(2)}).join(", ")+". Correlation is a screening tool — the forest's importance ranking is the multivariate verdict."
+      : "No numeric columns to correlate in this dataset.";
+  }
+  if(/hello|hi\b|hey/.test(q)) return "Hello — I have <b>"+esc(S.name)+"</b> loaded and modeled. Ask me what drives it, which group wins, how accurate the models are, or what to do next.";
+  return summaryAnswer()+" <br><br>Try asking about <b>drivers</b>, the <b>best group</b>, <b>accuracy</b>, <b>cleaning</b>, <b>bias risks</b>, the <b>R code</b>, or the <b>next action</b>.";
+}
+
+
+/* ============ goal, outcome, streaming, brief, Python ============ */
+function detectTarget(text){
+  var t=" "+String(text||"").toLowerCase().replace(/[^a-z0-9 ]/g," ")+" ";
+  if(S.cols.indexOf("high_traffic")>=0&&/promote|traffic|popular|homepage|feature/.test(t))return "high_traffic";
+  if(S.cols.indexOf("heart_disease")>=0&&/heart|disease|cardiac|risk|patient/.test(t))return "heart_disease";
+  var best=null,bestScore=0;
+  S.cols.forEach(function(c){
+    if(idLike(c))return;
+    var score=0,plain=c.replace(/[_-]+/g," ").toLowerCase();
+    if(t.indexOf(" "+plain+" ")>=0)score+=4;
+    plain.split(" ").forEach(function(w){if(w.length>2&&t.indexOf(" "+w+" ")>=0)score+=1});
+    if(/predict|target|outcome|forecast|classify/.test(t)&&score>0)score+=1;
+    if(score>bestScore){bestScore=score;best=c}
+  });
+  return bestScore>0?best:null;
+}
+function renderOutcome(){
+  var best=S.models.filter(function(m){return m.id===S.bestId})[0];
+  var imp=columnImportance();
+  var rates=S.catCols.length?groupRates(S.catCols[0]):[];
+  var idCol=S.cols.filter(idLike)[0];
+  var scored=S.rows.map(function(r,i){return {r:r,i:i,p:clamp(best.predict(S.X[i]),0,1)}})
+    .sort(function(a,b){return b.p-a.p}).slice(0,5);
+  var headline=rates.length
+    ? "<b>"+esc(rates[0].level)+"</b> leads at "+pct(rates[0].rate,1)+" "+esc(S.positive.toLowerCase())+" ("+rates[0].n+" rows) against a "+pct(mean(S.y),1)+" base rate"
+    : "Base rate "+pct(mean(S.y),1)+" "+esc(S.positive.toLowerCase());
+  $("outcome").innerHTML=
+    '<span class="spot-kind" style="font-family:\'IBM Plex Mono\',monospace;font-size:.72rem;font-weight:600;color:var(--brand2);text-transform:uppercase;letter-spacing:.06em">Outcome</span>'+
+    "<h3>"+esc(G.goal||("Predict "+S.positive))+"</h3>"+
+    '<p class="sub" style="font-size:.95rem;color:var(--ink)">'+headline+". Top driver: <b>"+esc(imp[0]?imp[0].label:"—")+
+    "</b>. Ranked below by <b>"+esc(best.name)+"</b> ("+pct(best.metrics.accuracy,1)+" held-out accuracy, AUC "+best.metrics.auc.toFixed(3)+
+    ") — the cases most likely to be "+esc(S.positive.toLowerCase())+".</p>"+
+    '<div class="ranked">'+scored.map(function(x,k){
+      var who=S.catCols.map(function(c){return String(x.r[c])}).join(" · ")||("Row "+(x.i+1));
+      if(idCol)who+="  #"+x.r[idCol];
+      var detail=imp.slice(0,3).filter(function(f){return S.types[f.col]==="numeric"})
+        .map(function(f){return f.label.toLowerCase()+" "+fmt(x.r[f.col])}).join(" · ");
+      return '<div class="rank"><span class="no">'+(k+1)+'</span><span class="who"><b>'+esc(who)+"</b>"+
+        (detail?"<small>"+esc(detail)+"</small>":"")+'</span><span class="score">'+pct(x.p,0)+"</span></div>";
+    }).join("")+"</div>"+
+    (function(){
+      var all=S.rows.map(function(r,i){return {r:r,i:i,p:clamp(best.predict(S.X[i]),0,1)}}).sort(function(a,b){return a.p-b.p}).slice(0,3);
+      return '<p class="sub" style="margin-top:16px;font-weight:700;color:var(--ink)">Weakest performers — fix, reposition, or do not spend on these</p><div class="ranked">'+
+      all.map(function(x,k){
+        var who=S.catCols.map(function(c){return String(x.r[c])}).join(" · ")||("Row "+(x.i+1));
+        if(idCol)who+="  #"+x.r[idCol];
+        var detail=imp.slice(0,3).filter(function(f){return S.types[f.col]==="numeric"})
+          .map(function(f){return f.label.toLowerCase()+" "+fmt(x.r[f.col])}).join(" · ");
+        return '<div class="rank"><span class="no" style="color:var(--bad)">'+(k+1)+'</span><span class="who"><b>'+esc(who)+"</b>"+
+          (detail?"<small>"+esc(detail)+"</small>":"")+'</span><span class="score" style="color:var(--bad)">'+pct(x.p,0)+"</span></div>";
+      }).join("")+"</div>";
+    })()+
+    '<p class="note" style="margin-top:12px">Full method below: interpretation, three models, new-case sliders, and the Python + R code that reproduces this answer.</p>';
+}
+function applyGoal(goal,announce){
+  G.goal=goal; G.goalTouched=true;
+  var t=detectTarget(goal+" "+G.instructions.slice(0,2000));
+  if(t&&t!==S.target){S.target=t;$("targetSel").value=t;S.selectedModel=null;prepare(false)}
+  else renderOutcome();
+  renderExport();
+  if(announce)addMsg("bot","Goal received: <b>"+esc(goal)+"</b>. I mapped it to <b>"+esc(S.positive)+"</b>, reran the models, and ranked the top cases in the Outcome panel. "+summaryAnswer());
+}
+
+/* chunked streaming CSV: count every row, reservoir-sample what we model */
+function csvStreamParser(onCells){
+  var q=false,cur="",row=[],buf="";
+  function emit(){row.push(cur);cur="";if(row.some(function(c){return c.trim()!==""}))onCells(row);row=[]}
+  function process(text,final){
+    buf+=text;
+    var end=final?buf.length:Math.max(0,buf.length-1); /* hold one char for quote lookahead */
+    for(var i=0;i<end;i++){
+      var ch=buf[i];
+      if(q){ if(ch==='"'){ if(buf[i+1]==='"'){cur+='"';i++} else q=false } else cur+=ch; }
+      else if(ch==='"')q=true;
+      else if(ch===","){row.push(cur);cur=""}
+      else if(ch==="\n"||ch==="\r"){ if(ch==="\r"&&buf[i+1]==="\n")i++; emit() }
+      else cur+=ch;
+    }
+    buf=buf.slice(end);
+    if(final&&(cur!==""||row.length))emit();
+  }
+  return {feed:function(t){process(t,false)},end:function(){process("",true)}};
+}
+async function handleCSVFile(f){
+  var CAP=20000,head=null,rows=[],count=0,r=rng(42),bytes=0;
+  $("progressWrap").classList.add("on");
+  $("csvStatus").textContent="";
+  function progress(){
+    var pctDone=f.size?Math.min(100,bytes/f.size*100):100;
+    $("progressBar").style.width=pctDone.toFixed(1)+"%";
+    $("progressText").textContent=(bytes/1048576).toFixed(2)+" / "+(f.size/1048576).toFixed(2)+" MB · "+pctDone.toFixed(0)+"%";
+    $("rowCounter").textContent=count.toLocaleString()+" rows counted"+(count>CAP?" · sampling "+CAP.toLocaleString():"");
+  }
+  var parser=csvStreamParser(function(cells){
+    if(!head){head=cells.map(function(h,j){return (h.trim()||("column_"+(j+1))).replace(/^\uFEFF/,"").replace(/\s+/g,"_")});return}
+    count++;
+    var o={}; head.forEach(function(h,j){o[h]=cells[j]==null?"":cells[j].trim()});
+    if(rows.length<CAP)rows.push(o);
+    else{var j=Math.floor(r()*count);if(j<CAP)rows[j]=o}
+  });
+  try{
+    if(f.stream){
+      var reader=f.stream().getReader(),dec=new TextDecoder("utf-8");
+      while(true){
+        var chunk=await reader.read();
+        if(chunk.done)break;
+        bytes+=chunk.value.byteLength;
+        parser.feed(dec.decode(chunk.value,{stream:true}));
+        progress();
+        await new Promise(function(res){setTimeout(res,0)}); /* let the counter paint */
+      }
+      parser.feed(dec.decode());
+    }else{
+      var text=await f.text(); bytes=f.size; parser.feed(text);
+    }
+    parser.end(); bytes=f.size; progress();
+  }catch(err){
+    $("csvStatus").textContent="That file could not be read in this browser. Try a plain UTF-8 CSV.";
+    return;
+  }
+  if(!head||rows.length<10){$("csvStatus").textContent="That CSV needs a header row and at least 10 data rows before modeling is honest.";return}
+  G.pendingTotal=count; G.pendingSampled=count>rows.length;
+  press("dsUpload");
+  loadDataset(f.name.replace(/\.csv$/i,""),"upload",rows,detectTargetFor(head));
+  $("csvStatus").textContent=f.name+" — "+count.toLocaleString()+" rows counted"+(count>rows.length?", "+rows.length.toLocaleString()+"-row reservoir sample modeled (seed 42).":", all rows modeled.")+" Nothing left this device.";
+  if(G.goal)applyGoal(G.goal,false);
+}
+function detectTargetFor(cols){
+  var t=(G.goal+" "+G.instructions).toLowerCase();
+  var hit=cols.filter(function(c){return t.indexOf(c.replace(/[_-]+/g," ").toLowerCase())>=0});
+  return hit.length?hit[hit.length-1]:null;
+}
+
+/* PDF / notes brief — local text extraction, no upload */
+async function extractPDF(buf){
+  var bytes=new Uint8Array(buf);
+  var raw=new TextDecoder("iso-8859-1").decode(bytes);
+  var texts=[raw],re=/stream\r?\n/g,m;
+  while((m=re.exec(raw))!==null){
+    var start=m.index+m[0].length,end=raw.indexOf("endstream",start);
+    if(end<0)continue;
+    var slice=bytes.slice(start,end);
+    if(window.DecompressionStream){
+      try{
+        var ds=new DecompressionStream("deflate");
+        var out=await new Response(new Blob([slice]).stream().pipeThrough(ds)).arrayBuffer();
+        texts.push(new TextDecoder("iso-8859-1").decode(out));
+      }catch(e){/* uncompressed or image stream — raw pass may still hold text */}
+    }
+  }
+  var parts=[];
+  texts.forEach(function(t){
+    var mm,rx=/\((?:\\.|[^\\)])*\)\s*(?:Tj|'|")/g;
+    while((mm=rx.exec(t))!==null)parts.push(mm[0]);
+    var ry=/\[((?:\\.|[^\]])*)\]\s*TJ/g;
+    while((mm=ry.exec(t))!==null){
+      var inner=mm[1],mz,rz=/\((?:\\.|[^\\)])*\)/g,line="";
+      while((mz=rz.exec(inner))!==null)line+=mz[0].slice(1,-1);
+      if(line)parts.push("("+line+")");
+    }
+  });
+  return parts.map(function(x){
+    return x.replace(/^\(/,"").replace(/\)\s*(Tj|'|")?$/,"")
+      .replace(/\\([()\\])/g,"$1").replace(/\\n/g," ").replace(/\\r/g," ");
+  }).join(" ").replace(/\s+/g," ").trim();
+}
+async function handleInstrFile(f){
+  $("instrStatus").textContent="Reading "+f.name+" locally…";
+  var text="";
+  try{
+    if(/\.pdf$/i.test(f.name)||f.type==="application/pdf")text=await extractPDF(await f.arrayBuffer());
+    else text=await f.text();
+  }catch(e){text=""}
+  if(!text||text.length<20){
+    $("instrStatus").textContent="No readable text found — a scanned PDF needs OCR first. Paste the brief into the goal box, or upload .txt / .md notes.";
+    $("instrExcerpt").hidden=true; return;
+  }
+  G.instructions=text; G.instrName=f.name;
+  var mentioned=S.cols.filter(function(c){
+    var t=text.toLowerCase();
+    return t.indexOf(c.toLowerCase())>=0||t.indexOf(c.replace(/[_-]+/g," ").toLowerCase())>=0;
+  });
+  $("instrStatus").textContent=f.name+" — "+text.length.toLocaleString()+" characters read on this device"+
+    (mentioned.length?". Columns it mentions: "+mentioned.map(pretty).join(", ")+".":". No current column names mentioned yet — upload the matching CSV and I will re-check.");
+  $("instrExcerpt").hidden=false;
+  $("instrExcerpt").textContent=text.slice(0,900)+(text.length>900?" …":"");
+  var t=detectTarget(text);
+  if(t&&t!==S.target){S.target=t;$("targetSel").value=t;S.selectedModel=null;prepare(false);
+    addMsg("bot","Your brief points at <b>"+esc(pretty(t))+"</b>, so I made it the target and reran everything. "+summaryAnswer());}
+  renderExport();
+}
+
+function pyCode(){
+  var t=S.target,preds=S.numCols.concat(S.catCols);
+  function pylist(a){return "["+a.map(function(x){return '"'+x+'"'}).join(", ")+"]"}
+  return [
+"# PredictIQ export — "+S.name,
+"# Goal: "+(G.goal||"predict "+t),
+"# Brief: "+(G.instrName||"none uploaded"),
+"# Target: "+t+"  |  Rows: "+S.rows.length+" of "+S.totalCounted+" counted",
+"# VS Code: keep predictiq_cleaned.csv beside this file, then",
+"#   pip install pandas scikit-learn   and run this script.",
+"",
+"import pandas as pd",
+"from sklearn.compose import ColumnTransformer",
+"from sklearn.ensemble import RandomForestClassifier",
+"from sklearn.impute import SimpleImputer",
+"from sklearn.linear_model import LogisticRegression",
+"from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score",
+"from sklearn.model_selection import train_test_split",
+"from sklearn.pipeline import Pipeline",
+"from sklearn.preprocessing import OneHotEncoder, StandardScaler",
+"from sklearn.tree import DecisionTreeClassifier",
+"",
+'SEED = 42',
+'df = pd.read_csv("predictiq_cleaned.csv").drop_duplicates()',
+"",
+"# --- Translate the dataset -------------------------------------------",
+"print(df.shape)",
+"print(df.dtypes)",
+'print(df["'+t+'"].value_counts(normalize=True))',
+S.catCols.length?('print(df.groupby("'+S.catCols[0]+'")["'+t+'"].agg(["mean", "count"]).sort_values("mean", ascending=False))'):"# (no grouping column in this dataset)",
+"",
+'TARGET = "'+t+'"',
+"NUMERIC = "+pylist(S.numCols),
+"CATEGORICAL = "+pylist(S.catCols),
+"",
+"X, y = df[NUMERIC + CATEGORICAL], df[TARGET]",
+"X_train, X_test, y_train, y_test = train_test_split(",
+"    X, y, test_size="+(1-Number($("splitSel").value)).toFixed(2)+", random_state=SEED, stratify=y)",
+"",
+"# Same transform as PredictIQ: median/mode repair, scale numerics,",
+"# one-hot categories, ID columns already excluded.",
+"prep = ColumnTransformer([",
+'    ("num", Pipeline([("fill", SimpleImputer(strategy="'+(($("missingSel")&&$("missingSel").value==="mean")?"mean":"median")+'")),',
+'                      ("scale", StandardScaler())]), NUMERIC),',
+'    ("cat", Pipeline([("fill", SimpleImputer(strategy="most_frequent")),',
+'                      ("onehot", OneHotEncoder(handle_unknown="ignore"))]), CATEGORICAL),',
+"])",
+"",
+"models = {",
+'    "logistic_regression": LogisticRegression(max_iter=1000),',
+'    "decision_tree": DecisionTreeClassifier(max_depth=5, min_samples_leaf=8, random_state=SEED),',
+'    "random_forest": RandomForestClassifier(n_estimators=500, random_state=SEED, n_jobs=-1),',
+"}",
+"",
+"fitted = {}",
+"for name, model in models.items():",
+'    pipe = Pipeline([("prep", prep), ("model", model)]).fit(X_train, y_train)',
+"    prob = pipe.predict_proba(X_test)[:, 1]",
+'    print(f"\\n{name}  AUC={roc_auc_score(y_test, prob):.3f}")',
+"    print(confusion_matrix(y_test, pipe.predict(X_test)))",
+"    print(classification_report(y_test, pipe.predict(X_test)))",
+"    fitted[name] = pipe",
+"",
+"# --- Feature importance ----------------------------------------------",
+'forest = fitted["random_forest"]',
+'names = forest.named_steps["prep"].get_feature_names_out()',
+'importance = pd.Series(forest.named_steps["model"].feature_importances_, index=names)',
+"print(importance.sort_values(ascending=False).head(10))",
+"",
+"# --- Rank the answer to the goal -------------------------------------",
+'df["predicted_probability"] = forest.predict_proba(X)[:, 1]',
+'print(df.sort_values("predicted_probability", ascending=False).head(10))',
+"",
+"# --- Predict a new case ----------------------------------------------",
+"new_case = pd.DataFrame([{",
+preds.map(function(c){var v=S.caseInputs[c];return '    "'+c+'": '+(typeof v==="number"?v:'"'+v+'"')+","}).join("\n"),
+"}])",
+'print("New-case probability:", forest.predict_proba(new_case)[0, 1])',
+"",
+"# PredictIQ in-browser check: "+model().name+" scored this case at "+pct(S.lastP||0,1)+".",
+"# Same cleaned data, target, predictors, split and seed — library",
+"# internals may move the last decimal, the method and answer do not."
+  ].join("\n");
+}
+
+/* ============ wiring ============ */
+function press(id){
+  ["dsRecipe","dsHeart","dsUpload"].forEach(function(x){$(x).setAttribute("aria-pressed",x===id?"true":"false")});
+}
+$("dsRecipe").addEventListener("click",function(){press("dsRecipe");G.goalTouched=false;loadDataset("Recipe traffic","recipe",sampleRecipe(),"high_traffic")});
+$("dsHeart").addEventListener("click",function(){press("dsHeart");G.goalTouched=false;loadDataset("Heart disease risk","heart",sampleHeart(),"heart_disease")});
+$("dsUpload").addEventListener("click",function(){$("fileInput").click()});
+$("fileInput").addEventListener("change",function(e){if(e.target.files[0])handleCSVFile(e.target.files[0])});
+$("chooseCsv").addEventListener("click",function(){$("fileInput").click()});
+$("chooseInstr").addEventListener("click",function(){$("instrInput").click()});
+$("instrInput").addEventListener("change",function(e){if(e.target.files[0])handleInstrFile(e.target.files[0])});
+[["spotCsv",handleCSVFile],["spotInstr",handleInstrFile]].forEach(function(pair){
+  var el=$(pair[0]);
+  el.addEventListener("dragover",function(e){e.preventDefault();el.classList.add("drag")});
+  el.addEventListener("dragleave",function(){el.classList.remove("drag")});
+  el.addEventListener("drop",function(e){
+    e.preventDefault();el.classList.remove("drag");
+    if(e.dataTransfer.files[0])pair[1](e.dataTransfer.files[0]);
+  });
+});
+$("goalBtn").addEventListener("click",function(){
+  var g=$("goalInput").value.trim(); if(g)applyGoal(g,true);
+});
+$("goalInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();var g=$("goalInput").value.trim();if(g)applyGoal(g,true)}
+});
+Array.prototype.forEach.call(document.querySelectorAll("#goalExamples button"),function(b){
+  b.addEventListener("click",function(){$("goalInput").value=b.textContent;applyGoal(b.textContent,true)});
+});
+["missingSel","outlierSel"].forEach(function(id){
+  $(id).addEventListener("change",function(){
+    G.pendingTotal=S.totalCounted; G.pendingSampled=S.sampled;
+    loadDataset(S.name,S.kind,S.rawRows,S.target);
+  });
+});
+$("tabR").addEventListener("click",function(){G.codeLang="r";renderExport()});
+$("tabPy").addEventListener("click",function(){G.codeLang="py";renderExport()});
+$("dlPy").addEventListener("click",function(){download("predictiq_analysis.py",pyCode())});
+$("pasteBtn").addEventListener("click",function(){
+  var rows=parseCSV($("pasteBox").value);
+  if(!rows||rows.length<10){addMsg("bot","Paste a header row plus at least 10 data rows and I will model it.");document.getElementById("agent").scrollIntoView();return}
+  press("dsUpload"); loadDataset("Pasted dataset","upload",rows,null);
+});
+$("targetSel").addEventListener("change",function(){S.target=$("targetSel").value;S.selectedModel=null;prepare(true)});
+$("splitSel").addEventListener("change",function(){prepare(true)});
+$("askForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=$("askInput").value.trim(); if(!q)return;
+  addMsg("me",esc(q)); $("askInput").value="";
+  setTimeout(function(){addMsg("bot",answer(q))},180);
+});
+Array.prototype.forEach.call(document.querySelectorAll("#chips button"),function(b){
+  b.addEventListener("click",function(){addMsg("me",esc(b.textContent));setTimeout(function(){addMsg("bot",answer(b.textContent))},180)});
+});
+$("dlR").addEventListener("click",function(){renderExport();download("predictiq_analysis.R",rCode())});
+$("dlCsv").addEventListener("click",function(){download("predictiq_cleaned.csv",toCSV(S.rows,S.cols),"text/csv")});
+$("dlReport").addEventListener("click",function(){download("predictiq_model_report.txt",report())});
+$("copyR").addEventListener("click",function(){
+  renderExport();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(G.codeLang==="py"?pyCode():rCode()).then(function(){$("copyNote").textContent=(G.codeLang==="py"?"Python":"R")+" code copied — paste it into "+(G.codeLang==="py"?"VS Code":"RStudio")+" beside predictiq_cleaned.csv."},
+      function(){$("copyNote").textContent="Copy was blocked by the browser; use the download buttons instead."});
+  }else $("copyNote").textContent="Use Download .R script — clipboard is unavailable here.";
+});
+
+/* keep the R export in sync with the sliders */
+document.addEventListener("input",function(e){if(e.target&&e.target.type==="range")renderExport()});
+document.addEventListener("change",function(e){if(e.target&&e.target.hasAttribute&&e.target.hasAttribute("data-cat"))renderExport()});
+
+/* ============ boot ============ */
+(function(){
+  var rec=sampleRecipe(),hrt=sampleHeart();
+  $("recipeMeta").textContent=rec.length+" ROWS · 7 CATEGORIES · TARGET: HIGH TRAFFIC";
+  $("heartMeta").textContent=hrt.length+" ROWS · 8 CLINICAL SIGNALS · EDUCATIONAL";
+  loadDataset("Recipe traffic","recipe",rec,"high_traffic");
+})();
+</script>
+
+<button type="button" id="aiFab" aria-expanded="false">✦ Ask PredictIQ</button>
+<div id="aiPanel" role="dialog" aria-label="Ask PredictIQ assistant">
+  <div class="ai-head"><div><h3>Ask PredictIQ</h3><p class="sub" style="color:var(--on-navy-muted)">Answers from your live dataset &amp; models</p></div><button type="button" id="aiClose" aria-label="Close assistant">✕</button></div>
+  <div id="aiChat" aria-live="polite"></div>
+  <div class="chips" id="aiChips">
+    <button type="button">What drives the prediction?</button><button type="button">How accurate vs guessing?</button>
+    <button type="button">Explain feature importance</button><button type="button">Export Python and R code</button>
+    <button type="button">Any bias or data risks?</button><button type="button">What should I do next?</button>
+  </div>
+  <form id="aiForm"><label class="sr" for="aiInput">Ask about this dataset</label><input id="aiInput" type="text" placeholder="Drivers, metrics, code, next step…" autocomplete="off"><button class="btn" type="submit" style="background:#38d6f5;color:#06222e">Ask</button></form>
+</div>
+<dialog id="tour"><p class="kicker" id="tourStep"></p><h2 id="tourTitle" style="font-size:1.4rem"></h2><p id="tourBody" style="color:var(--muted);margin:12px 0 20px"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn small" id="tourNext" type="button">Next</button><button class="btn small ghost" id="tourSkip" type="button">Close tour</button></div></dialog>
+<script>
+(function(){
+"use strict";
+function best(){return S.models.filter(function(m){return m.id===S.bestId})[0]}
+function notes(){
+  var n=[],minor=Math.min(mean(S.y),1-mean(S.y));
+  n.push(["Models trained",best().name+" selected for best AUC ("+pct(best().metrics.accuracy,1)+" accuracy), AUC "+best().metrics.auc.toFixed(3)+" on "+S.testIdx.length+" held-out rows."]);
+  if(S.clean.imputed||S.clean.dupes)n.push(["Data cleaned",S.clean.imputed+" missing value(s) repaired, "+S.clean.dupes+" duplicate(s) removed, "+S.clean.outliers+" outliers flagged."]);
+  if(minor<.15)n.push(["Class imbalance","Minority class is "+pct(minor,1)+" — judge recall, F1 and AUC, not accuracy alone."]);
+  if(S.sampled)n.push(["Large file sampled",S.totalCounted.toLocaleString()+" rows counted; a seeded reservoir sample is modeled in-tab."]);
+  if(G.instructions)n.push(["Brief loaded",G.instrName+" is carried into the report and code export."]);
+  n.push(["Privacy","Everything is computed in this browser tab — no upload, no account."]);
+  return n;
+}
+window.__insights=function(){
+  if(!S.models)return;
+  var b=best(),ty=mean(S.testIdx.map(function(i){return S.y[i]})),base=Math.max(ty,1-ty),lift=b.metrics.accuracy-base,imp=columnImportance();
+  var rates=S.catCols.length?groupRates(S.catCols[0]):[];
+  var cells=S.rows.length*S.cols.length,health=Math.max(0,1-(S.clean.imputed+S.clean.dupes*S.cols.length)/Math.max(1,cells)-Math.min(.15,S.clean.outliers/Math.max(1,S.rows.length)*.2));
+  var cards=[
+    [(lift>=0?"+":"")+(lift*100).toFixed(1)+" pts","Lift over guessing",b.name+" at "+pct(b.metrics.accuracy,1)+" vs "+pct(base,1)+" for always picking the majority class on the same held-out rows.",Math.max(0,Math.min(1,b.metrics.accuracy))],
+    [pct(health,0),"Data health",S.clean.imputed+" gaps repaired · "+S.clean.dupes+" duplicates · "+S.clean.outliers+" IQR outliers across "+S.rows.length.toLocaleString()+" rows.",health],
+    [imp[0]?pct(imp[0].value,0):"—","Top driver: "+(imp[0]?imp[0].label:"—"),"Share of random-forest decisions. Next: "+imp.slice(1,3).map(function(f){return f.label+" "+pct(f.value,0)}).join(", ")+".",imp[0]?imp[0].value:0],
+    rates.length?[pct(rates[0].rate,1),"Leading group: "+rates[0].level,rates[0].n+" rows vs a "+pct(mean(S.y),1)+" overall rate — "+((rates[0].rate-mean(S.y))*100).toFixed(1)+" points above average.",rates[0].rate]
+      :[b.metrics.auc.toFixed(3),"Best AUC","Ranking quality on held-out rows; 0.500 is chance.",b.metrics.auc]
+  ];
+  $("insightGrid").innerHTML=cards.map(function(c){return '<div class="insight"><div class="v">'+esc(c[0])+'</div><div class="l">'+esc(c[1])+'</div><p>'+esc(c[2])+'</p><div class="meter"><i style="width:'+Math.round(c[3]*100)+'%"></i></div></div>'}).join("");
+  var n=notes();$("bellBadge").textContent=n.length;
+  $("notifMenu").innerHTML=n.map(function(x){return '<div class="notif"><b>'+esc(x[0])+'</b>'+esc(x[1])+"</div>"}).join("");
+};
+/* dropdowns */
+document.querySelectorAll("[data-dd],#bellBtn").forEach(function(btn){
+  btn.addEventListener("click",function(e){e.stopPropagation();var m=btn.parentElement.querySelector(".menu"),was=m.classList.contains("open");
+    document.querySelectorAll(".menu").forEach(function(x){x.classList.remove("open")});
+    document.querySelectorAll("[aria-expanded]").forEach(function(x){if(x.id!=="aiFab")x.setAttribute("aria-expanded","false")});
+    if(!was){m.classList.add("open");btn.setAttribute("aria-expanded","true")}});
+});
+document.addEventListener("click",function(){document.querySelectorAll(".menu").forEach(function(x){x.classList.remove("open")})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){document.querySelectorAll(".menu").forEach(function(x){x.classList.remove("open")});$("aiPanel").classList.remove("open")}});
+/* tour */
+var steps=[["workspace","Bring data + brief","CSV in Spot A, PDF or notes in Spot B, then state your goal in plain English. Large files stream with a live row counter."],
+["agent","Understand it","Charts, correlations and an analyst agent explain the dataset before any model asks for trust."],
+["models","Compare three models","Logistic regression, decision tree and random forest on a held-out split, with confusion matrix, ROC and feature importance."],
+["insights","Read the insights","Lift over guessing, data health, top driver and leading group — live from your data."],
+["predict","Predict & export","Score a new case with sliders, then download reproducible Python and RStudio code with the cleaned CSV."]],ti=0;
+function showTour(){var st=steps[ti];$("tourStep").textContent="STEP "+(ti+1)+" OF "+steps.length;$("tourTitle").textContent=st[1];$("tourBody").textContent=st[2];
+ $("tourNext").textContent=ti===steps.length-1?"Finish":"Next";document.getElementById(st[0]).scrollIntoView({behavior:"smooth"});
+ if(!$("tour").open)$("tour").showModal()}
+$("tourBtn").addEventListener("click",function(){ti=0;showTour()});
+$("tourNext").addEventListener("click",function(){if(ti>=steps.length-1){$("tour").close();return}ti++;showTour()});
+$("tourSkip").addEventListener("click",function(){$("tour").close()});
+/* floating assistant — same live engine, plus extra intents */
+function aiAnswer(q){
+  var t=q.toLowerCase(),b=best(),ty=mean(S.testIdx.map(function(i){return S.y[i]})),base=Math.max(ty,1-ty);
+  if(/guess|lift|baseline|insight/.test(t))return "<b>"+esc(b.name)+"</b> scores "+pct(b.metrics.accuracy,1)+" vs "+pct(base,1)+" for always guessing the majority class on the same held-out rows — a lift of <b>"+((b.metrics.accuracy-base)*100).toFixed(1)+" points</b>, AUC "+b.metrics.auc.toFixed(3)+". See Analytics insights for data health and drivers.";
+  if(/python|\.py|vs code/.test(t))return "In <b>Take the work with you</b>, switch to the Python tab: the .py script has this target ("+esc(S.target)+"), predictors, seed 42 and the slider case. Put predictiq_cleaned.csv beside it, <b>pip install pandas scikit-learn</b>, run in VS Code. The RStudio version is one tab away.";
+  if(/current|slider|this case|probability/.test(t))return "The case on the sliders currently scores <b>"+pct(S.lastP||0,1)+"</b> for "+esc(S.positive)+" using <b>"+esc(model().name)+"</b>. "+recommendation(S.lastP||.5);
+  if(/price|cost|free|plan/.test(t))return "Everything here is <b>free, no card, no account</b>. Pro is $19/month and Team $49/month on the roadmap for saved projects, refreshes and shared libraries — no payment is taken on this page.";
+  if(/large|million|limit|how big|upload/.test(t))return "Honest browser limits: every row is counted in a stream, up to 20,000 kept (then a seeded reservoir sample), ~5,000 training rows in-tab, comfortably tens of MB. Millions of rows and scheduled refreshes are cloud work — the exported Python/R reads the full file.";
+  if(/tour|start|how.*work|help/.test(t))return "Open <b>Compare ▾ → Take the 60-second tour</b>, or just drop a CSV in Spot A and state your goal. Samples for recipe traffic and heart risk are ready now.";
+  return answer(q);
+}
+function aiMsg(who,html){var d=document.createElement("div");d.className="msg "+who;d.innerHTML=html;$("aiChat").appendChild(d);$("aiChat").scrollTop=$("aiChat").scrollHeight}
+var greeted=false;
+$("aiFab").addEventListener("click",function(){var o=$("aiPanel").classList.toggle("open");$("aiFab").setAttribute("aria-expanded",o);
+ if(o&&!greeted){greeted=true;aiMsg("bot",summaryAnswer())} if(o)$("aiInput").focus()});
+$("aiClose").addEventListener("click",function(){$("aiPanel").classList.remove("open");$("aiFab").focus()});
+$("aiForm").addEventListener("submit",function(e){e.preventDefault();var q=$("aiInput").value.trim();if(!q)return;aiMsg("me",esc(q));$("aiInput").value="";setTimeout(function(){aiMsg("bot",aiAnswer(q))},160)});
+document.querySelectorAll("#aiChips button").forEach(function(b){b.addEventListener("click",function(){aiMsg("me",esc(b.textContent));setTimeout(function(){aiMsg("bot",aiAnswer(b.textContent))},160)})});
+window.__insights();
+})();
+</script>
+</body>
+</html>

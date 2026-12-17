@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>TeamShield — Security Training Tracker for Small Teams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#edf1f4; --surface:#ffffff; --surface2:#f4f7f8; --ink:#0b1c28; --muted:#526674;
+  --line:#d3dde3; --navy:#0a2236; --navy2:#0e3049; --teal:#087f72; --teal-bright:#12b5a3;
+  --teal-soft:#dff2ef; --amber:#a86200; --amber-soft:#fbeed3; --red:#b42318; --red-soft:#fde7e3;
+  --blue:#175e9e; --shadow:0 18px 50px rgba(10,34,54,.10); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#07131d;--surface:#0d2030;--surface2:#102a3e;--ink:#e8f1f6;--muted:#a7bcc9;--line:#213b4f;
+  --navy:#0a2236;--navy2:#10334e;--teal:#2dd4bf;--teal-bright:#2dd4bf;--teal-soft:#0d3538;
+  --amber:#f2b84b;--amber-soft:#3a2d10;--red:#ff9a8a;--red-soft:#3d1d1a;--blue:#7db9e8;--shadow:0 18px 50px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.025em}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* Hero */
+.hero{background:radial-gradient(720px 420px at 88% -10%,rgba(18,181,163,.28),transparent 62%),linear-gradient(145deg,#081b2b,#0e3049 68%,#0b3b42);color:#eef7f8;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.72fr);gap:52px;padding:64px 0 58px;align-items:center}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;margin-bottom:42px}
+.brand-mark{width:38px;height:38px;border:1px solid rgba(255,255,255,.28);border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.07)}
+.brand small{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9fc6c9;display:block;margin-top:1px}
+.hero h1{font-size:clamp(38px,6vw,68px);max-width:720px}
+.hero h1 em{font-style:normal;color:#43d9c6}
+.lede{font-size:19px;color:#c4d8e2;max-width:640px;margin-top:22px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:12px;border:1px solid transparent;font-weight:700;text-decoration:none;font-size:15px}
+.btn-primary{background:#12b5a3;color:#04211d}
+.btn-primary:hover{background:#43d9c6}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-outline{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-small{min-height:38px;padding:8px 13px;font-size:13.5px;border-radius:10px}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:#a9c3d0;font-size:13.5px}
+.hero-points span::before{content:"✓ ";color:#43d9c6;font-weight:800}
+.shield-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;backdrop-filter:blur(8px)}
+.shield-card .label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#8fb8c4}
+.ring-row{display:flex;align-items:center;gap:20px;margin:16px 0 18px}
+.ring{position:relative;width:132px;height:132px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-num b{font-family:"Bricolage Grotesque",sans-serif;font-size:36px;line-height:1;display:block}
+.ring-num span{font-size:10px;color:#9fc6c9;letter-spacing:.08em;text-transform:uppercase}
+.shield-card h2{font-size:21px}
+.shield-card p{color:#b9cfda;font-size:14px;margin-top:7px}
+.mini-rows{border-top:1px solid rgba(255,255,255,.14)}
+.mini-rows div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.10);font-size:13.5px}
+.mini-rows span{color:#a9c3d0}.mini-rows b{white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+
+/* Sections */
+section{padding:68px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.62fr);gap:36px;align-items:end;margin-bottom:32px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:12px}
+.sec-head h2,.solo-h{font-size:clamp(29px,4vw,44px)}
+.sec-head p{color:var(--muted);font-size:16.5px}
+.pain-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.pain{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);gap:22px;padding:25px 28px;border-bottom:1px solid var(--line);align-items:start}
+.pain:last-child{border-bottom:0}
+.pain .n{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-weight:600;padding-top:3px}
+.pain h3{font-size:19px;margin-bottom:6px}
+.pain p{color:var(--muted);font-size:14.5px}
+.pain .fix{background:var(--teal-soft);border-radius:12px;padding:13px 15px;color:var(--ink)}
+.pain .fix b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+
+/* Dashboard */
+.demo-section{background:var(--surface2);border-block:1px solid var(--line)}
+.demo-note{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;margin-bottom:18px}
+.dashboard{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.dash-top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dash-top h3{font-size:22px}
+.dash-top p{color:var(--muted);font-size:13.5px;margin-top:3px}
+.dash-actions{display:flex;flex-wrap:wrap;gap:9px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kpi{padding:20px 24px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi span{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi b{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;letter-spacing:-.03em;display:block;margin:4px 0 1px}
+.kpi small{color:var(--muted);font-size:12.5px}
+.kpi .bad{color:var(--red)} .kpi .good{color:var(--teal)}
+.dash-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,.85fr)}
+.dash-main{padding:24px;border-right:1px solid var(--line);min-width:0}
+.dash-side{padding:24px;background:var(--surface2);min-width:0}
+.panel-title{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:14px}
+.panel-title h3{font-size:17px}
+.panel-title span{font-size:12.5px;color:var(--muted)}
+.modules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px}
+.module{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.module-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.module h4{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:14.5px;line-height:1.25}
+.module p{color:var(--muted);font-size:12.5px;margin:6px 0 13px}
+.pct{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:13px;white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-bright));border-radius:99px;transition:width .35s}
+.bar.warn i{background:#d98a06}.bar.bad i{background:#d64535}
+.module small{color:var(--muted);display:block;margin-top:8px;font-size:12px}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px;margin-bottom:12px}
+input,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);padding:10px 12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{min-height:38px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.roster{display:grid;gap:10px}
+.person{border:1px solid var(--line);border-radius:15px;padding:15px 16px;background:var(--surface)}
+.person-head{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:13px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:13px;background:var(--navy);color:#7de8da;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:14px}
+.person h4{margin:0;font-size:15.5px}
+.person .meta{color:var(--muted);font-size:12.5px;margin-top:1px}
+.pill{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.pill.done{background:var(--teal-soft);color:var(--teal)}
+.pill.over{background:var(--red-soft);color:var(--red)}
+.pill.prog{background:var(--amber-soft);color:var(--amber)}
+.person-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:13px}
+.person-progress small{color:var(--muted);font-size:12px;white-space:nowrap}
+.expand{margin-top:11px;min-height:38px;border:0;background:none;color:var(--teal);font-weight:800;padding:7px 0;text-align:left}
+.module-checks{display:grid;gap:8px;margin-top:4px;padding-top:13px;border-top:1px dashed var(--line)}
+.check{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px}
+.check .tick{width:24px;height:24px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900}
+.check.is-done .tick{background:var(--teal);border-color:var(--teal)}
+.check small{display:block;color:var(--muted);font-size:11.5px}
+.check button{min-height:38px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:9px;padding:7px 11px;font-weight:700;font-size:12.5px}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted)}
+.add-box{margin-top:24px;border:1px solid var(--line);border-radius:15px;padding:18px;background:var(--surface2)}
+.add-box h4{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif}
+.add-box p{color:var(--muted);font-size:13px;margin-bottom:13px}
+.add-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:9px}
+label{font-size:12px;font-weight:700;color:var(--muted);display:grid;gap:5px}
+.side-block{padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.side-block:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.score-big{display:flex;align-items:end;gap:8px}
+.score-big b{font-family:"Bricolage Grotesque",sans-serif;font-size:56px;line-height:.95;letter-spacing:-.04em}
+.score-big span{color:var(--muted);padding-bottom:6px}
+.formula{font-size:12.5px;color:var(--muted);margin-top:10px}
+.dept{margin-top:14px}
+.dept-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}
+.dept-row span{color:var(--muted)}
+.reminder{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 13px;margin-top:9px}
+.reminder b{font-size:13.5px;display:block}
+.reminder p{font-size:12.5px;color:var(--muted);margin:2px 0 9px}
+.reminder button{min-height:38px;border:0;border-radius:9px;background:var(--red-soft);color:var(--red);font-weight:800;padding:8px 12px;font-size:12.5px}
+.cert{display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.cert:last-child{border-bottom:0}
+.cert-icon{width:34px;height:34px;flex:0 0 auto;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:900}
+.cert small{display:block;color:var(--muted);font-size:11.5px}
+.status-msg{min-height:22px;font-size:13px;font-weight:700;color:var(--teal);margin-top:12px}
+
+/* How / pricing / faq */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
+.step{padding:28px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-weight:600}
+.step h3{font-size:19px;margin:38px 0 8px}
+.step p{color:var(--muted);font-size:14.5px}
+.pricing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.plan.free{border:2px solid var(--teal)}
+.plan.free .price{color:var(--teal)}
+.free-badge{display:inline-block;background:var(--teal-soft);color:var(--teal);font-weight:800;font-size:12.5px;border-radius:999px;padding:6px 11px;margin-top:8px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.plan.featured{background:var(--navy);color:#eef7f8;border-color:var(--navy);box-shadow:var(--shadow)}
+.plan .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:600;min-height:18px}
+.plan.featured .tag{color:#43d9c6}
+.plan h3{font-size:22px;margin-top:8px}
+.plan .who{color:var(--muted);font-size:14px;margin-top:7px;min-height:44px}
+.plan.featured .who{color:#b9cfda}
+.price{font-family:"Bricolage Grotesque",sans-serif;font-size:48px;font-weight:800;letter-spacing:-.04em;margin:20px 0 2px}
+.price span{font-size:14px;font-family:"Hanken Grotesk",sans-serif;font-weight:600;color:var(--muted);letter-spacing:0}
+.plan.featured .price span{color:#b9cfda}
+.plan ul{list-style:none;padding:18px 0;margin:14px 0 22px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:14px;flex:1}
+.plan.featured ul{border-color:rgba(255,255,255,.16)}
+.plan li{padding-left:24px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:900}
+.plan.featured li::before{color:#43d9c6}
+.plan .btn{width:100%}
+.pricing-note{color:var(--muted);font-size:13.5px;margin-top:16px;text-align:center}
+.faq-grid{display:grid;grid-template-columns:minmax(240px,.7fr) minmax(0,1.3fr);gap:48px}
+details{border-bottom:1px solid var(--line)}
+summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:16.5px;list-style:none;padding:14px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--teal);font-size:24px;font-weight:500}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 34px 20px 0;font-size:15px}
+.final{background:linear-gradient(145deg,#081b2b,#0e3a45);color:#fff;border-radius:24px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.final h2{font-size:clamp(28px,4vw,42px);max-width:680px}
+.final p{color:#b9cfda;margin-top:12px;max-width:620px}
+footer{padding:34px 0 46px;color:var(--muted);font-size:13.5px}
+.foot{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
+footer a{min-height:32px;display:inline-flex;align-items:center}
+
+@media(max-width:920px){
+  .hero-inner{grid-template-columns:1fr;gap:36px;padding:42px 0 44px}
+  .brand{margin-bottom:30px}
+  .dash-grid{grid-template-columns:1fr}
+  .dash-main{border-right:0;border-bottom:1px solid var(--line)}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .pricing{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)} .step:last-child{border-bottom:0}.step h3{margin-top:18px}
+  .faq-grid,.sec-head{grid-template-columns:1fr;gap:18px}
+  .pain{grid-template-columns:38px minmax(0,1fr)} .pain .fix{grid-column:2}
+  .add-grid{grid-template-columns:1fr 1fr}
+  .final{grid-template-columns:1fr;padding:32px 24px}
+}
+@media(max-width:560px){
+  section{padding:50px 0}.wrap{padding:0 16px}
+  .modules,.controls,.add-grid,.pricing{grid-template-columns:1fr}
+  .dash-main,.dash-side{padding:18px}
+  .kpi{padding:17px 18px}.kpi b{font-size:29px}
+  .person-head{grid-template-columns:40px minmax(0,1fr)}
+  .person-head .pill{grid-column:2;justify-self:start}
+  .check{grid-template-columns:26px minmax(0,1fr)} .check button{grid-column:2;justify-self:start}
+  .pain{padding:21px 18px;gap:14px}
+  .ring-row{align-items:flex-start}
+  .cta-row .btn{flex:1}
+}
+
+/* ===== Best-in-class design system polish ===== */
+:root{--radius:20px;--shadow:0 24px 60px -18px rgba(10,34,54,.18),0 4px 14px rgba(10,34,54,.06);
+ --shadow-lg:0 34px 80px -20px rgba(6,26,42,.30),0 8px 22px rgba(10,34,54,.08);
+ --ease:cubic-bezier(.22,1,.36,1)}
+body{font-size:16.5px;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em}
+::selection{background:#12b5a3;color:#04211d}
+:focus-visible{outline:3px solid var(--teal-bright);outline-offset:3px;border-radius:6px}
+.hero{position:relative;isolation:isolate;
+ background:radial-gradient(900px 520px at 92% -12%,rgba(18,181,163,.38),transparent 60%),
+ radial-gradient(640px 420px at -8% 108%,rgba(23,94,158,.42),transparent 62%),
+ linear-gradient(148deg,#061626 0%,#0a2a44 52%,#0a3d45 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;
+ background-image:linear-gradient(rgba(125,232,218,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,232,218,.07) 1px,transparent 1px);
+ background-size:54px 54px;
+ -webkit-mask-image:radial-gradient(80% 90% at 78% 8%,#000 0%,transparent 72%);mask-image:radial-gradient(80% 90% at 78% 8%,#000 0%,transparent 72%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(67,217,198,.65),transparent)}
+.hero-inner{padding:78px 20px 72px;gap:60px}
+.brand-mark{background:linear-gradient(145deg,rgba(67,217,198,.28),rgba(255,255,255,.05));border-color:rgba(125,232,218,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(0,0,0,.25)}
+.hero h1{font-size:clamp(42px,6.4vw,76px);font-weight:750;line-height:.98}
+.hero h1 em{background:linear-gradient(92deg,#43d9c6,#7de8da 55%,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:20px;line-height:1.6}
+.btn{transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,border-color .25s;will-change:transform}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(135deg,#17c9b2,#0aa18f);box-shadow:0 12px 28px -8px rgba(18,181,163,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{background:linear-gradient(135deg,#2adcc4,#0fb3a0);box-shadow:0 18px 34px -8px rgba(18,181,163,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:rgba(125,232,218,.7);background:rgba(255,255,255,.07)}
+.btn-dark{background:linear-gradient(145deg,#10334e,#081f33);box-shadow:0 10px 22px -10px rgba(8,31,51,.7)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+.shield-card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border-color:rgba(125,232,218,.28);
+ box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(255,255,255,.18);border-radius:26px;padding:28px}
+.ring{filter:drop-shadow(0 8px 18px rgba(18,181,163,.35))}
+#heroRing{transition:stroke-dashoffset .7s var(--ease)}
+section{padding:84px 0}
+.kicker{display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:30px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--teal-bright))}
+.sec-head{margin-bottom:40px}
+.sec-head h2,.solo-h{font-size:clamp(32px,4.4vw,50px);line-height:1.02}
+.pain-list{border-radius:24px}
+.pain{transition:background .3s var(--ease)}
+.pain:hover{background:var(--surface2)}
+.pain .fix{border:1px solid color-mix(in srgb,var(--teal) 22%,transparent)}
+.dashboard{border-radius:28px;box-shadow:var(--shadow-lg)}
+.dash-top{background:linear-gradient(120deg,var(--surface),var(--surface2));padding:26px 28px}
+.kpi b{font-size:38px}
+.module,.person,.plan,.reminder{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.module:hover,.person:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.module-icon{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;margin-bottom:13px;color:var(--teal);
+ background:linear-gradient(145deg,var(--teal-soft),color-mix(in srgb,var(--teal-soft) 45%,var(--surface)));
+ border:1px solid color-mix(in srgb,var(--teal) 25%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.bar{height:9px}
+.bar i{transition:width .6s var(--ease)}
+.avatar{background:linear-gradient(145deg,#14466a,#0a2a44);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+input,select{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 18%,transparent)}
+.chip{transition:all .22s var(--ease)}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip[aria-pressed="true"]{background:linear-gradient(145deg,#10334e,#081f33)}
+.step-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;margin-bottom:18px;color:#7de8da;
+ background:linear-gradient(145deg,#10334e,#081f33);box-shadow:0 14px 26px -12px rgba(8,31,51,.75),inset 0 1px 0 rgba(255,255,255,.18)}
+.step h3{margin-top:22px}
+.plan{border-radius:24px;padding:32px}
+.plan:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.plan.featured{background:radial-gradient(420px 240px at 90% -10%,rgba(18,181,163,.4),transparent 62%),linear-gradient(160deg,#0d3049,#071c2e 70%,#0a333c);
+ border-color:rgba(125,232,218,.35)}
+.price{font-size:56px}
+.plan.featured .price{color:#7de8da}
+details summary{transition:color .2s}
+details summary:hover{color:var(--teal)}
+.final{position:relative;overflow:hidden;border-radius:28px;padding:56px;
+ background:radial-gradient(640px 320px at 96% -20%,rgba(18,181,163,.42),transparent 62%),linear-gradient(148deg,#061626,#0a2a44 58%,#0a3d45);
+ box-shadow:var(--shadow-lg)}
+@media(max-width:920px){section{padding:64px 0}.hero-inner{padding:48px 20px 52px;gap:38px}.final{padding:36px 26px}}
+@media(max-width:560px){section{padding:54px 0}.hero-inner{padding-left:16px;padding-right:16px}.hero h1{font-size:42px}.lede{font-size:18px}.shield-card{padding:22px}.plan{padding:26px}.price{font-size:50px}}
+
+/* Integrations demo */
+.int-panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-lg);overflow:hidden}
+.int-top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:26px 28px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,var(--surface),var(--surface2))}
+.int-top h3{font-size:22px}
+.int-top p{color:var(--muted);font-size:13.5px;margin-top:3px;max-width:620px}
+.int-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.int-count{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 25%,transparent);padding:8px 12px;border-radius:999px;white-space:nowrap}
+.int-layout{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(290px,.9fr)}
+.int-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:24px;border-right:1px solid var(--line)}
+.int-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:10px;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.int-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.int-card.is-on{border-color:color-mix(in srgb,var(--teal) 55%,var(--line));background:linear-gradient(165deg,color-mix(in srgb,var(--teal-soft) 55%,var(--surface)),var(--surface) 62%)}
+.int-head{display:flex;gap:11px;align-items:center}
+.int-mark{width:42px;height:42px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;color:#7de8da;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:14px;background:linear-gradient(145deg,#14466a,#081f33);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.int-card h4{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:15.5px;line-height:1.15}
+.int-cat{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.int-purpose{color:var(--muted);font-size:13px;line-height:1.5;flex:1}
+.int-status{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--muted)}
+.int-status i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:0 0 auto}
+.int-status.on{color:var(--teal)} .int-status.on i{background:var(--teal-bright);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 18%,transparent)}
+.int-status.busy{color:var(--amber)} .int-status.busy i{background:#d98a06}
+.int-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
+.int-foot span{font-size:12px;font-weight:700;color:var(--muted)}
+.switch{width:52px;height:30px;flex:0 0 auto;border-radius:999px;border:1px solid var(--line);background:var(--surface2);padding:3px;transition:background .25s,border-color .25s;cursor:pointer}
+.switch span{display:block;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:transform .28s var(--ease),background .25s}
+.switch[aria-checked="true"]{background:linear-gradient(135deg,#17c9b2,#0aa18f);border-color:transparent}
+.switch[aria-checked="true"] span{transform:translateX(22px);background:#fff}
+.switch:disabled{opacity:.55;cursor:wait}
+.int-log{padding:24px;background:var(--surface2);min-width:0}
+.int-log .panel-title{margin-bottom:6px}
+.log-note{color:var(--muted);font-size:12.5px;margin-bottom:16px}
+.log-list{display:grid;gap:10px}
+.log-entry{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px 13px}
+.log-entry b{font-size:13px;display:block;line-height:1.35}
+.log-entry p{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.45}
+.log-time{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--teal);font-weight:600;letter-spacing:.04em}
+@media(max-width:1020px){.int-layout{grid-template-columns:1fr}.int-grid{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:760px){.int-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.int-grid{grid-template-columns:1fr;padding:18px}.int-top,.int-log{padding:20px 18px}.int-actions .btn{flex:1}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg width="21" height="23" viewBox="0 0 24 26" fill="none"><path d="M12 1.5 21 4.6v7.2c0 6-3.7 10.2-9 12.7C6.7 22 3 17.8 3 11.8V4.6L12 1.5Z" stroke="#43d9c6" stroke-width="1.8"/><path d="m8 12.4 2.6 2.6L16.4 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>TeamShield<small>Security training, tracked</small></span>
+      </div>
+      <h1>Your smallest team is still a <em>big target.</em></h1>
+      <p class="lede">One convincing phishing email can reach payroll, client files, or your bank account. TeamShield gives small businesses short, practical security training — and a clear record of exactly who has finished it.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#demo">Start free — no payment required</a>
+        <a class="btn btn-ghost" href="#pricing">See pricing</a>
+      </div>
+      <div class="hero-points"><span>Free at first · No card needed</span><span>Built for teams without an IT department</span><span>Four core modules</span><span>Audit-ready completion records</span></div>
+    </div>
+    <aside class="shield-card" aria-label="Sample readiness preview">
+      <div class="label">Sample company · Harbor Lane Accounting</div>
+      <div class="ring-row">
+        <div class="ring">
+          <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+            <circle cx="66" cy="66" r="57" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+            <circle id="heroRing" cx="66" cy="66" r="57" fill="none" stroke="#12b5a3" stroke-width="10" stroke-linecap="round" stroke-dasharray="358" stroke-dashoffset="358"/>
+          </svg>
+          <div class="ring-num"><div><b id="heroScore">—</b><span>readiness</span></div></div>
+        </div>
+        <div><h2>Know your human risk before an attacker tests it.</h2><p>The score below updates live as you complete training in the demo.</p></div>
+      </div>
+      <div class="mini-rows">
+        <div><span><i class="dot" style="background:#12b5a3"></i>Training complete</span><b id="heroComplete">—</b></div>
+        <div><span><i class="dot" style="background:#ff7a66"></i>People overdue</span><b id="heroOverdue">—</b></div>
+        <div><span><i class="dot" style="background:#f2b84b"></i>Certificates ready</span><b id="heroCerts">—</b></div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">The problem</p><h2>Security tools don’t stop a tired employee from clicking.</h2></div>
+      <p>Most small teams do training once, file a spreadsheet somewhere, and hope. Then a client, insurer, or auditor asks for proof — and nobody can answer with confidence.</p>
+    </div>
+    <div class="pain-list">
+      <article class="pain"><span class="n">01</span><div><h3>Phishing looks like real work</h3><p>Fake invoices, shared documents, and “urgent” requests from the boss are designed to fit a normal Tuesday.</p></div><p class="fix"><b>TeamShield fix</b>Short, role-relevant lessons teach people what to pause on and how to verify before they act.</p></article>
+      <article class="pain"><span class="n">02</span><div><h3>Nobody knows who is behind</h3><p>New hires, part-timers, and busy managers quietly fall through the cracks between email threads and spreadsheets.</p></div><p class="fix"><b>TeamShield fix</b>One roster shows completion, due dates, overdue people, and the exact module each person still owes.</p></article>
+      <article class="pain"><span class="n">03</span><div><h3>Proof is needed at the worst moment</h3><p>Cyber-insurance renewals, client security questionnaires, and compliance reviews all ask the same question: show us.</p></div><p class="fix"><b>TeamShield fix</b>Export a completion report and certificate list in minutes, with departments and dates attached.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section" id="demo">
+  <div class="wrap">
+    <span class="demo-note">Interactive demo · Sample company and sample employees · Changes last for this session only</span>
+    <div class="sec-head">
+      <div><p class="kicker">Working demo</p><h2>Run the training program yourself.</h2></div>
+      <p>Open an employee, mark modules complete, filter the roster, add a new hire, copy overdue reminders, or download the report. Every score recalculates immediately.</p>
+    </div>
+
+    <div class="dashboard">
+      <div class="dash-top">
+        <div><h3>Harbor Lane Accounting</h3><p>Sample 12-person team · Annual security awareness program</p></div>
+        <div class="dash-actions">
+          <button class="btn btn-outline btn-small" id="copyAllBtn" type="button">Copy overdue reminders</button>
+          <button class="btn btn-dark btn-small" id="csvBtn" type="button">Download CSV report</button>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="dash-grid">
+        <div class="dash-main">
+          <div class="panel-title"><h3>Training modules</h3><span>About 55 minutes total</span></div>
+          <div class="modules" id="modules"></div>
+
+          <div class="panel-title"><h3>Employee roster</h3><span id="rosterCount"></span></div>
+          <div class="controls">
+            <label>Search employees<input id="search" type="search" placeholder="Name, role, or department"></label>
+            <label>Department<select id="deptFilter"><option value="All">All departments</option></select></label>
+          </div>
+          <div class="filters" id="filters" aria-label="Filter by status">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Everyone</button>
+            <button class="chip" type="button" data-filter="overdue" aria-pressed="false">Overdue</button>
+            <button class="chip" type="button" data-filter="progress" aria-pressed="false">In progress</button>
+            <button class="chip" type="button" data-filter="certified" aria-pressed="false">Certified</button>
+          </div>
+          <div class="roster" id="roster"></div>
+          <p class="status-msg" id="statusMsg" role="status" aria-live="polite"></p>
+
+          <form class="add-box" id="addForm">
+            <h4>Add a new hire</h4>
+            <p>They join the roster with all four modules assigned and a due date 14 days out.</p>
+            <div class="add-grid">
+              <label>Full name<input id="newName" required placeholder="Jordan Ellis"></label>
+              <label>Role<input id="newRole" required placeholder="Bookkeeper"></label>
+              <label>Department<select id="newDept"></select></label>
+              <button class="btn btn-dark" type="submit" style="align-self:end">Add employee</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="dash-side">
+          <div class="side-block">
+            <div class="panel-title"><h3>Phishing readiness</h3></div>
+            <div class="score-big"><b id="sideScore">—</b><span>/ 100</span></div>
+            <div class="bar" style="margin-top:14px"><i id="scoreBar"></i></div>
+            <p class="formula" id="scoreText"></p>
+            <p class="formula">Formula: 70% overall module completion + 30% phishing-module completion. No black box.</p>
+          </div>
+          <div class="side-block">
+            <div class="panel-title"><h3>By department</h3><span>Completion</span></div>
+            <div id="departments"></div>
+          </div>
+          <div class="side-block">
+            <div class="panel-title"><h3>Overdue reminders</h3><span id="reminderCount"></span></div>
+            <div id="reminders"></div>
+          </div>
+          <div class="side-block">
+            <div class="panel-title"><h3>Certificates</h3><span>All 4 modules</span></div>
+            <div id="certificates"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">How it works</p><h2>From spreadsheet chaos to a defensible record.</h2></div>
+      <p>No security team required. An office manager can run the whole program in a few minutes a month.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><span class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.2 2.8-5 6-5s5.4 1.8 6 5M18 8v6M15 11h6"/></svg></span><span class="n">STEP 01</span><h3>Add your team</h3><p>Import names, roles, and departments. New hires get the core program assigned automatically with a clear due date.</p></article>
+      <article class="step"><span class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6l8-3Z"/><path d="m8.5 12 2.4 2.4L15.8 9.5"/></svg></span><span class="n">STEP 02</span><h3>Train in short sessions</h3><p>Employees complete practical modules on phishing, passwords and MFA, data handling, and reporting incidents fast.</p></article>
+      <article class="step"><span class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h4"/></svg></span><span class="n">STEP 03</span><h3>Chase less, prove more</h3><p>See who is overdue, send reminders, track departments, and export completion evidence whenever someone asks.</p></article>
+    </div>
+  </div>
+</section>
+
+
+<section id="integrations" style="padding-top:8px">
+  <div class="wrap">
+    <span class="demo-note">Integrations demo · Simulated connections only · No account is linked, no credentials are requested, and no data is sent</span>
+    <div class="sec-head">
+      <div><p class="kicker">Plugins &amp; integrations</p><h2>Training that fits the tools your team already uses.</h2></div>
+      <p>Try the connection flow below. Flip a switch to simulate connecting identity, HR, messaging, and evidence tools, then run a sync and watch the demo log update.</p>
+    </div>
+    <div class="int-panel">
+      <div class="int-top">
+        <div><h3>Integration control panel</h3><p>Harbor Lane Accounting sample workspace. Every status and sync result here is simulated for demonstration.</p></div>
+        <div class="int-actions">
+          <span class="int-count" id="integrationCount"></span>
+          <button class="btn btn-dark btn-small" id="syncAllBtn" type="button">Sync connected apps</button>
+        </div>
+      </div>
+      <div class="int-layout">
+        <div class="int-grid" id="integrationGrid"></div>
+        <aside class="int-log" aria-label="Simulated sync log">
+          <div class="panel-title"><h3>Simulated sync log</h3><span>Demo only</span></div>
+          <p class="log-note">Newest first. Nothing leaves this browser session.</p>
+          <div class="log-list" id="syncLog" aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">Pricing</p><h2>Cheaper than one bad click.</h2></div>
+      <p>Start free — no payment required, no card needed. Upgrade to a flat monthly plan only when your team grows. No per-seat surprises, and no enterprise sales process.</p>
+    </div>
+    <div class="pricing">
+      <article class="plan free">
+        <div class="tag">Free at first</div><h3>Free</h3><p class="who">Start today and train your first small team at no cost.</p>
+        <div class="price">$0<span> to start</span></div>
+        <span class="free-badge">No payment required · No card needed</span>
+        <ul><li>Up to 5 employees</li><li>Four core training modules</li><li>Completion and overdue tracking</li><li>Reminder list</li><li>Live demo access, right now</li></ul>
+        <a class="btn btn-primary" href="#demo">Start free — no card needed</a>
+      </article>
+      <article class="plan">
+        <div class="tag">Start here</div><h3>Team</h3><p class="who">For small teams getting a real program in place.</p>
+        <div class="price">$9<span> / month</span></div>
+        <ul><li>Up to 15 employees</li><li>Four core training modules</li><li>Completion and overdue tracking</li><li>Reminder lists</li><li>Certificate list</li></ul>
+        <a class="btn btn-outline" href="mailto:Badejotope1212@gmail.com?subject=TeamShield%20Team%20plan">Start with Team</a>
+      </article>
+      <article class="plan featured">
+        <div class="tag">Most popular</div><h3>Business</h3><p class="who">For growing companies with departments and new hires.</p>
+        <div class="price">$19<span> / month</span></div>
+        <ul><li>Up to 50 employees</li><li>Everything in Team</li><li>Department reporting</li><li>Phishing readiness score</li><li>New-hire assignments</li><li>CSV completion exports</li></ul>
+        <a class="btn btn-primary" href="mailto:Badejotope1212@gmail.com?subject=TeamShield%20Business%20plan">Start with Business</a>
+      </article>
+      <article class="plan">
+        <div class="tag">Evidence-ready</div><h3>Compliance</h3><p class="who">For firms answering insurers, clients, and auditors.</p>
+        <div class="price">$39<span> / month</span></div>
+        <ul><li>Up to 150 employees</li><li>Everything in Business</li><li>Audit-ready evidence packs</li><li>Annual refresher scheduling</li><li>Policy acknowledgement tracking</li><li>Priority setup help</li></ul>
+        <a class="btn btn-outline" href="mailto:Badejotope1212@gmail.com?subject=TeamShield%20Compliance%20plan">Start with Compliance</a>
+      </article>
+    </div>
+    <p class="pricing-note">Free at first, with no payment required and no card needed. Paid plans are $9, $19, and $39 per month when you need more employees and reporting. Need a different team size or a guided rollout? Email for a straightforward quote.</p>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap faq-grid">
+    <div><p class="kicker">Questions</p><h2 class="solo-h">What owners usually ask first.</h2></div>
+    <div>
+      <details open><summary>Is TeamShield really free to start?</summary><p>Yes. TeamShield is free at first — the Free plan is $0, with no payment required and no card needed. You can start in the live demo right now and train a small team at no cost. You only pay if you choose to upgrade to Team ($9/month), Business ($19/month), or Compliance ($39/month) for more employees, department reporting, and audit-ready evidence.</p></details>
+      <details><summary>Do we need an IT department?</summary><p>No. TeamShield is designed for an owner, office manager, or operations lead. The dashboard answers three questions at a glance: who is done, who is overdue, and where is the risk concentrated?</p></details>
+      <details><summary>How long does training take?</summary><p>The four core modules take about 55 minutes in total and can be split across the week. They focus on decisions employees actually make — suspicious messages, passwords and MFA, sharing data, and reporting a mistake quickly.</p></details>
+      <details><summary>Does this replace antivirus or MFA?</summary><p>No, and it should not claim to. TeamShield reduces human risk and documents training. It works alongside technical controls such as MFA, endpoint protection, backups, and access management.</p></details>
+      <details><summary>Can we show proof to an insurer or client?</summary><p>Yes. Completion reports list employees, departments, modules, due dates, and certificate status. The Compliance plan is built for teams that need that evidence packaged regularly.</p></details>
+      <details><summary>What happens when someone joins or leaves?</summary><p>Add a new hire and the core program is assigned with a due date. Departed employees can be removed from the active roster while historical completion records remain available for reporting.</p></details>
+      <details><summary>Is the demo using real people?</summary><p>No. Harbor Lane Accounting and every employee in the demo are sample data. Changes you make stay in this browser session and are not saved or sent anywhere.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="final">
+      <div><h2>Make “everyone did the training” a sentence you can prove.</h2><p>Start free — no payment required, no card needed. Set up your roster, assign the core modules, and see your first readiness score today.</p></div>
+      <a class="btn btn-primary" href="mailto:Badejotope1212@gmail.com?subject=TeamShield%20setup">Start free — no payment required</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot">
+  <span><b>TeamShield</b> · Security awareness training for small teams</span>
+  <span>Built by Tope Badejo · Malden, MA</span>
+  <a href="#demo">Live demo</a><a href="#pricing">Pricing</a>
+</div></footer>
+
+<script>
+var MODULES=[
+ {id:"phishing",name:"Phishing & Social Engineering",mins:18,desc:"Spot fake invoices, urgent requests, and look-alike senders before clicking."},
+ {id:"mfa",name:"Passwords & MFA",mins:12,desc:"Use a password manager, resist MFA fatigue, and protect recovery codes."},
+ {id:"data",name:"Safe Data Handling",mins:14,desc:"Share client files safely and avoid exposing sensitive data by accident."},
+ {id:"incident",name:"Incident Reporting",mins:11,desc:"Know what to do in the first 15 minutes after a suspicious click."}
+];
+var MODULE_ICONS=[
+ '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 8-8M17 4l3 3M14 7l2.5 2.5"/></svg>',
+ '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>',
+ '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17.2v.3"/></svg>'];
+var DEPARTMENTS=["Operations","Finance","Client Services","IT & Admin"];
+var employees=[
+ {id:1,name:"Maya Chen",role:"Office Manager",dept:"Operations",due:"2026-11-28",done:[1,1,1,1]},
+ {id:2,name:"Derek Osei",role:"Senior Accountant",dept:"Finance",due:"2026-11-28",done:[1,1,1,0]},
+ {id:3,name:"Priya Nair",role:"Tax Associate",dept:"Finance",due:"2026-12-05",done:[1,1,0,0]},
+ {id:4,name:"Sam Whitaker",role:"Client Coordinator",dept:"Client Services",due:"2026-11-21",done:[0,1,0,0]},
+ {id:5,name:"Elena Ruiz",role:"Bookkeeper",dept:"Finance",due:"2026-12-19",done:[1,1,1,1]},
+ {id:6,name:"Jonah Park",role:"Systems Administrator",dept:"IT & Admin",due:"2026-11-28",done:[1,1,1,1]},
+ {id:7,name:"Grace Murphy",role:"Receptionist",dept:"Client Services",due:"2026-12-02",done:[1,0,0,0]},
+ {id:8,name:"Andre Bell",role:"Operations Lead",dept:"Operations",due:"2026-12-19",done:[1,1,1,0]},
+ {id:9,name:"Nina Kowalski",role:"Payroll Specialist",dept:"Finance",due:"2026-11-25",done:[0,1,1,0]},
+ {id:10,name:"Tom Alvarez",role:"Administrative Assistant",dept:"IT & Admin",due:"2026-12-22",done:[1,1,0,1]},
+ {id:11,name:"Leah Johnson",role:"Client Success Manager",dept:"Client Services",due:"2026-12-19",done:[1,1,1,1]},
+ {id:12,name:"Victor Huang",role:"Junior Accountant",dept:"Finance",due:"2026-12-28",done:[1,0,0,0]}
+];
+var activeFilter="all", expanded={4:true}, nextId=13;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function count(e){return e.done.reduce(function(a,b){return a+b},0)}
+function isDone(e){return count(e)===4}
+function isOverdue(e){var t=new Date();t.setHours(0,0,0,0);return !isDone(e)&&new Date(e.due+"T00:00:00")<t}
+function fmtDate(s){return new Date(s+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
+function pct(n,d){return d?Math.round(n/d*100):0}
+function status(e){return isDone(e)?["Certified","done"]:isOverdue(e)?["Overdue","over"]:["In progress","prog"]}
+function initials(n){return n.split(/\s+/).map(function(x){return x[0]}).slice(0,2).join("").toUpperCase()}
+function metrics(){
+ var total=employees.length*4, done=employees.reduce(function(a,e){return a+count(e)},0);
+ var phish=employees.reduce(function(a,e){return a+e.done[0]},0);
+ var score=Math.round((total?done/total:0)*70+(employees.length?phish/employees.length:0)*30);
+ return {total:total,done:done,completion:pct(done,total),phish:phish,score:score,
+  overdue:employees.filter(isOverdue),certs:employees.filter(isDone)};
+}
+function setMsg(t){$("statusMsg").textContent=t}
+function render(){
+ var m=metrics();
+ $("heroScore").textContent=m.score;
+ $("heroRing").style.strokeDashoffset=String(358-(358*m.score/100));
+ $("heroComplete").textContent=m.completion+"%";
+ $("heroOverdue").textContent=m.overdue.length;
+ $("heroCerts").textContent=m.certs.length+" of "+employees.length;
+ $("kpis").innerHTML=
+  '<div class="kpi"><span>Completion</span><b>'+m.completion+'%</b><small>'+m.done+' of '+m.total+' modules finished</small></div>'+
+  '<div class="kpi"><span>Overdue people</span><b class="'+(m.overdue.length?"bad":"good")+'">'+m.overdue.length+'</b><small>'+(m.overdue.length?"Need a reminder now":"Nobody is behind")+'</small></div>'+
+  '<div class="kpi"><span>Phishing trained</span><b>'+m.phish+'/'+employees.length+'</b><small>Completed the phishing module</small></div>'+
+  '<div class="kpi"><span>Certificates</span><b class="good">'+m.certs.length+'</b><small>Finished all four modules</small></div>';
+ $("modules").innerHTML=MODULES.map(function(mod,i){
+   var d=employees.reduce(function(a,e){return a+e.done[i]},0), p=pct(d,employees.length);
+   return '<article class="module"><span class="module-icon">'+MODULE_ICONS[i]+'</span><div class="module-top"><h4>'+esc(mod.name)+'</h4><span class="pct">'+p+'%</span></div><p>'+esc(mod.desc)+'</p><div class="bar '+(p<60?"bad":p<85?"warn":"")+'"><i style="width:'+p+'%"></i></div><small>'+d+' of '+employees.length+' complete · '+mod.mins+' minutes</small></article>';
+ }).join("");
+ renderRoster();
+ $("sideScore").textContent=m.score; $("scoreBar").style.width=m.score+"%";
+ $("scoreText").textContent=m.score>=85?"Strong posture. Keep refreshers and new hires current.":
+   m.score>=65?"Improving, but overdue training is still a visible gap.":
+   "High human risk. Start with phishing training and overdue staff.";
+ $("departments").innerHTML=DEPARTMENTS.map(function(d){
+   var people=employees.filter(function(e){return e.dept===d});
+   var done=people.reduce(function(a,e){return a+count(e)},0), p=pct(done,people.length*4);
+   return '<div class="dept"><div class="dept-row"><b>'+esc(d)+'</b><span>'+people.length+' people · '+p+'%</span></div><div class="bar '+(p<60?"bad":p<85?"warn":"")+'"><i style="width:'+p+'%"></i></div></div>';
+ }).join("");
+ $("reminderCount").textContent=m.overdue.length+" overdue";
+ $("reminders").innerHTML=m.overdue.length?m.overdue.map(function(e){
+   var missing=MODULES.filter(function(_,i){return !e.done[i]}).map(function(x){return x.name}).join(", ");
+   return '<div class="reminder"><b>'+esc(e.name)+' · due '+fmtDate(e.due)+'</b><p>Still owes: '+esc(missing)+'</p><button type="button" data-remind="'+e.id+'">Copy reminder</button></div>';
+ }).join(""):'<p class="formula">No overdue employees. The whole sample team is current.</p>';
+ $("certificates").innerHTML=m.certs.length?m.certs.map(function(e){
+   return '<div class="cert"><span class="cert-icon">✓</span><span><b>'+esc(e.name)+'</b><small>'+esc(e.dept)+' · Certificate ready</small></span></div>';
+ }).join(""):'<p class="formula">No certificates yet.</p>';
+ document.querySelectorAll("[data-remind]").forEach(function(b){
+   b.addEventListener("click",function(){copyText(reminderText(employees.find(function(e){return e.id==b.dataset.remind})),"Reminder copied for this employee.")});
+ });
+}
+function renderRoster(){
+ var q=$("search").value.trim().toLowerCase(), dept=$("deptFilter").value;
+ var list=employees.filter(function(e){
+   if(dept!=="All"&&e.dept!==dept)return false;
+   if(activeFilter==="overdue"&&!isOverdue(e))return false;
+   if(activeFilter==="certified"&&!isDone(e))return false;
+   if(activeFilter==="progress"&&(isDone(e)||isOverdue(e)))return false;
+   return !q||(e.name+" "+e.role+" "+e.dept).toLowerCase().indexOf(q)>-1;
+ });
+ $("rosterCount").textContent=list.length+" of "+employees.length+" shown";
+ $("roster").innerHTML=list.length?list.map(function(e){
+   var s=status(e), p=count(e)*25, open=!!expanded[e.id];
+   var checks=open?'<div class="module-checks">'+MODULES.map(function(mod,i){
+     return '<div class="check '+(e.done[i]?"is-done":"")+'"><span class="tick">'+(e.done[i]?"✓":"")+'</span><span><b>'+esc(mod.name)+'</b><small>'+mod.mins+' minutes · '+(e.done[i]?"Complete":"Not complete")+'</small></span><button type="button" data-toggle="'+e.id+':'+i+'">'+(e.done[i]?"Undo":"Mark complete")+'</button></div>';
+   }).join("")+'</div>':"";
+   return '<article class="person"><div class="person-head"><span class="avatar">'+initials(e.name)+'</span><div><h4>'+esc(e.name)+'</h4><p class="meta">'+esc(e.role)+' · '+esc(e.dept)+'</p></div><span class="pill '+s[1]+'">'+s[0]+'</span></div>'+
+   '<div class="person-progress"><div class="bar '+(isOverdue(e)?"bad":p<100?"warn":"")+'"><i style="width:'+p+'%"></i></div><small>'+count(e)+'/4 · Due '+fmtDate(e.due)+'</small></div>'+
+   '<button class="expand" type="button" data-expand="'+e.id+'" aria-expanded="'+open+'">'+(open?"Hide modules ↑":"View modules ↓")+'</button>'+checks+'</article>';
+ }).join(""):'<div class="empty"><b>No employees match.</b><br>Try a different search or filter.</div>';
+ document.querySelectorAll("[data-expand]").forEach(function(b){b.addEventListener("click",function(){expanded[b.dataset.expand]=!expanded[b.dataset.expand];renderRoster()})});
+ document.querySelectorAll("[data-toggle]").forEach(function(b){b.addEventListener("click",function(){
+   var parts=b.dataset.toggle.split(":"), e=employees.find(function(x){return x.id==parts[0]});
+   e.done[+parts[1]]=e.done[+parts[1]]?0:1; render();
+   setMsg(e.name+": "+MODULES[+parts[1]].name+(e.done[+parts[1]]?" marked complete.":" moved back to incomplete.")+(isDone(e)?" Certificate ready.":""));
+ })});
+}
+function reminderText(e){
+ var missing=MODULES.filter(function(_,i){return !e.done[i]}).map(function(x){return x.name}).join(", ");
+ return "Hi "+e.name.split(" ")[0]+", a quick TeamShield reminder: your security training was due "+fmtDate(e.due)+". You still need to complete: "+missing+". It takes under an hour in total and can be split across the week. Thank you for helping keep the team safe.";
+}
+function copyText(text,ok){
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");setMsg(ok)}catch(e){setMsg(text)}ta.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){setMsg(ok)},fallback)}else fallback();
+}
+DEPARTMENTS.forEach(function(d){
+ var o=document.createElement("option");o.value=d;o.textContent=d;$("deptFilter").appendChild(o);
+ var o2=document.createElement("option");o2.value=d;o2.textContent=d;$("newDept").appendChild(o2);
+});
+$("search").addEventListener("input",renderRoster);
+$("deptFilter").addEventListener("change",renderRoster);
+$("filters").addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-filter]"); if(!b)return; activeFilter=b.dataset.filter;
+ document.querySelectorAll("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+ renderRoster();
+});
+$("copyAllBtn").addEventListener("click",function(){
+ var o=metrics().overdue;
+ if(!o.length){setMsg("No overdue reminders to copy — everyone is current.");return}
+ copyText(o.map(reminderText).join("\n\n"),o.length+" overdue reminder"+(o.length===1?"":"s")+" copied.");
+});
+$("csvBtn").addEventListener("click",function(){
+ var rows=[["Employee","Role","Department","Due date","Status"].concat(MODULES.map(function(m){return m.name})).concat(["Certificate"])];
+ employees.forEach(function(e){rows.push([e.name,e.role,e.dept,e.due,status(e)[0]].concat(e.done.map(function(d){return d?"Complete":"Incomplete"})).concat([isDone(e)?"Ready":"Not yet"]))});
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="teamshield-training-report.csv";document.body.appendChild(a);a.click();a.remove();
+ setMsg("CSV completion report downloaded.");
+});
+$("addForm").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var due=new Date(); due.setDate(due.getDate()+14);
+ var e={id:nextId++,name:$("newName").value.trim(),role:$("newRole").value.trim(),dept:$("newDept").value,
+   due:due.toISOString().slice(0,10),done:[0,0,0,0]};
+ employees.push(e); expanded[e.id]=true; activeFilter="all";
+ document.querySelectorAll("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.filter==="all"?"true":"false")});
+ $("search").value=""; $("deptFilter").value="All"; ev.target.reset(); render();
+ setMsg(e.name+" added with all four modules assigned, due "+fmtDate(e.due)+".");
+});
+render();
+
+/* Integrations demo — simulated in this browser session only */
+var INTEGRATIONS=[
+ {id:"okta",mark:"Ok",name:"Okta",cat:"Identity & SSO",on:false,purpose:"Provision employees and groups from your identity provider, then assign security training on day one.",sync:"12 sample employees matched to identity groups; 1 new hire queued for training."},
+ {id:"entra",mark:"En",name:"Microsoft Entra ID",cat:"Identity & SSO",on:false,purpose:"Sync users, departments, and MFA enrolment so overdue training can be read alongside account risk.",sync:"12 sample accounts checked; departments and MFA status refreshed."},
+ {id:"google",mark:"Gw",name:"Google Workspace",cat:"Directory",on:true,purpose:"Import staff and groups, keep the roster current, and remove leavers from active training lists.",sync:"Sample directory reconciled; no roster changes needed."},
+ {id:"slack",mark:"Sl",name:"Slack",cat:"Reminders",on:true,purpose:"Send friendly overdue nudges and celebrate certificates where the team already talks.",sync:"5 sample overdue reminders prepared; 4 certificates ready to announce."},
+ {id:"teams",mark:"Tm",name:"Microsoft Teams",cat:"Reminders",on:false,purpose:"Deliver training reminders, manager digests, and completion alerts inside Teams channels.",sync:"Manager digest prepared for Operations, Finance, and Client Services."},
+ {id:"bamboo",mark:"Bh",name:"BambooHR",cat:"HR",on:false,purpose:"Trigger the core program for new hires and archive records cleanly when someone leaves.",sync:"Sample HR roster checked; onboarding assignments are up to date."},
+ {id:"zapier",mark:"Za",name:"Zapier",cat:"Automation",on:false,purpose:"Automate follow-ups when training is completed, overdue, or a certificate is issued.",sync:"Completion and overdue demo events sent to the simulated workflow."},
+ {id:"hubspot",mark:"Hs",name:"HubSpot",cat:"Client evidence",on:false,purpose:"Surface team readiness on client records when a security questionnaire asks for training proof.",sync:"Readiness summary prepared for sample client security reviews."},
+ {id:"docusign",mark:"Ds",name:"DocuSign",cat:"Policy sign-off",on:false,purpose:"Collect signed acceptable-use and security policy acknowledgements beside training records.",sync:"4 sample policy acknowledgements matched to certificates."}
+];
+var syncEntries=[];
+function logTime(){return new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
+function addLog(title,detail){
+ syncEntries.unshift({time:logTime(),title:title,detail:detail});
+ syncEntries=syncEntries.slice(0,8); renderLog();
+}
+function renderLog(){
+ $("syncLog").innerHTML=syncEntries.map(function(e){
+  return '<div class="log-entry"><span class="log-time">'+esc(e.time)+' · SIMULATED</span><b>'+esc(e.title)+'</b><p>'+esc(e.detail)+'</p></div>';
+ }).join("");
+}
+function renderIntegrations(){
+ var connected=INTEGRATIONS.filter(function(x){return x.on}).length;
+ $("integrationCount").textContent=connected+" of "+INTEGRATIONS.length+" demo-connected";
+ $("integrationGrid").innerHTML=INTEGRATIONS.map(function(x){
+  var status=x.busy?["Syncing in demo…","busy"]:x.on?["Demo connected","on"]:["Not connected",""];
+  return '<article class="int-card '+(x.on?"is-on":"")+'">'+
+   '<div class="int-head"><span class="int-mark" aria-hidden="true">'+esc(x.mark)+'</span><div><div class="int-cat">'+esc(x.cat)+'</div><h4>'+esc(x.name)+'</h4></div></div>'+
+   '<p class="int-purpose">'+esc(x.purpose)+'</p>'+
+   '<div class="int-status '+status[1]+'"><i></i>'+status[0]+'</div>'+
+   '<div class="int-foot"><span>'+(x.on?"Disconnect":"Connect")+' in demo</span>'+
+   '<button class="switch" type="button" role="switch" aria-checked="'+(!!x.on)+'" aria-label="'+(x.on?"Disconnect ":"Connect ")+esc(x.name)+' in demo" data-integration="'+x.id+'" '+(x.busy?"disabled":"")+'><span></span></button></div></article>';
+ }).join("");
+ document.querySelectorAll("[data-integration]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var x=INTEGRATIONS.find(function(i){return i.id===b.dataset.integration});
+   if(x.on){x.on=false;renderIntegrations();addLog(x.name+" disconnected","Simulated connection removed. Training records stay in TeamShield.");return;}
+   x.busy=true;renderIntegrations();
+   setTimeout(function(){x.busy=false;x.on=true;renderIntegrations();addLog(x.name+" connected",x.sync);},650);
+  });
+ });
+}
+$("syncAllBtn").addEventListener("click",function(){
+ var live=INTEGRATIONS.filter(function(x){return x.on&&!x.busy});
+ if(!live.length){addLog("Nothing to sync","Connect at least one app in the demo, then run the simulated sync again.");return;}
+ live.forEach(function(x){x.busy=true}); renderIntegrations();
+ setTimeout(function(){
+  live.forEach(function(x){x.busy=false}); renderIntegrations();
+  live.slice().reverse().forEach(function(x){addLog(x.name+" sync complete",x.sync)});
+ },750);
+});
+renderIntegrations();
+addLog("Slack sync complete","5 sample overdue reminders prepared; 4 certificates ready to announce.");
+addLog("Google Workspace sync complete","Sample directory reconciled; no roster changes needed.");
+</script>
+</body>
+</html>

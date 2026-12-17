@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><link rel="icon" href="data:,"><title>Answerly — AI Receptionist for Small Business</title>
+<meta name="description" content="Answerly answers calls and chats 24/7, books appointments, captures leads and texts back missed callers. Free to start.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#07111f;color:#eef6ff;font-family:Outfit,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:42px}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,17,31,.92);backdrop-filter:blur(14px);border-bottom:1px solid #1b2c44}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}.logo{font-weight:900;font-size:24px;letter-spacing:-.04em}.logo i{font-style:normal;color:#2ee6a8}
+.navlinks{display:flex;gap:18px;margin-left:auto}.navlinks a{text-decoration:none;color:#a9bdd2;font-weight:600;padding:8px 2px}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;background:#2ee6a8;color:#042016;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:#eef6ff;border:1px solid #33506f}.btn.dark{background:#12263e;color:#fff}
+.hero{padding:64px 0 42px;background:radial-gradient(700px 380px at 85% 0%,rgba(46,230,168,.18),transparent 65%),radial-gradient(600px 340px at 0% 20%,rgba(59,130,246,.18),transparent 65%)}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#0d2a22;color:#6ff0c2;border:1px solid #175c46;padding:7px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 0 5px rgba(46,230,168,.15)}
+h1{font-size:clamp(42px,7vw,76px);line-height:.96;letter-spacing:-.055em;margin:20px 0 18px;max-width:850px}h1 em{font-style:normal;color:#2ee6a8}
+.lead{font-size:20px;line-height:1.55;color:#b7c8da;max-width:700px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 14px}.small{color:#8ea4bb;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}.stat{background:#0b1a2c;border:1px solid #1b2c44;border-radius:18px;padding:18px}.stat b{font-size:28px;display:block}.stat span{color:#93a9bf;font-size:14px}
+section{padding:56px 0}h2{font-size:clamp(30px,4.5vw,46px);letter-spacing:-.04em;line-height:1.05;margin:0 0 12px}.sub{color:#a9bdd2;font-size:18px;line-height:1.55;max-width:720px}
+.demo{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:28px;align-items:start}
+.panel{background:#0b1a2c;border:1px solid #1e324d;border-radius:24px;padding:20px}
+.panel h3{margin:0 0 6px;font-size:21px}.muted{color:#93a9bf;line-height:1.5}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.seg button{border:1px solid #2a4563;background:#0e2136;color:#c7d7e8;border-radius:999px;padding:9px 14px;font-weight:700}.seg button.on{background:#2ee6a8;color:#042016;border-color:#2ee6a8}
+.phone{background:#06101d;border:1px solid #223a56;border-radius:22px;overflow:hidden}
+.callhead{padding:18px;text-align:center;border-bottom:1px solid #1b2c44}.avatar{width:72px;height:72px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:30px;font-weight:900;background:linear-gradient(135deg,#2ee6a8,#3b82f6);color:#04131f}
+.wave{display:flex;gap:4px;justify-content:center;align-items:center;height:38px;margin:12px 0}.wave i{width:5px;border-radius:99px;background:#2ee6a8;height:10px}.wave.live i{animation:w 1s ease-in-out infinite alternate}
+@keyframes w{from{height:8px}to{height:34px}} @media(prefers-reduced-motion:reduce){.wave.live i{animation:none}}
+.chat{height:330px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:11px 14px;border-radius:17px;line-height:1.45}.msg.ai{background:#132a44;align-self:flex-start;border-bottom-left-radius:5px}.msg.me{background:#2ee6a8;color:#042016;align-self:flex-end;border-bottom-right-radius:5px;font-weight:600}
+.chatform{display:flex;gap:8px;padding:12px;border-top:1px solid #1b2c44}input,select,textarea{width:100%;background:#071626;border:1px solid #29435f;color:#fff;border-radius:13px;padding:12px;min-height:46px}
+label{font-size:13px;font-weight:700;color:#a9bdd2;display:block;margin:12px 0 6px}
+.quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 10px}.quick button{background:#10243a;color:#bfe9d8;border:1px solid #24405e;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.slots button{background:#10243a;color:#fff;border:1px solid #29435f;border-radius:12px;font-weight:700}.slots button.on{background:#2ee6a8;color:#042016}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 14px}.tabs button{border:1px solid #2a4563;background:#0b1a2c;color:#c7d7e8;border-radius:999px;padding:10px 15px;font-weight:800}.tabs button.on{background:#fff;color:#07111f}
+.row{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:15px 0;border-bottom:1px solid #1b2c44}.row:last-child{border:0}
+.tag{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:#0d2a22;color:#6ff0c2;white-space:nowrap}.tag.blue{background:#122c4d;color:#93c5fd}.tag.amber{background:#33250c;color:#fcd34d}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.card{background:#0b1a2c;border:1px solid #1e324d;border-radius:20px;padding:20px}.card h3{margin:8px 0}.card p{color:#9db1c6;line-height:1.55}.ico{font-size:26px}
+.price{font-size:44px;font-weight:900;letter-spacing:-.05em}.price span{font-size:15px;color:#93a9bf;letter-spacing:0}
+ul{padding-left:19px;color:#b7c8da;line-height:1.9}.featured{border-color:#2ee6a8;background:linear-gradient(180deg,#0d2a22,#0b1a2c)}
+details{background:#0b1a2c;border:1px solid #1e324d;border-radius:16px;padding:16px 18px;margin-top:10px}summary{font-weight:800;cursor:pointer;min-height:32px}details p{color:#a9bdd2;line-height:1.6}
+.bars{display:flex;align-items:end;gap:10px;height:170px;margin-top:20px}.bar{flex:1;text-align:center;color:#8ea4bb;font-size:12px}.bar i{display:block;background:linear-gradient(#2ee6a8,#167a5b);border-radius:8px 8px 3px 3px;margin-bottom:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#fff;color:#07111f;padding:13px 18px;border-radius:999px;font-weight:800;display:none;z-index:50;box-shadow:0 18px 50px #0008;max-width:92vw;text-align:center}
+footer{border-top:1px solid #1b2c44;padding:34px 0 50px;color:#8ea4bb}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;align-items:start}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.result{background:#071626;border:1px solid #24405e;border-radius:16px;padding:16px;margin-top:14px;line-height:1.55}.result:empty{display:none}
+pre{white-space:pre-wrap;word-break:break-word;font:500 12.5px/1.6 "IBM Plex Mono",monospace;color:#bfe9d8;margin:0}
+.big{font-size:38px;font-weight:900;letter-spacing:-.05em;line-height:1}.vs{font:600 12px "IBM Plex Mono",monospace;color:#8ea4bb;text-transform:uppercase;letter-spacing:.08em}
+.scorebar{height:8px;background:#162c46;border-radius:99px;overflow:hidden;margin-top:7px;min-width:110px}.scorebar i{display:block;height:100%;background:#2ee6a8}.scorebar i.hot{background:#f87171}.scorebar i.mid{background:#fcd34d}
+@media(max-width:1020px){.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.navlinks{display:none}.demo,.grid3,.grid2,.grid4{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:42px}section{padding:42px 0}}
+
+/* benchmark upgrade */
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:#fff;color:#07111f;padding:12px 16px;border-radius:10px;font-weight:800}.skip:focus{top:12px}
+:focus-visible{outline:3px solid #2ee6a8;outline-offset:3px;border-radius:6px}
+.panel,.card,.stat{box-shadow:0 16px 42px rgba(0,0,0,.18)}
+.nav{position:relative;flex-wrap:nowrap;padding-left:20px;padding-right:20px}.drop{position:relative}
+.dropbtn{background:transparent;border:0;color:#c7d7e8;font-weight:700;padding:9px 4px;min-height:42px}
+.menu{position:absolute;top:calc(100% + 8px);left:0;min-width:230px;background:#0d2036;border:1px solid #2a4563;border-radius:16px;padding:8px;display:none;box-shadow:0 24px 60px #000a;z-index:60}
+.menu.open{display:block}.menu a,.menu button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#eef6ff;text-decoration:none;padding:11px 12px;border-radius:10px;font-weight:700;min-height:42px}
+.menu a:hover,.menu button:hover{background:#17304d}.menu small{display:block;color:#93a9bf;font-weight:500;margin-top:2px}
+.iconbtn{position:relative;border:1px solid #33506f;background:#0d2036;color:#fff;border-radius:999px;width:44px;height:44px;font-size:19px;flex:none}
+.badge{position:absolute;top:-4px;right:-4px;background:#f87171;color:#1a0505;border-radius:999px;min-width:20px;height:20px;font-size:12px;font-weight:900;display:grid;place-items:center;padding:0 5px}
+#menuBtn{display:none}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.stepcard{position:relative;background:linear-gradient(160deg,#102740,#0b1a2c);border:1px solid #24405e;border-radius:18px;padding:17px;overflow:hidden}
+.stepcard:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#2ee6a8,#3b82f6)}
+.stepcard .n{font:600 11px "IBM Plex Mono",monospace;color:#6ff0c2;letter-spacing:.1em}.stepcard b{display:block;font-size:18px;margin:7px 0 4px}.stepcard span{color:#93a9bf;font-size:13.5px;line-height:1.45;display:block}
+.livecounts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.livecounts span{background:#0d2a22;border:1px solid #175c46;color:#bfe9d8;border-radius:999px;padding:8px 13px;font-weight:700;font-size:14px}
+.insightgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:24px;align-items:start}
+.meter{margin:13px 0}.meter div{display:flex;justify-content:space-between;gap:12px;font-weight:700}.meter .track{height:10px;background:#162c46;border-radius:99px;overflow:hidden;margin-top:6px}.meter .fill{height:100%;background:linear-gradient(90deg,#167a5b,#2ee6a8);border-radius:99px;min-width:4px}
+.rec{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #1b2c44}.rec:last-child{border:0}.rec i{font-style:normal;background:#0d2a22;color:#6ff0c2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none}
+.drawer{position:fixed;z-index:80;background:#0c1e33;border:1px solid #2a4563;box-shadow:0 28px 80px #000c;border-radius:22px;display:none}
+.drawer.open{display:block}
+#notifPanel{top:76px;right:16px;width:min(390px,calc(100vw - 32px));max-height:76vh;overflow:auto;padding:18px}
+.notif{padding:13px 0;border-bottom:1px solid #1b2c44}.notif.unread b:before{content:"● ";color:#2ee6a8}
+#aiFab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:85;border:0;border-radius:999px;background:#2ee6a8;color:#042016;font-weight:900;padding:14px 19px;box-shadow:0 18px 50px #0009;min-height:52px}
+#aiPanel{right:16px;bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(420px,calc(100vw - 32px));max-height:min(680px,82vh);overflow:hidden}
+#aiPanel.open{display:flex;flex-direction:column}
+.aihead{padding:17px 18px;border-bottom:1px solid #1b2c44;background:linear-gradient(135deg,#0d2a22,#102740)}
+#aichat{overflow:auto;padding:15px;display:flex;flex-direction:column;gap:9px;min-height:220px}
+.prompts{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}.prompts button{background:#10243a;color:#bfe9d8;border:1px solid #2a4563;border-radius:999px;padding:8px 11px;font-size:13px;font-weight:700;min-height:38px}
+#tour{left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(520px,calc(100vw - 32px));padding:20px;z-index:90}
+.tour-highlight{outline:3px solid #2ee6a8!important;outline-offset:5px;border-radius:18px}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:980px){.flow{grid-template-columns:1fr 1fr}.insightgrid{grid-template-columns:1fr}}
+@media(max-width:820px){
+ #menuBtn{display:grid;place-items:center}
+ .navlinks{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:#0c1e33;border:1px solid #2a4563;border-radius:18px;padding:10px;flex-direction:column;gap:2px;box-shadow:0 24px 60px #000a;z-index:65}
+ .navlinks.open{display:flex}.dropbtn{width:100%;text-align:left}.menu{position:static;box-shadow:none;border:0;background:#10243a;margin:2px 0 8px}
+ .nav .btn{padding:10px 14px}.logo{font-size:21px}
+}
+@media(max-width:520px){.flow{grid-template-columns:1fr}.nav{gap:8px}.nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+#aiPanel{height:min(680px,82vh)}
+.aihead{flex:none}.aihead .rowbtns{flex-wrap:nowrap}.aihead .rowbtns>div{min-width:0}
+#aichat{flex:1 1 auto;min-height:0}
+.prompts{flex:none;max-height:124px;overflow:auto}
+#aiPanel .chatform{flex:none}
+</style></head><body>
+<a class="skip" href="#demo">Skip to live demo</a>
+<nav aria-label="Main"><div class="wrap nav"><div class="logo">answer<i>ly</i></div>
+<button class="iconbtn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">☰</button>
+<div class="navlinks" id="navLinks">
+<div class="drop"><button class="dropbtn" aria-haspopup="true" aria-expanded="false">Product ▾</button><div class="menu" role="menu">
+<a href="#demo">Live receptionist<small>English / Español chat and voice</small></a><a href="#advanced">Advanced studio<small>Spam, deposits, intake, CRM</small></a><a href="#features">Planned features<small>What the live service adds</small></a></div></div>
+<div class="drop"><button class="dropbtn" aria-haspopup="true" aria-expanded="false">Owner tools ▾</button><div class="menu" role="menu">
+<a href="#dashboard">Dashboard<small>Calls, leads and bookings</small></a><a href="#insights">Analytics insights<small>Computed from this demo</small></a><button type="button" data-open-ai>Ask Answerly<small>Assistant for your live demo data</small></button><button type="button" data-start-tour>Take the tour<small>Five steps, under a minute</small></button></div></div>
+<div class="drop"><button class="dropbtn" aria-haspopup="true" aria-expanded="false">Compare ▾</button><div class="menu" role="menu">
+<a href="#benchmark">Benchmark<small>Smith.ai, Ruby and Podium</small></a><a href="#pricing">Pricing<small>Free first, $19 proposed start</small></a></div></div>
+</div>
+<button class="iconbtn" id="bellBtn" style="margin-left:auto" aria-label="Open notifications" aria-expanded="false" aria-controls="notifPanel">🔔<span class="badge" id="bellBadge">3</span></button>
+<a class="btn" href="#demo">Start free</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="pill"><span class="dot"></span> Interactive product demo · Free to try, no card</span>
+<h1>Never miss a customer call <em>again.</em></h1>
+<p class="lead">Answerly is an AI receptionist concept for small business, shown here as a working in-browser demo. Try the English/Spanish chat, voice greeting, booking, spam shield, intake, deposit-request and CRM-sync flows today; the planned live service would answer real phone calls, text missed callers and connect your calendar.</p>
+<div class="cta"><a class="btn" href="#demo">▶ Try the live demo</a><a class="btn ghost" href="#pricing">See free plan</a></div>
+<p class="small">Demo runs in your browser · Real phone line, accounts and payments are the next build step · Designed for plumbers, dentists, law firms, salons, clinics &amp; contractors</p>
+<div class="stats">
+<div class="stat"><b>24/7</b><span>Planned live-service coverage</span></div>
+<div class="stat"><b>&lt; 2 sec</b><span>Target answer time</span></div>
+<div class="stat"><b>$19</b><span>Proposed voice starter / month</span></div>
+<div class="stat"><b>EN + ES</b><span>In the demo now · 30+ planned</span></div></div>
+
+<div class="flow" aria-label="How Answerly works">
+<div class="stepcard"><span class="n">01 · ANSWER</span><b>📞 Every caller greeted</b><span>English or Spanish in this demo, with urgent calls flagged.</span></div>
+<div class="stepcard"><span class="n">02 · UNDERSTAND</span><b>🧠 Approved answers</b><span>Hours, prices, service area and FAQs from business data.</span></div>
+<div class="stepcard"><span class="n">03 · BOOK</span><b>📅 Demo openings</b><span>Service, day and time captured in one flow.</span></div>
+<div class="stepcard"><span class="n">04 · PROTECT</span><b>🛡️ Spam + deposits</b><span>Robocalls scored; deposit requests simulated safely.</span></div>
+<div class="stepcard"><span class="n">05 · SYNC</span><b>↗ CRM-ready</b><span>Download the exact lead record — nothing sent anywhere.</span></div>
+</div>
+<div class="livecounts" id="liveCounts" aria-live="polite"></div>
+<div class="cta"><button class="btn ghost" type="button" data-start-tour>Take the 5-step tour</button><button class="btn ghost" type="button" data-open-ai>Ask Answerly about this demo</button></div>
+</div></header>
+
+<section id="demo"><div class="wrap">
+<h2>Talk to your new receptionist</h2><p class="sub">Pick a business, then chat or press the voice button. Ask about prices, hours, emergencies — or book an appointment and watch the lead land in your dashboard below.</p>
+<div class="demo">
+<div class="panel">
+<div class="seg" id="bizSeg"></div><div class="seg" id="langSeg" aria-label="Language"><button type="button" data-l="en" class="on">English</button><button type="button" data-l="es">Español</button></div>
+<div class="phone">
+<div class="callhead"><div class="avatar">A</div><h3 id="bizName" style="margin-top:10px"></h3><div class="muted" id="bizMeta"></div>
+<div class="wave" id="wave"></div>
+<button class="btn" id="voiceBtn">🎙 Talk by voice</button> <button class="btn dark" id="speakBtn">🔊 Hear greeting</button>
+<div class="small" id="voiceNote" style="margin-top:8px"></div></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="quick" id="quick"></div>
+<form class="chatform" id="chatForm"><input id="chatInput" placeholder="Type like a customer…" autocomplete="off"><button class="btn">Send</button></form>
+</div></div>
+
+<div>
+<div class="panel"><h3>Book an appointment</h3><p class="muted">Demo booking flow — entries appear in the dashboard below for this browser session only. No text or email is sent.</p>
+<label>Your name</label><input id="bkName" placeholder="Jordan Lee">
+<label>Phone</label><input id="bkPhone" placeholder="(617) 555-0142">
+<label>Service</label><select id="bkService"></select>
+<label>Day</label><select id="bkDay"></select>
+<label>Available times</label><div class="slots" id="slots"></div>
+<button class="btn" id="bookBtn" style="width:100%;margin-top:16px">Confirm booking</button>
+<p class="small" id="bookMsg"></p></div>
+
+<div class="panel" style="margin-top:16px"><h3>What missed calls cost you</h3>
+<label>Missed calls per week: <b id="r1v">8</b></label><input type="range" id="r1" min="1" max="40" value="8">
+<label>Average job / visit value: <b id="r2v">$350</b></label><input type="range" id="r2" min="50" max="3000" step="50" value="350">
+<label>Callers who become customers: <b id="r3v">35%</b></label><input type="range" id="r3" min="10" max="80" value="35">
+<div style="background:#0d2a22;border:1px solid #175c46;border-radius:16px;padding:16px;margin-top:14px"><div class="small">Revenue Answerly could recover</div><div style="font-size:36px;font-weight:900;color:#2ee6a8" id="roi"></div><div class="small">per month, based on your numbers above</div></div>
+</div>
+</div></div></div></section>
+
+<section id="dashboard" style="background:#091625"><div class="wrap">
+<h2>Your owner dashboard</h2><p class="sub">Every call, transcript, lead and booking in one place. Demo data below — anything you book or send in the demo above is added live.</p>
+<div class="tabs" id="tabs"></div><div class="panel" id="tabBody"></div>
+</div></section>
+
+
+
+<section id="insights"><div class="wrap">
+<h2>Analytics insights, from the data on this page</h2>
+<p class="sub">Not a screenshot: these numbers recompute from the sample calls plus everything you book, capture or simulate in this browser session. Change the missed-call calculator or add a lead and watch them move.</p>
+<div class="stats" id="insightStats"></div>
+<div class="insightgrid">
+<div class="panel"><h3>Conversation outcomes</h3><p class="muted">Live count of the dashboard activity feed.</p><div id="outcomeBars"></div></div>
+<div class="panel"><h3>What to do next</h3><p class="muted">Owner actions generated from unbooked leads, spam and your ROI inputs.</p><div id="recs"></div>
+<button class="btn dark" id="refreshInsights" style="margin-top:12px">↻ Refresh insights</button></div>
+</div>
+<p class="small" style="margin-top:14px">Honest limit: sample and session data only. Real phone line, accounts, saved data, payments, calendar/CRM connections and notifications by text or email are the next build step — the bell and assistant on this page work inside the demo.</p>
+</div></section>
+
+<section id="advanced"><div class="wrap">
+<h2>Advanced studio — try the upgrades</h2>
+<p class="sub">Spanish is live in the receptionist demo above. These four working browser flows show the rest of the design: spam filtering, deposit collection, structured intake and CRM-ready sync. Sample data, this session only — no real calls are screened, no money moves and nothing is sent to a CRM.</p>
+<div class="grid2">
+
+<div class="panel"><span class="tag">Spam shield</span><h3 style="margin-top:10px">Robocalls stopped before your team</h3>
+<p class="muted">Each sample caller is scored on signals like prerecorded audio, call velocity and whether they are a known customer.</p>
+<label>Filter strength</label><select id="spamMode"><option value="80">Balanced — block obvious spam, challenge unknowns</option><option value="50">Strict — block anything suspicious</option></select>
+<button class="btn" id="spamBtn" style="margin-top:12px">Run spam filter</button>
+<div id="spamOut"></div></div>
+
+<div class="panel"><span class="tag">Payments</span><h3 style="margin-top:10px">Collect the deposit on the call</h3>
+<p class="muted">The planned live service texts a secure checkout link so the booking is paid for, not just promised. This demo never asks for card details.</p>
+<label>Customer name</label><input id="payName" placeholder="Jordan Lee">
+<label>What for</label><select id="payFor"><option>Booking deposit</option><option>Diagnostic visit</option><option>Consultation fee</option><option>Invoice balance</option></select>
+<label>Amount (USD)</label><input id="payAmt" type="number" min="1" step="1" value="79">
+<button class="btn" id="payBtn" style="margin-top:14px">Create demo payment request</button>
+<div class="result" id="payOut"></div></div>
+
+<div class="panel"><span class="tag">Intake forms</span><h3 style="margin-top:10px">Structured intake, not a voicemail</h3>
+<p class="muted">Questions adapt to the business, urgency sets a priority score, and the finished intake lands in Leads and the CRM queue.</p>
+<label>Business type</label><select id="inBiz"><option value="plumber">Plumber</option><option value="dentist">Dentist</option><option value="law">Law firm</option><option value="salon">Salon</option></select>
+<label>Caller name</label><input id="inName" placeholder="Alex Rivera">
+<label>Phone</label><input id="inPhone" placeholder="(617) 555-0142">
+<label>They need</label><select id="inService"></select>
+<label>Urgency</label><select id="inUrg"><option>Emergency — now</option><option selected>Today</option><option>This week</option><option>Flexible</option></select>
+<label>Details Answerly captured</label><textarea id="inDetails" rows="2" placeholder="e.g. Water under the kitchen sink, shut-off valve closed"></textarea>
+<button class="btn" id="inBtn" style="margin-top:14px">Complete intake</button>
+<div class="result" id="inOut"></div></div>
+
+<div class="panel"><span class="tag">CRM sync</span><h3 style="margin-top:10px">Every lead, CRM-ready</h3>
+<p class="muted">Preview the exact record the planned live service would push — contact, opportunity and call activity mapped for your system. Download it and inspect it yourself.</p>
+<label>Destination</label><select id="crmDest"><option>HubSpot</option><option>Salesforce</option><option>Jobber</option><option>Housecall Pro</option><option>Zapier webhook</option></select>
+<p class="muted" id="crmCount" style="margin-top:12px"></p>
+<div class="result"><pre id="crmOut"></pre></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn dark" id="crmBtn">Refresh preview</button><button class="btn" id="crmDl">⬇ Download CRM JSON</button></div></div>
+
+</div></div></section>
+
+<section id="benchmark" style="background:#091625"><div class="wrap">
+<h2>Benchmarked against the category leaders</h2>
+<p class="sub">Smith.ai, Ruby and Podium are the benchmark set for this upgrade. Here is the verified entry pricing we can quote next to Answerly's proposed start — and, for Podium, an honest no-price note instead of a guessed number — and the features bundled into the design from day one.</p>
+<div class="grid4">
+<div class="card featured"><span class="tag">Answerly · proposed</span><h3>$19 to start</h3><div class="big">$19<span style="font-size:15px;color:#93a9bf"> / month voice starter</span></div>
+<ul><li>Free browser demo and proposed free chat plan</li><li>English + Spanish in the demo today</li><li>Spam shield, structured intake, deposit requests</li><li>CRM-ready records and booking in one flow</li><li>Clear monthly allowance, self-serve setup goal</li></ul></div>
+<div class="card"><span class="tag blue">Smith.ai AI Receptionist</span><h3>Free, then per call</h3><div class="big">$150<span style="font-size:15px;color:#93a9bf"> / 75 calls</span></div>
+<ul><li>Free plan: 25 calls</li><li>First paid benchmark: $150 for 75 calls</li><li>That is $2.00 per call at that tier</li><li>Established live AI answering service</li></ul></div>
+<div class="card"><span class="tag amber">Ruby</span><h3>Human, per minute</h3><div class="big">$250<span style="font-size:15px;color:#93a9bf"> / 50 minutes</span></div>
+<ul><li>Entry benchmark: $250 for 50 minutes</li><li>That is $5.00 per minute</li><li>Live human receptionists</li><li>Minutes add up fast on long calls</li></ul></div>
+<div class="card"><span class="tag blue">Podium</span><h3>Price not quoted here</h3><div class="big">Verify<span style="font-size:15px;color:#93a9bf"> current plans directly</span></div>
+<ul><li>In the Smith.ai / Ruby / Podium benchmark set for this upgrade</li><li>No entry price is quoted: it was not verified from a source for this page in December 2026</li><li>We will not invent a competitor number to look cheaper</li><li>Answerly's design target stays $19, free first, no card for the demo</li><li>Compare on live answering, Spanish, intake, deposits and CRM records before switching</li></ul></div>
+</div>
+<div class="stats">
+<div class="stat"><b>$131 less</b><span>Proposed $19 start vs the $150 Smith.ai paid benchmark</span></div>
+<div class="stat"><b>$231 less</b><span>Proposed $19 start vs the $250 Ruby entry benchmark</span></div>
+<div class="stat"><b>EN + ES</b><span>Spanish working in the demo, not a later add-on in the design</span></div>
+<div class="stat"><b>1 flow</b><span>Answer → intake → book → deposit → CRM record</span></div></div>
+<div class="panel" style="margin-top:16px"><h3>How Answerly is designed to beat them</h3>
+<div class="row"><div><b>Price a solo operator can say yes to</b><div class="muted">A $19 proposed voice starter instead of a $150 or $250 first paid step — the businesses who miss the most calls are the ones who can least afford the leaders.</div></div><span class="tag">$19 start</span></div>
+<div class="row"><div><b>No per-minute clock</b><div class="muted">A clear monthly allowance in the design, so a careful five-minute intake call never feels like a billing event.</div></div><span class="tag">Flat design</span></div>
+<div class="row"><div><b>Spanish from the first call</b><div class="muted">Switch the demo above to Español — greeting, prices, hours, emergencies and booking prompts all answer in Spanish.</div></div><span class="tag">In demo</span></div>
+<div class="row"><div><b>Money and records, not just messages</b><div class="muted">Spam shield, structured intake with a priority score, a deposit request and a CRM-ready record are one flow in the studio above — try each one.</div></div><span class="tag">In demo</span></div>
+<p class="small" style="margin-top:12px">Honest note: competitor figures are the entry benchmarks checked in December 2026 and their plans and inclusions change — verify current pricing before switching. Answerly's prices are proposed and not yet for sale; Smith.ai and Ruby run live phone services today, while Answerly's real phone line, accounts and payments are the next build step. This page proves the flows and the price target, not a live-service track record.</p></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<h2>Planned live-service features</h2>
+<p class="sub">The goal is to compete with services like Smith.ai and Ruby on simplicity and flat, low pricing. Spanish, spam, intake, deposit and CRM flows run in the browser demo above; their live phone-line versions are planned, and each will be tested before it is sold.</p>
+<div class="grid3" id="featureGrid"></div>
+<p class="small" style="margin-top:14px">See the <a href="#benchmark">benchmark above</a> for entry pricing against Smith.ai and Ruby.</p>
+</div></section>
+
+<section style="background:#091625"><div class="wrap">
+<h2>Planned integrations</h2><p class="sub">Calendar, CRM, payments and team alerts planned for the live service. Tap to preview the intended connection flow — nothing is connected in this demo.</p>
+<div class="grid3" id="integrations"></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Proposed pricing: free first, $19 after</h2><p class="sub">The demo is free today. These are proposed launch plans, not yet available for purchase — no card is collected here.</p>
+<div class="grid4">
+<div class="card"><h3>Free</h3><div class="price">$0<span> / forever</span></div><ul><li>AI chat receptionist</li><li>50 conversations / month</li><li>Lead capture &amp; FAQs</li><li>Booking page</li><li>Email summaries</li></ul><a class="btn ghost" href="#demo" style="width:100%">Start free</a></div>
+<div class="card featured"><span class="tag">Beat-the-benchmark start</span><h3>Starter</h3><div class="price">$19<span> / month</span></div><ul><li>AI voice answering 24/7</li><li>150 minutes included</li><li>English + Spanish</li><li>Spam shield &amp; structured intake</li><li>Booking, transcripts &amp; CRM-ready leads</li></ul><a class="btn" href="#demo" style="width:100%">Start free, upgrade later</a></div>
+<div class="card"><h3>Growth</h3><div class="price">$39<span> / month</span></div><ul><li>AI voice answering 24/7</li><li>500 minutes included</li><li>Missed-call text-back</li><li>Calendar + CRM integrations</li><li>Transcripts, analytics, Spanish + 30 languages</li></ul><a class="btn" href="#demo" style="width:100%">Start free, upgrade later</a></div>
+<div class="card"><h3>Pro</h3><div class="price">$79<span> / month</span></div><ul><li>Unlimited locations &amp; numbers</li><li>2,000 minutes included</li><li>Custom voice &amp; call routing</li><li>Payments &amp; deposits by phone</li><li>Priority support</li></ul><a class="btn ghost" href="#demo" style="width:100%">Start free</a></div>
+</div>
+<p class="small" style="margin-top:14px">Benchmark reminder: Smith.ai's first paid step was checked at $150 for 75 calls and Ruby's at $250 for 50 minutes. Goal: no contracts and no setup fee. Final plans will be confirmed before launch.</p>
+
+<h2 style="margin-top:56px">Questions, answered</h2>
+<details><summary>Do I keep my existing phone number?</summary><p>That's the planned onboarding design: forward your current number when you're busy or after hours. A real phone line is not connected in this demo yet.</p></details>
+<details><summary>What if a caller needs a real human?</summary><p>The planned live service would route urgent calls to you or your team with a summary first, and take a detailed message if nobody picks up.</p></details>
+<details><summary>How does it know my business?</summary><p>In this demo it answers from approved sample business data. The live version is designed so owners approve services, prices, hours and FAQs before callers hear them.</p></details>
+<details><summary>Is the free plan really free?</summary><p>The browser demo is free with no card. The free and paid plans above are proposed launch pricing and are not for sale yet.</p></details>
+<details><summary>Is this demo connected to a real phone line?</summary><p>This page is a working product demo in your browser: chat, voice greeting, booking and dashboard all run live here. Connecting a real phone number is the onboarding step for a live account.</p></details>
+</div></section>
+
+<footer><div class="wrap"><div class="logo">answer<i>ly</i></div><p>AI receptionist for small business — a working demo toward answering every call.<br>By Tope Badejo · Malden, MA · <a href="mailto:badejotope1212@gmail.com">badejotope1212@gmail.com</a></p></div></footer>
+
+<aside class="drawer" id="notifPanel" aria-label="Notifications center" aria-hidden="true">
+<div class="rowbtns" style="justify-content:space-between"><h3 style="margin:0">Notifications</h3><button class="btn dark" id="notifClose">Close</button></div>
+<p class="muted">In-demo alerts from your calls, leads and bookings. Text, email and push come with live accounts.</p>
+<div id="notifList"></div>
+<button class="btn" id="markRead" style="margin-top:14px">Mark all read</button>
+</aside>
+
+<button id="aiFab" aria-expanded="false" aria-controls="aiPanel">✦ Ask Answerly</button>
+<aside class="drawer" id="aiPanel" aria-label="Answerly assistant" aria-hidden="true">
+<div class="aihead"><div class="rowbtns" style="justify-content:space-between"><div><b style="font-size:19px">Ask Answerly</b><div class="small">Demo assistant · answers computed from the live data on this page, not a live AI model or phone service</div></div><button class="btn dark" id="aiClose">Close</button></div></div>
+<div id="aichat" aria-live="polite"></div>
+<div class="prompts" id="aiPrompts"></div>
+<form class="chatform" id="aiForm"><label class="skip" for="aiInput">Ask about leads, bookings, transcripts or ROI</label><input id="aiInput" placeholder="Ask about leads, bookings, ROI…" autocomplete="off"><button class="btn">Ask</button></form>
+</aside>
+
+<aside class="drawer" id="tour" role="dialog" aria-modal="false" aria-labelledby="tourTitle" aria-hidden="true">
+<div class="vs" id="tourStep"></div><h3 id="tourTitle" style="margin:8px 0"></h3><p class="muted" id="tourText"></p>
+<div class="rowbtns" style="margin-top:14px"><button class="btn dark" id="tourBack">Back</button><button class="btn" id="tourNext">Next</button><button class="btn ghost" id="tourClose">End tour</button></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var BIZ={
+ plumber:{label:"🔧 Plumber",name:"Harbor Plumbing Co.",meta:"Boston, MA · Open 24/7 for emergencies",greet:"Thanks for calling Harbor Plumbing! I can book a visit, quote common jobs, or get an emergency plumber moving. What do you need?",hours:"We're open Monday–Saturday 7am–7pm, with 24/7 emergency service.",price:"Drain clearing starts at $149, water-heater installs from $1,450, and diagnostic visits are $79 — waived if we do the repair.",services:["Drain clearing","Leak repair","Water heater","Bathroom remodel quote","Emergency call"],loc:"We serve Greater Boston within 25 miles, based in Malden."},
+ dentist:{label:"🦷 Dentist",name:"Brightpath Dental",meta:"Malden, MA · New patients welcome",greet:"Welcome to Brightpath Dental! I can book cleanings and exams, check insurance questions, or help with tooth pain. How can I help?",hours:"We're open Monday–Friday 8am–6pm and Saturday 9am–2pm.",price:"New-patient exam and cleaning is $129. We accept most major PPO insurance and offer payment plans.",services:["Cleaning & exam","Tooth pain visit","Whitening","Invisalign consult","Emergency visit"],loc:"We're at 412 Main Street, Malden — free parking behind the building."},
+ law:{label:"⚖️ Law firm",name:"Chen & Alvarez Law",meta:"Boston, MA · Free case review",greet:"Thank you for calling Chen & Alvarez. I can schedule a free case review and take the details confidentially. What is this regarding?",hours:"Our attorneys meet clients Monday–Friday 9am–6pm; I take intake calls 24/7.",price:"Case reviews are free. Personal-injury cases are contingency — no fee unless we win.",services:["Free case review","Personal injury intake","Family law consult","Business law consult"],loc:"Our office is in downtown Boston, and video consults are available statewide."},
+ salon:{label:"💇 Salon",name:"Glow Studio Salon",meta:"Somerville, MA · Walk-ins welcome",greet:"Hi, you've reached Glow Studio! I can book cuts, color and braids, or tell you today's openings. What are you thinking?",hours:"We're open Tuesday–Sunday, 9am–8pm.",price:"Cuts from $45, balayage from $160, braids from $120. A $20 deposit holds color appointments.",services:["Cut & style","Balayage / color","Braids","Kids cut","Bridal trial"],loc:"We're in Davis Square, Somerville, two minutes from the T."}
+};
+var lang="en";
+var ES={
+ plumber:{greet:"¡Gracias por llamar a Harbor Plumbing! Puedo agendar una visita, dar precios de trabajos comunes o enviar un plomero de emergencia. ¿Qué necesita?",hours:"Abrimos de lunes a sábado de 7am a 7pm, con servicio de emergencia las 24 horas.",price:"Destapar drenajes desde $149, calentadores de agua desde $1,450 y visitas de diagnóstico por $79, sin costo si hacemos la reparación.",loc:"Servimos el área de Boston en un radio de 25 millas, desde Malden."},
+ dentist:{greet:"¡Bienvenido a Brightpath Dental! Puedo agendar limpiezas y exámenes, responder preguntas de seguro o ayudar con dolor de muela. ¿En qué le ayudo?",hours:"Abrimos de lunes a viernes de 8am a 6pm y el sábado de 9am a 2pm.",price:"El examen y limpieza para pacientes nuevos cuesta $129. Aceptamos la mayoría de los seguros PPO y ofrecemos planes de pago.",loc:"Estamos en 412 Main Street, Malden, con estacionamiento gratis detrás del edificio."},
+ law:{greet:"Gracias por llamar a Chen & Alvarez. Puedo agendar una revisión gratuita de su caso y tomar los detalles de forma confidencial. ¿De qué se trata?",hours:"Nuestros abogados atienden de lunes a viernes de 9am a 6pm; yo tomo llamadas las 24 horas.",price:"La revisión del caso es gratuita. Los casos de lesiones personales son por contingencia: no paga si no ganamos.",loc:"Nuestra oficina está en el centro de Boston y hay consultas por video en todo el estado."},
+ salon:{greet:"¡Hola! Ha llegado a Glow Studio. Puedo agendar cortes, color y trenzas, o decirle los espacios de hoy. ¿Qué tiene en mente?",hours:"Abrimos de martes a domingo, de 9am a 8pm.",price:"Cortes desde $45, balayage desde $160, trenzas desde $120. Un depósito de $20 reserva las citas de color.",loc:"Estamos en Davis Square, Somerville, a dos minutos del tren."}
+};
+function LB(){return lang==="es"?Object.assign({},BIZ[cur],ES[cur]):BIZ[cur]}
+var cur="plumber",leads=[{n:"Maria Santos",p:"(617) 555-0119",s:"Leak repair",t:"Today 8:12 AM",src:"Voice call"},{n:"Devon Wright",p:"(781) 555-0173",s:"Water heater quote",t:"Yesterday 6:44 PM",src:"Missed-call text"}],
+bookings=[{n:"Maria Santos",s:"Leak repair",w:"Today · 11:30 AM",p:"(617) 555-0119"},{n:"Priya Nair",s:"Drain clearing",w:"Tomorrow · 9:00 AM",p:"(617) 555-0160"}],
+calls=[{n:"Maria Santos",t:"Today 8:12 AM · 2m 41s",tag:"Booked",x:"“There's water under my kitchen sink.” → Answerly booked an 11:30 AM leak repair, sent SMS confirmation and flagged shut-off valve instructions."},{n:"Unknown caller",t:"Today 7:03 AM · 0m 48s",tag:"Spam blocked",x:"Robocall detected and blocked before it reached the team."},{n:"Devon Wright",t:"Yesterday 6:44 PM · missed",tag:"Texted back",x:"Call missed during a job. Answerly texted within 30 seconds; Devon replied with water-heater details and became a lead."},{n:"Priya Nair",t:"Yesterday 4:18 PM · 1m 57s",tag:"Booked",x:"Asked drain pricing, booked tomorrow 9:00 AM, received directions and reminder."}];
+function $(i){return document.getElementById(i)} function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2800)}
+$("wave").innerHTML=Array.from({length:22},function(_,i){return '<i style="animation-delay:'+(i*60)+'ms"></i>'}).join("");
+function addMsg(txt,me){var d=document.createElement("div");d.className="msg "+(me?"me":"ai");d.textContent=txt;$("chat").appendChild(d);$("chat").scrollTop=1e6;return d}
+function setBiz(k){cur=k;var b=LB();$("bizName").textContent=b.name;$("bizMeta").textContent=b.meta;
+ document.querySelectorAll("#bizSeg button").forEach(function(x){x.classList.toggle("on",x.dataset.k===k)});
+ $("chat").innerHTML="";addMsg(b.greet);
+ $("bkService").innerHTML=b.services.map(function(s){return "<option>"+s+"</option>"}).join("");
+ $("quick").innerHTML=(lang==="es"?["¿Cuáles son los precios?","¿Abren el domingo?","Necesito una cita","Es una emergencia","¿Dónde están?"]:["What are your prices?","Are you open Sunday?","I need to book","It's an emergency","Where are you?"]).map(function(q){return '<button type="button">'+q+"</button>"}).join("");
+ document.querySelectorAll("#quick button").forEach(function(x){x.onclick=function(){ask(x.textContent)}});
+}
+$("bizSeg").innerHTML=Object.keys(BIZ).map(function(k){return '<button data-k="'+k+'">'+BIZ[k].label+"</button>"}).join("");
+document.querySelectorAll("#bizSeg button").forEach(function(x){x.onclick=function(){setBiz(x.dataset.k)}});
+document.querySelectorAll("#langSeg button").forEach(function(x){x.onclick=function(){lang=x.dataset.l;document.querySelectorAll("#langSeg button").forEach(function(y){y.classList.toggle("on",y===x)});$("chatInput").placeholder=lang==="es"?"Escriba como un cliente…":"Type like a customer…";setBiz(cur)}});
+var awaiting=null;
+function ask(q){addMsg(q,true);var b=LB(),s=q.toLowerCase(),a,es=lang==="es";
+ if(awaiting==="lead"){awaiting=null;leads.unshift({n:q.split(",")[0]||q,p:(q.match(/[\d()\- ]{7,}/)||["—"])[0].trim(),s:BIZ[cur].services[0],t:"Just now",src:es?"AI chat (ES)":"AI chat"});calls.unshift({n:q.split(",")[0],t:"Just now · AI chat"+(es?" · Español":""),tag:"Lead captured",x:"Lead captured in demo chat and added to the dashboard."});a=es?"Perfecto: en esta demostración, su contacto se agregó al panel de abajo. No se envió ningún mensaje. ¿Algo más?":"Perfect — in this demo, your lead was added to the dashboard below. No text was sent. Anything else?";renderTab();}
+ else if(/emergency|urgent|burst|pain|flood|emergencia|urgente|dolor|inundaci/.test(s))a=es?"Lo marco como urgente en la demostración. En el servicio en vivo esto alertaría al equipo de guardia. ¿Cuál es su nombre y su mejor número?":"I'm flagging that as urgent in the demo. In the planned live service this would alert the on-call team. What's your name and best phone number?",awaiting="lead";
+ else if(/price|cost|how much|quote|fee|precio|cuesta|cuánto|cuanto/.test(s))a=b.price+(es?" ¿Quiere que le agende una cita?":" Want me to book you in?");
+ else if(/hour|open|close|sunday|when|horario|abren|domingo|cuándo|cuando/.test(s))a=b.hours;
+ else if(/where|location|address|directions|dónde|donde|ubicación|dirección/.test(s))a=b.loc;
+ else if(/book|appointment|schedule|visit|come|cita|reservar|agendar/.test(s))a=es?"Puedo agendarlo ahora: elija una hora en el panel de reservas, o dígame su nombre y teléfono y le aparto el próximo espacio.":"I can book that right now — pick a time in the booking panel, or tell me your name and phone and I'll hold the next opening.",awaiting="lead";
+ else if(/insurance|pay|card|deposit|seguro|pagar|tarjeta|depósito|deposito/.test(s))a=(es?"En este negocio de ejemplo, el negocio confirmaría las opciones de tarjeta y depósito. ":"In this sample business, card and deposit options would be confirmed by the business. ")+b.price;
+ else if(/human|person|owner|manager|humano|persona|dueño/.test(s))a=es?"Claro: en el servicio en vivo le transferiría con un resumen, o tomaría un mensaje. En esta demostración puedo guardar sus datos en el panel.":"Of course — in the planned live service I would transfer you with a summary, or take a message for a callback. In this demo I can capture your details in the dashboard.";
+ else if(/hello|hi\b|hey|hola/.test(s))a=b.greet;
+ else a=es?"Entendido, lo anoté para el equipo. También puedo agendar una cita, dar precios y horarios, o tomar su número. ¿Qué prefiere?":"Got it — I've noted that for the team. I can also book you in, share prices and hours, or take your number for a callback. What works best?";
+ setTimeout(function(){addMsg(a)},450);
+}
+$("chatForm").onsubmit=function(e){e.preventDefault();var v=$("chatInput").value.trim();if(v){ask(v);$("chatInput").value=""}};
+$("speakBtn").onclick=function(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(LB().greet);u.lang=lang==="es"?"es-US":"en-US";u.rate=1.02;$("wave").classList.add("live");u.onend=function(){$("wave").classList.remove("live")};speechSynthesis.speak(u)}catch(e){$("voiceNote").textContent="Voice playback isn't available in this browser."}};
+$("voiceBtn").onclick=function(){var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){$("voiceNote").textContent="Voice input needs Chrome or Safari mic access — the greeting button and chat work everywhere.";$("speakBtn").click();return}
+ var r=new R();r.lang=lang==="es"?"es-US":"en-US";$("wave").classList.add("live");$("voiceNote").textContent="Listening… speak now.";
+ r.onresult=function(e){ask(e.results[0][0].transcript)};r.onend=function(){$("wave").classList.remove("live");$("voiceNote").textContent=""};
+ r.onerror=function(){$("wave").classList.remove("live");$("voiceNote").textContent="Mic blocked — allow microphone access, or use chat."};r.start();};
+/* booking */
+var days=["Today","Tomorrow"];for(var i=2;i<7;i++){var d=new Date();d.setDate(d.getDate()+i);days.push(d.toLocaleDateString([], {weekday:"long",month:"short",day:"numeric"}))}
+$("bkDay").innerHTML=days.map(function(d){return "<option>"+d+"</option>"}).join("");
+var slot="10:30 AM";
+function renderSlots(){$("slots").innerHTML=["8:00 AM","9:30 AM","10:30 AM","12:00 PM","2:30 PM","4:00 PM","5:30 PM","6:30 PM","7:15 PM"].map(function(t){return '<button type="button" class="'+(t===slot?"on":"")+'">'+t+"</button>"}).join("");
+ document.querySelectorAll("#slots button").forEach(function(x){x.onclick=function(){slot=x.textContent;renderSlots()}})}
+renderSlots();
+$("bookBtn").onclick=function(){var n=$("bkName").value.trim(),p=$("bkPhone").value.trim();
+ if(!n||!p){$("bookMsg").textContent="Add your name and phone so the business can confirm.";return}
+ var w=$("bkDay").value+" · "+slot,s=$("bkService").value;
+ bookings.unshift({n:n,s:s,w:w,p:p});leads.unshift({n:n,p:p,s:s,t:"Just now",src:"Booking"});
+ calls.unshift({n:n,t:"Just now · booking",tag:"Booked",x:s+" booked for "+w+" at "+BIZ[cur].name+". Demo entry only — no confirmation was sent."});
+ $("bookMsg").textContent="✓ Booked: "+s+" — "+w+". Demo only — no text was sent to "+p+".";toast("✓ Appointment booked — see it in the dashboard");renderTab();addMsg("You're booked for "+s+" on "+w+". This is a demo entry, so no reminder will be sent.");};
+/* ROI */
+function roi(){var a=+$("r1").value,b=+$("r2").value,c=+$("r3").value;$("r1v").textContent=a;$("r2v").textContent="$"+b.toLocaleString();$("r3v").textContent=c+"%";
+ $("roi").textContent="$"+Math.round(a*4.33*b*c/100).toLocaleString()}
+["r1","r2","r3"].forEach(function(i){$(i).oninput=roi});roi();
+/* dashboard */
+var TABS=["Calls & transcripts","Leads","Bookings","Missed-call text-back","Analytics","FAQs & knowledge"],tab=TABS[0];
+$("tabs").innerHTML=TABS.map(function(t){return "<button>"+t+"</button>"}).join("");
+document.querySelectorAll("#tabs button").forEach(function(x){x.onclick=function(){tab=x.textContent;renderTab()}});
+function rows(a,f){return a.map(f).join("")||'<p class="muted">Nothing here yet.</p>'}
+function renderTab(){document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.textContent===tab)});var h="";
+ if(tab===TABS[0])h=rows(calls,function(c){return '<div class="row"><div><b>'+esc(c.n)+'</b> <span class="muted">· '+esc(c.t)+'</span><div class="muted">'+esc(c.x)+'</div></div><span class="tag">'+esc(c.tag)+"</span></div>"});
+ if(tab===TABS[1])h=rows(leads,function(c){return '<div class="row"><div><b>'+esc(c.n)+'</b><div class="muted">'+esc(c.s)+" · "+esc(c.p)+" · "+esc(c.t)+'</div></div><span class="tag blue">'+esc(c.src)+"</span></div>"})+'<button class="btn dark" id="csv" style="margin-top:14px">⬇ Export leads CSV</button>';
+ if(tab===TABS[2])h=rows(bookings,function(c){return '<div class="row"><div><b>'+esc(c.n)+'</b><div class="muted">'+esc(c.s)+" · "+esc(c.p)+'</div></div><span class="tag">'+esc(c.w)+"</span></div>"});
+ if(tab===TABS[3])h='<h3>Planned: missed-call text-back within 30 seconds</h3><p class="muted">Demo thread — this is what your caller receives:</p><div class="msg ai" style="margin:10px 0">Hi, this is '+esc(BIZ[cur].name)+' — sorry we missed you! What can we help with? Reply here or book instantly.</div><div class="msg me" style="margin:10px 0 10px auto">Water heater is leaking, can someone come today?</div><div class="msg ai">Yes — we have 2:30 PM today. Want me to hold it? Just reply YES.</div><label>Your text-back message</label><textarea id="tb" rows="2">Hi, sorry we missed your call! What can we help with today?</textarea><button class="btn" id="tbBtn" style="margin-top:10px">Save message</button>';
+ if(tab===TABS[4]){var d=[42,58,51,73,66,88,79];h='<h3>Sample data only: 457 conversations · 61 bookings</h3><div class="bars">'+d.map(function(v,i){return '<div class="bar"><i style="height:'+(v*1.6)+'px"></i>'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]+"<br>"+v+"</div>"}).join("")+'</div><div class="stats" style="margin-top:18px"><div class="stat"><b>61</b><span>Bookings made</span></div><div class="stat"><b>38</b><span>Missed calls recovered</span></div><div class="stat"><b>112</b><span>Spam calls blocked</span></div><div class="stat"><b>4.9★</b><span>Caller rating (demo)</span></div></div>'}
+ if(tab===TABS[5]){var b=BIZ[cur];h='<h3>What Answerly knows about '+esc(b.name)+'</h3>'+[["Hours",b.hours],["Pricing",b.price],["Service area",b.loc],["Services",b.services.join(" · ")]].map(function(x){return '<div class="row"><div><b>'+x[0]+'</b><div class="muted">'+esc(x[1])+'</div></div><span class="tag">Approved</span></div>'}).join("")+'<label>Add an FAQ answer</label><input id="faqIn" placeholder="e.g. We offer free estimates within 10 miles"><button class="btn" id="faqBtn" style="margin-top:10px">Teach Answerly</button><div id="faqList"></div>'}
+ $("tabBody").innerHTML=h; if($("crmCount"))updateCRM();
+ var c=$("csv");if(c)c.onclick=function(){var csv="Name,Phone,Service,When,Source\n"+leads.map(function(l){return [l.n,l.p,l.s,l.t,l.src].map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="answerly-leads.csv";a.click()};
+ var t=$("tbBtn");if(t)t.onclick=function(){toast("✓ Text-back message saved for this demo")};
+ var f=$("faqBtn");if(f)f.onclick=function(){var v=$("faqIn").value.trim();if(v){$("faqList").innerHTML+='<div class="row"><div class="muted">'+esc(v)+'</div><span class="tag">Learned</span></div>';$("faqIn").value="";toast("✓ Answerly learned it")}};
+}
+var FEAT=[["📞","24/7 voice answering","Natural voice with an under-2-second answer target and simultaneous-call handling."],["📅","Books real appointments","Designed to check your calendar, offer real openings, and send confirmations and reminders."],["💬","Missed-call text-back","Designed to text missed callers within 30 seconds and continue the conversation toward a booking."],["🎯","Lead capture & intake","Name, number, job details, urgency and budget — scored and sent to your phone and CRM."],["🧠","Your FAQs, your prices","Trained only on answers you approve. Owners approve the source answers and can update them in one place."],["🚨","Urgent-call routing","Urgent calls routed to your team with a summary, with spam filtering before calls reach you."],["🌎","30+ languages","Spanish and more planned, so callers can use the language they prefer."],["📝","Transcripts & summaries","Conversations transcribed and summarized, subject to consent and recording laws."],["📊","Revenue analytics","Calls answered, jobs booked and missed-call recovery, so owners can judge the return."]];
+$("featureGrid").innerHTML=FEAT.map(function(f){return '<div class="card"><div class="ico">'+f[0]+'</div><h3>'+f[1]+"</h3><p>"+f[2]+"</p></div>"}).join("");
+var INT=[["Google Calendar","Real-time availability & bookings"],["Outlook","Microsoft 365 calendars"],["HubSpot","Leads straight into your CRM"],["Salesforce","Intake & case creation"],["Stripe","Deposits and payments by text"],["Slack","Instant team alerts"],["Zapier","6,000+ app automations"],["QuickBooks","Customers & invoices synced"],["Jobber / Housecall Pro","Jobs for home-service teams"]];
+$("integrations").innerHTML=INT.map(function(x){return '<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p><button class="btn dark int">Preview</button></div>'}).join("");
+document.querySelectorAll(".int").forEach(function(b){b.onclick=function(){b.textContent="Previewed — not connected";toast("✓ Connection previewed — live accounts authorize securely")}});
+
+/* ---- advanced studio: spam shield, payments, intake, CRM sync ---- */
+var SPAM=[
+ {n:"(800) 555-0199",x:"“Your auto warranty is expiring…”",sig:"Prerecorded audio · toll-free · 14 calls this hour",score:96},
+ {n:"Maria Santos",x:"Known customer, leak repair today",sig:"In your customer list · normal call pattern",score:4},
+ {n:"(617) 555-0134",x:"Unknown mobile, first call",sig:"No history · real voice detected",score:58},
+ {n:"(888) 555-0177",x:"“Claim your Google listing…”",sig:"Robocall script match · spoofed number",score:91},
+ {n:"Priya Nair",x:"Booked tomorrow 9:00 AM",sig:"Existing booking · known number",score:8},
+ {n:"(781) 555-0111",x:"Silent call, hangs up in 3 seconds",sig:"Auto-dialer pattern · no voice",score:84}];
+function runSpam(){var th=+$("spamMode").value,blocked=0,challenged=0,allowed=0;
+ var h=SPAM.map(function(c){var v=c.score>=th?"Blocked":c.score>=40?"Challenged":"Allowed";
+  if(v==="Blocked")blocked++;else if(v==="Challenged")challenged++;else allowed++;
+  return '<div class="row"><div><b>'+esc(c.n)+'</b><div class="muted">'+esc(c.x)+'<br>'+esc(c.sig)+'</div><div class="scorebar"><i class="'+(c.score>=80?"hot":c.score>=40?"mid":"")+'" style="width:'+c.score+'%"></i></div></div><span class="tag '+(v==="Blocked"?"amber":v==="Challenged"?"blue":"")+'">'+v+" · "+c.score+"</span></div>"}).join("");
+ $("spamOut").innerHTML='<p class="muted" style="margin-top:14px"><b style="color:#fff">'+blocked+" blocked · "+challenged+" challenged · "+allowed+" allowed</b> — challenged callers press a key or answer a question before reaching your team. Sample calls only.</p>"+h;}
+$("spamBtn").onclick=runSpam;$("spamMode").onchange=runSpam;
+
+var paySeq=1041;
+$("payBtn").onclick=function(){var n=$("payName").value.trim(),amt=+$("payAmt").value,what=$("payFor").value;
+ if(!n||!(amt>0)){$("payOut").textContent="Add the customer name and an amount above $0.";return}
+ var ref="ANS-"+(++paySeq);
+ $("payOut").innerHTML="<b>Payment request "+ref+"</b> · $"+amt.toLocaleString()+" — "+esc(what)+" for "+esc(n)+'<div class="muted">Demo only: no link was texted and no card was asked for. The live design sends a secure checkout link and marks the booking paid.</div><button class="btn dark" id="paySim" style="margin-top:10px">Simulate customer paying</button>';
+ $("paySim").onclick=function(){$("payOut").innerHTML="<b>✓ Paid (simulated)</b> · "+ref+" · $"+amt.toLocaleString()+" — "+esc(what)+" for "+esc(n)+'<div class="muted">Receipt and paid status added to the dashboard activity. No real money moved.</div>';
+  calls.unshift({n:n,t:"Just now · payment demo",tag:"Deposit paid",x:"$"+amt.toLocaleString()+" "+what.toLowerCase()+" simulated as paid ("+ref+"). Demo only — no real payment."});renderTab();toast("✓ Deposit marked paid in the demo")};};
+
+function renderIntakeServices(){$("inService").innerHTML=BIZ[$("inBiz").value].services.map(function(x){return "<option>"+x+"</option>"}).join("")}
+$("inBiz").onchange=renderIntakeServices;renderIntakeServices();
+$("inBtn").onclick=function(){var n=$("inName").value.trim(),ph=$("inPhone").value.trim(),sv=$("inService").value,u=$("inUrg").value,d=$("inDetails").value.trim(),biz=BIZ[$("inBiz").value].name;
+ if(!n||!ph){$("inOut").textContent="Add the caller name and phone so the team can follow up.";return}
+ var score={"Emergency — now":95,"Today":80,"This week":60,"Flexible":35}[u]+(d?5:0); if(score>100)score=100;
+ leads.unshift({n:n,p:ph,s:sv,t:"Just now",src:"Intake form"});
+ calls.unshift({n:n,t:"Just now · intake · "+biz,tag:"Intake · P"+score,x:sv+" · "+u+(d?". "+d:"")+" Demo intake — session only."});
+ $("inOut").innerHTML="<b>✓ Intake complete — priority "+score+"/100</b><div class=\"muted\">"+esc(n)+" · "+esc(sv)+" · "+esc(u)+" at "+esc(biz)+". Added to Leads and the CRM queue below. Session only; nothing was sent.</div>";
+ renderTab();toast("✓ Intake added to Leads + CRM queue")};
+
+function crmRecord(l){return {destination:$("crmDest").value,contact:{name:l.n,phone:l.p},opportunity:{service:l.s,source:l.src,stage:"New lead"},activity:{type:"Answerly call / chat",when:l.t,summary:l.s+" captured by Answerly demo"}}}
+function updateCRM(){var c=$("crmCount");if(!c)return;
+ c.innerHTML="<b style=\"color:#fff\">"+leads.length+" leads in the sync queue</b> — latest record, mapped for "+esc($("crmDest").value)+":";
+ $("crmOut").textContent=leads.length?JSON.stringify(crmRecord(leads[0]),null,2):"No leads yet — book or complete an intake above.";}
+$("crmBtn").onclick=updateCRM;$("crmDest").onchange=updateCRM;
+$("crmDl").onclick=function(){var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(leads.map(crmRecord),null,2)],{type:"application/json"}));
+ a.download="answerly-crm-leads.json";a.click();toast("✓ CRM JSON downloaded — nothing was sent anywhere")};
+runSpam();
+/* setup note in chat after load */
+setBiz("plumber");renderTab();
+</script>
+<script>
+(function(){
+"use strict";
+function q(s){return document.querySelector(s)} function qa(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+/* accessibility: associate visible labels with the control that follows */
+qa("label").forEach(function(l){var n=l.nextElementSibling;if(!l.htmlFor&&n&&n.id&&/INPUT|SELECT|TEXTAREA/.test(n.tagName))l.htmlFor=n.id});
+qa("input[type=range]").forEach(function(r){r.setAttribute("aria-label",r.previousElementSibling?r.previousElementSibling.textContent:"Slider")});
+
+/* dropdown + mobile nav */
+function closeMenus(){qa(".menu").forEach(function(m){m.classList.remove("open")});qa(".dropbtn").forEach(function(b){b.setAttribute("aria-expanded","false")})}
+qa(".drop").forEach(function(d){var b=d.querySelector(".dropbtn"),m=d.querySelector(".menu");
+ b.addEventListener("click",function(e){e.stopPropagation();var was=m.classList.contains("open");closeMenus();if(!was){m.classList.add("open");b.setAttribute("aria-expanded","true")}});
+ m.addEventListener("click",function(){closeMenus();q("#navLinks").classList.remove("open");q("#menuBtn").setAttribute("aria-expanded","false")});});
+document.addEventListener("click",function(e){if(!e.target.closest(".drop"))closeMenus()});
+q("#menuBtn").addEventListener("click",function(){var n=q("#navLinks"),open=n.classList.toggle("open");this.setAttribute("aria-expanded",open);this.setAttribute("aria-label",open?"Close menu":"Open menu")});
+
+/* live computations */
+function money(){return q("#roi").textContent||"$0"}
+function unbooked(){return leads.filter(function(l){return !bookings.some(function(b){return b.n.toLowerCase()===l.n.toLowerCase()})})}
+function spamBlocked(){return SPAM.filter(function(c){return c.score>=80}).length+calls.filter(function(c){return /spam/i.test(c.tag)}).length}
+function outcomes(){
+ var o=[["Booked",0],["Leads & intake",0],["Spam blocked",0],["Texted back",0],["Payments (simulated)",0]];
+ calls.forEach(function(c){var t=c.tag.toLowerCase();
+  if(t.indexOf("book")>-1)o[0][1]++;else if(t.indexOf("spam")>-1)o[2][1]++;
+  else if(t.indexOf("text")>-1)o[3][1]++;else if(t.indexOf("paid")>-1||t.indexOf("deposit")>-1)o[4][1]++;else o[1][1]++});
+ return o;}
+function topSource(){var m={},best="—",n=0;leads.forEach(function(l){m[l.src]=(m[l.src]||0)+1;if(m[l.src]>n){n=m[l.src];best=l.src}});return best+" ("+n+")"}
+function renderInsights(){
+ var conv=calls.length?Math.round(bookings.length/calls.length*100):0,u=unbooked();
+ q("#liveCounts").innerHTML="<span>● "+calls.length+" conversations</span><span>"+leads.length+" leads</span><span>"+bookings.length+" bookings</span><span>"+money()+" / month recoverable at your inputs</span>";
+ q("#insightStats").innerHTML=
+  '<div class="stat"><b>'+leads.length+'</b><span>Leads in the dashboard · top source '+esc(topSource())+'</span></div>'+
+  '<div class="stat"><b>'+bookings.length+'</b><span>Bookings · '+conv+'% of conversations in this demo</span></div>'+
+  '<div class="stat"><b>'+spamBlocked()+'</b><span>Spam signals blocked across sample feed + shield</span></div>'+
+  '<div class="stat"><b>'+esc(money())+'</b><span>Monthly revenue at risk from your missed-call inputs</span></div>';
+ var o=outcomes(),mx=Math.max(1,Math.max.apply(null,o.map(function(x){return x[1]})));
+ q("#outcomeBars").innerHTML=o.map(function(x){return '<div class="meter"><div><span>'+x[0]+'</span><span>'+x[1]+'</span></div><div class="track"><div class="fill" style="width:'+Math.round(x[1]/mx*100)+'%"></div></div></div>'}).join("");
+ var recs=[];
+ if(u.length)recs.push(["Follow up "+u.length+" unbooked lead"+(u.length>1?"s":""),u.slice(0,3).map(function(l){return l.n+" — "+l.s}).join(" · ")+". In the live service this becomes a text/email nudge."]);
+ else recs.push(["Every lead is booked","No unbooked leads in this session. Add an intake in the advanced studio to see follow-up actions appear."]);
+ recs.push(["Protect the next booking with a deposit","Use the deposit-request flow in the advanced studio — simulated here, no card is ever asked for."]);
+ recs.push(["Your missed-call math","At "+q("#r1").value+" missed calls a week and $"+(+q("#r2").value).toLocaleString()+" average value, "+money()+" a month is at risk — against a proposed $19 starter."]);
+ recs.push(["Keep Spanish on from day one","Switch the receptionist to Español above: greeting, prices, hours and booking already answer in Spanish."]);
+ q("#recs").innerHTML=recs.map(function(r,i){return '<div class="rec"><i>'+(i+1)+'</i><div><b>'+esc(r[0])+'</b><div class="muted">'+esc(r[1])+'</div></div></div>'}).join("");
+}
+q("#refreshInsights").addEventListener("click",function(){renderInsights();toast("✓ Insights recomputed from live demo data")});
+["r1","r2","r3"].forEach(function(i){q("#"+i).addEventListener("input",renderInsights)});
+
+/* notifications center */
+var notifs=[
+ {t:"Booking on the calendar",x:bookings[0]?bookings[0].n+" · "+bookings[0].s+" · "+bookings[0].w:"No bookings yet",read:false},
+ {t:"Spam shield active in the demo",x:spamBlocked()+" spam signals blocked across the sample feed and shield.",read:false},
+ {t:"Missed-call math ready",x:money()+" a month at risk at your current calculator inputs.",read:false}];
+function renderNotifs(){
+ var unread=notifs.filter(function(n){return !n.read}).length,b=q("#bellBadge");
+ b.textContent=unread;b.style.display=unread?"grid":"none";
+ q("#notifList").innerHTML=notifs.map(function(n){return '<div class="notif'+(n.read?"":" unread")+'"><b>'+esc(n.t)+'</b><div class="muted">'+esc(n.x)+'</div></div>'}).join("")||'<p class="muted">Nothing yet.</p>';
+}
+function notify(t,x){notifs.unshift({t:t,x:x,read:false});renderNotifs()}
+function togglePanel(panel,btn,force){var open=typeof force==="boolean"?force:!panel.classList.contains("open");
+ panel.classList.toggle("open",open);panel.setAttribute("aria-hidden",!open);if(btn)btn.setAttribute("aria-expanded",open);return open}
+q("#bellBtn").addEventListener("click",function(){togglePanel(q("#notifPanel"),this)});
+q("#notifClose").addEventListener("click",function(){togglePanel(q("#notifPanel"),q("#bellBtn"),false);q("#bellBtn").focus()});
+q("#markRead").addEventListener("click",function(){notifs.forEach(function(n){n.read=true});renderNotifs()});
+
+/* watch the real demo data: new calls/leads/bookings become alerts + fresh insights */
+var seen={c:calls.length,l:leads.length,b:bookings.length};
+setInterval(function(){
+ if(calls.length>seen.c){var c=calls[0];notify(c.tag+": "+c.n,c.x)}
+ if(calls.length!==seen.c||leads.length!==seen.l||bookings.length!==seen.b){seen={c:calls.length,l:leads.length,b:bookings.length};renderInsights()}
+},700);
+
+/* assistant — computed answers, EN/ES aware */
+var PROMPTS=["How many leads do I have?","What's booked?","Summarize my transcripts","What's my missed-call ROI?","Who needs follow-up?","What does Answerly know?","How do you compare on price?","¿Cuántas citas tengo?"];
+q("#aiPrompts").innerHTML=PROMPTS.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join("");
+function aiMsg(t,me){var d=document.createElement("div");d.className="msg "+(me?"me":"ai");d.textContent=t;q("#aichat").appendChild(d);q("#aichat").scrollTop=1e6}
+function answer(raw){
+ var s=raw.toLowerCase(),es=lang==="es"||/cuánt|cuant|citas|clientes|resumen|precio|hola|gracias/.test(s),b=LB(),u=unbooked();
+ if(/lead|cliente|contact/.test(s))return es?("Tiene "+leads.length+" contactos en el panel. El más reciente: "+(leads[0]?leads[0].n+" — "+leads[0].s+" ("+leads[0].src+")":"ninguno")+". Fuente principal: "+topSource()+".")
+   :("You have "+leads.length+" leads. Latest: "+(leads[0]?leads[0].n+" — "+leads[0].s+", via "+leads[0].src+", "+leads[0].t:"none yet")+". Top source: "+topSource()+". "+u.length+" still need a booking.");
+ if(/book|appointment|cita|reserv|schedule|calendar/.test(s))return (es?"Citas en el panel ("+bookings.length+"): ":"Bookings on the dashboard ("+bookings.length+"): ")+bookings.slice(0,4).map(function(x){return x.n+" · "+x.s+" · "+x.w}).join(" | ")+(es?". Entradas de demostración; no se envió confirmación.":". Demo entries — no confirmation was sent.");
+ if(/transcript|call|conversation|resumen|llamada|summar/.test(s))return (es?"Actividad reciente: ":"Latest activity: ")+calls.slice(0,3).map(function(c){return c.n+" ("+c.tag+") — "+c.x}).join(" ");
+ if(/roi|missed|revenue|money|worth|cost me|dinero/.test(s))return es?("Con "+q("#r1").value+" llamadas perdidas por semana, $"+(+q("#r2").value).toLocaleString()+" de valor promedio y "+q("#r3").value+"% de conversión, hay "+money()+" al mes en riesgo. El plan inicial propuesto es $19.")
+   :("At "+q("#r1").value+" missed calls a week, $"+(+q("#r2").value).toLocaleString()+" average value and "+q("#r3").value+"% becoming customers, "+money()+" a month is at risk. The proposed starter is $19 — move the calculator sliders and ask me again.");
+ if(/follow|next|action|should i|pendiente/.test(s))return u.length?((es?"Dé seguimiento primero a: ":"Follow up first: ")+u.slice(0,3).map(function(l){return l.n+" ("+l.s+", "+l.p+")"}).join(" · ")+(es?". Después proteja la cita con un depósito simulado en el estudio avanzado.":". Then protect the booking with the simulated deposit flow in the advanced studio."))
+   :(es?"Todos los contactos tienen cita en esta sesión. Pruebe una admisión nueva en el estudio avanzado.":"Every lead is booked in this session. Try a new intake in the advanced studio and I will flag the follow-up.");
+ if(/spam|robocall/.test(s))return (es?"Señales de spam bloqueadas: ":"Spam signals blocked: ")+spamBlocked()+(es?". Cambie la fuerza del filtro en el estudio avanzado para ver la diferencia.":". Switch the filter strength in the advanced studio to see balanced vs strict scoring.");
+ if(/faq|know|hours|price of|horario|sabe|business/.test(s))return b.name+" — "+b.hours+" "+b.price+" "+b.loc+" Services: "+BIZ[cur].services.join(", ")+".";
+ if(/compare|smith|ruby|podium|competitor|benchmark|pricing|plan|precio/.test(s))return es?"Answerly: demostración gratis y $19 propuesto para empezar. Referencias verificadas en esta página: Smith.ai $150 por 75 llamadas y Ruby $250 por 50 minutos en su primer paso pagado. No publicamos un precio de Podium porque no lo verificamos aquí."
+   :"Answerly is free to demo, with a proposed $19 voice starter. The verified entry benchmarks on this page: Smith.ai $150 for 75 calls and Ruby $250 for 50 minutes at their first paid step. We do not quote a Podium price here because it was not verified for this page — and Smith.ai and Ruby run live phone services today, while Answerly's real line is next.";
+ if(/real|live|phone line|account|payment|limit|actual/.test(s))return es?"Con honestidad: esto es una demostración en el navegador. La línea telefónica real, cuentas, datos guardados, pagos y conexiones de calendario/CRM son el siguiente paso."
+   :"Honestly: this is a browser demo with sample and session data. Real phone line, accounts, saved data, payments, and calendar/CRM connections are the next build step. Nothing here calls, texts or charges anyone.";
+ if(/spanish|español|espanol|language|idioma/.test(s))return es?"El español ya funciona: cambie la recepcionista a Español y pregunte precios, horarios o una cita.":"Spanish works now — switch the receptionist to Español in the demo and ask about prices, hours, emergencies or booking.";
+ if(/tour|start|onboard|help|ayuda/.test(s))return es?"Use “Take the 5-step tour” en la parte superior, o el menú Owner tools.":"Use “Take the 5-step tour” at the top, or Owner tools in the menu. It walks the receptionist, dashboard, insights, advanced studio and pricing.";
+ if(/hello|hi\b|hey|hola/.test(s))return es?"Hola. Puedo responder con los datos en vivo de esta demostración: contactos, citas, transcripciones, spam y ROI.":"Hi — I answer from this demo's live data: leads, bookings, transcripts, spam, FAQs and your missed-call ROI. Try a prompt below.";
+ return es?"Puedo responder sobre contactos, citas, transcripciones, spam, preguntas frecuentes, precios y ROI con los datos de esta página.":"I can answer from this page's live data about leads, bookings, transcripts, follow-ups, spam, FAQs, benchmark pricing and ROI. Try one of the prompts below.";
+}
+function askAI(v){if(!v.trim())return;aiMsg(v,true);setTimeout(function(){aiMsg(answer(v))},250)}
+qa("#aiPrompts button").forEach(function(b){b.addEventListener("click",function(){askAI(b.textContent)})});
+q("#aiForm").addEventListener("submit",function(e){e.preventDefault();askAI(q("#aiInput").value);q("#aiInput").value=""});
+var greeted=false;
+function openAI(){togglePanel(q("#aiPanel"),q("#aiFab"),true);
+ if(!greeted){greeted=true;aiMsg("Hi — I read the live demo data on this page ("+leads.length+" leads, "+bookings.length+" bookings, "+calls.length+" conversations right now). Ask me anything below, in English or Spanish.")}
+ q("#aiInput").focus()}
+q("#aiFab").addEventListener("click",function(){q("#aiPanel").classList.contains("open")?togglePanel(q("#aiPanel"),this,false):openAI()});
+q("#aiClose").addEventListener("click",function(){togglePanel(q("#aiPanel"),q("#aiFab"),false);q("#aiFab").focus()});
+qa("[data-open-ai]").forEach(function(b){b.addEventListener("click",openAI)});
+
+/* onboarding tour */
+var STEPS=[
+ ["#demo","Meet the receptionist","Pick a business, switch English/Español, chat like a customer or hear the greeting. Booking and the missed-call calculator sit beside it."],
+ ["#dashboard","Your owner dashboard","Calls and transcripts, leads, bookings, text-back, analytics and approved FAQs. Anything you do in the demo lands here."],
+ ["#insights","Analytics insights","Outcomes and next actions recomputed from the live demo data — not a static screenshot."],
+ ["#advanced","Advanced studio","Spam shield, simulated deposit requests, structured intake with a priority score, and a downloadable CRM record."],
+ ["#pricing","Free first","The demo is free with no card. Proposed launch pricing starts at $19, benchmarked against Smith.ai, Ruby and Podium above."]];
+var ti=0;
+function showStep(){qa(".tour-highlight").forEach(function(e){e.classList.remove("tour-highlight")});
+ var st=STEPS[ti],el=q(st[0]);
+ q("#tourStep").textContent="Step "+(ti+1)+" of "+STEPS.length;q("#tourTitle").textContent=st[1];q("#tourText").textContent=st[2];
+ q("#tourBack").disabled=ti===0;q("#tourNext").textContent=ti===STEPS.length-1?"Finish":"Next";
+ if(el){el.scrollIntoView({behavior:"smooth",block:"start"});var inner=el.querySelector(".wrap")||el;inner.classList.add("tour-highlight")}}
+function endTour(){togglePanel(q("#tour"),null,false);qa(".tour-highlight").forEach(function(e){e.classList.remove("tour-highlight")})}
+function startTour(){ti=0;togglePanel(q("#tour"),null,true);showStep();q("#tourNext").focus()}
+qa("[data-start-tour]").forEach(function(b){b.addEventListener("click",startTour)});
+q("#tourNext").addEventListener("click",function(){if(ti>=STEPS.length-1){endTour();toast("✓ Tour complete — try booking something, then ask Answerly")}else{ti++;showStep()}});
+q("#tourBack").addEventListener("click",function(){if(ti>0){ti--;showStep()}});
+q("#tourClose").addEventListener("click",endTour);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMenus();togglePanel(q("#notifPanel"),q("#bellBtn"),false);togglePanel(q("#aiPanel"),q("#aiFab"),false);endTour()}});
+
+renderInsights();renderNotifs();
+})();
+</script>
+</body></html>

@@ -1,0 +1,1861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Northbridge — Secure Banking Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070d18; --surface:#0e1829; --surface2:#132138; --ink:#edf3fb; --muted:#a8b8cc;
+  --line:#243650; --navy:#081426; --navy2:#12263f; --teal:#45d0b4; --teal-soft:#10362f;
+  --gold:#d3af73; --red:#ff9d94; --red-soft:#3d1e20; --amber:#f2c47c; --amber-soft:#392c16;
+  --blue-soft:#172c4b; --shadow:0 18px 44px rgba(0,0,0,.28);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.55 "IBM Plex Sans",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.015em}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",monospace}
+.muted{color:var(--muted)} .small{font-size:13px} .pos{color:var(--teal)} .neg{color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-demo{background:var(--amber-soft);color:var(--amber)}
+.b-ok{background:var(--teal-soft);color:var(--teal)}
+.b-warn{background:var(--amber-soft);color:var(--amber)}
+.b-bad{background:var(--red-soft);color:var(--red)}
+.b-info{background:var(--blue-soft);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;
+  border-radius:10px;border:1px solid transparent;background:var(--navy);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
+.btn{background:#1e3d68}
+.btn:hover{filter:brightness(1.15)}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.teal{color:#04231c}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface2);filter:none}
+.btn.danger{background:transparent;color:var(--red);border-color:var(--line)}
+.btn.sm{min-height:38px;padding:7px 13px;font-size:13.5px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+textarea{min-height:84px;resize:vertical}
+.field{margin-bottom:16px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:11px 14px;font-size:14px;font-weight:500;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.card h3{font-size:16px;margin-bottom:4px}
+
+/* ---------- Login ---------- */
+.login-wrap{min-height:100svh;display:grid;grid-template-columns:1.08fr 1fr}
+.login-hero{background:
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(155deg,var(--navy2),var(--navy) 62%);
+  background-size:56px 56px,56px 56px,cover;color:#eaf0f8;padding:44px 52px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:9px;display:grid;place-items:center;color:var(--gold);flex:none}
+.brand-name{font-family:"Source Serif 4",serif;font-size:22px;font-weight:600;letter-spacing:.01em}
+.brand-sub{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9db1ca}
+.login-hero .spacer{flex:1}
+.login-hero h1{font-family:"Source Serif 4",serif;font-weight:500;font-size:clamp(34px,4.4vw,54px);max-width:11em;letter-spacing:-.01em}
+.login-hero h1 em{color:var(--gold);font-style:normal}
+.login-hero .lede{margin-top:18px;color:#b9c8dc;max-width:34em;font-size:16px}
+.hero-controls{margin-top:38px;border-top:1px solid rgba(255,255,255,.16)}
+.hero-controls div{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:14px;align-items:baseline}
+.hero-controls b{min-width:150px;font-weight:600}
+.hero-controls span{color:#9db1ca}
+.hero-foot{margin-top:30px;font-size:12.5px;color:#7e93af;max-width:36em}
+.login-panel{display:flex;align-items:center;justify-content:center;padding:36px 28px}
+.login-card{width:100%;max-width:430px}
+.login-card h2{font-size:27px;margin:14px 0 6px}
+.steps{display:flex;gap:8px;margin:22px 0 26px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--teal)}
+.demo-box{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13.5px}
+.demo-box .mono{font-size:13px;word-break:break-all}
+.otp-display{background:var(--navy);color:#fff;border-radius:12px;padding:16px;text-align:center;margin-bottom:20px}
+.otp-display .code{font-family:"IBM Plex Mono",monospace;font-size:30px;letter-spacing:.35em;padding-left:.35em;margin-top:2px}
+.otp-display .small{color:#9db1ca}
+#mfaCode{text-align:center;font-family:"IBM Plex Mono",monospace;font-size:22px;letter-spacing:.4em;padding-left:.4em}
+.login-note{margin-top:18px;font-size:12.5px;color:var(--muted);text-align:center}
+
+/* ---------- App shell ---------- */
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100svh}
+.sidebar{background:linear-gradient(180deg,var(--navy2),var(--navy) 40%);color:#dbe5f2;padding:24px 18px;
+  display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100svh}
+.sidebar .brand{padding:2px 8px 20px}
+.nav-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7e93af;padding:16px 12px 6px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;
+  background:transparent;color:#c3d2e6;font-weight:500;font-size:14.5px;text-align:left}
+.nav-btn svg{flex:none;opacity:.85}
+.nav-btn:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-btn.on{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 2px 0 0 var(--gold)}
+.nav-btn .count{margin-left:auto;background:#c0392b;color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px}
+.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);padding:16px 8px 2px;font-size:12px;color:#8ba0bb;line-height:1.6}
+.side-foot button{background:none;border:0;color:#dbe5f2;font-weight:600;padding:8px 0;min-height:38px;font-size:13.5px}
+.main{min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;padding:16px 32px;border-bottom:1px solid var(--line);
+  background:var(--surface);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.topbar .who{display:flex;align-items:center;gap:11px;min-width:0}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.avatar{background:#1e3d68}
+.topbar .spacer{flex:1}
+.role-pick{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.role-pick select{width:auto;min-height:40px;padding:7px 10px;font-weight:600;font-size:13.5px}
+.session-chip{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface2);border:1px solid var(--line);padding:7px 11px;border-radius:999px;color:var(--muted);white-space:nowrap}
+.menu-btn{display:none}
+.content{padding:30px 32px 64px;max-width:1180px;margin:0 auto}
+.page-head{margin-bottom:24px}
+.page-head h1{font-size:clamp(24px,3vw,31px)}
+.page-head p{color:var(--muted);margin-top:6px;max-width:46em}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.grid>*{min-width:0}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+.balance-hero{background:linear-gradient(140deg,var(--navy2),var(--navy) 65%);color:#eaf0f8;border:0;border-radius:var(--radius);padding:26px}
+.balance-hero .label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9db1ca}
+.balance-hero .total{font-size:clamp(34px,4.5vw,46px);font-weight:600;letter-spacing:-.02em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.acct-row{display:flex;gap:0;margin-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.acct-row>div{flex:1;padding:16px 18px 2px 0}
+.acct-row>div+div{border-left:1px solid rgba(255,255,255,.16);padding-left:18px}
+.acct-row .amt{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.acct-row .small{color:#9db1ca}
+.stat .n{font-size:27px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.meter{height:8px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:8px}
+.tx{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.tx:last-child{border-bottom:0}
+.tx-ic{width:38px;height:38px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);flex:none;font-weight:700;font-size:12px}
+.tx .d{flex:1;min-width:0}
+.tx .d b{display:block;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .d span{font-size:12.5px;color:var(--muted)}
+.tx .a{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx .a .badge{margin-top:3px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.card-head h3{margin:0}
+.link-btn{background:none;border:0;color:var(--teal);font-weight:600;font-size:13.5px;min-height:38px;padding:6px 4px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:18px}
+.alert-card{border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;background:var(--surface)}
+.alert-card .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.alert-card h4{margin:0;font-size:15.5px;flex:1;min-width:180px}
+.alert-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:7px 16px;font-size:14px;margin-top:10px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.audit-row{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.audit-row:last-child{border-bottom:0}
+.audit-row .t{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);padding-top:2px}
+.audit-row b{font-size:14.5px}
+.check-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.check-row:last-child{border-bottom:0}
+.check-ic{width:24px;height:24px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;flex:none;margin-top:1px}
+.check-ic.warn{background:var(--amber-soft);color:var(--amber)}
+.note{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin-bottom:16px}
+.note .small{color:var(--muted)}
+.modal-back{position:fixed;inset:0;background:rgba(6,16,32,.62);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:18px}
+.modal{background:var(--surface);border-radius:18px;width:100%;max-width:540px;max-height:92svh;overflow:auto;padding:26px;
+  padding-bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.modal-back{align-items:center}}
+.modal h2{font-size:21px;margin-bottom:6px}
+.risk-box{border-radius:12px;padding:15px 17px;margin:16px 0;font-size:14px}
+.risk-box ul{margin:8px 0 0;padding-left:18px}
+.risk-low{background:var(--teal-soft)} .risk-high{background:var(--amber-soft)}
+.big-amt{font-size:36px;font-weight:600;letter-spacing:-.02em;text-align:center;margin:16px 0 2px;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--navy);color:#fff;padding:13px 20px;border-radius:12px;font-weight:600;font-size:14px;z-index:90;
+  box-shadow:0 12px 32px rgba(0,0,0,.3);max-width:min(92vw,480px);text-align:center}
+.toast{background:#22406b;border:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab-btn{min-height:46px;padding:10px 18px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-weight:600;color:var(--muted)}
+.tab-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab-btn.on{background:#1e3d68;border-color:#2d5282}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.step-list{margin:12px 0 0;padding:0;list-style:none;counter-reset:step}
+.step-list li{counter-increment:step;display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.step-list li:last-child{border-bottom:0}
+.step-list li::before{content:counter(step);flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue-soft);display:grid;place-items:center;font-weight:700;font-size:12px}
+.notice{background:var(--blue-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;margin-bottom:16px}
+.notification{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.notification:last-child{border-bottom:0}
+.approval-note{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--surface);padding:14px 0 2px;margin-top:4px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.tab-btn{flex:1;padding:10px 8px}.tx{align-items:flex-start}.tx .d b{white-space:normal}}
+.scrim{display:none}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+@media(max-width:920px){
+  .login-wrap{grid-template-columns:1fr}
+  .login-hero{padding:30px 24px 34px}
+  .login-hero .spacer{display:none}
+  .login-hero h1{margin-top:34px;font-size:36px}
+  .hero-controls{display:none}
+  .hero-foot{margin-top:20px}
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:70;transform:translateX(-105%);transition:transform .25s ease;height:auto}
+  .sidebar.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.4)}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(6,16,32,.55);z-index:65}
+  .menu-btn{display:inline-flex}
+  .content{padding:22px 16px 56px}
+  .topbar{padding:12px 16px}
+  .g2,.g3,.g-main{grid-template-columns:minmax(0,1fr)}
+  .filters{grid-template-columns:1fr}
+  .audit-row{grid-template-columns:1fr;gap:3px}
+  .kv{grid-template-columns:118px 1fr}
+  .session-chip{display:none}
+  .card{padding:18px}
+}
+
+body{background:radial-gradient(900px 480px at 85% -10%,rgba(69,208,180,.09),transparent 60%),radial-gradient(700px 420px at -10% 10%,rgba(211,175,115,.07),transparent 55%),var(--bg)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--surface)}
+.premium-card{border-color:#3a4a33;border-color:rgba(211,175,115,.45)}
+.donut-wrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.legend-list{flex:1;min-width:200px;display:grid;gap:8px}
+.legend-list div{display:flex;align-items:center;gap:9px;font-size:13.5px}
+.legend-list i{width:11px;height:11px;border-radius:3px;flex:none}.legend-list span{flex:1;color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 92px;gap:12px;align-items:center;padding:7px 0;font-size:13.5px}
+.bar-row b{text-align:right;font-variant-numeric:tabular-nums}
+.score-ring{width:150px;height:150px;margin:14px auto;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--surface) 76%,transparent 77%),conic-gradient(var(--teal) calc(var(--score)*1%),var(--surface2) 0)}
+.score-ring b{font-size:38px;line-height:1}.score-ring span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.bank-card{border-radius:20px;padding:26px;min-height:210px;display:flex;flex-direction:column;color:#f4e9d2;background:linear-gradient(135deg,#1a3357,#081426 55%,#0d2b2a);border:1px solid rgba(211,175,115,.55);box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.bank-card.frozen{filter:saturate(.35);border-color:var(--red)}
+.bc-top,.bc-bottom{display:flex;justify-content:space-between;gap:12px;letter-spacing:.16em;font-size:12px}
+.chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#e7c98d,#a9824c);margin:34px 0 20px}
+.bc-num{font-family:"IBM Plex Mono",monospace;font-size:clamp(17px,3vw,23px);letter-spacing:.06em;margin-bottom:auto}
+.switch{width:54px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);padding:3px;flex:none}
+.switch i{display:block;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:transform .2s}
+.switch.on{background:var(--teal-soft);border-color:var(--teal)}.switch.on i{transform:translateX(22px);background:var(--teal)}
+input[type=range]{padding:0;accent-color:var(--teal)}
+.check-capture{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check-capture button{min-height:92px;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface2);color:var(--muted);font-weight:600}
+.check-capture button.done{border-style:solid;border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+.goal-add{display:flex;gap:9px;margin-top:16px}.goal-add input{flex:1}
+.notification.unread{background:rgba(69,208,180,.05);border-radius:10px;padding-left:10px;padding-right:10px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quick-grid button{min-height:64px;border:1px solid var(--line);border-radius:13px;background:var(--surface2);color:var(--ink);font-weight:600;font-size:13.5px;padding:10px}
+.quick-grid button:hover{border-color:var(--teal)}
+@media(max-width:640px){.bar-row{grid-template-columns:86px 1fr 80px;gap:8px}.quick-grid{grid-template-columns:1fr 1fr}.donut-wrap{justify-content:center}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- benchmark upgrade: assistant, dropdowns, tour, accessibility ---- */
+.skip-link{position:fixed;left:14px;top:-60px;z-index:200;background:var(--teal);color:#04231c;font-weight:700;padding:11px 16px;border-radius:10px}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+body.large-text{font-size:17.5px} body.large-text .small,body.large-text .hint{font-size:14.5px}
+body.high-contrast{--bg:#02060d;--surface:#0a1424;--surface2:#16263f;--ink:#ffffff;--muted:#d3deee;--line:#5d7697;--teal:#6ff2d6;--gold:#f0cd8b}
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.topbar{background:rgba(13,23,40,.94);backdrop-filter:blur(14px)}
+.balance-hero{background:radial-gradient(520px 240px at 92% 0%,rgba(69,208,180,.24),transparent 62%),radial-gradient(420px 220px at 0% 110%,rgba(211,175,115,.18),transparent 60%),linear-gradient(140deg,var(--navy2),var(--navy) 65%);border:1px solid rgba(211,175,115,.28)}
+.drop-wrap{position:relative}
+.drop-btn{position:relative;min-height:42px}
+.bell-count{position:absolute;top:-6px;right:-6px;background:#c0392b;color:#fff;border:2px solid var(--surface);font-size:11px;font-weight:800;border-radius:999px;padding:0 6px;line-height:18px}
+.dropdown{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,88vw);max-height:calc(100svh - 96px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 60px rgba(0,0,0,.5);padding:10px;z-index:85}
+.dropdown h3{font-size:14px;padding:8px 10px 4px}.dropdown .drop-sub{font-size:12.5px;color:var(--muted);padding:0 10px 9px}
+.drop-item{display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:9px 10px;border:0;border-radius:11px;background:transparent;color:var(--ink);text-align:left;font-weight:600;font-size:14px}
+.drop-item:hover{background:var(--surface2)} .drop-item span{flex:1}.drop-item>span:last-child{flex:none}.drop-item small{display:block;color:var(--muted);font-weight:400}
+.drop-note{padding:10px;border-top:1px solid var(--line);margin-top:6px}
+.notif-mini{padding:10px;border-radius:11px}.notif-mini.unread{background:rgba(69,208,180,.07)}
+.notif-mini b{font-size:13.5px}.notif-mini p{font-size:12.5px;color:var(--muted)}
+.intelligence{margin-top:18px;overflow:hidden;background:radial-gradient(560px 220px at 100% 0%,rgba(69,208,180,.13),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.03),transparent 45%),var(--surface)}
+.intel-head{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.intel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.intel-kpi{background:rgba(7,13,24,.45);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.intel-kpi .l{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.intel-kpi .n{font-size:23px;font-weight:700;letter-spacing:-.02em;margin:5px 0 3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bridge-art{flex:none;color:var(--gold);opacity:.9}
+.assistant-fab{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:88;min-height:56px;padding:12px 19px;border-radius:999px;border:1px solid rgba(111,242,214,.65);background:linear-gradient(135deg,#45d0b4,#1e9e86);color:#03231c;font-weight:800;box-shadow:0 18px 42px rgba(0,0,0,.45);display:flex;gap:9px;align-items:center}
+.assistant-panel{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:95;width:min(410px,calc(100vw - 24px));height:min(680px,calc(100svh - 36px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.58);overflow:hidden}
+.ai-head{padding:17px 18px;background:radial-gradient(320px 140px at 100% 0%,rgba(69,208,180,.28),transparent 65%),linear-gradient(140deg,var(--navy2),var(--navy));display:flex;gap:12px;align-items:flex-start}
+.ai-orb{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);border:1px solid rgba(69,208,180,.5)}
+.ai-head h2{font-size:17px}.ai-head p{font-size:12px;color:#aebfd6;margin-top:2px}
+.icon-btn{margin-left:auto;width:40px;height:40px;flex:none;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:19px}
+.ai-prompts{display:flex;gap:7px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ai-prompts button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:600;min-height:36px}
+.ai-prompts button:hover{border-color:var(--teal)}
+.ai-messages{flex:1;overflow:auto;padding:16px 14px;display:flex;flex-direction:column;gap:11px}
+.ai-msg{max-width:92%;padding:12px 14px;border-radius:15px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.ai-msg.bot{background:var(--surface2);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.ai-msg.user{background:#1e3d68;color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.ai-list{margin:8px 0 2px;padding-left:18px}.ai-list li{margin:5px 0}
+.ai-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+.ai-form input{flex:1;min-width:0}.ai-form .btn{flex:none}
+.tour-card{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:96;width:min(540px,calc(100vw - 24px));background:var(--surface);border:1px solid rgba(211,175,115,.6);border-radius:19px;box-shadow:0 30px 80px rgba(0,0,0,.58);padding:20px}
+.tour-progress{display:flex;gap:6px;margin:14px 0}.tour-progress i{height:5px;flex:1;border-radius:5px;background:var(--line)}.tour-progress i.on{background:var(--teal)}
+.tour-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.tour-actions .btn{flex:1}
+.limit-bar{margin-top:14px}.limit-bar .row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+@media(max-width:920px){.intel-grid{grid-template-columns:1fr 1fr}.dropdown{position:absolute}}
+@media(max-width:700px){.dropdown{position:fixed;left:12px;right:12px;width:auto;top:112px;max-height:calc(100svh - 132px)}}
+@media(max-width:560px){.intel-grid{grid-template-columns:1fr}.assistant-panel{right:12px}.assistant-fab{right:14px}.bridge-art{display:none}.topbar{gap:9px}.topbar .spacer{display:none}.topbar .who{flex:1 1 185px;min-width:185px}.role-pick{width:100%}.role-pick select{flex:1}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="overlay"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   Northbridge — secure digital banking DEMO
+   Fictional bank, sample data only, no real money.
+   All state lives in memory and resets on reload.
+   ============================================================ */
+
+var DEMO = { email:"amara@demo.northbridge.test", password:"SecureDemo2026!", mfa:"246810", pin:"4826" };
+var LIMITS = { perTransaction:7500, daily:10000, approvalThreshold:2500, zelleDaily:3500, dualApproval:5000, domesticWireFee:25, internationalWireFee:45 };
+var HELD_STATUSES = ["Pending bank review","More information requested"];
+var SESSION_SECONDS = 15 * 60;
+
+var PEOPLE = {
+  customer:{ name:"Amara Okafor", initials:"AO", title:"Customer", id:"CUST-10482" },
+  compliance:{ name:"Jordan Ellis", initials:"JE", title:"Compliance Analyst", id:"EMP-0331" },
+  admin:{ name:"Priya Nair", initials:"PN", title:"Bank Administrator", id:"EMP-0107" }
+};
+var ACCESS = {
+  customer:["dashboard","transfer","history","insights","cards","bills","goals","notifications","security"],
+  compliance:["dashboard","history","insights","approvals","alerts","compliance","audit","notifications","security"],
+  admin:["dashboard","transfer","history","insights","cards","bills","goals","approvals","alerts","compliance","audit","notifications","security"]
+};
+
+var state = {
+  screen:"login",            // login | mfa | app | locked
+  view:"dashboard",
+  role:"customer",
+  loginError:"", mfaError:"", failedLogins:0,
+  secondsLeft:SESSION_SECONDS,
+  dailyUsed:1240, sessionTransfers:0, refSeq:9042,
+  draft:null, transferTab:"bank", wireType:"domestic", zelleUsed:0, selectedZelle:"z-chinedu",
+  notifications:[
+    {time:"Dec 13, 2026 · 08:02",title:"Payroll received",body:"$3,846.15 from Meridian Health Systems posted to Everyday Checking.",unread:true},
+    {time:"Dec 10, 2026 · 14:22",title:"Wire held for bank review",body:"Your $4,800 international wire is pending in the Bank Approval Center — no money has moved.",unread:true},
+    {time:"Dec 5, 2026 · 02:47",title:"Unusual card purchase flagged",body:"$899.99 online to a merchant never used before. Review card controls if you do not recognise it.",unread:true},
+    {time:"Dec 1, 2026 · 09:00",title:"Identity and screening clear",body:"KYC verified; sanctions and PEP screening clear.",unread:false}
+  ],
+  card:{frozen:false,online:true,atm:true,contactless:true,dailyLimit:1500,spentToday:142.67}, cardMsg:"", travel:"",
+  bills:[
+    {name:"Bay State Electric",amount:168.31,due:"Dec 18, 2026",cat:"Utilities",autopay:true,paid:false},
+    {name:"Harbor Point Properties",amount:1850,due:"Jan 1, 2027",cat:"Housing",autopay:false,paid:false},
+    {name:"NorthStar Mobile",amount:74.20,due:"Dec 21, 2026",cat:"Utilities",autopay:true,paid:false},
+    {name:"City Water & Sewer",amount:52.64,due:"Dec 28, 2026",cat:"Utilities",autopay:false,paid:false}
+  ],
+  goals:[
+    {name:"Emergency fund",target:15000,saved:11250,by:"Jun 2027"},
+    {name:"Home deposit",target:40000,saved:18600,by:"Dec 2028"},
+    {name:"Cybersecurity certification",target:2500,saved:1650,by:"Mar 2027"}
+  ],
+  deposits:[], checkFront:false, checkBack:false, depositMsg:"",
+  zelleRecipients:[
+    { id:"z-chinedu", name:"Chinedu Okafor", contact:"chinedu@demo.test", kind:"Email", isNew:false },
+    { id:"z-maya", name:"Maya Chen", contact:"+1 617 555 0148", kind:"U.S. mobile", isNew:false },
+    { id:"z-silver", name:"Silverline Studio", contact:"payments@silverline.demo", kind:"Email", isNew:true }
+  ],
+  accounts:[
+    { id:"checking", name:"Everyday Checking", num:"••4821", balance:18742.56, apy:"0.10% APY" },
+    { id:"savings",  name:"High-Yield Savings", num:"••9034", balance:42180.20, apy:"3.85% APY" }
+  ],
+  payees:[
+    { id:"savings",  name:"My High-Yield Savings ••9034", kind:"Internal · instant", internal:true },
+    { id:"checking", name:"My Everyday Checking ••4821", kind:"Internal · instant", internal:true },
+    { id:"rent",     name:"Harbor Point Properties", kind:"Established payee · rent" },
+    { id:"utility",  name:"Bay State Electric", kind:"Established payee · utility" },
+    { id:"family",   name:"Chinedu Okafor — external account", kind:"Established payee · ACH" },
+    { id:"silver",   name:"Silverline Studio", kind:"New payee · added today", isNew:true },
+    { id:"atlas",    name:"Atlas Components Ltd (GB)", kind:"New payee · international wire", isNew:true, international:true }
+  ],
+  transactions:[
+    { id:"TX-9038", date:"Dec 13, 2026", desc:"Payroll — Meridian Health Systems", account:"checking", cat:"Income", amount:3846.15, status:"Posted" },
+    { id:"TX-9037", date:"Dec 13, 2026", desc:"Card payment — Whole Foods Market", account:"checking", cat:"Groceries", amount:-142.67, status:"Posted" },
+    { id:"TX-9036", date:"Dec 12, 2026", desc:"Transfer to Harbor Point Properties", account:"checking", cat:"Housing", amount:-1240.00, status:"Posted" },
+    { id:"TX-9035", date:"Dec 12, 2026", desc:"Card payment — MBTA CharlieCard", account:"checking", cat:"Transport", amount:-90.00, status:"Posted" },
+    { id:"TX-9034", date:"Dec 11, 2026", desc:"Interest payment", account:"savings", cat:"Interest", amount:134.22, status:"Posted" },
+    { id:"TX-9033", date:"Dec 10, 2026", desc:"International wire to Atlas Components Ltd (GB)", account:"checking", cat:"Wire", amount:-4845.00, principal:4800, fee:45, paymentType:"International wire", recipient:"Atlas Components Ltd (GB)", rail:"wire", limitReserved:false, status:"Pending bank review" },
+    { id:"TX-9032", date:"Dec 10, 2026", desc:"Card payment — Delta Air Lines", account:"checking", cat:"Travel", amount:-618.40, status:"Posted" },
+    { id:"TX-9031", date:"Dec 9, 2026",  desc:"Automatic savings transfer", account:"savings", cat:"Savings", amount:750.00, status:"Posted" },
+    { id:"TX-9030", date:"Dec 9, 2026",  desc:"Automatic savings transfer", account:"checking", cat:"Savings", amount:-750.00, status:"Posted" },
+    { id:"TX-9029", date:"Dec 8, 2026",  desc:"Direct debit — Bay State Electric", account:"checking", cat:"Utilities", amount:-168.31, status:"Posted" },
+    { id:"TX-9028", date:"Dec 7, 2026",  desc:"ATM withdrawal — Lowell, MA", account:"checking", cat:"Cash", amount:-300.00, status:"Posted" },
+    { id:"TX-9027", date:"Dec 6, 2026",  desc:"Incoming ACH — tax refund", account:"checking", cat:"Income", amount:912.00, status:"Posted" },
+    { id:"TX-9026", date:"Dec 5, 2026",  desc:"Card payment — unknown merchant (online)", account:"checking", cat:"Card", amount:-899.99, status:"Flagged" },
+    { id:"TX-9025", date:"Dec 3, 2026",  desc:"Rent — Harbor Point Properties", account:"checking", cat:"Housing", amount:-1850.00, status:"Posted" },
+    { id:"TX-9024", date:"Dec 1, 2026",  desc:"Payroll — Meridian Health Systems", account:"checking", cat:"Income", amount:3846.15, status:"Posted" }
+  ],
+  alerts:[
+    { id:"AL-2214", severity:"High", status:"Open", time:"Dec 10, 2026 · 14:22",
+      title:"Large first payment to a new international payee",
+      rule:"FR-01 Large amount + FR-02 New payee + FR-03 International wire",
+      customer:"Amara Okafor (CUST-10482)", amount:4800, txId:"TX-9033", score:88,
+      pendingTx:"TX-9033", paymentType:"International wire", recipient:"Atlas Components Ltd (GB)", approvals:[],
+      submittedAt:new Date(2026,11,10,14,22).getTime(),
+      detail:"$4,800 wire (plus $45 fee) to Atlas Components Ltd (GB), a beneficiary added the same day. Amount is 6.2x this customer's average outbound payment. Funds are held at the bank end until Operations/Compliance releases or returns them." },
+    { id:"AL-2211", severity:"Medium", status:"In review", time:"Dec 5, 2026 · 02:47",
+      title:"Unusual card purchase outside spending pattern",
+      rule:"FR-05 Merchant anomaly + FR-06 Off-hours activity",
+      customer:"Amara Okafor (CUST-10482)", amount:899.99, txId:"TX-9026", score:64,
+      detail:"$899.99 online card payment to a merchant never used before, at 2:47 a.m. local time. Card remains active pending customer confirmation." },
+    { id:"AL-2207", severity:"Medium", status:"Open", time:"Dec 4, 2026 · 11:05",
+      title:"Possible structuring — three deposits just under reporting threshold",
+      rule:"AML-02 Structuring pattern (7-day window)",
+      customer:"Daniel Reyes (CUST-09871)", amount:27600, txId:"—", score:71,
+      detail:"Cash deposits of $9,400, $9,100 and $9,100 across three branches in five days, each below the $10,000 currency transaction reporting threshold." },
+    { id:"AL-2202", severity:"Low", status:"Open", time:"Dec 2, 2026 · 09:31",
+      title:"Dormant account reactivated with outbound transfer",
+      rule:"FR-08 Dormancy break",
+      customer:"Grace Liu (CUST-07654)", amount:1200, txId:"—", score:38,
+      detail:"First outbound transfer after 214 days without activity. Identity re-verified with MFA at sign-in." }
+  ],
+  customers:[
+    { name:"Amara Okafor", id:"CUST-10482", kyc:"Verified", risk:"Low", screened:"Dec 1, 2026", docs:"Passport · proof of address" },
+    { name:"Daniel Reyes", id:"CUST-09871", kyc:"Verified — enhanced review", risk:"High", screened:"Dec 4, 2026", docs:"Driver licence · source-of-funds requested" },
+    { name:"Grace Liu", id:"CUST-07654", kyc:"Verified", risk:"Low", screened:"Nov 28, 2026", docs:"Passport · proof of address" },
+    { name:"Samuel Adeyemi", id:"CUST-11230", kyc:"Pending documents", risk:"Medium", screened:"Dec 12, 2026", docs:"ID received · address proof outstanding" }
+  ],
+  notes:[
+    { caseId:"AL-2214", author:"Jordan Ellis · Compliance", time:"Dec 10, 2026 · 15:04",
+      text:"Called customer on the number on file. She recognises the beneficiary name but not the amount. Wire held pending written confirmation." },
+    { caseId:"AL-2207", author:"Jordan Ellis · Compliance", time:"Dec 4, 2026 · 13:40",
+      text:"Enhanced due diligence opened. Source-of-funds documents requested; account placed on deposit monitoring for 90 days." }
+  ],
+  audit:[]
+};
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function money(n){ var s=Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); return (n<0?"−$":"$")+s; }
+function nowStamp(){
+  var d=new Date();
+  return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+" · "+
+         d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+}
+function me(){ return PEOPLE[state.role]; }
+function log(action, detail, actor){
+  state.audit.unshift({ time:nowStamp(), actor:actor||(me().name+" ("+me().title+")"), action:action, detail:detail||"", device:"Web · 198.51.100.24 · session NB-7F3A" });
+}
+function toast(msg){
+  var t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 3400);
+}
+function acct(id){ return state.accounts.filter(function(a){return a.id===id;})[0]; }
+function openAlerts(){ return state.alerts.filter(function(a){return ["Open","In review","Escalated","Info requested","Awaiting second approval"].indexOf(a.status)>=0;}); }
+function txById(id){ return state.transactions.filter(function(t){return t.id===id;})[0]; }
+function isHeld(t){ return t && HELD_STATUSES.indexOf(t.status)>=0; }
+function heldAlerts(){ return state.alerts.filter(function(a){ return a.pendingTx && isHeld(txById(a.pendingTx)); }); }
+function notify(title,body){ state.notifications.unshift({ time:nowStamp(), title:title, body:body, unread:true }); }
+function statusBadge(s){
+  var cls = s==="Posted"||s==="Resolved"||s==="Verified"||s==="Approved / Released" ? "b-ok"
+    : s==="Flagged"||s==="Rejected"||s==="Escalated" ? "b-bad"
+    : ["Pending bank review","More information requested","Open","In review","Info requested","Awaiting second approval"].indexOf(s)>=0 ? "b-warn" : "b-info";
+  return '<span class="badge '+cls+'">'+esc(s)+'</span>';
+}
+function sevBadge(s){ return '<span class="badge '+(s==="High"?"b-bad":s==="Medium"?"b-warn":"b-info")+'">'+s+' risk</span>'; }
+function icon(p){ return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
+var ICONS = {
+  dashboard:icon('<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>'),
+  transfer:icon('<path d="M4 7h13"/><path d="m13 3 4 4-4 4"/><path d="M20 17H7"/><path d="m11 13-4 4 4 4"/>'),
+  history:icon('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/>'),
+  approvals:icon('<path d="m3 9 9-6 9 6"/><path d="M5 9v9M19 9v9M3 21h18"/><path d="m9.5 14 2 2 3.5-4"/>'),
+  alerts:icon('<path d="M12 3 2.5 20h19z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/>'),
+  compliance:icon('<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/>'),
+  audit:icon('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>'),
+  security:icon('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/>'),
+  insights:icon('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'),
+  cards:icon('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'),
+  bills:icon('<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
+  goals:icon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+  notifications:icon('<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/>'),
+  check:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>',
+  bank:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-6 9 6"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9"/><path d="M3 21h18"/></svg>'
+};
+var NAV = [
+  { group:"Banking" },
+  { id:"dashboard", label:"Dashboard" },
+  { id:"transfer", label:"Transfer money" },
+  { id:"history", label:"Transactions" },
+  { id:"insights", label:"Insights & analytics" },
+  { id:"cards", label:"Cards & controls" },
+  { id:"bills", label:"Bills & deposits" },
+  { id:"goals", label:"Goals & statements" },
+  { group:"Risk & compliance" },
+  { id:"approvals", label:"Bank approval center" },
+  { id:"alerts", label:"Fraud alerts" },
+  { id:"compliance", label:"Compliance & KYC" },
+  { id:"audit", label:"Audit trail" },
+  { group:"Account" },
+  { id:"notifications", label:"Notifications" },
+  { id:"security", label:"Security controls" }
+];
+
+/* ---------- login / MFA ---------- */
+function brandHTML(sub){
+  return '<div class="brand"><div class="brand-mark">'+ICONS.bank+'</div><div><div class="brand-name">Northbridge</div>'+
+         '<div class="brand-sub">'+(sub||"Digital Banking")+'</div></div></div>';
+}
+function renderLogin(){
+  var mfa = state.screen==="mfa";
+  $("root").innerHTML =
+  '<div class="login-wrap">'+
+    '<section class="login-hero">'+brandHTML()+'<div class="spacer"></div>'+
+      '<h1>Banking, with the <em>controls visible.</em></h1>'+
+      '<p class="lede">A working demonstration of how a digital bank protects money: multi-factor sign-in, transfers, Zelle and wires with a bank approval center, fraud insights, spending analytics, card controls, bill pay, check deposit, savings goals, KYC and AML review, a data-aware assistant, guided tour, and an audit trail behind every action.</p>'+
+      '<div class="hero-controls">'+
+        '<div><b>Authentication</b><span>Password + one-time code, step-up PIN for large payments</span></div>'+
+        '<div><b>Fraud monitoring</b><span>Six rules score every transfer, Zelle payment and wire before it moves</span></div>'+
+        '<div><b>Governance</b><span>Role-based access, case notes, immutable-style audit log</span></div>'+
+      '</div>'+
+      '<p class="hero-foot">Northbridge is a fictional bank built as a portfolio project. Every name, balance and transaction is sample data held only in this browser session — no real money, no real accounts, and everything resets when the page reloads.</p>'+
+    '</section>'+
+    '<section class="login-panel"><div class="login-card">'+
+      '<span class="badge b-demo">Demo · sample data · no real money</span>'+
+      (mfa ? mfaHTML() : credentialsHTML())+
+    '</div></section>'+
+  '</div>';
+  var f = mfa ? $("mfaCode") : $("email"); if(f && window.innerWidth>920) f.focus();
+}
+function credentialsHTML(){
+  return '<h2>Sign in</h2><p class="muted">Step 1 of 2 — your credentials. A one-time code follows.</p>'+
+  '<div class="steps"><i class="on"></i><i></i></div>'+
+  (state.loginError?'<div class="error" role="alert">'+esc(state.loginError)+'</div>':"")+
+  '<div class="demo-box"><b>Demo account</b> — already filled in for you.<br>'+
+  '<span class="mono">'+DEMO.email+'</span><br><span class="mono">'+DEMO.password+'</span></div>'+
+  '<form onsubmit="submitLogin(event)">'+
+    '<div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" value="'+DEMO.email+'" required></div>'+
+    '<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" value="'+DEMO.password+'" required>'+
+    '<p class="hint">Try a wrong password to see the failed attempt land in the audit trail. Three failures lock the demo sign-in.</p></div>'+
+    '<button class="btn teal" style="width:100%" type="submit" '+(state.failedLogins>=3?"disabled":"")+'>Continue to verification</button>'+
+  '</form>'+
+  (state.failedLogins>=3?'<p class="login-note">Sign-in locked after three failed attempts — reload the page to reset the demo.</p>'
+                        :'<p class="login-note">Protected by multi-factor authentication · 15-minute inactivity timeout</p>');
+}
+function mfaHTML(){
+  return '<h2>Verify it’s you</h2><p class="muted">Step 2 of 2 — enter the 6-digit code from your authenticator app.</p>'+
+  '<div class="steps"><i class="on"></i><i class="on"></i></div>'+
+  (state.mfaError?'<div class="error" role="alert">'+esc(state.mfaError)+'</div>':"")+
+  '<div class="otp-display"><div class="small">Demo authenticator · Northbridge</div><div class="code">'+DEMO.mfa+'</div>'+
+  '<div class="small">In production this code lives only on the customer’s phone and rotates every 30 seconds.</div></div>'+
+  '<form onsubmit="submitMfa(event)">'+
+    '<div class="field"><label for="mfaCode">One-time code</label>'+
+    '<input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required></div>'+
+    '<button class="btn teal" style="width:100%" type="submit">Verify and open my accounts</button>'+
+  '</form>'+
+  '<button class="link-btn" onclick="backToLogin()">← Back to sign-in</button>';
+}
+function submitLogin(e){
+  e.preventDefault();
+  var email=$("email").value.trim().toLowerCase(), pw=$("password").value;
+  if(email!==DEMO.email || pw!==DEMO.password){
+    state.failedLogins++;
+    log("Failed sign-in attempt","Incorrect credentials for "+(email||"(blank)")+" — attempt "+state.failedLogins+" of 3","Unauthenticated visitor");
+    state.loginError = state.failedLogins>=3
+      ? "Three failed attempts. Sign-in is locked, exactly as a real bank would lock it. Reload the page to reset the demo."
+      : "Those credentials don’t match the demo account. Attempt "+state.failedLogins+" of 3 — this failure has been written to the audit trail.";
+    renderLogin(); return;
+  }
+  state.loginError=""; state.screen="mfa";
+  log("Password verified","First factor accepted for "+DEMO.email+"; MFA challenge issued","Amara Okafor (Customer)");
+  renderLogin();
+}
+function backToLogin(){ state.screen="login"; state.mfaError=""; renderLogin(); }
+function submitMfa(e){
+  e.preventDefault();
+  if($("mfaCode").value.trim()!==DEMO.mfa){
+    state.mfaError="That code isn’t right. Use the 6-digit code shown in the demo authenticator above.";
+    log("Failed MFA challenge","Incorrect one-time code entered","Amara Okafor (Customer)");
+    renderLogin(); return;
+  }
+  state.mfaError=""; state.screen="app"; state.view="dashboard"; state.secondsLeft=SESSION_SECONDS;
+  log("Signed in with MFA","Password + one-time code verified; 15-minute session started");
+  renderApp(); window.scrollTo(0,0);
+  toast("Welcome back, Amara — signed in with MFA");
+}
+function signOut(){
+  log("Signed out","Session NB-7F3A ended by the user");
+  state.screen="login"; state.role="customer"; ui.menu=null; ui.assistant=false; ui.tour=-1; ui.chat=[]; $("overlay").innerHTML=""; renderLogin(); window.scrollTo(0,0);
+}
+
+/* ---------- app shell ---------- */
+function renderApp(){
+  if(ACCESS[state.role].indexOf(state.view)<0) state.view="dashboard";
+  var nav = NAV.map(function(n,i){
+    if(n.group){
+      var hasVisible=false;
+      for(var j=i+1;j<NAV.length && !NAV[j].group;j++) if(ACCESS[state.role].indexOf(NAV[j].id)>=0) hasVisible=true;
+      return hasVisible ? '<div class="nav-label">'+n.group+'</div>' : "";
+    }
+    if(ACCESS[state.role].indexOf(n.id)<0) return "";
+    var nCount = n.id==="alerts" ? openAlerts().length : n.id==="approvals" ? heldAlerts().length : n.id==="notifications" ? state.notifications.filter(function(x){return x.unread;}).length : 0;
+    var count = nCount ? '<span class="count">'+nCount+'</span>' : "";
+    return '<button class="nav-btn '+(state.view===n.id?"on":"")+'" '+(state.view===n.id?'aria-current="page" ':'')+'onclick="go(\''+n.id+'\')">'+ICONS[n.id]+n.label+count+'</button>';
+  }).join("");
+  $("root").innerHTML =
+  '<a class="skip-link" href="#view">Skip to main content</a><div class="app">'+
+    '<aside class="sidebar" id="sidebar" aria-label="Northbridge navigation">'+brandHTML()+nav+
+      '<div class="side-foot"><span class="badge b-demo">Demo</span><br>Fictional bank · sample data only.<br>Resets when the page reloads.<br>'+
+      '<button onclick="signOut()">Sign out</button></div></aside>'+
+    '<div class="main">'+
+      '<header class="topbar">'+
+        '<button class="btn ghost sm menu-btn" onclick="toggleMenu(true)" aria-label="Open menu">☰ Menu</button>'+
+        '<div class="who"><div class="avatar">'+me().initials+'</div><div><b style="display:block;line-height:1.25">'+me().name+'</b>'+
+        '<span class="small muted">'+me().title+' · '+me().id+'</span></div></div>'+
+        '<div class="spacer"></div>'+
+        topDropdowns()+
+        '<span class="session-chip" id="sessionChip" title="Inactivity timeout"></span>'+
+        '<div class="role-pick"><label for="roleSel" style="margin:0">View as</label>'+
+        '<select id="roleSel" onchange="switchRole(this.value)">'+
+          ["customer","compliance","admin"].map(function(r){
+            return '<option value="'+r+'" '+(state.role===r?"selected":"")+'>'+PEOPLE[r].title+'</option>';}).join("")+
+        '</select></div>'+
+      '</header>'+
+      '<main class="content" id="view" tabindex="-1"></main>'+
+    '</div></div>'+assistantHTML()+tourHTML();
+  tickSession(true);
+  renderView();
+}
+function toggleMenu(open){
+  var s=$("sidebar"); if(!s) return;
+  s.classList.toggle("open",open);
+  $("overlay").innerHTML = open ? '<div class="scrim" onclick="toggleMenu(false)"></div>' : "";
+}
+function go(view){
+  state.view=view; ui.menu=null; toggleMenu(false);
+  var labels={dashboard:"Dashboard",transfer:"Transfer money",history:"Transactions",approvals:"Bank approval center",alerts:"Fraud alerts",compliance:"Compliance & KYC",audit:"Audit trail",insights:"Insights & analytics",cards:"Cards & controls",bills:"Bills & deposits",goals:"Goals & statements",notifications:"Notifications",security:"Security controls"};
+  log("Opened "+labels[view],"");
+  renderApp(); window.scrollTo(0,0);
+}
+function switchRole(role){
+  var from=me().title; state.role=role; ui.menu=null; ui.tour=-1; ui.chat=[];
+  log("Role switched (demo)","View changed from "+from+" to "+me().title+"; menus and permissions re-applied");
+  renderApp();
+  toast("Now viewing as "+me().title+" — notice which menus changed");
+}
+function renderView(){
+  var v={dashboard:viewDashboard,transfer:viewTransfer,history:viewHistory,approvals:viewApprovals,alerts:viewAlerts,
+         compliance:viewCompliance,audit:viewAudit,insights:viewInsights,cards:viewCards,bills:viewBills,goals:viewGoals,notifications:viewNotifications,security:viewSecurity}[state.view];
+  $("view").innerHTML = v() + (state.view==="dashboard" ? intelligenceHTML() : state.view==="insights" ? analyticsExtraHTML() : "");
+  if(state.view==="history") paintHistory();
+  if(state.view==="audit") paintAudit();
+}
+function head(title,sub){ return '<div class="page-head"><h1>'+title+'</h1><p>'+sub+'</p></div>'; }
+function txRow(t){
+  var initials=t.cat.slice(0,2).toUpperCase();
+  return '<div class="tx"><div class="tx-ic">'+initials+'</div><div class="d"><b>'+esc(t.desc)+'</b>'+
+    '<span>'+t.date+' · '+acct(t.account).name+' '+acct(t.account).num+' · '+t.id+'</span></div>'+
+    '<div class="a"><span class="'+(t.amount>0?"pos":"neg")+'">'+(t.amount>0?"+":"")+money(t.amount)+'</span><br>'+statusBadge(t.status)+'</div></div>';
+}
+
+/* ---------- dashboard ---------- */
+function chartSVG(){
+  var months=[["Jul",7692,5210],["Aug",7692,5480],["Sep",8120,5960],["Oct",7692,5345],["Nov",8604,6120],["Dec",4758,4389]];
+  var max=9000,W=560,H=190,base=158,slot=W/months.length,out="";
+  months.forEach(function(m,i){
+    var x=i*slot+slot/2, hi=m[1]/max*128, ho=m[2]/max*128;
+    out+='<rect x="'+(x-24)+'" y="'+(base-hi)+'" width="20" height="'+hi+'" rx="4" fill="var(--teal)"/>'+
+         '<rect x="'+(x+4)+'" y="'+(base-ho)+'" width="20" height="'+ho+'" rx="4" fill="var(--gold)"/>'+
+         '<text x="'+x+'" y="'+(base+22)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+m[0]+'</text>';
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Bar chart of monthly money in and money out, July to December. Income stays ahead of spending every month.">'+
+    '<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="var(--line)"/>'+out+'</svg>'+
+    '<div class="legend"><span><i style="background:var(--teal)"></i>Money in</span><span><i style="background:var(--gold)"></i>Money out</span><span>December is month-to-date</span></div>';
+}
+function viewDashboard(){
+  var total=state.accounts.reduce(function(s,a){return s+a.balance;},0);
+  var pct=Math.min(100,Math.round(state.dailyUsed/LIMITS.daily*100));
+  var pending=state.transactions.filter(isHeld);
+  var canTransfer=ACCESS[state.role].indexOf("transfer")>=0;
+  return head(state.role==="customer"?"Welcome back, Amara":"Operations overview",
+      state.role==="customer"
+        ? "Your accounts at a glance. Large or unusual payments are checked by fraud rules before any money moves."
+        : "Customer balances, payment limits and open risk items for the demo portfolio. Use “View as” above to see how each role’s access differs.")+
+  (state.notifications.length?'<section class="card" style="margin-bottom:18px"><div class="card-head"><h3>Payment status updates</h3><span class="badge b-info">Customer notifications</span></div>'+
+    state.notifications.slice(0,3).map(function(n){return '<div class="notification"><div class="check-ic">'+ICONS.check+'</div><div><b>'+esc(n.title)+'</b><div class="small muted">'+esc(n.body)+' · '+esc(n.time)+'</div></div></div>';}).join("")+'</section>':"")+
+  '<div class="grid g-main"><div class="grid">'+
+    '<section class="balance-hero"><div class="label">Total balance · sample data</div><div class="total">'+money(total)+'</div>'+
+    '<div class="small" style="color:#9db1ca">Amara Okafor · CUST-10482 · KYC verified</div>'+
+    '<div class="acct-row">'+state.accounts.map(function(a){
+        return '<div><div class="small">'+a.name+' '+a.num+'</div><div class="amt">'+money(a.balance)+'</div><div class="small">'+a.apy+'</div></div>';
+      }).join("")+'</div></section>'+
+    (pending.length?'<section class="card" style="border-color:var(--gold)"><h3>'+pending.length+' payment'+(pending.length>1?"s":"")+' waiting for approval</h3>'+
+      '<p class="muted small" style="margin:6px 0 12px">Held by the fraud rules — no money has moved yet. <b style="color:var(--ink)">Bank end:</b> the Operations/Compliance <b style="color:var(--ink)">Bank Approval Center</b> reviews it. '+
+      (state.role==="customer"?"In this demo, switch “View as” to Compliance Analyst or Bank Administrator, then open Bank approval center in the menu.":"Open the Bank Approval Center to approve &amp; release, reject &amp; return, or request more information.")+'</p>'+
+      pending.map(txRow).join("")+
+      (ACCESS[state.role].indexOf("approvals")>=0?'<button class="btn teal sm" style="margin-top:14px" onclick="go(\'approvals\')">Open Bank Approval Center</button>':"")+
+      '</section>':"")+
+    (canTransfer?'<section class="card"><div class="card-head"><h3>Advanced banking</h3><span class="badge b-ok">All working</span></div><div class="quick-grid">'+
+      [["insights","Insights & analytics"],["cards","Card controls"],["bills","Bills & check deposit"],["goals","Goals & statements"],["notifications","Notifications"],["security","Security"]].map(function(q){return '<button onclick="go(\''+q[0]+'\')">'+q[1]+'</button>';}).join("")+'</div></section>':"")+
+    '<section class="card"><div class="card-head"><h3>Recent transactions</h3><button class="link-btn" onclick="go(\'history\')">See all →</button></div>'+
+      state.transactions.slice(0,6).map(txRow).join("")+'</section>'+
+  '</div><div class="grid">'+
+    (canTransfer?'<section class="card"><h3>Move money</h3><p class="muted small" style="margin:6px 0 16px">Bank transfer, instant Zelle, or domestic / international wire. Anything '+money(LIMITS.approvalThreshold)+' or more — and any payment the fraud rules flag — is held for the Bank Approval Center.</p>'+
+      '<div style="display:grid;gap:9px"><button class="btn teal" onclick="openTransfer(\'bank\')">Bank transfer</button>'+
+      '<button class="btn ghost" onclick="openTransfer(\'zelle\')">Send with Zelle</button>'+
+      '<button class="btn ghost" onclick="openTransfer(\'wire\')">Send a wire</button></div></section>':"")+
+    '<section class="card stat"><div class="l">Today’s payment limit</div><div class="n">'+money(state.dailyUsed)+'</div>'+
+      '<p class="small muted">of '+money(LIMITS.daily)+' used ('+pct+'%) · resets at midnight ET</p>'+
+      '<div class="meter"><i style="width:'+pct+'%"></i></div></section>'+
+    '<section class="card"><div class="card-head"><h3>Cash flow</h3></div>'+chartSVG()+'</section>'+
+    '<section class="card"><h3>Security status</h3>'+
+      '<div class="check-row"><div class="check-ic">'+ICONS.check+'</div><div><b>Multi-factor authentication on</b><div class="small muted">Password + authenticator code at every sign-in</div></div></div>'+
+      '<div class="check-row"><div class="check-ic">'+ICONS.check+'</div><div><b>Identity verified (KYC)</b><div class="small muted">Passport and address checked · sanctions screening clear</div></div></div>'+
+      '<div class="check-row"><div class="check-ic warn"><b>!</b></div><div><b>'+openAlerts().length+' fraud / AML alerts open</b><div class="small muted">'+
+        (ACCESS[state.role].indexOf("alerts")>=0?"Review them in the alerts queue.":"Compliance is reviewing flagged activity; customers never see the internal queue.")+'</div></div></div>'+
+      '<button class="link-btn" onclick="go(\'security\')">How the controls work →</button></section>'+
+  '</div></div>';
+}
+
+/* ---------- transfers: bank transfer, Zelle, wires ---------- */
+function openTransfer(tab){ state.transferTab=tab; go("transfer"); }
+function setTransferTab(tab){ state.transferTab=tab; renderApp(); }
+function setWireType(t){ state.wireType=t; renderApp(); }
+function viewTransfer(){
+  var tabs=[["bank","Bank transfer"],["zelle","Zelle"],["wire","Wire transfer"]];
+  var body = state.transferTab==="zelle" ? zelleForms() : state.transferTab==="wire" ? wireForm() : bankTransferForm();
+  return head("Transfer money","Three ways to move money — bank transfer, instant Zelle, and domestic or international wire. Every payment is checked against its limits and scored by the fraud rules before it moves; flagged payments are held at the bank end for a human decision.")+
+  '<div class="tabs" role="tablist" aria-label="Payment type">'+tabs.map(function(t){
+      return '<button class="tab-btn '+(state.transferTab===t[0]?"on":"")+'" onclick="setTransferTab(\''+t[0]+'\')">'+t[1]+'</button>';
+    }).join("")+'</div>'+
+  '<div class="grid g-main">'+body+
+  '<div class="grid">'+
+    '<section class="card"><h3>Where approval happens — the bank end</h3>'+
+      '<ol class="step-list">'+
+      '<li><span><b>You submit</b> the transfer, Zelle payment or wire here.</span></li>'+
+      '<li><span><b>Fraud rules score it.</b> Low risk releases straight away. Large or unusual payments are held — no money moves.</span></li>'+
+      '<li><span><b>Bank Approval Center:</b> held payments land in the Operations/Compliance queue, with the rule that fired and why.</span></li>'+
+      '<li><span><b>Bank staff decide</b> with a required case note: approve &amp; release, reject &amp; return, or request more information. Wires over '+money(LIMITS.dualApproval)+' need <b>two different approvers</b>.</span></li>'+
+      '<li><span><b>You see the status change</b> — Pending bank review, then Approved / Released or Rejected — and every step is written to the audit trail.</span></li>'+
+      '</ol>'+
+      '<p class="small muted" style="margin-top:12px">Try it in this demo: submit a held payment, switch “View as” at the top to Compliance Analyst, then open <b style="color:var(--ink)">Bank approval center</b> in the menu.</p></section>'+
+    '<section class="card"><h3>The rules that will check this</h3><div style="margin-top:8px">'+
+      [["FR-01","Amount "+money(LIMITS.approvalThreshold)+" or more → PIN + bank approval"],
+       ["FR-02","First payment to a new payee or Zelle recipient"],
+       ["FR-03","International wire — enhanced screening"],
+       ["FR-04","Round-sum payment of $5,000+"],
+       ["FR-07","Three or more payments in one session (velocity)"],
+       ["FR-09","More than 40% of the account balance in one payment"]
+      ].map(function(r){return '<div class="check-row"><span class="badge b-info mono">'+r[0]+'</span><div class="small" style="padding-top:2px">'+r[1]+'</div></div>';}).join("")+
+    '</div></section>'+
+    '<section class="card"><h3>Demo PIN</h3><p class="muted small" style="margin-top:6px">Large or high-risk payments ask for a step-up PIN: <b class="mono" style="color:var(--ink)">'+DEMO.pin+'</b>. A real bank would never print it — it is here so you can complete the flow.</p></section>'+
+  '</div></div>';
+}
+function bankTransferForm(){
+  return '<section class="card"><h3 style="margin-bottom:6px">Bank transfer</h3>'+
+    '<p class="muted small" style="margin-bottom:18px">Between your Northbridge accounts, or to a saved payee. Try a small payment, then try $4,000 to the new international payee and watch the controls engage.</p>'+
+    '<div id="transferError"></div>'+
+    '<form onsubmit="reviewTransfer(event)">'+
+      '<div class="field"><label for="fromAcct">From</label><select id="fromAcct">'+
+        state.accounts.map(function(a){return '<option value="'+a.id+'">'+a.name+' '+a.num+' — '+money(a.balance)+'</option>';}).join("")+'</select></div>'+
+      '<div class="field"><label for="payee">To</label><select id="payee">'+
+        state.payees.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+' · '+esc(p.kind)+'</option>';}).join("")+'</select></div>'+
+      '<div class="field"><label for="amount">Amount (USD)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="250.00" required>'+
+      '<p class="hint">Limit '+money(LIMITS.perTransaction)+' per payment · '+money(LIMITS.daily-state.dailyUsed)+' left of today’s '+money(LIMITS.daily)+' limit</p></div>'+
+      '<div class="field"><label for="memo">Memo (optional)</label><input id="memo" maxlength="80" placeholder="What is this payment for?"></div>'+
+      '<button class="btn teal" style="width:100%" type="submit">Review payment</button>'+
+    '</form></section>';
+}
+function zelleForms(){
+  var checking=acct("checking");
+  return '<div class="grid">'+
+  '<section class="card"><div class="card-head"><h3>Send with Zelle</h3><span class="badge b-ok">Instant · no fee</span></div>'+
+    '<p class="muted small" style="margin-bottom:16px">To an enrolled recipient by email or U.S. mobile number — no account numbers needed. Zelle is fast and hard to reverse, so the fraud rules run <b style="color:var(--ink)">before</b> release: a flagged payment is held for bank review instead of sending instantly.</p>'+
+    '<div class="notice"><b>Try both paths:</b> $120 to Chinedu sends instantly. $1,800 to Silverline Studio (newly enrolled) is held in the Bank Approval Center.</div>'+
+    '<div id="zelleError"></div>'+
+    '<form onsubmit="reviewZelle(event)">'+
+      '<div class="field"><label for="zelleFrom">From</label><select id="zelleFrom"><option value="checking">'+checking.name+' '+checking.num+' — '+money(checking.balance)+'</option></select>'+
+      '<p class="hint">Zelle sends from checking accounts.</p></div>'+
+      '<div class="field"><label for="zelleRecipient">Enrolled recipient</label><select id="zelleRecipient">'+
+        state.zelleRecipients.map(function(r){
+          return '<option value="'+r.id+'" '+(state.selectedZelle===r.id?"selected":"")+'>'+esc(r.name)+' · '+esc(r.contact)+(r.isNew?" · newly enrolled":"")+'</option>';
+        }).join("")+'</select></div>'+
+      '<div class="field"><label for="zelleAmount">Amount (USD)</label><input id="zelleAmount" type="number" min="0.01" step="0.01" placeholder="120.00" required>'+
+      '<p class="hint">Zelle daily limit '+money(LIMITS.zelleDaily)+' · '+money(LIMITS.zelleDaily-state.zelleUsed)+' remaining today · first payment of $500+ to a newly enrolled recipient is held for bank review</p></div>'+
+      '<div class="field"><label for="zelleMemo">Memo (optional)</label><input id="zelleMemo" maxlength="80" placeholder="Dinner, rent share, invoice 1042…"></div>'+
+      '<button class="btn teal" style="width:100%" type="submit">Review Zelle payment</button>'+
+    '</form></section>'+
+  '<section class="card"><h3>Enroll a new Zelle recipient</h3>'+
+    '<p class="muted small" style="margin:6px 0 16px">Step 1 of sending to someone new: enroll their email or U.S. mobile number. Northbridge confirms the enrollment, marks them as a new recipient, and watches the first payment more closely.</p>'+
+    '<div id="enrollError"></div>'+
+    '<form onsubmit="enrollZelle(event)">'+
+      '<div class="form-grid">'+
+      '<div class="field"><label for="enrollName">Recipient name</label><input id="enrollName" maxlength="60" placeholder="Full name" required></div>'+
+      '<div class="field"><label for="enrollContact">Email or U.S. mobile</label><input id="enrollContact" maxlength="60" placeholder="name@example.com or +1 617 555 0100" required></div>'+
+      '</div>'+
+      '<button class="btn ghost" style="width:100%" type="submit">Enroll recipient</button>'+
+    '</form></section>'+
+  '</div>';
+}
+function enrollZelle(e){
+  e.preventDefault();
+  var name=$("enrollName").value.trim(), contact=$("enrollContact").value.trim();
+  var isEmail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact);
+  var isPhone=contact.replace(/\D/g,"").length>=10;
+  if(!name || (!isEmail && !isPhone)){
+    $("enrollError").innerHTML='<div class="error" role="alert">Enter a name and a valid email address or U.S. mobile number.</div>';
+    return;
+  }
+  var r={ id:"z-"+Date.now(), name:name, contact:contact, kind:isEmail?"Email":"U.S. mobile", isNew:true };
+  state.zelleRecipients.push(r); state.selectedZelle=r.id;
+  log("Zelle recipient enrolled",name+" · "+contact+" · marked as a new recipient for fraud monitoring");
+  renderApp(); toast(name+" enrolled for Zelle — first large payment will be reviewed");
+}
+function wireForm(){
+  var intl=state.wireType==="international";
+  var fee=intl?LIMITS.internationalWireFee:LIMITS.domesticWireFee;
+  return '<section class="card"><div class="card-head"><h3>Wire transfer</h3><span class="badge b-info">'+money(fee)+' fee</span></div>'+
+    '<div class="tabs" style="margin-bottom:16px">'+
+      '<button type="button" class="tab-btn '+(!intl?"on":"")+'" onclick="setWireType(\'domestic\')">Domestic (U.S.)</button>'+
+      '<button type="button" class="tab-btn '+(intl?"on":"")+'" onclick="setWireType(\'international\')">International</button>'+
+    '</div>'+
+    '<div class="notice"><b>Cutoff time:</b> '+(intl
+      ? "international wires released before <b>4:00 p.m. ET</b> start processing the same business day and typically arrive in 1–3 business days."
+      : "domestic wires released before <b>5:00 p.m. ET</b> settle the same business day.")+
+      ' After the cutoff — or while a wire is held for bank approval — it processes the next business day. Sample beneficiary details are filled in; edit them freely.</div>'+
+    '<div id="wireError"></div>'+
+    '<form onsubmit="reviewWire(event)">'+
+      '<div class="field"><label for="wireFrom">From</label><select id="wireFrom">'+
+        state.accounts.map(function(a){return '<option value="'+a.id+'">'+a.name+' '+a.num+' — '+money(a.balance)+'</option>';}).join("")+'</select></div>'+
+      (intl
+        ? '<div class="form-grid">'+
+          '<div class="field"><label for="wireName">Beneficiary name</label><input id="wireName" value="Atlas Components Ltd" required></div>'+
+          '<div class="field"><label for="wireCountry">Beneficiary country</label><input id="wireCountry" value="United Kingdom" required></div>'+
+          '<div class="field"><label for="wireSwift">SWIFT / BIC</label><input id="wireSwift" class="mono" value="ATLSGB2L" maxlength="11" required><p class="hint">8 or 11 characters, identifying the beneficiary bank.</p></div>'+
+          '<div class="field"><label for="wireIban">IBAN</label><input id="wireIban" class="mono" value="GB29ATLS60161331926819" required><p class="hint">International account number, checked before review.</p></div>'+
+          '</div>'
+        : '<div class="form-grid">'+
+          '<div class="field"><label for="wireName">Beneficiary name</label><input id="wireName" value="Silverline Studio LLC" required></div>'+
+          '<div class="field"><label for="wireBank">Receiving bank</label><input id="wireBank" value="First Harbor Bank" required></div>'+
+          '<div class="field"><label for="wireRouting">Routing number (ABA)</label><input id="wireRouting" class="mono" value="123456789" inputmode="numeric" maxlength="9" required><p class="hint">9 digits, identifying the receiving U.S. bank.</p></div>'+
+          '<div class="field"><label for="wireAccount">Account number</label><input id="wireAccount" class="mono" value="88420193" required></div>'+
+          '</div>')+
+      '<div class="field"><label for="wireAmount">Amount (USD)</label><input id="wireAmount" type="number" min="0.01" step="0.01" placeholder="'+(intl?"4000.00":"6000.00")+'" required>'+
+      '<p class="hint">Wire fee '+money(fee)+' shown again before you confirm · limit '+money(LIMITS.perTransaction)+' per wire · '+money(LIMITS.daily-state.dailyUsed)+' left today · wires over '+money(LIMITS.dualApproval)+' need two bank approvers</p></div>'+
+      '<div class="field"><label for="wireMemo">Purpose of payment</label><input id="wireMemo" maxlength="80" placeholder="Invoice, tuition, supplier payment…"></div>'+
+      '<button class="btn teal" style="width:100%" type="submit">Review wire</button>'+
+    '</form></section>';
+}
+function scoreTransfer(amount,flags,from){
+  var rules=[],score=8;
+  if(amount>=LIMITS.approvalThreshold){ rules.push("FR-01 · Large amount ("+money(amount)+" ≥ "+money(LIMITS.approvalThreshold)+" threshold)"); score+=34; }
+  if(flags.isNew){ rules.push("FR-02 · First payment to a new payee or recipient"); score+=22; }
+  if(flags.international){ rules.push("FR-03 · International wire — enhanced screening"); score+=20; }
+  if(amount>=5000 && amount%1000===0){ rules.push("FR-04 · Round-sum payment of $5,000 or more"); score+=10; }
+  if(state.sessionTransfers>=2){ rules.push("FR-07 · Velocity — "+(state.sessionTransfers+1)+" payments this session"); score+=14; }
+  if(amount>from.balance*0.4){ rules.push("FR-09 · Over 40% of the account balance in one payment"); score+=16; }
+  return { rules:rules, score:Math.min(99,score) };
+}
+function paymentError(errorId,err){
+  log("Transfer blocked",err.replace(/^Blocked: /,""));
+  $(errorId).innerHTML='<div class="error" role="alert">'+esc(err)+'</div>';
+  window.scrollTo(0,0);
+}
+function submitDraft(d){
+  var from=acct(d.from);
+  if(d.amount+d.fee>from.balance){
+    paymentError(d.errorId,"Blocked: insufficient funds. "+from.name+" holds "+money(from.balance)+", and this payment debits "+money(d.amount+d.fee)+" including fees.");
+    return;
+  }
+  d.risk=scoreTransfer(d.amount,d,from);
+  d.needsApproval = d.amount>=LIMITS.approvalThreshold || d.risk.score>=55 || !!d.forceHold;
+  d.dual = d.rail==="wire" && d.amount>LIMITS.dualApproval;
+  state.draft=d;
+  log(d.paymentType+" reviewed",money(d.amount)+" to "+d.recipientName+" · risk score "+d.risk.score+"/100"+(d.needsApproval?" · bank approval required":""));
+  showPaymentReview();
+}
+function reviewTransfer(e){
+  e.preventDefault();
+  var from=acct($("fromAcct").value);
+  var payee=state.payees.filter(function(p){return p.id===$("payee").value;})[0];
+  var amount=parseFloat($("amount").value);
+  if(!amount||amount<=0) return paymentError("transferError","Enter an amount above $0.");
+  if(payee.internal && payee.id===from.id) return paymentError("transferError","Choose a different destination — that is the account you are paying from.");
+  if(amount>LIMITS.perTransaction) return paymentError("transferError","Blocked: "+money(amount)+" is over the "+money(LIMITS.perTransaction)+" per-payment limit. This attempt has been logged.");
+  if(state.dailyUsed+amount>LIMITS.daily) return paymentError("transferError","Blocked: this would take today’s payments to "+money(state.dailyUsed+amount)+", over the "+money(LIMITS.daily)+" daily limit. "+money(LIMITS.daily-state.dailyUsed)+" remains today.");
+  submitDraft({ errorId:"transferError", from:from.id, amount:amount, fee:0, memo:$("memo").value.trim(),
+    paymentType:payee.internal?"Internal transfer":"Bank transfer", cat:payee.international?"Wire":"Transfer", rail:"bank",
+    recipientName:payee.name, isNew:!!payee.isNew, international:!!payee.international,
+    toId:payee.internal?payee.id:null,
+    delivery:payee.internal?"Instant, between your Northbridge accounts":"1–3 business days (ACH)",
+    rows:[["Payee type",payee.kind]] });
+}
+function reviewZelle(e){
+  e.preventDefault();
+  var r=state.zelleRecipients.filter(function(x){return x.id===$("zelleRecipient").value;})[0];
+  var amount=parseFloat($("zelleAmount").value);
+  state.selectedZelle=r.id;
+  if(!amount||amount<=0) return paymentError("zelleError","Enter an amount above $0.");
+  if(state.zelleUsed+amount>LIMITS.zelleDaily) return paymentError("zelleError","Blocked: this would take today’s Zelle payments to "+money(state.zelleUsed+amount)+", over the "+money(LIMITS.zelleDaily)+" Zelle daily limit. "+money(LIMITS.zelleDaily-state.zelleUsed)+" remains today.");
+  submitDraft({ errorId:"zelleError", from:"checking", amount:amount, fee:0, memo:$("zelleMemo").value.trim(),
+    paymentType:"Zelle payment", cat:"Zelle", rail:"zelle", recipientName:r.name,
+    isNew:!!r.isNew, international:false, toId:null,
+    forceHold:r.isNew && amount>=500,
+    holdNote:r.isNew && amount>=500 ? "First Zelle payment of $500 or more to a newly enrolled recipient, so it is held for bank review instead of sending instantly." : "",
+    delivery:"Instant once released — typically within minutes",
+    rows:[["Recipient",r.name+" · "+r.contact+" ("+r.kind+")"],["Enrollment",r.isNew?"Newly enrolled — first payments watched closely":"Enrolled recipient"]] });
+}
+function reviewWire(e){
+  e.preventDefault();
+  var intl=state.wireType==="international";
+  var from=acct($("wireFrom").value), name=$("wireName").value.trim();
+  var amount=parseFloat($("wireAmount").value), rows=[];
+  if(!name) return paymentError("wireError","Enter the beneficiary name.");
+  if(intl){
+    var country=$("wireCountry").value.trim();
+    var swift=$("wireSwift").value.trim().toUpperCase().replace(/\s/g,"");
+    var iban=$("wireIban").value.trim().toUpperCase().replace(/\s/g,"");
+    if(!country) return paymentError("wireError","Enter the beneficiary country.");
+    if(!/^[A-Z0-9]{8}([A-Z0-9]{3})?$/.test(swift)) return paymentError("wireError","Blocked: SWIFT / BIC must be 8 or 11 letters and numbers.");
+    if(!/^[A-Z0-9]{15,34}$/.test(iban)) return paymentError("wireError","Blocked: that IBAN does not look complete (15–34 letters and numbers).");
+    rows=[["Beneficiary",name+" · "+country],["SWIFT / BIC",swift],["IBAN",iban.replace(/(.{4})/g,"$1 ").trim()],["Cutoff","4:00 p.m. ET — after that, next business day"]];
+  } else {
+    var bank=$("wireBank").value.trim(), routing=$("wireRouting").value.trim(), account=$("wireAccount").value.trim();
+    if(!bank) return paymentError("wireError","Enter the receiving bank.");
+    if(!/^\d{9}$/.test(routing)) return paymentError("wireError","Blocked: a U.S. routing number is exactly 9 digits.");
+    if(account.replace(/\D/g,"").length<6) return paymentError("wireError","Blocked: that account number looks too short.");
+    rows=[["Beneficiary",name],["Receiving bank",bank],["Routing / account",routing+" · ••"+account.slice(-4)],["Cutoff","5:00 p.m. ET — after that, next business day"]];
+  }
+  if(!amount||amount<=0) return paymentError("wireError","Enter an amount above $0.");
+  if(amount>LIMITS.perTransaction) return paymentError("wireError","Blocked: "+money(amount)+" is over the "+money(LIMITS.perTransaction)+" per-wire limit in this demo. This attempt has been logged.");
+  if(state.dailyUsed+amount>LIMITS.daily) return paymentError("wireError","Blocked: this would take today’s payments to "+money(state.dailyUsed+amount)+", over the "+money(LIMITS.daily)+" daily limit. "+money(LIMITS.daily-state.dailyUsed)+" remains today.");
+  submitDraft({ errorId:"wireError", from:from.id, amount:amount,
+    fee:intl?LIMITS.internationalWireFee:LIMITS.domesticWireFee, memo:$("wireMemo").value.trim(),
+    paymentType:intl?"International wire":"Domestic wire", cat:"Wire", rail:"wire",
+    recipientName:name, isNew:true, international:intl, toId:null,
+    delivery:intl?"1–3 business days after bank release":"Same business day if released before 5:00 p.m. ET",
+    rows:rows });
+}
+function showPaymentReview(){
+  var d=state.draft, from=acct(d.from), total=d.amount+d.fee;
+  var limitRow = d.rail==="zelle"
+    ? '<dt>Zelle limit after</dt><dd>'+money(state.zelleUsed+d.amount)+' of '+money(LIMITS.zelleDaily)+' today</dd>'
+    : '<dt>Daily limit after</dt><dd>'+money(state.dailyUsed+d.amount)+' of '+money(LIMITS.daily)+'</dd>';
+  $("overlay").innerHTML =
+  '<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-label="Confirm payment">'+
+    '<span class="badge '+(d.needsApproval?"b-warn":"b-ok")+'">'+esc(d.paymentType)+' · '+(d.needsApproval?"bank approval required":"standard release")+'</span>'+
+    '<div class="big-amt">'+money(d.amount)+'</div>'+
+    '<p class="muted" style="text-align:center">'+esc(from.name)+' '+from.num+' → '+esc(d.recipientName)+'</p>'+
+    '<dl class="kv">'+
+    d.rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';}).join("")+
+    '<dt>Delivery</dt><dd>'+esc(d.delivery)+'</dd>'+
+    '<dt>Fee</dt><dd>'+(d.fee?money(d.fee):"No fee")+'</dd>'+
+    '<dt>Total debit</dt><dd>'+money(total)+'</dd>'+
+    '<dt>Balance after</dt><dd>'+money(from.balance-total)+(d.needsApproval?' <span class="muted small">(only once the bank releases it)</span>':"")+'</dd>'+
+    limitRow+
+    (d.memo?'<dt>Memo</dt><dd>'+esc(d.memo)+'</dd>':"")+'</dl>'+
+    '<div class="risk-box '+(d.needsApproval?"risk-high":"risk-low")+'"><b>Fraud check · risk score '+d.risk.score+'/100</b>'+
+      (d.risk.rules.length?'<ul>'+d.risk.rules.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>'
+                        :'<p style="margin-top:5px">No fraud rules triggered. Established pattern, within limits.</p>')+
+      (d.holdNote?'<p style="margin-top:10px">'+esc(d.holdNote)+'</p>':"")+
+      (d.needsApproval?'<p style="margin-top:10px"><b>What happens next — the bank end:</b> enter your PIN and the payment is held, no money moves, in the Operations/Compliance <b>Bank Approval Center</b>.'+
+        (d.dual?' Because this wire is over '+money(LIMITS.dualApproval)+', <b>two different bank approvers</b> must approve it before release.':' A bank analyst approves &amp; releases it, rejects &amp; returns it, or asks you for more information.')+'</p>':"")+
+    '</div>'+
+    '<div id="pinError"></div>'+
+    (d.needsApproval?'<div class="field"><label for="pin">Step-up PIN <span class="muted">(demo PIN '+DEMO.pin+')</span></label>'+
+      '<input id="pin" inputmode="numeric" maxlength="4" type="password" placeholder="••••" autocomplete="off"></div>':"")+
+    '<div class="modal-actions"><button class="btn ghost" style="flex:1" onclick="closeModal()">Go back</button>'+
+    '<button class="btn teal" style="flex:2" onclick="confirmTransfer()">'+(d.needsApproval?"Confirm with PIN &amp; send to bank review":d.rail==="zelle"?"Confirm and send instantly":"Confirm and send")+'</button></div>'+
+  '</div></div>';
+  var p=$("pin"); if(p) p.focus();
+}
+function closeModal(){ $("overlay").innerHTML=""; }
+function confirmTransfer(){
+  var d=state.draft; if(!d) return;
+  if(d.needsApproval && (!$("pin") || $("pin").value!==DEMO.pin)){
+    $("pinError").innerHTML='<div class="error" role="alert">Incorrect PIN. The demo PIN is '+DEMO.pin+'. This attempt has been logged.</div>';
+    log("Failed step-up PIN","Incorrect PIN on a "+money(d.amount)+" "+d.paymentType.toLowerCase()+" to "+d.recipientName);
+    return;
+  }
+  var id="TX-"+(++state.refSeq);
+  var tx={ id:id, date:"Dec 14, 2026", desc:d.paymentType+" to "+d.recipientName+(d.memo?" — "+d.memo:""),
+           account:d.from, cat:d.cat, amount:-(d.amount+d.fee), principal:d.amount, fee:d.fee,
+           paymentType:d.paymentType, recipient:d.recipientName, rail:d.rail, limitReserved:true,
+           status:d.needsApproval?"Pending bank review":"Posted", toId:d.toId };
+  state.transactions.unshift(tx);
+  if(d.rail==="zelle") state.zelleUsed+=d.amount; else state.dailyUsed+=d.amount;
+  state.sessionTransfers++;
+  if(d.needsApproval){
+    state.alerts.unshift({ id:"AL-"+(2214+state.sessionTransfers), severity:d.risk.score>=70?"High":"Medium", status:"Open",
+      time:nowStamp(), submittedAt:Date.now(), approvals:[],
+      title:d.paymentType+" held for bank approval — "+money(d.amount)+" to "+d.recipientName,
+      rule:d.risk.rules.join(" · ")||"FR-01 Large amount", customer:"Amara Okafor (CUST-10482)",
+      amount:d.amount, txId:id, score:d.risk.score, pendingTx:id,
+      paymentType:d.paymentType, recipient:d.recipientName,
+      detail:(d.holdNote?d.holdNote+" ":"")+"Step-up PIN verified at submission. Funds are held and the limit is reserved until the Bank Approval Center approves & releases, rejects & returns, or requests more information."+(d.dual?" Wire over "+money(LIMITS.dualApproval)+": dual approval by two different bank approvers is required.":"") });
+    log(d.paymentType+" held for bank approval",id+" · "+money(d.amount)+" to "+d.recipientName+" · PIN verified · risk "+d.risk.score+"/100 · queued in the Bank Approval Center");
+    notify(d.paymentType+" pending bank review",money(d.amount)+" to "+d.recipientName+" is held safely — no money has moved while Operations/Compliance reviews it.");
+    closeModal(); state.draft=null; state.view="dashboard"; renderApp(); window.scrollTo(0,0);
+    toast("Pending bank review — switch “View as” to Compliance to approve it");
+  } else {
+    applyTransfer(tx);
+    log(d.paymentType+" posted",id+" · "+money(d.amount)+" to "+d.recipientName+(d.fee?" · fee "+money(d.fee):"")+" · risk "+d.risk.score+"/100");
+    notify(d.rail==="zelle"?"Zelle payment sent instantly":d.paymentType+" sent",money(d.amount)+" to "+d.recipientName+". "+d.delivery+".");
+    closeModal(); state.draft=null; state.view="history"; renderApp();
+    toast(money(d.amount)+(d.rail==="zelle"?" sent instantly with Zelle":" sent")+" — balance and audit trail updated");
+  }
+}
+function applyTransfer(tx){
+  acct(tx.account).balance += tx.amount;
+  if(tx.toId){
+    var principal=tx.principal||-tx.amount;
+    acct(tx.toId).balance += principal;
+    state.transactions.unshift({ id:tx.id+"-IN", date:tx.date, desc:"Transfer in from "+acct(tx.account).name,
+      account:tx.toId, cat:"Transfer", amount:principal, status:"Posted" });
+  }
+}
+
+/* ---------- history ---------- */
+function viewHistory(){
+  return head("Transactions","Search and filter the sample ledger. Flagged and held payments stay visible — nothing is quietly deleted.")+
+  '<div class="filters">'+
+    '<div><label for="q">Search</label><input id="q" placeholder="Payroll, wire, TX-9033…" oninput="paintHistory()"></div>'+
+    '<div><label for="fAcct">Account</label><select id="fAcct" onchange="paintHistory()"><option value="">All accounts</option>'+
+      state.accounts.map(function(a){return '<option value="'+a.id+'">'+a.name+'</option>';}).join("")+'</select></div>'+
+    '<div><label for="fStatus">Status</label><select id="fStatus" onchange="paintHistory()"><option value="">All statuses</option>'+
+      ["Posted","Pending bank review","More information requested","Approved / Released","Flagged","Rejected"].map(function(s){return '<option>'+s+'</option>';}).join("")+'</select></div>'+
+  '</div>'+
+  '<section class="card"><div class="card-head"><h3 id="histCount">Ledger</h3>'+
+  '<button class="btn ghost sm" onclick="downloadCSV(\'transactions\')">Download CSV</button></div><div id="histList"></div></section>';
+}
+function paintHistory(){
+  var q=($("q").value||"").toLowerCase(), a=$("fAcct").value, s=$("fStatus").value;
+  var rows=state.transactions.filter(function(t){
+    return (!a||t.account===a)&&(!s||t.status===s)&&
+      (!q||(t.desc+" "+t.id+" "+t.cat).toLowerCase().indexOf(q)>=0);
+  });
+  $("histCount").textContent=rows.length+" transaction"+(rows.length===1?"":"s");
+  $("histList").innerHTML=rows.length?rows.map(txRow).join(""):'<p class="muted" style="padding:14px 0">Nothing matches those filters.</p>';
+}
+function downloadCSV(kind){
+  var lines, name;
+  function cell(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }
+  if(kind==="transactions"){
+    name="northbridge-demo-transactions.csv";
+    lines=[["Reference","Date","Description","Account","Category","Amount USD","Status"].map(cell).join(",")].concat(
+      state.transactions.map(function(t){return [t.id,t.date,t.desc,acct(t.account).name,t.cat,t.amount.toFixed(2),t.status].map(cell).join(",");}));
+  } else {
+    name="northbridge-demo-audit-trail.csv";
+    lines=[["Timestamp","Actor","Action","Detail","Device"].map(cell).join(",")].concat(
+      state.audit.map(function(a){return [a.time,a.actor,a.action,a.detail,a.device].map(cell).join(",");}));
+  }
+  var url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
+  var a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url);
+  log("Exported "+kind+" CSV",lines.length-1+" rows downloaded");
+  if(state.view==="audit") paintAudit();
+}
+
+/* ---------- fraud alerts ---------- */
+function viewAlerts(){
+  var open=openAlerts();
+  return head("Fraud alerts queue","What the monitoring rules caught, why they caught it, and what a human decided. Held payments move no money until bank staff decide them in the Bank Approval Center, with a required case note.")+
+  '<div class="grid g3" style="margin-bottom:18px">'+
+    '<section class="card stat"><div class="l">Open items</div><div class="n">'+open.length+'</div><p class="small muted">Across fraud and AML rules</p></section>'+
+    '<section class="card stat"><div class="l">High risk</div><div class="n">'+open.filter(function(a){return a.severity==="High";}).length+'</div><p class="small muted">Score 70+ or held funds</p></section>'+
+    '<section class="card stat"><div class="l">Funds held</div><div class="n">'+money(state.transactions.filter(isHeld).reduce(function(s,t){return s-t.amount;},0))+'</div><p class="small muted">Waiting on a decision below</p></section>'+
+  '</div>'+
+  state.alerts.map(function(a){
+    var done=["Resolved","Dismissed","Rejected"].indexOf(a.status)>=0;
+    return '<article class="alert-card"><div class="top"><h4>'+esc(a.title)+'</h4>'+sevBadge(a.severity)+statusBadge(a.status)+'</div>'+
+      '<p class="small muted">'+a.id+' · '+a.time+' · risk score <b style="color:var(--ink)">'+a.score+'/100</b></p>'+
+      '<dl class="kv"><dt>Rule</dt><dd>'+esc(a.rule)+'</dd><dt>Customer</dt><dd>'+esc(a.customer)+'</dd>'+
+      '<dt>Amount</dt><dd>'+money(a.amount)+(a.txId!=="—"?' · '+a.txId:"")+'</dd></dl>'+
+      '<p style="margin-top:10px" class="small">'+esc(a.detail)+'</p>'+
+      (done?'':'<div class="alert-actions">'+
+        (a.pendingTx && isHeld(txById(a.pendingTx))
+          ? '<button class="btn teal sm" onclick="go(\'approvals\')">Decide in Bank Approval Center</button>'
+          : '<button class="btn sm" onclick="alertAction(\''+a.id+'\',\'In review\')">Take into review</button>'+
+            '<button class="btn ghost sm" onclick="alertAction(\''+a.id+'\',\'Escalated\')">Escalate to MLRO</button>'+
+            '<button class="btn ghost sm" onclick="alertAction(\''+a.id+'\',\'Dismissed\')">Dismiss as genuine</button>')+
+      '</div>')+
+    '</article>';
+  }).join("");
+}
+function findAlert(id){ return state.alerts.filter(function(a){return a.id===id;})[0]; }
+function alertAction(id,status){
+  var a=findAlert(id); a.status=status;
+  log("Alert "+status.toLowerCase(),a.id+" · "+a.title);
+  renderApp(); toast(a.id+" marked "+status.toLowerCase()+" — written to the audit trail");
+}
+/* ---------- bank end: approval center ---------- */
+function waitingLabel(a){
+  if(!a.submittedAt) return a.time;
+  var mins=Math.max(0,Math.round((Date.now()-a.submittedAt)/60000));
+  if(mins<1) return "under a minute";
+  if(mins<60) return mins+" minute"+(mins===1?"":"s");
+  var hrs=Math.round(mins/60);
+  if(hrs<48) return hrs+" hour"+(hrs===1?"":"s");
+  var days=Math.round(hrs/24);
+  return days+" day"+(days===1?"":"s");
+}
+function needsDual(a,tx){ return tx.rail==="wire" && (tx.principal||a.amount)>LIMITS.dualApproval; }
+function viewApprovals(){
+  var items=heldAlerts();
+  var held=items.reduce(function(sum,a){ return sum-txById(a.pendingTx).amount; },0);
+  var duals=items.filter(function(a){ return needsDual(a,txById(a.pendingTx)); }).length;
+  return head("Bank approval center","This is the bank end. Every transfer, Zelle payment and wire the fraud rules held waits here in the Operations/Compliance queue — no money moves until bank staff decide, with a signed case note, and wires over "+money(LIMITS.dualApproval)+" need two different approvers.")+
+  '<div class="grid g3" style="margin-bottom:18px">'+
+    '<section class="card stat"><div class="l">Waiting for a decision</div><div class="n">'+items.length+'</div><p class="small muted">Transfers, Zelle and wires</p></section>'+
+    '<section class="card stat"><div class="l">Funds held</div><div class="n">'+money(held)+'</div><p class="small muted">Including wire fees · not yet debited</p></section>'+
+    '<section class="card stat"><div class="l">Dual approval</div><div class="n">'+duals+'</div><p class="small muted">Wires over '+money(LIMITS.dualApproval)+' · two approvers</p></section>'+
+  '</div>'+
+  (items.length?items.map(approvalCard).join("")
+    :'<section class="card"><h3>The queue is clear</h3><p class="muted small" style="margin-top:8px">Nothing is waiting on the bank right now. To see the flow, switch “View as” to Customer and submit a $6,000 domestic wire, a $4,000 international wire, or $1,800 by Zelle to a newly enrolled recipient — it will land here as Pending bank review.</p></section>');
+}
+function approvalCard(a){
+  var tx=txById(a.pendingTx), dual=needsDual(a,tx), approvals=a.approvals||[];
+  var alreadyApproved=approvals.some(function(x){ return x.name===me().name; });
+  return '<article class="alert-card"><div class="top"><h4>'+esc(a.paymentType||tx.paymentType||"Payment")+' · '+money(tx.principal||a.amount)+' to '+esc(a.recipient||tx.recipient||"")+'</h4>'+
+    sevBadge(a.severity)+statusBadge(tx.status)+(dual?'<span class="badge b-info">Dual approval '+approvals.length+' of 2</span>':"")+'</div>'+
+    '<p class="small muted">'+a.id+' · '+tx.id+' · submitted '+esc(a.time)+' · waiting <b style="color:var(--ink)">'+waitingLabel(a)+'</b></p>'+
+    '<dl class="kv">'+
+    '<dt>Customer</dt><dd>'+esc(a.customer)+'</dd>'+
+    '<dt>Type</dt><dd>'+esc(a.paymentType||tx.paymentType||"Payment")+' from '+esc(acct(tx.account).name)+' '+acct(tx.account).num+'</dd>'+
+    '<dt>Amount</dt><dd>'+money(tx.principal||a.amount)+(tx.fee?' + '+money(tx.fee)+' fee = '+money(-tx.amount)+' total debit':"")+'</dd>'+
+    '<dt>Recipient</dt><dd>'+esc(a.recipient||tx.recipient||"")+'</dd>'+
+    '<dt>Rule that fired</dt><dd>'+esc(a.rule)+'</dd>'+
+    '<dt>Risk</dt><dd>'+a.severity+' · score '+a.score+'/100</dd>'+
+    '<dt>Approval</dt><dd>'+(dual?"Two different bank approvers required (wire over "+money(LIMITS.dualApproval)+")":"One bank approver")+'</dd>'+
+    '</dl>'+
+    '<p style="margin-top:12px" class="small"><b>Why it was held:</b> '+esc(a.detail)+'</p>'+
+    (approvals.length?'<div class="notice" style="margin-top:14px"><b>First approval complete:</b> '+esc(approvals[0].name)+' ('+esc(approvals[0].title)+') · '+esc(approvals[0].time)+'<br>“'+esc(approvals[0].note)+'”'+
+      (alreadyApproved?'<br><b>You cannot approve your own first approval.</b> In this demo, switch “View as” to the other bank role to give the second approval.':"")+'</div>':"")+
+    '<div class="approval-note">'+
+      '<div id="decisionError-'+a.id+'"></div>'+
+      '<div class="field"><label for="decisionNote-'+a.id+'">Case note (required)</label>'+
+      '<textarea id="decisionNote-'+a.id+'" placeholder="What did you check? E.g. called the customer on the number on file, beneficiary and invoice confirmed…"></textarea>'+
+      '<p class="hint">Signed as '+me().name+', '+me().title+'. The note, the decision and the customer status update all go to the audit trail.</p></div>'+
+      '<div class="alert-actions" style="margin-top:0">'+
+        '<button class="btn teal sm" '+(alreadyApproved?"disabled":"")+' onclick="decideApproval(\''+a.id+'\',\'approve\')">'+(dual&&!approvals.length?"Approve (1 of 2)":"Approve &amp; release")+'</button>'+
+        '<button class="btn danger sm" onclick="decideApproval(\''+a.id+'\',\'reject\')">Reject &amp; return</button>'+
+        '<button class="btn ghost sm" onclick="decideApproval(\''+a.id+'\',\'info\')">Request more information</button>'+
+      '</div>'+
+    '</div></article>';
+}
+function decideApproval(id,action){
+  var a=findAlert(id), tx=txById(a.pendingTx);
+  var noteEl=$("decisionNote-"+id), note=noteEl?noteEl.value.trim():"";
+  if(!note){
+    $("decisionError-"+id).innerHTML='<div class="error" role="alert">A case note is required before the bank can decide — say what you checked.</div>';
+    if(noteEl) noteEl.focus();
+    return;
+  }
+  a.approvals=a.approvals||[];
+  var type=a.paymentType||tx.paymentType||"Payment";
+  var recipient=a.recipient||tx.recipient||"";
+  state.notes.unshift({ caseId:a.id, author:me().name+" · "+me().title, time:nowStamp(), text:note });
+  if(action==="approve" && needsDual(a,tx) && a.approvals.length===0){
+    a.approvals.push({ name:me().name, title:me().title, time:nowStamp(), note:note });
+    a.status="Awaiting second approval"; tx.status="Pending bank review";
+    log("First approval given (dual approval)",tx.id+" · "+type+" "+money(tx.principal||a.amount)+" to "+recipient+" · 1 of 2 · “"+note+"”");
+    notify(type+" still pending bank review","The first of two bank approvals is complete for "+money(tx.principal||a.amount)+" to "+recipient+". A second, different approver must release it.");
+    renderApp(); toast("First approval recorded — a second approver must release this wire");
+    return;
+  }
+  if(action==="approve"){
+    if(a.approvals.some(function(x){ return x.name===me().name; })) return;
+    tx.status="Approved / Released"; applyTransfer(tx); a.status="Resolved";
+    a.detail+=" Approved & released by "+me().name+" ("+me().title+") — “"+note+"”";
+    log("Held payment approved & released",tx.id+" · "+type+" "+money(tx.principal||a.amount)+" to "+recipient+(tx.fee?" · fee "+money(tx.fee):"")+" · “"+note+"”");
+    notify(type+" approved / released",money(tx.principal||a.amount)+" to "+recipient+" was approved by the Bank Approval Center and released. Balances are updated.");
+    renderApp(); toast("Approved & released — customer notified, balances updated");
+  } else if(action==="reject"){
+    tx.status="Rejected"; a.status="Rejected";
+    if(tx.limitReserved){
+      if(tx.rail==="zelle") state.zelleUsed-=(tx.principal||a.amount);
+      else state.dailyUsed-=(tx.principal||a.amount);
+    }
+    a.detail+=" Rejected & returned by "+me().name+" ("+me().title+") — “"+note+"”";
+    log("Held payment rejected & returned",tx.id+" · "+type+" "+money(tx.principal||a.amount)+" to "+recipient+" · no money moved · “"+note+"”");
+    notify(type+" rejected",money(tx.principal||a.amount)+" to "+recipient+" was rejected and returned by the bank — no money moved. Reason recorded: "+note);
+    renderApp(); toast("Rejected & returned — no money moved, customer notified");
+  } else {
+    a.status="Info requested"; tx.status="More information requested";
+    a.detail+=" More information requested by "+me().name+" ("+me().title+") — “"+note+"”";
+    log("More information requested",tx.id+" · "+type+" "+money(tx.principal||a.amount)+" to "+recipient+" · “"+note+"”");
+    notify("More information needed","Your "+type.toLowerCase()+" of "+money(tx.principal||a.amount)+" to "+recipient+" is still held safely. The bank asked: "+note);
+    renderApp(); toast("Information requested — payment stays held, customer notified");
+  }
+}
+
+/* ---------- compliance ---------- */
+function viewCompliance(){
+  var aml=state.alerts.filter(function(a){return a.rule.indexOf("AML")>=0||a.rule.indexOf("FR-03")>=0||a.pendingTx;});
+  return head("Compliance & KYC","Who the bank’s customers are, whether their identity is verified, and the anti-money-laundering cases open against the book. Case notes you add here are attributed and audited.")+
+  '<div class="grid g-main"><div class="grid">'+
+    '<section class="card"><div class="card-head"><h3>Customer KYC register</h3><span class="badge b-info">'+state.customers.length+' sample customers</span></div>'+
+    state.customers.map(function(c){
+      return '<div class="check-row"><div class="check-ic'+(c.kyc==="Verified"?"":" warn")+'">'+(c.kyc==="Verified"?ICONS.check:"<b>!</b>")+'</div>'+
+      '<div style="flex:1;min-width:0"><b>'+esc(c.name)+'</b> <span class="small muted">'+c.id+'</span>'+
+      '<div class="small muted">'+esc(c.docs)+' · sanctions &amp; PEP screening '+c.screened+'</div></div>'+
+      '<div style="text-align:right">'+statusBadge(c.kyc)+'<br><span class="small muted">'+c.risk+' risk</span></div></div>';
+    }).join("")+
+    '<p class="small muted" style="margin-top:14px">Onboarding rule: no account can send money until identity, address and sanctions screening all pass. High-risk customers get enhanced due diligence and 90-day transaction monitoring.</p></section>'+
+    '<section class="card"><div class="card-head"><h3>AML &amp; enhanced-review cases</h3><button class="link-btn" onclick="go(\'alerts\')">Open alerts queue →</button></div>'+
+    (aml.length?aml.map(function(a){
+      return '<div class="check-row"><div style="flex:1;min-width:0"><b>'+esc(a.title)+'</b>'+
+      '<div class="small muted">'+a.id+' · '+esc(a.rule)+'</div></div>'+statusBadge(a.status)+'</div>';
+    }).join(""):'<p class="muted">No AML cases open.</p>')+'</section>'+
+  '</div><div class="grid">'+
+    '<section class="card"><h3>Case notes</h3><div style="margin-top:16px" id="noteList">'+
+      state.notes.map(noteHTML).join("")+'</div>'+
+      '<form onsubmit="addNote(event)" style="border-top:1px solid var(--line);padding-top:18px">'+
+        '<div class="field"><label for="noteCase">Case</label><select id="noteCase">'+
+          state.alerts.map(function(a){return '<option value="'+a.id+'">'+a.id+' — '+esc(a.title.slice(0,44))+'…</option>';}).join("")+'</select></div>'+
+        '<div class="field"><label for="noteText">Note</label><textarea id="noteText" required placeholder="What did you check, who did you speak to, what happens next?"></textarea></div>'+
+        '<button class="btn" style="width:100%" type="submit">Add signed case note</button>'+
+        '<p class="hint">Signed as '+me().name+', '+me().title+'. Notes cannot be edited or deleted — corrections are added as new notes.</p>'+
+      '</form></section>'+
+  '</div></div>';
+}
+function noteHTML(n){
+  return '<div class="note"><div class="small"><b style="color:var(--ink)">'+esc(n.caseId)+'</b> · '+esc(n.author)+' · '+esc(n.time)+'</div>'+
+         '<p class="small" style="color:var(--ink);margin-top:4px">'+esc(n.text)+'</p></div>';
+}
+function addNote(e){
+  e.preventDefault();
+  var n={ caseId:$("noteCase").value, author:me().name+" · "+me().title, time:nowStamp(), text:$("noteText").value.trim() };
+  if(!n.text) return;
+  state.notes.unshift(n);
+  log("Case note added",n.caseId+" · “"+n.text.slice(0,90)+(n.text.length>90?"…":"")+"”");
+  renderApp(); toast("Case note signed and audited");
+}
+
+/* ---------- audit ---------- */
+function viewAudit(){
+  return head("Audit trail","Every sign-in, blocked payment, approval, role switch and case note in this session — newest first, with who did it and when. Try a wrong password or an over-limit transfer, then come back and find it here.")+
+  '<div class="filters" style="grid-template-columns:1fr"><div><label for="aq">Search the trail</label>'+
+  '<input id="aq" placeholder="blocked, PIN, approved, Jordan…" oninput="paintAudit()"></div></div>'+
+  '<section class="card"><div class="card-head"><h3 id="auditCount">Events</h3>'+
+  '<button class="btn ghost sm" onclick="downloadCSV(\'audit\')">Download CSV</button></div><div id="auditList"></div></section>'+
+  '<p class="small muted" style="margin-top:14px">In production this log is append-only and shipped off the application servers, so even an administrator cannot rewrite history. In this demo it lives in memory and resets on reload.</p>';
+}
+function paintAudit(){
+  var q=($("aq").value||"").toLowerCase();
+  var rows=state.audit.filter(function(a){ return !q||(a.action+" "+a.detail+" "+a.actor).toLowerCase().indexOf(q)>=0; });
+  $("auditCount").textContent=rows.length+" event"+(rows.length===1?"":"s")+" this session";
+  $("auditList").innerHTML=rows.length?rows.map(function(a){
+    return '<div class="audit-row"><div class="t">'+esc(a.time)+'</div><div><b>'+esc(a.action)+'</b>'+
+      (a.detail?'<div class="small">'+esc(a.detail)+'</div>':"")+
+      '<div class="small muted">'+esc(a.actor)+' · '+esc(a.device)+'</div></div></div>';
+  }).join(""):'<p class="muted" style="padding:14px 0">No events match that search.</p>';
+}
+
+/* ---------- advanced: insights, cards, bills, goals, notifications ---------- */
+function ledgerTotals(){
+  var posted=state.transactions.filter(function(t){return t.status==="Posted"||t.status==="Approved / Released";});
+  var income=posted.filter(function(t){return t.amount>0&&t.cat!=="Transfer"&&t.cat!=="Savings";}).reduce(function(s,t){return s+t.amount;},0);
+  var cats={};
+  posted.filter(function(t){return t.amount<0&&["Savings","Transfer"].indexOf(t.cat)<0;}).forEach(function(t){cats[t.cat]=(cats[t.cat]||0)-t.amount;});
+  var rows=Object.keys(cats).map(function(k){return {cat:k,amt:cats[k]};}).sort(function(a,b){return b.amt-a.amt;});
+  var out=rows.reduce(function(s,r){return s+r.amt;},0);
+  return {income:income,out:out,rows:rows,posted:posted};
+}
+function donutSVG(rows,total){
+  var colors=["#45d0b4","#d3af73","#6ea8fe","#c792ea","#ff9d94","#8fd0a8","#f2c47c","#7dd3fc"],off=25,C=2*Math.PI*70,segs="";
+  rows.forEach(function(r,i){var pct=total?r.amt/total*100:0;
+    segs+='<circle cx="90" cy="90" r="70" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="24" stroke-dasharray="'+(pct/100*C)+' '+C+'" stroke-dashoffset="'+(-(off-25)/100*C)+'" transform="rotate(-90 90 90)"/>';
+    off+=pct;});
+  return '<div class="donut-wrap"><svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Spending by category donut chart">'+segs+
+   '<text x="90" y="86" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">'+money(total).replace(/\.\d+$/,"")+'</text><text x="90" y="106" text-anchor="middle" fill="var(--muted)" font-size="11">sample spending</text></svg>'+
+   '<div class="legend-list">'+rows.map(function(r,i){return '<div><i style="background:'+colors[i%colors.length]+'"></i><span>'+esc(r.cat)+'</span><b>'+money(r.amt)+'</b></div>';}).join("")+'</div></div>';
+}
+function viewInsights(){
+  var d=ledgerTotals(), open=openAlerts(), high=open.filter(function(a){return a.severity==="High";}).length;
+  var score=Math.max(18,100-high*16-(open.length-high)*7-(state.card.frozen?0:4));
+  var top=d.rows[0], rate=d.income?Math.round((d.income-d.out)/d.income*100):0;
+  var flagged=state.transactions.filter(function(t){return t.status==="Flagged"||isHeld(t);});
+  return head("Insights & analytics","Spending, cash-flow and fraud-pattern insights computed live in your browser from this demo ledger and its monitoring rules — sample data, no live model and no data leaves the page.")+
+  '<div class="grid g3" style="margin-bottom:18px">'+
+   '<section class="card stat"><div class="l">Money in · ledger</div><div class="n pos">'+money(d.income)+'</div><p class="small muted">Posted income &amp; interest</p></section>'+
+   '<section class="card stat"><div class="l">Money out · ledger</div><div class="n">'+money(d.out)+'</div><p class="small muted">Excludes internal savings moves</p></section>'+
+   '<section class="card stat"><div class="l">Net position</div><div class="n '+(d.income>=d.out?"pos":"")+'">'+money(d.income-d.out)+'</div><p class="small muted">'+rate+'% of money in retained</p></section></div>'+
+  '<div class="grid g-main"><div class="grid">'+
+   '<section class="card"><div class="card-head"><h3>Spending by category</h3><span class="badge b-info">From the ledger</span></div>'+donutSVG(d.rows,d.out)+'</section>'+
+   '<section class="card"><h3>Category bars</h3><div style="margin-top:14px">'+d.rows.map(function(r){
+      return '<div class="bar-row"><span>'+esc(r.cat)+'</span><div class="meter" style="margin:0"><i style="width:'+Math.round(r.amt/(top?top.amt:1)*100)+'%"></i></div><b>'+money(r.amt)+'</b></div>';}).join("")+'</div></section>'+
+   '<section class="card"><h3>Cash flow · six months</h3><div style="margin-top:12px">'+chartSVG()+'</div></section>'+
+  '</div><div class="grid">'+
+   '<section class="card premium-card"><div class="card-head"><h3>Fraud insight score</h3><span class="badge '+(score>=75?"b-ok":score>=55?"b-warn":"b-bad")+'">'+score+'/100</span></div>'+
+    '<div class="score-ring" style="--score:'+score+'"><b>'+score+'</b><span>account safety</span></div>'+
+    '<p class="small muted">'+open.length+' monitoring item'+(open.length===1?"":"s")+' open · '+high+' high risk · card '+(state.card.frozen?"frozen":"active")+'. The score moves as alerts are decided and controls change.</p></section>'+
+   '<section class="card"><h3>What the patterns say</h3><div style="margin-top:8px">'+
+    (top?'<div class="check-row"><div class="check-ic">◆</div><div><b>'+esc(top.cat)+' leads spending</b><div class="small muted">'+money(top.amt)+' — '+Math.round(top.amt/d.out*100)+'% of posted outflows in the sample ledger.</div></div></div>':"")+
+    '<div class="check-row"><div class="check-ic warn"><b>!</b></div><div><b>'+flagged.length+' payment'+(flagged.length===1?"":"s")+' need attention</b><div class="small muted">Flagged or held items stay visible until a human decides them — nothing auto-releases.</div></div></div>'+
+    '<div class="check-row"><div class="check-ic">'+ICONS.check+'</div><div><b>Savings buffer '+money(acct("savings").balance)+'</b><div class="small muted">High-yield savings at '+acct("savings").apy+', separate from everyday card spending.</div></div></div>'+
+    '<div class="check-row"><div class="check-ic">◆</div><div><b>New-payee risk is the main signal</b><div class="small muted">First payments to new beneficiaries, international wires and off-hours card use drive the open cases.</div></div></div>'+
+   '</div><div class="alert-actions">'+(ACCESS[state.role].indexOf("cards")>=0?'<button class="btn teal sm" onclick="go(\'cards\')">Review card controls</button>':'<button class="btn teal sm" onclick="go(\'alerts\')">Open alerts queue</button>')+'<button class="btn ghost sm" onclick="go(\'security\')">Security controls</button></div></section>'+
+   '<section class="card"><h3>Recommended next actions</h3><ol class="step-list"><li><span>Confirm the flagged online card purchase before unfreezing anything.</span></li><li><span>Keep first payments to new payees small until the beneficiary is verified.</span></li><li><span>Use dual approval for large wires — already enforced above '+money(LIMITS.dualApproval)+'.</span></li></ol></section>'+
+  '</div></div>';
+}
+function toggleCard(key){
+  state.card[key]=!state.card[key];
+  var labels={frozen:"Card freeze",online:"Online purchases",atm:"ATM withdrawals",contactless:"Contactless"};
+  log(labels[key]+" "+(state.card[key]?"enabled":"disabled"),"Debit card ••4821 · control changed by "+me().name);
+  notify(labels[key]+" updated","Debit card ••4821: "+labels[key].toLowerCase()+" is now "+(state.card[key]?"on":"off")+".");
+  renderApp(); toast(labels[key]+" "+(state.card[key]?"on":"off")+" — audited");
+}
+function setCardLimit(v){state.card.dailyLimit=+v;log("Card daily limit changed","New limit "+money(state.card.dailyLimit));renderApp();toast("Daily card limit set to "+money(state.card.dailyLimit));}
+function testPurchase(e){
+  e.preventDefault(); var amt=+$("testAmt").value, ch=$("testChannel").value, why="";
+  if(state.card.frozen)why="the card is frozen";
+  else if(ch==="online"&&!state.card.online)why="online purchases are switched off";
+  else if(ch==="atm"&&!state.card.atm)why="ATM withdrawals are switched off";
+  else if(ch==="contactless"&&!state.card.contactless)why="contactless is switched off";
+  else if(state.card.spentToday+amt>state.card.dailyLimit)why="it would exceed today's "+money(state.card.dailyLimit)+" card limit";
+  else if(amt>acct("checking").balance)why="checking balance is too low";
+  if(why){state.cardMsg="Declined — "+why+". No money moved.";log("Card purchase declined",money(amt)+" · "+ch+" · "+why);notify("Card purchase declined",money(amt)+" was declined because "+why+".");}
+  else{acct("checking").balance-=amt;state.card.spentToday+=amt;state.refSeq++;
+    state.transactions.unshift({id:"TX-"+state.refSeq,date:nowStamp().split(" ·")[0],desc:"Card payment — demo merchant ("+ch+")",account:"checking",cat:"Card",amount:-amt,status:"Posted"});
+    state.cardMsg="Approved — "+money(amt)+" posted to Everyday Checking.";log("Card purchase approved",money(amt)+" · "+ch);}
+  renderApp();
+}
+function switchRow(key,title,sub){
+  var on=state.card[key];
+  return '<div class="check-row" style="align-items:center"><div style="flex:1"><b>'+title+'</b><div class="small muted">'+sub+'</div></div>'+
+   '<button type="button" class="switch '+(on?"on":"")+'" role="switch" aria-checked="'+on+'" aria-label="'+title+'" onclick="toggleCard(\''+key+'\')"><i></i></button></div>';
+}
+function viewCards(){
+  var c=state.card,pct=Math.min(100,Math.round(c.spentToday/c.dailyLimit*100));
+  return head("Cards & controls","Freeze the card in one tap, set its daily limit, switch channels on or off — then test a purchase and watch the controls actually approve or decline it.")+
+  '<div class="grid g-main"><div class="grid">'+
+   '<section class="bank-card '+(c.frozen?"frozen":"")+'"><div class="bc-top"><span>NORTHBRIDGE</span><span>'+(c.frozen?"FROZEN":"DEBIT")+'</span></div><div class="chip"></div><div class="bc-num">4821&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;4821</div><div class="bc-bottom"><span>AMARA OKAFOR</span><span>09/29</span></div></section>'+
+   '<section class="card"><div class="card-head"><h3>Controls</h3>'+(c.frozen?'<span class="badge b-bad">Frozen</span>':'<span class="badge b-ok">Active</span>')+'</div>'+
+    switchRow("frozen","Freeze card","Blocks every channel instantly until you unfreeze")+
+    switchRow("online","Online purchases","E-commerce and in-app payments")+
+    switchRow("atm","ATM withdrawals","Cash withdrawals with PIN")+
+    switchRow("contactless","Contactless","Tap to pay in store")+
+    '<div class="field" style="margin-top:18px"><label for="cardLimit">Daily card limit · '+money(c.dailyLimit)+'</label><input id="cardLimit" type="range" min="200" max="5000" step="100" value="'+c.dailyLimit+'" onchange="setCardLimit(this.value)"><p class="hint">'+money(c.spentToday)+' used today ('+pct+'%)</p><div class="meter"><i style="width:'+pct+'%"></i></div></div></section>'+
+  '</div><div class="grid">'+
+   '<section class="card"><h3>Test a purchase</h3><p class="small muted" style="margin:6px 0 16px">Freeze the card or lower the limit first to see a real decline.</p>'+
+    (state.cardMsg?'<div class="notice" role="status">'+esc(state.cardMsg)+'</div>':"")+
+    '<form onsubmit="testPurchase(event)"><div class="field"><label for="testAmt">Amount (USD)</label><input id="testAmt" type="number" min="1" step="0.01" value="42.18" required></div>'+
+    '<div class="field"><label for="testChannel">Channel</label><select id="testChannel"><option value="online">Online</option><option value="contactless">Contactless in store</option><option value="atm">ATM</option></select></div>'+
+    '<button class="btn teal" style="width:100%">Run demo purchase</button></form></section>'+
+   '<section class="card"><h3>Travel &amp; alerts</h3><p class="small muted" style="margin:8px 0 14px">Tell the bank where you are travelling so genuine card use is not mistaken for fraud. Every decline and control change lands in Notifications and the audit trail.</p>'+
+    '<form onsubmit="travelNotice(event)"><div class="field"><label for="travelTo">Destination</label><input id="travelTo" required placeholder="London, United Kingdom"></div><button class="btn ghost" style="width:100%">Add travel notice</button></form>'+
+    (state.travel?'<p class="small" style="margin-top:12px"><span class="badge b-ok">Active</span> '+esc(state.travel)+'</p>':"")+'</section>'+
+  '</div></div>';
+}
+function travelNotice(e){e.preventDefault();state.travel=$("travelTo").value.trim();log("Travel notice added",state.travel);notify("Travel notice active","Card monitoring adjusted for "+state.travel+".");renderApp();toast("Travel notice added");}
+function payBill(i){
+  var b=state.bills[i]; if(b.paid)return;
+  if(b.amount>acct("checking").balance){toast("Checking balance is too low for this bill");return;}
+  acct("checking").balance-=b.amount;b.paid=true;state.refSeq++;
+  state.transactions.unshift({id:"TX-"+state.refSeq,date:nowStamp().split(" ·")[0],desc:"Bill pay — "+b.name,account:"checking",cat:b.cat,amount:-b.amount,status:"Posted"});
+  log("Bill paid",b.name+" · "+money(b.amount));notify("Bill paid",b.name+" · "+money(b.amount)+" from Everyday Checking.");
+  renderApp();toast(b.name+" paid");
+}
+function toggleAutopay(i){var b=state.bills[i];b.autopay=!b.autopay;log("Autopay "+(b.autopay?"enabled":"disabled"),b.name);renderApp();}
+function addBiller(e){e.preventDefault();state.bills.push({name:$("billerName").value.trim(),amount:+$("billerAmt").value,due:$("billerDue").value||"Next cycle",cat:"Utilities",autopay:false,paid:false});log("Biller added",$("billerName").value.trim());renderApp();toast("Biller added");}
+function captureCheck(side){state[side]=true;log("Check image captured (demo)",side==="checkFront"?"Front":"Back");renderApp();}
+function submitDeposit(e){
+  e.preventDefault();
+  if(!state.checkFront||!state.checkBack){state.depositMsg="Capture both the front and the back of the demo check first.";renderApp();return;}
+  var amt=+$("depAmt").value, to=$("depTo").value;
+  state.deposits.unshift({amount:amt,to:to,status:"Pending clearing",time:nowStamp()});
+  state.checkFront=state.checkBack=false;state.depositMsg="";
+  log("Mobile check deposit submitted",money(amt)+" to "+acct(to).name+" · pending clearing");
+  notify("Check deposit received",money(amt)+" is pending clearing. Funds are not available until the bank clears it.");
+  renderApp();toast("Deposit submitted — pending clearing");
+}
+function clearDeposit(i){
+  var d=state.deposits[i]; if(d.status!=="Pending clearing")return;
+  d.status="Cleared";acct(d.to).balance+=d.amount;state.refSeq++;
+  state.transactions.unshift({id:"TX-"+state.refSeq,date:nowStamp().split(" ·")[0],desc:"Mobile check deposit",account:d.to,cat:"Income",amount:d.amount,status:"Posted"});
+  log("Check deposit cleared",money(d.amount)+" credited to "+acct(d.to).name);notify("Check deposit cleared",money(d.amount)+" is now available in "+acct(d.to).name+".");
+  renderApp();toast("Deposit cleared and credited");
+}
+function viewBills(){
+  return head("Bills & deposits","Pay billers from checking, switch autopay, and run a mobile check deposit end to end — capture, pending clearing, then funds available.")+
+  '<div class="grid g-main"><div class="grid"><section class="card"><div class="card-head"><h3>Bill pay</h3><span class="badge b-info">From checking '+money(acct("checking").balance)+'</span></div>'+
+   state.bills.map(function(b,i){return '<div class="tx"><div class="tx-ic">'+esc(b.name.slice(0,2).toUpperCase())+'</div><div class="d"><b>'+esc(b.name)+'</b><span>Due '+esc(b.due)+' · autopay '+(b.autopay?"on":"off")+'</span></div><div class="a">'+money(b.amount)+'<br>'+(b.paid?'<span class="badge b-ok">Paid</span>':'<button class="btn teal sm" onclick="payBill('+i+')">Pay now</button>')+' <button class="link-btn" onclick="toggleAutopay('+i+')">'+(b.autopay?"Autopay off":"Autopay")+'</button></div></div>';}).join("")+
+   '<form onsubmit="addBiller(event)" style="border-top:1px solid var(--line);padding-top:18px;margin-top:8px"><h3 style="margin-bottom:14px">Add a biller</h3><div class="form-grid"><div class="field"><label for="billerName">Biller</label><input id="billerName" required placeholder="City Water"></div><div class="field"><label for="billerAmt">Amount</label><input id="billerAmt" type="number" min="1" step="0.01" required></div></div><div class="field"><label for="billerDue">Due</label><input id="billerDue" placeholder="Jan 5, 2027"></div><button class="btn ghost">Add biller</button></form></section></div>'+
+  '<div class="grid"><section class="card"><h3>Mobile check deposit</h3><p class="small muted" style="margin:6px 0 16px">Demo capture only — no camera, no real check, no image leaves this page.</p>'+
+   (state.depositMsg?'<div class="error">'+esc(state.depositMsg)+'</div>':"")+
+   '<div class="check-capture"><button type="button" class="'+(state.checkFront?"done":"")+'" onclick="captureCheck(\'checkFront\')">'+(state.checkFront?"✓ Front captured":"Capture front")+'</button><button type="button" class="'+(state.checkBack?"done":"")+'" onclick="captureCheck(\'checkBack\')">'+(state.checkBack?"✓ Back endorsed":"Capture back")+'</button></div>'+
+   '<form onsubmit="submitDeposit(event)" style="margin-top:16px"><div class="field"><label for="depAmt">Check amount</label><input id="depAmt" type="number" min="1" step="0.01" value="650.00" required></div><div class="field"><label for="depTo">Deposit to</label><select id="depTo">'+state.accounts.map(function(a){return '<option value="'+a.id+'">'+a.name+' '+a.num+'</option>';}).join("")+'</select></div><button class="btn teal" style="width:100%">Submit deposit</button></form>'+
+   (state.deposits.length?'<div style="margin-top:18px">'+state.deposits.map(function(d,i){return '<div class="check-row" style="align-items:center"><div style="flex:1"><b>'+money(d.amount)+' → '+acct(d.to).name+'</b><div class="small muted">'+esc(d.time)+'</div></div>'+(d.status==="Pending clearing"?'<button class="btn sm" onclick="clearDeposit('+i+')">Simulate clearing</button>':'<span class="badge b-ok">Cleared</span>')+'</div>';}).join("")+'</div>':"")+
+  '</section></div></div>';
+}
+function contribute(i){
+  var amt=+$("goalAmt-"+i).value,g=state.goals[i];
+  if(!amt||amt<=0)return;
+  if(amt>acct("checking").balance){toast("Checking balance is too low");return;}
+  acct("checking").balance-=amt;acct("savings").balance+=amt;g.saved=Math.min(g.target,g.saved+amt);state.refSeq++;
+  state.transactions.unshift({id:"TX-"+state.refSeq,date:nowStamp().split(" ·")[0],desc:"Savings goal — "+g.name,account:"savings",cat:"Savings",amount:amt,status:"Posted"});
+  log("Savings goal contribution",g.name+" · "+money(amt));notify("Goal contribution",money(amt)+" moved to savings for "+g.name+".");
+  renderApp();toast("Contribution saved");
+}
+function addGoal(e){e.preventDefault();state.goals.push({name:$("goalName").value.trim(),target:+$("goalTarget").value,saved:0,by:$("goalBy").value||"No date set"});log("Savings goal created",$("goalName").value.trim());renderApp();toast("Goal created");}
+function downloadStatement(){
+  var id=$("stmtAcct").value,a=acct(id),rows=state.transactions.filter(function(t){return t.account===id;});
+  var html="<!doctype html><html><head><meta charset='utf-8'><title>Northbridge demo statement</title><style>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;color:#12233a}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ccc;padding:9px;text-align:left}</style></head><body><h1>Northbridge</h1><p><b>Demo statement — fictional bank, sample data, no real money.</b></p><p>Amara Okafor · "+esc(a.name)+" "+a.num+"<br>Generated "+esc(nowStamp())+"<br>Current balance <b>"+money(a.balance)+"</b></p><table><tr><th>Date</th><th>Description</th><th>Reference</th><th>Amount</th><th>Status</th></tr>"+
+   rows.map(function(t){return "<tr><td>"+esc(t.date)+"</td><td>"+esc(t.desc)+"</td><td>"+t.id+"</td><td>"+money(t.amount)+"</td><td>"+esc(t.status)+"</td></tr>";}).join("")+"</table><p>Open this file in a browser to read or print it.</p></body></html>";
+  var url=URL.createObjectURL(new Blob([html],{type:"text/html"})),l=document.createElement("a");
+  l.href=url;l.download="northbridge-demo-statement-"+id+".html";l.click();URL.revokeObjectURL(url);
+  log("Statement downloaded",a.name+" · "+rows.length+" transactions");toast("Statement downloaded");
+}
+function viewGoals(){
+  return head("Goals & statements","Savings goals funded from checking into high-yield savings, plus downloadable account statements built from the actual demo ledger.")+
+  '<div class="grid g-main"><div class="grid">'+state.goals.map(function(g,i){var pct=Math.min(100,Math.round(g.saved/g.target*100));
+    return '<section class="card"><div class="card-head"><h3>'+esc(g.name)+'</h3><span class="badge '+(pct>=100?"b-ok":"b-info")+'">'+pct+'%</span></div><p class="small muted">'+money(g.saved)+' of '+money(g.target)+' · target '+esc(g.by)+'</p><div class="meter"><i style="width:'+pct+'%"></i></div>'+
+    (pct<100?'<div class="goal-add"><input id="goalAmt-'+i+'" type="number" min="1" step="0.01" value="250" aria-label="Contribution to '+esc(g.name)+'"><button class="btn teal sm" onclick="contribute('+i+')">Contribute</button></div>':'<p class="small pos" style="margin-top:12px"><b>Goal reached.</b></p>')+'</section>';}).join("")+
+   '<section class="card"><h3>New goal</h3><form onsubmit="addGoal(event)" style="margin-top:14px"><div class="form-grid"><div class="field"><label for="goalName">Goal</label><input id="goalName" required placeholder="Home deposit"></div><div class="field"><label for="goalTarget">Target</label><input id="goalTarget" type="number" min="50" step="1" required></div></div><div class="field"><label for="goalBy">Target date</label><input id="goalBy" placeholder="Dec 2027"></div><button class="btn ghost">Create goal</button></form></section></div>'+
+  '<div class="grid"><section class="card premium-card"><h3>Statements</h3><p class="small muted" style="margin:8px 0 16px">A print-ready statement for the sample ledger in this session, including every payment you make here. Clearly marked demo.</p><div class="field"><label for="stmtAcct">Account</label><select id="stmtAcct">'+state.accounts.map(function(a){return '<option value="'+a.id+'">'+a.name+' '+a.num+' — '+money(a.balance)+'</option>';}).join("")+'</select></div><div style="display:grid;gap:9px"><button class="btn teal" onclick="downloadStatement()">Download statement</button><button class="btn ghost" onclick="downloadCSV(\'transactions\')">Download ledger CSV</button></div></section>'+
+   '<section class="card stat"><div class="l">High-yield savings</div><div class="n">'+money(acct("savings").balance)+'</div><p class="small muted">'+acct("savings").apy+' · goals are tracked inside this account in the demo</p></section></div></div>';
+}
+function markRead(i){state.notifications[i].unread=false;renderApp();}
+function markAllRead(){state.notifications.forEach(function(n){n.unread=false;});log("Notifications marked read","");renderApp();}
+function viewNotifications(){
+  var unread=state.notifications.filter(function(n){return n.unread;}).length;
+  return head("Notifications","Payment decisions, card declines, deposits, bills and security changes — every important event in this session, in one center.")+
+  '<section class="card"><div class="card-head"><h3>'+unread+' unread · '+state.notifications.length+' total</h3>'+(unread?'<button class="btn ghost sm" onclick="markAllRead()">Mark all read</button>':"")+'</div>'+
+  (state.notifications.length?state.notifications.map(function(n,i){
+    return '<div class="notification '+(n.unread?"unread":"")+'"><div class="check-ic'+(n.unread?" warn":"")+'">'+(n.unread?"<b>•</b>":ICONS.check)+'</div><div style="flex:1;min-width:0"><b>'+esc(n.title)+'</b><div class="small muted">'+esc(n.body)+'</div><div class="small muted">'+esc(n.time)+'</div></div>'+(n.unread?'<button class="link-btn" onclick="markRead('+i+')">Mark read</button>':"")+'</div>';}).join("")
+   :'<p class="muted">Nothing yet — make a payment or change a card control.</p>')+'</section>';
+}
+
+/* ---------- security controls ---------- */
+function viewSecurity(){
+  var yes='<span class="pos"><b>Yes</b></span>', no='<span class="muted">—</span>';
+  var rows=[
+    ["See own accounts & transactions",yes,yes,yes],
+    ["Make payments",yes,no,yes],
+    ["Bank Approval Center — approve held payments",no,yes,yes],
+    ["Fraud & AML alerts queue",no,yes,yes],
+    ["KYC register & case notes",no,yes,yes],
+    ["Cards, bills, goals & statements",yes,no,yes],
+    ["Insights & notifications",yes,yes,yes],
+    ["Audit trail",no,yes,yes]
+  ];
+  function control(title,body,tag){
+    return '<section class="card"><div class="card-head"><h3>'+title+'</h3><span class="badge '+(tag==="Working in this demo"?"b-ok":"b-info")+'">'+tag+'</span></div>'+
+           '<p class="small muted">'+body+'</p></section>';
+  }
+  return head("Security controls","The control design behind this demo, labelled honestly: what genuinely runs in your browser right now, and what a production bank would run on its servers.")+
+  '<div class="grid g2" style="margin-bottom:18px">'+
+    control("Multi-factor authentication","Sign-in needs a password <b>and</b> a 6-digit one-time code, and three wrong passwords lock the account. Large or high-risk payments demand a step-up PIN on top — so a stolen session alone cannot drain an account. Production codes are TOTP (RFC 6238), rotating every 30 seconds on the customer’s phone.","Working in this demo")+
+    control("Payment limits & bank approval","$7,500 per bank transfer or wire, $10,000 per day, and a separate $3,500 Zelle daily limit. Anything $2,500+, scoring 55+ on the fraud rules, or a first Zelle payment of $500+ to a newly enrolled recipient is held in the Operations/Compliance Bank Approval Center. Staff approve &amp; release, reject &amp; return, or request more information with a required case note — and wires over $5,000 need two different approvers, so no one person can release a large wire alone.","Working in this demo")+
+    control("Fraud monitoring","Six rules score every transfer, Zelle payment and wire you make here, live: large amounts, new payees, international wires, round sums, velocity and balance-draining payments. The seeded cases in the queue show the wider rule set a bank runs on its servers — merchant anomalies, off-hours activity, dormancy breaks and AML structuring detection across a 7-day window. Every hit becomes a case with a risk score.","Working in this demo")+
+    control("Audit trail","Sign-ins, failures, blocked payments, approvals, role switches and case notes are recorded with timestamp, actor and device. Production logs are append-only, hash-chained and shipped to a separate system so administrators cannot rewrite them.","Working in this demo")+
+    control("Encryption","Production design: TLS 1.3 in transit, AES-256-GCM at rest with keys in a managed KMS/HSM, field-level encryption for account numbers, and Argon2id password hashing — passwords are never stored or logged in readable form. This static demo has no server, so there is nothing real to encrypt.","Production design")+
+    control("Hardening around the app","Production design: rate limiting and bot defence on sign-in, device fingerprinting, sanctions/PEP screening at onboarding and on every wire, secrets in a vault, dependency scanning in CI, and controls mapped to PCI DSS, ISO 27001 and NIST CSF — the same frameworks covered in the Tope Compliance lab.","Production design")+
+  '</div>'+
+  '<div class="grid g-main"><section class="card"><div class="card-head"><h3>Role-based access control</h3>'+
+  '<span class="badge b-ok">Working in this demo</span></div>'+
+  '<p class="small muted" style="margin-bottom:10px">Least privilege, enforced by the menus themselves — switch “View as” at the top and watch whole sections appear and disappear. Customers never see the internal alerts queue; Compliance can approve money but never send it.</p>'+
+  '<table><thead><tr><th style="width:40%">Capability</th><th>Customer</th><th>Compliance</th><th>Admin</th></tr></thead><tbody>'+
+  rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join("")+
+  '</tbody></table></section>'+
+  '<section class="card"><h3>Session timeout</h3>'+
+    '<p class="small muted" style="margin:8px 0 14px">Fifteen minutes without activity locks the session and demands the PIN again. The countdown in the top bar is live — or trigger the lock right now.</p>'+
+    '<div class="stat"><div class="l">Time before auto-lock</div><div class="n mono" id="bigTimer">15:00</div></div>'+
+    '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">'+
+    '<button class="btn ghost sm" onclick="lockSession(\'simulated inactivity\')">Simulate timeout</button>'+
+    '<button class="btn ghost sm" onclick="extendSession()">Extend session</button></div>'+
+    '<p class="small muted" style="margin-top:16px">Demo credentials — code <b class="mono">'+DEMO.mfa+'</b> · PIN <b class="mono">'+DEMO.pin+'</b>. Sample data only; reload the page and the whole bank resets.</p>'+
+  '</section></div>';
+}
+function extendSession(){ state.secondsLeft=SESSION_SECONDS; log("Session extended","Inactivity timer reset to 15:00"); tickSession(true); toast("Session extended to 15 minutes"); }
+function lockSession(why){
+  if(state.screen!=="app") return;
+  state.screen="locked";
+  log("Session locked","Locked after "+why+"; PIN required to resume");
+  $("overlay").innerHTML=
+  '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" aria-label="Session locked" style="max-width:420px">'+
+    '<span class="badge b-warn">Session locked</span>'+
+    '<h2 style="margin-top:14px">Locked for your security</h2>'+
+    '<p class="muted small">Fifteen minutes of inactivity locks Northbridge, just like a real bank. Enter the demo PIN <b class="mono">'+DEMO.pin+'</b> to pick up where you left off — your balances, alerts and audit trail are untouched.</p>'+
+    '<div id="lockError" style="margin-top:14px"></div>'+
+    '<form onsubmit="unlock(event)"><div class="field"><label for="lockPin">PIN</label>'+
+    '<input id="lockPin" inputmode="numeric" maxlength="4" type="password" placeholder="••••" autocomplete="off" required></div>'+
+    '<button class="btn teal" style="width:100%" type="submit">Unlock session</button></form>'+
+    '<button class="link-btn" onclick="signOut()">Sign out instead</button>'+
+  '</div></div>';
+  $("lockPin").focus();
+}
+function unlock(e){
+  e.preventDefault();
+  if($("lockPin").value!==DEMO.pin){
+    $("lockError").innerHTML='<div class="error" role="alert">Incorrect PIN — the demo PIN is '+DEMO.pin+'.</div>';
+    log("Failed unlock attempt","Incorrect PIN on a locked session"); return;
+  }
+  state.screen="app"; state.secondsLeft=SESSION_SECONDS; $("overlay").innerHTML="";
+  log("Session unlocked","PIN verified; 15-minute timer restarted");
+  renderApp(); toast("Welcome back — session unlocked");
+}
+
+/* ---------- session timer ---------- */
+function tickSession(force){
+  var m=Math.floor(state.secondsLeft/60), s=state.secondsLeft%60;
+  var label=m+":"+(s<10?"0":"")+s;
+  var chip=$("sessionChip"); if(chip) chip.textContent="Auto-lock "+label;
+  var big=$("bigTimer"); if(big) big.textContent=label;
+}
+setInterval(function(){
+  if(state.screen!=="app") return;
+  state.secondsLeft--;
+  if(state.secondsLeft<=0){ lockSession("15 minutes of inactivity"); return; }
+  tickSession();
+},1000);
+["click","keydown"].forEach(function(ev){
+  document.addEventListener(ev,function(){ if(state.screen==="app") state.secondsLeft=SESSION_SECONDS; },{passive:true});
+});
+
+
+/* ---------- benchmark upgrade: assistant, dropdowns, tour, analytics ---------- */
+var ui={menu:null,assistant:false,chat:[],tour:-1,large:false,contrast:false,calm:false};
+function can(v){return ACCESS[state.role].indexOf(v)>=0;}
+function isStaff(){return state.role!=="customer";}
+function totalBalance(){return state.accounts.reduce(function(a,x){return a+x.balance;},0);}
+function unpaidBills(){return state.bills.filter(function(b){return !b.paid;});}
+function unpaidTotal(){return unpaidBills().reduce(function(a,b){return a+b.amount;},0);}
+function unreadCount(){return state.notifications.filter(function(n){return n.unread;}).length;}
+function act(v,label){return can(v)?'<button class="btn ghost sm" onclick="go(\''+v+'\')">'+label+'</button>':"";}
+function actions(){var a=Array.prototype.slice.call(arguments).join("");return a?'<div class="ai-actions">'+a+'</div>':"";}
+
+/* Dropdown navigation */
+function toggleDrop(name){
+  ui.menu=ui.menu===name?null:name; renderApp();
+  var b=$(name+"Btn"); if(b)b.focus();
+}
+function dropItem(onclick,ic,title,sub){
+  return '<button class="drop-item" role="menuitem" onclick="'+onclick+'">'+ic+'<span>'+title+(sub?'<small>'+sub+'</small>':"")+'</span><span aria-hidden="true">›</span></button>';
+}
+function topDropdowns(){
+  var quick="";
+  if(can("transfer")) quick+=dropItem("openTransfer('bank')",ICONS.transfer,"Bank transfer","Internal, ACH and established payees")
+    +dropItem("openTransfer('zelle')",ICONS.transfer,"Send with Zelle","Instant, with new-recipient checks")
+    +dropItem("openTransfer('wire')",ICONS.bank,"Send a wire","Domestic or international");
+  if(can("approvals")) quick+=dropItem("go('approvals')",ICONS.approvals,"Bank approval center",heldAlerts().length+" waiting for a decision");
+  if(can("alerts")) quick+=dropItem("go('alerts')",ICONS.alerts,"Fraud & AML alerts",openAlerts().length+" open cases");
+  quick+=dropItem("go('insights')",ICONS.insights,"Insights & analytics","Spending, forecast and risk");
+  if(can("cards")) quick+=dropItem("go('cards')",ICONS.cards,"Card controls",state.card.frozen?"Card is frozen":"Freeze, limits and channels");
+  if(can("bills")) quick+=dropItem("go('bills')",ICONS.bills,"Bills & check deposit",unpaidBills().length+" bills unpaid");
+  if(can("goals")) quick+=dropItem("go('goals')",ICONS.goals,"Goals & statements","Savings and downloads");
+  quick+=dropItem("openAssistant()",sparkIcon(),"Ask Northbridge","Answers from this demo’s live data");
+
+  var notes=state.notifications.slice(0,4).map(function(n){
+    return '<div class="notif-mini '+(n.unread?"unread":"")+'"><b>'+esc(n.title)+'</b><p>'+esc(n.body)+'</p><p>'+esc(n.time)+'</p></div>';
+  }).join("") || '<p class="drop-sub">Nothing yet.</p>';
+
+  function pref(key,label,sub){
+    return '<button class="drop-item" role="menuitemcheckbox" aria-checked="'+ui[key]+'" onclick="togglePref(\''+key+'\')"><span>'+label+'<small>'+sub+'</small></span><span class="badge '+(ui[key]?"b-ok":"b-info")+'">'+(ui[key]?"On":"Off")+'</span></button>';
+  }
+  return '<div class="drop-wrap"><button id="quickBtn" class="btn ghost sm drop-btn" aria-haspopup="menu" aria-expanded="'+(ui.menu==="quick")+'" onclick="toggleDrop(\'quick\')">Quick actions ▾</button>'+
+    (ui.menu==="quick"?'<div class="dropdown" role="menu" aria-label="Quick actions"><h3>Quick actions</h3><p class="drop-sub">Only what the '+me().title+' role may do.</p>'+quick+'</div>':"")+'</div>'+
+  '<div class="drop-wrap"><button id="notesBtn" class="btn ghost sm drop-btn" aria-haspopup="menu" aria-expanded="'+(ui.menu==="notes")+'" aria-label="Notifications, '+unreadCount()+' unread" onclick="toggleDrop(\'notes\')">'+ICONS.notifications+(unreadCount()?'<span class="bell-count">'+unreadCount()+'</span>':"")+'</button>'+
+    (ui.menu==="notes"?'<div class="dropdown" role="menu" aria-label="Notifications"><h3>Notifications</h3><p class="drop-sub">'+unreadCount()+' unread · decisions, deposits, bills and security changes</p>'+notes+
+      '<div class="drop-note" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn teal sm" onclick="go(\'notifications\')">View all</button>'+(unreadCount()?'<button class="btn ghost sm" onclick="ui.menu=null;markAllRead()">Mark all read</button>':"")+'</div></div>':"")+'</div>'+
+  '<div class="drop-wrap"><button id="helpBtn" class="btn ghost sm drop-btn" aria-haspopup="menu" aria-expanded="'+(ui.menu==="help")+'" onclick="toggleDrop(\'help\')">Help ▾</button>'+
+    (ui.menu==="help"?'<div class="dropdown" role="menu" aria-label="Help and accessibility"><h3>Help & accessibility</h3><p class="drop-sub">Fictional bank · sample data · resets on reload</p>'+
+      dropItem("startTour()",ICONS.dashboard,"Start guided tour","A short role-aware walkthrough")+
+      dropItem("openAssistant()",sparkIcon(),"Ask Northbridge","Balances, holds, KYC, limits and more")+
+      dropItem("go('security')",ICONS.security,"Security controls","What runs here vs production design")+
+      pref("large","Large text","Easier reading across the app")+
+      pref("contrast","High contrast","Stronger text and borders")+
+      pref("calm","Reduce motion","Turn off transitions and smooth scrolling")+
+      '</div>':"")+'</div>';
+}
+function sparkIcon(){return icon('<path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.8 2.7L22.5 18.5l-2.7.8L19 22l-.8-2.7-2.7-.8 2.7-.8z"/>');}
+function togglePref(key){
+  ui[key]=!ui[key];
+  document.body.classList.toggle("large-text",ui.large);
+  document.body.classList.toggle("high-contrast",ui.contrast);
+  document.body.classList.toggle("reduce-motion",ui.calm);
+  log("Accessibility preference changed",key+" "+(ui[key]?"on":"off")+" · this session only");
+  renderApp(); var b=$("helpBtn"); if(b)b.focus();
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape" && state.screen==="app"){
+    if(ui.menu){ui.menu=null;renderApp();}
+    else if(ui.tour>=0){endTour(false);}
+    else if(ui.assistant){ui.assistant=false;renderApp();}
+  }
+});
+
+/* Smart analytics */
+function bridgeSVG(){
+  return '<svg class="bridge-art" width="170" height="58" viewBox="0 0 170 58" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 48h162M22 48V14M148 48V14M22 14c28 22 98 22 126 0M22 14L4 48M148 14l18 34"/><path d="M42 48V30M65 48V35M85 48V36M105 48V35M128 48V30" opacity=".65"/><circle cx="85" cy="36" r="3" fill="var(--teal)" stroke="none"/></svg>';
+}
+function intelligenceHTML(){
+  var goalsTotal=state.goals.reduce(function(a,g){return a+g.target;},0),
+      goalsSaved=state.goals.reduce(function(a,g){return a+g.saved;},0),
+      goalPct=goalsTotal?Math.round(goalsSaved/goalsTotal*100):0,
+      held=state.transactions.filter(isHeld),
+      risk=isStaff()?openAlerts().length+" open cases":held.length+" held payment"+(held.length===1?"":"s"),
+      riskSub=isStaff()?heldAlerts().length+" waiting in the approval center":"No held money moves without a bank decision";
+  return '<section class="card intelligence" aria-labelledby="intelTitle"><div class="intel-head"><div>'+
+    '<span class="badge b-ok">Northbridge intelligence</span><h3 id="intelTitle" style="font-size:20px;margin-top:10px">What matters right now</h3>'+
+    '<p class="small muted" style="margin-top:6px;max-width:42em">Computed in your browser from the balances, bills, goals, limits and risk items in this session — make a payment or decide a case and these numbers move.</p></div>'+bridgeSVG()+'</div>'+
+    '<div class="intel-grid">'+
+      '<div class="intel-kpi"><div class="l">Checking after unpaid bills</div><div class="n">'+money(acct("checking").balance-unpaidTotal())+'</div><p class="small muted">'+money(unpaidTotal())+' across '+unpaidBills().length+' unpaid bills</p></div>'+
+      '<div class="intel-kpi"><div class="l">Daily payment headroom</div><div class="n">'+money(Math.max(0,LIMITS.daily-state.dailyUsed))+'</div><p class="small muted">'+money(state.dailyUsed)+' of '+money(LIMITS.daily)+' used today</p></div>'+
+      '<div class="intel-kpi"><div class="l">Goals funded</div><div class="n">'+goalPct+'%</div><p class="small muted">'+money(goalsSaved)+' of '+money(goalsTotal)+' across '+state.goals.length+' goals</p><div class="meter"><i style="width:'+goalPct+'%"></i></div></div>'+
+      '<div class="intel-kpi"><div class="l">Risk & attention</div><div class="n">'+risk+'</div><p class="small muted">'+riskSub+' · '+unreadCount()+' unread notifications</p></div>'+
+    '</div><div class="alert-actions"><button class="btn teal sm" onclick="askPrompt(\'What needs my attention?\')">Ask Northbridge what needs attention</button>'+
+    '<button class="btn ghost sm" onclick="go(\'insights\')">Full analytics</button><button class="btn ghost sm" onclick="startTour()">Guided tour</button></div></section>';
+}
+function limitBar(label,used,limit,note){
+  var pct=limit?Math.min(100,Math.round(used/limit*100)):0;
+  return '<div class="limit-bar"><div class="row"><b>'+label+'</b><span>'+money(used)+' / '+money(limit)+' · '+pct+'%</span></div><div class="meter"><i style="width:'+pct+'%"></i></div><p class="small muted" style="margin-top:5px">'+note+'</p></div>';
+}
+function analyticsExtraHTML(){
+  var held=heldAlerts(), heldValue=held.reduce(function(a,x){return a-txById(x.pendingTx).amount;},0),
+      pendingKyc=state.customers.filter(function(c){return /Pending|enhanced/i.test(c.kyc);}),
+      goalsTotal=state.goals.reduce(function(a,g){return a+g.target;},0),
+      goalsSaved=state.goals.reduce(function(a,g){return a+g.saved;},0);
+  return '<section class="card intelligence"><div class="intel-head"><div><span class="badge b-ok">Forecast & operations</span>'+
+    '<h3 style="font-size:20px;margin-top:10px">Ahead of the next decision</h3><p class="small muted" style="margin-top:6px">A simple, explainable forecast from this session’s sample data — unpaid bills and limits only, no hidden model and no real account.</p></div>'+bridgeSVG()+'</div>'+
+    '<div class="grid g2" style="margin-top:18px"><div>'+
+      '<div class="intel-kpi"><div class="l">Projected checking after bills</div><div class="n">'+money(acct("checking").balance-unpaidTotal())+'</div><p class="small muted">Current '+money(acct("checking").balance)+' minus '+money(unpaidTotal())+' unpaid. Held payments are not debited until released.</p></div>'+
+      (unpaidBills().length?'<div style="margin-top:12px">'+unpaidBills().map(function(b){return '<div class="check-row"><div style="flex:1"><b>'+esc(b.name)+'</b><div class="small muted">Due '+esc(b.due)+' · autopay '+(b.autopay?"on":"off")+'</div></div><b>'+money(b.amount)+'</b></div>';}).join("")+'</div>':'<p class="small muted" style="margin-top:12px">Every bill in this session is paid.</p>')+
+      limitBar("Bank payments today",state.dailyUsed,LIMITS.daily,"Approval is required at "+money(LIMITS.approvalThreshold)+" or when fraud rules fire.")+
+      limitBar("Zelle today",state.zelleUsed,LIMITS.zelleDaily,"New-recipient payments get extra checks.")+
+      limitBar("Card today",state.card.spentToday,state.card.dailyLimit,state.card.frozen?"Card is currently frozen.":"Card is active; controls can freeze it instantly.")+
+    '</div><div>'+
+      '<div class="intel-kpi"><div class="l">'+(isStaff()?"Approval queue":"Your held payments")+'</div><div class="n">'+held.length+' · '+money(heldValue)+'</div><p class="small muted">'+(held.length?held.map(function(a){return esc(a.id)+" waiting "+waitingLabel(a);}).join(" · "):"Nothing is waiting for a bank decision.")+'</p></div>'+
+      '<div class="intel-kpi" style="margin-top:12px"><div class="l">Savings momentum</div><div class="n">'+(goalsTotal?Math.round(goalsSaved/goalsTotal*100):0)+'% of goals</div><p class="small muted">'+money(goalsSaved)+' saved toward '+money(goalsTotal)+' · savings balance '+money(acct("savings").balance)+' at '+acct("savings").apy+'</p></div>'+
+      '<div class="intel-kpi" style="margin-top:12px"><div class="l">'+(isStaff()?"KYC / AML workload":"Identity & screening")+'</div><div class="n">'+(isStaff()?pendingKyc.length+" KYC reviews":"Verified")+'</div><p class="small muted">'+(isStaff()?pendingKyc.map(function(c){return esc(c.name)+" — "+esc(c.kyc);}).join(" · ")+" · "+openAlerts().length+" fraud/AML cases open":"Amara Okafor · passport and address checked · sanctions and PEP screening clear on Dec 1, 2026.")+'</p></div>'+
+      '<div class="intel-kpi" style="margin-top:12px"><div class="l">This session</div><div class="n">'+state.audit.length+' audited events</div><p class="small muted">'+unreadCount()+' unread notifications · sample data resets when the page reloads</p></div>'+
+      '<div class="alert-actions"><button class="btn teal sm" onclick="askPrompt(\'Explain my forecast and limits\')">Ask Northbridge to explain</button></div>'+
+    '</div></div></section>';
+}
+
+/* Guided tour */
+function tourSteps(){
+  if(state.role==="compliance") return [
+    {v:"dashboard",t:"Operations at a glance",b:"Balances, limits, held payments and live intelligence — Compliance can review money, but never send it."},
+    {v:"approvals",t:"Bank approval center",b:"The bank end of every held transfer, Zelle payment and wire. Decide only with a signed case note; large wires need two different approvers."},
+    {v:"alerts",t:"Fraud & AML queue",b:"Rule hits with severity, score and evidence — from new international payees to possible structuring."},
+    {v:"compliance",t:"KYC register",b:"Identity status, risk rating, screening and attributed case notes for the sample book."},
+    {v:"audit",t:"Audit trail",b:"Sign-ins, failures, decisions and role switches, in order. Finish by asking Northbridge a question from the floating assistant."}];
+  if(state.role==="admin") return [
+    {v:"dashboard",t:"The whole bank, one screen",b:"Customer balances, limits, risk and intelligence computed from this session."},
+    {v:"approvals",t:"Approve with control",b:"Held payments wait here. Dual approval means no one person can release a large wire alone."},
+    {v:"insights",t:"Analytics & forecast",b:"Spending, projected checking after bills, limit use, queue aging and KYC workload."},
+    {v:"compliance",t:"KYC & AML",b:"Who customers are, what is verified, and which cases need enhanced review."},
+    {v:"security",t:"Honest security design",b:"What genuinely runs in this browser, and what a production bank would run on its servers."}];
+  return [
+    {v:"dashboard",t:"Your money, clearly",b:"Balances, held payments, cash flow and Northbridge intelligence — all sample data, all live in this session."},
+    {v:"transfer",t:"Move money safely",b:"Bank transfer, Zelle or wire. Limits and six fraud rules check every payment before it moves; risky ones wait for the bank."},
+    {v:"insights",t:"Insights that explain themselves",b:"Spending by category, a bill-aware forecast, limits, goals and account safety."},
+    {v:"cards",t:"Card controls that bite",b:"Freeze the card or lower its limit, then test a purchase and watch a real approval or decline."},
+    {v:"notifications",t:"Never left guessing",b:"Decisions, deposits, bills and security changes land here. Finish, then ask Northbridge anything about this demo."}];
+}
+function startTour(){
+  ui.menu=null; ui.assistant=false; ui.tour=0;
+  state.view=tourSteps()[0].v; log("Guided tour started",me().title+" walkthrough"); renderApp(); window.scrollTo(0,0);
+}
+function moveTour(d){
+  var steps=tourSteps(), next=ui.tour+d;
+  if(next<0)return;
+  if(next>=steps.length){endTour(true);return;}
+  ui.tour=next; state.view=steps[next].v; renderApp(); window.scrollTo(0,0);
+}
+function endTour(done){
+  ui.tour=-1; log(done?"Guided tour completed":"Guided tour closed",""); renderApp();
+  if(done)toast("Tour complete — ask Northbridge anything about this demo");
+}
+function tourHTML(){
+  if(ui.tour<0)return "";
+  var steps=tourSteps(), s=steps[ui.tour];
+  return '<section class="tour-card" role="dialog" aria-label="Guided tour, step '+(ui.tour+1)+' of '+steps.length+'">'+
+    '<span class="badge b-demo">Guided tour · '+(ui.tour+1)+' of '+steps.length+'</span>'+
+    '<h2 style="font-size:21px;margin-top:12px">'+s.t+'</h2><p class="muted" style="margin-top:8px">'+s.b+'</p>'+
+    '<div class="tour-progress" aria-hidden="true">'+steps.map(function(_,i){return '<i class="'+(i<=ui.tour?"on":"")+'"></i>';}).join("")+'</div>'+
+    '<div class="tour-actions"><button class="btn ghost sm" onclick="endTour(false)">Skip tour</button>'+
+    (ui.tour?'<button class="btn ghost sm" onclick="moveTour(-1)">Back</button>':"")+
+    '<button class="btn teal sm" onclick="moveTour(1)">'+(ui.tour===steps.length-1?"Finish":"Next")+'</button></div></section>';
+}
+
+/* Data-aware assistant — rule-based in the browser, no external model */
+function suggestedPrompts(){
+  return isStaff()
+    ? ["What needs my attention?","Show the approval queue","KYC and AML status","Largest fraud risks","Explain the forecast"]
+    : ["What needs my attention?","What are my balances?","Why is my wire held?","Where did I spend most?","What bills are coming?"];
+}
+function openAssistant(){
+  ui.menu=null; ui.assistant=true;
+  if(!ui.chat.length) ui.chat.push({who:"bot",html:"Hello, "+esc(me().name.split(" ")[0])+". I answer from <b>this demo’s live sample data</b> — balances, transactions, fraud holds, "+(isStaff()?"KYC/AML and approvals":"bills, goals and limits")+". I respect the "+me().title+" role, and nothing you type leaves this page."});
+  renderApp();
+  var i=$("aiInput"); if(i)i.focus(); scrollChat();
+}
+function scrollChat(){var m=$("aiMessages"); if(m)m.scrollTop=m.scrollHeight;}
+function askPrompt(q){ if(!ui.assistant)openAssistant(); askAssistant(q); }
+function submitAssistant(e){e.preventDefault(); var q=$("aiInput").value.trim(); if(q)askAssistant(q);}
+function askAssistant(q){
+  ui.chat.push({who:"user",html:esc(q)});
+  ui.chat.push({who:"bot",html:assistantAnswer(q)});
+  log("Northbridge assistant answered","Role-aware answer computed from in-session demo data");
+  renderApp(); scrollChat();
+  var i=$("aiInput"); if(i)i.focus();
+}
+function assistantHTML(){
+  if(ui.tour>=0)return "";
+  if(!ui.assistant) return '<button class="assistant-fab" onclick="openAssistant()" aria-label="Open Ask Northbridge assistant">'+sparkIcon()+' Ask Northbridge</button>';
+  return '<section class="assistant-panel" role="dialog" aria-label="Ask Northbridge assistant">'+
+    '<div class="ai-head"><div class="ai-orb">'+sparkIcon()+'</div><div><h2>Ask Northbridge</h2><p>Demo assistant · live sample data · computed in your browser, no external model</p></div>'+
+    '<button class="icon-btn" aria-label="Close assistant" onclick="ui.assistant=false;renderApp()">×</button></div>'+
+    '<div class="ai-prompts" aria-label="Suggested questions">'+suggestedPrompts().map(function(q){return '<button onclick="askPrompt(\''+q.replace(/'/g,"\\'")+'\')">'+q+'</button>';}).join("")+'</div>'+
+    '<div class="ai-messages" id="aiMessages" aria-live="polite">'+ui.chat.map(function(m){return '<div class="ai-msg '+m.who+'">'+m.html+'</div>';}).join("")+'</div>'+
+    '<form class="ai-form" onsubmit="submitAssistant(event)"><label for="aiInput" style="position:absolute;left:-9999px">Ask about balances, transactions, holds, KYC or limits</label>'+
+    '<input id="aiInput" autocomplete="off" placeholder="Ask about balances, holds, KYC…"><button class="btn teal" type="submit">Ask</button></form></section>';
+}
+function txLine(t){return '<li><b>'+esc(t.desc)+'</b> — '+(t.amount>0?"+":"")+money(t.amount)+' · '+esc(t.date)+' · '+esc(t.status)+' · '+t.id+'</li>';}
+function assistantAnswer(raw){
+  var q=" "+raw.toLowerCase()+" ";
+  function has(){return Array.prototype.slice.call(arguments).some(function(w){return q.indexOf(w)>=0;});}
+  var held=state.transactions.filter(isHeld), d=ledgerTotals();
+
+  var idMatch=q.match(/tx-\d+(?:-in)?/);
+  if(idMatch){
+    var t=state.transactions.filter(function(x){return x.id.toLowerCase()===idMatch[0];})[0];
+    return t ? "<b>"+t.id+"</b><ul class='ai-list'>"+txLine(t)+"</ul>"+(isHeld(t)?"It is held safely — no money has moved until the Bank Approval Center decides.":"")+actions(act("history","Open transactions"),act("approvals","Approval center"))
+             : "I can’t find "+esc(idMatch[0].toUpperCase())+" in this session’s ledger. Sample data resets on reload."+actions(act("history","Open transactions"));
+  }
+  if(has("attention","priority","summary","today","important","what should")){
+    var flagged=state.transactions.filter(function(t){return t.status==="Flagged";});
+    return "<b>Right now, as "+me().title+":</b><ul class='ai-list'>"+
+      "<li>"+held.length+" payment"+(held.length===1?"":"s")+" held for a bank decision"+(held.length?" ("+held.map(function(t){return t.id+" "+money(-t.amount);}).join(", ")+")":"")+".</li>"+
+      (isStaff()?"<li>"+openAlerts().length+" fraud/AML cases open; highest score "+Math.max.apply(null,openAlerts().map(function(a){return a.score;}).concat([0]))+"/100.</li>"
+                :"<li>"+flagged.length+" flagged card payment"+(flagged.length===1?"":"s")+" to recognise or dispute.</li>")+
+      "<li>"+unpaidBills().length+" unpaid bills totalling "+money(unpaidTotal())+"; checking would be "+money(acct("checking").balance-unpaidTotal())+" after them.</li>"+
+      "<li>"+unreadCount()+" unread notifications · card "+(state.card.frozen?"frozen":"active")+" · "+money(Math.max(0,LIMITS.daily-state.dailyUsed))+" daily payment headroom.</li></ul>"+
+      actions(act("approvals","Approval center"),act("insights","Analytics"),act("notifications","Notifications"));
+  }
+  if(has("approval","approve","held","hold","pending","queue","release","reject","why is my wire","waiting")){
+    if(!held.length) return "Nothing is held right now — the Bank Approval Center is clear. A payment of "+money(LIMITS.approvalThreshold)+"+, or one the fraud rules flag, will wait there with no money moved."+actions(act("transfer","Make a payment"),act("approvals","Approval center"));
+    if(isStaff()) return "<b>"+heldAlerts().length+" in the Bank Approval Center:</b><ul class='ai-list'>"+heldAlerts().map(function(a){
+        var t=txById(a.pendingTx);
+        return "<li><b>"+a.id+" · "+esc(a.paymentType||t.paymentType||"Payment")+" "+money(t.principal||a.amount)+"</b> to "+esc(a.recipient||t.recipient||"")+" · risk "+a.score+"/100 · waiting "+waitingLabel(a)+(needsDual(a,t)?" · dual approval "+(a.approvals||[]).length+" of 2":"")+"<br><span class='muted'>"+esc(a.rule)+"</span></li>";
+      }).join("")+"</ul>A signed case note is required for every decision."+actions(act("approvals","Decide in approval center"));
+    return "<b>Your held payment"+(held.length===1?"":"s")+":</b><ul class='ai-list'>"+held.map(txLine).join("")+
+      "</ul>Large, new-payee or international payments are checked by a human before money moves. <b>No money has moved yet.</b> In this demo, switch “View as” to Compliance Analyst to see the bank end."+actions(act("history","See transactions"),act("notifications","Status updates"));
+  }
+  if(has("kyc","identity","aml","compliance","sanction","pep","structuring","verified","documents")){
+    if(!isStaff()) return "<b>Amara Okafor — KYC verified.</b> Passport and proof of address checked; sanctions and PEP screening clear on Dec 1, 2026; risk rating Low. Customers never see other people’s compliance files — switch roles in the demo to see the staff register."+actions(act("security","Security controls"));
+    var aml=state.alerts.filter(function(a){return /AML|FR-03/.test(a.rule);});
+    return "<b>KYC register:</b><ul class='ai-list'>"+state.customers.map(function(c){return "<li><b>"+esc(c.name)+"</b> ("+c.id+") — "+esc(c.kyc)+" · "+c.risk+" risk · screened "+esc(c.screened)+"</li>";}).join("")+
+      "</ul><b>AML-relevant cases:</b> "+(aml.length?aml.map(function(a){return a.id+" "+esc(a.title)+" ("+a.status+", "+a.score+"/100)";}).join("; "):"none")+"."+actions(act("compliance","Open compliance"),act("alerts","Alerts queue"));
+  }
+  if(has("fraud","alert","risk","flagged","suspicious","scam","unknown merchant")){
+    if(!isStaff()){
+      var own=state.transactions.filter(function(t){return t.status==="Flagged"||isHeld(t);});
+      return own.length?"<b>Items needing care on your accounts:</b><ul class='ai-list'>"+own.map(txLine).join("")+"</ul>If you don’t recognise the card purchase, freeze the card first — controls take effect instantly."+actions(act("cards","Card controls"),act("history","Transactions"))
+                       :"Nothing on your accounts is flagged or held right now."+actions(act("cards","Card controls"));
+    }
+    var open=openAlerts().slice().sort(function(a,b){return b.score-a.score;});
+    return "<b>"+open.length+" open fraud/AML cases, highest first:</b><ul class='ai-list'>"+open.map(function(a){
+      return "<li><b>"+a.id+" · "+a.score+"/100 · "+a.severity+"</b> — "+esc(a.title)+" · "+esc(a.customer)+" · "+a.status+"</li>";}).join("")+
+      "</ul>Nothing auto-releases; a human decides, with an audit trail."+actions(act("alerts","Open alerts"),act("approvals","Approval center"));
+  }
+  if(has("forecast","projected","upcoming","afford","after bills","cash flow","cashflow")){
+    return "<b>Explainable forecast:</b> checking is "+money(acct("checking").balance)+". Unpaid bills total "+money(unpaidTotal())+
+      ", so checking would be <b>"+money(acct("checking").balance-unpaidTotal())+"</b> after paying them. Savings ("+money(acct("savings").balance)+") is untouched, and held payments are not debited until released."+
+      (unpaidBills().length?"<ul class='ai-list'>"+unpaidBills().map(function(b){return "<li>"+esc(b.name)+" — "+money(b.amount)+" · due "+esc(b.due)+"</li>";}).join("")+"</ul>":"")+
+      actions(act("insights","Full analytics"),act("bills","Bills"));
+  }
+  if(has("limit","headroom","how much can","maximum","daily")){
+    return "<b>Limits in this session:</b><ul class='ai-list'>"+
+      "<li>Bank payments: "+money(state.dailyUsed)+" of "+money(LIMITS.daily)+" used · "+money(Math.max(0,LIMITS.daily-state.dailyUsed))+" left</li>"+
+      "<li>Per bank transfer/wire: "+money(LIMITS.perTransaction)+" · approval at "+money(LIMITS.approvalThreshold)+"+</li>"+
+      "<li>Zelle: "+money(state.zelleUsed)+" of "+money(LIMITS.zelleDaily)+" today</li>"+
+      "<li>Card: "+money(state.card.spentToday)+" of "+money(state.card.dailyLimit)+" today · "+(state.card.frozen?"frozen":"active")+"</li>"+
+      "<li>Wires over "+money(LIMITS.dualApproval)+" need two different approvers</li></ul>"+actions(act("insights","Limit analytics"),act("cards","Card controls"));
+  }
+  if(has("spend","spent","category","analytics","income","money in","money out","largest expense")){
+    return "<b>From the posted sample ledger:</b> "+money(d.income)+" in, "+money(d.out)+" out, net "+money(d.income-d.out)+"."+
+      (d.rows.length?"<ul class='ai-list'>"+d.rows.slice(0,5).map(function(r){return "<li><b>"+esc(r.cat)+"</b> — "+money(r.amt)+" ("+Math.round(r.amt/d.out*100)+"%)</li>";}).join("")+"</ul>":"")+
+      "Internal savings moves are excluded so spending isn’t double-counted."+actions(act("insights","Open analytics"));
+  }
+  if(has("bill","rent","electric","autopay","due")){
+    return unpaidBills().length?"<b>"+unpaidBills().length+" unpaid bills · "+money(unpaidTotal())+":</b><ul class='ai-list'>"+
+      unpaidBills().map(function(b){return "<li><b>"+esc(b.name)+"</b> — "+money(b.amount)+" · due "+esc(b.due)+" · autopay "+(b.autopay?"on":"off")+"</li>";}).join("")+
+      "</ul>Checking after all of them: "+money(acct("checking").balance-unpaidTotal())+"."+actions(act("bills","Pay bills"))
+      :"Every bill in this session is paid."+actions(act("bills","Bills & deposits"));
+  }
+  if(has("goal","saving for","emergency","deposit goal","certification")){
+    return "<b>Savings goals:</b><ul class='ai-list'>"+state.goals.map(function(g){
+      return "<li><b>"+esc(g.name)+"</b> — "+money(g.saved)+" of "+money(g.target)+" ("+Math.round(g.saved/g.target*100)+"%) · target "+esc(g.by)+"</li>";}).join("")+
+      "</ul>High-yield savings balance: "+money(acct("savings").balance)+" at "+acct("savings").apy+"."+actions(act("goals","Goals & statements"));
+  }
+  if(has("card","freeze","frozen","atm","contactless","online purchase")){
+    var c=state.card;
+    return "<b>Debit card ••4821 — "+(c.frozen?"frozen":"active")+".</b><ul class='ai-list'>"+
+      "<li>Online "+(c.online?"on":"off")+" · ATM "+(c.atm?"on":"off")+" · contactless "+(c.contactless?"on":"off")+"</li>"+
+      "<li>"+money(c.spentToday)+" of "+money(c.dailyLimit)+" daily limit used</li>"+
+      (state.travel?"<li>Travel notice: "+esc(state.travel)+"</li>":"")+"</ul>"+
+      (can("cards")?"Freeze it or change the limit, then test a purchase to see the control work.":"Card controls belong to the customer role in this demo.")+actions(act("cards","Card controls"));
+  }
+  if(has("balance","how much money","account","checking","savings","total")){
+    return "<b>Total sample balance: "+money(totalBalance())+"</b><ul class='ai-list'>"+
+      state.accounts.map(function(a){return "<li><b>"+a.name+" "+a.num+"</b> — "+money(a.balance)+" · "+a.apy+"</li>";}).join("")+
+      "</ul>"+(held.length?held.length+" held payment(s) are not yet debited. ":"")+"Fictional bank, sample data, resets on reload."+actions(act("dashboard","Dashboard"),act("history","Transactions"));
+  }
+  if(has("transaction","recent","payroll","payment history","ledger","latest","largest")){
+    var rows=has("largest")?state.transactions.slice().sort(function(a,b){return Math.abs(b.amount)-Math.abs(a.amount);}).slice(0,5)
+           :has("payroll")?state.transactions.filter(function(t){return /payroll/i.test(t.desc);})
+           :state.transactions.slice(0,6);
+    return "<b>"+(has("largest")?"Largest ledger items":has("payroll")?"Payroll in the ledger":"Most recent activity")+":</b><ul class='ai-list'>"+rows.map(txLine).join("")+"</ul>"+actions(act("history","Search transactions"));
+  }
+  if(has("notification","unread","updates","alerts center")){
+    return "<b>"+unreadCount()+" unread of "+state.notifications.length+" notifications.</b><ul class='ai-list'>"+
+      state.notifications.slice(0,4).map(function(n){return "<li><b>"+esc(n.title)+"</b> — "+esc(n.body)+"</li>";}).join("")+"</ul>"+actions(act("notifications","Notification center"));
+  }
+  if(has("zelle","wire","transfer","send money","pay someone")){
+    if(!can("transfer")) return "Compliance can approve money but never send it — that separation is the control. Switch to Customer or Bank Administrator to make a payment."+actions(act("approvals","Approval center"));
+    return "<b>Three rails, each checked before money moves:</b><ul class='ai-list'>"+
+      "<li><b>Bank transfer</b> — internal instant, established payees and ACH</li>"+
+      "<li><b>Zelle</b> — instant, "+money(LIMITS.zelleDaily)+" daily limit, extra checks for new recipients</li>"+
+      "<li><b>Wire</b> — domestic "+money(LIMITS.domesticWireFee)+" / international "+money(LIMITS.internationalWireFee)+" fee; over "+money(LIMITS.dualApproval)+" needs two approvers</li></ul>"+
+      "Anything "+money(LIMITS.approvalThreshold)+"+ or flagged waits in the Bank Approval Center."+
+      '<div class="ai-actions"><button class="btn ghost sm" onclick="openTransfer(\'bank\')">Transfer</button><button class="btn ghost sm" onclick="openTransfer(\'zelle\')">Zelle</button><button class="btn ghost sm" onclick="openTransfer(\'wire\')">Wire</button></div>';
+  }
+  if(has("security","mfa","pin","password","timeout","lock","safe")){
+    return "<b>Working here:</b> password + one-time code, three-strike lockout, step-up PIN for held payments, 15-minute auto-lock, role-based menus, fraud rules, dual approval and an audit trail. <b>Production design</b> (labelled in the app) adds server-side encryption, KMS/HSM keys, Argon2id, screening and append-only logs. Demo PIN: "+DEMO.pin+"."+actions(act("security","Security controls"),act("audit","Audit trail"));
+  }
+  if(has("role","access","permission","who can","admin","compliance analyst","customer")){
+    return "<b>Least privilege, enforced by the menus:</b><ul class='ai-list'><li><b>Customer</b> — own money, cards, bills, goals; never the internal queue</li>"+
+      "<li><b>Compliance</b> — approvals, fraud/AML, KYC, audit; cannot send money</li><li><b>Administrator</b> — both sides, still bound by dual approval</li></ul>"+
+      "You are viewing as "+me().title+". Use “View as” at the top to compare."+actions(act("security","Access matrix"));
+  }
+  if(has("tour","walkthrough","show me around","onboarding")){
+    return "I can walk you through the "+me().title+" experience in five steps."+'<div class="ai-actions"><button class="btn teal sm" onclick="startTour()">Start guided tour</button></div>';
+  }
+  if(has("real","sample","reset","fictional","demo data","save","stored")){
+    return "Northbridge is a <b>fictional bank</b>. Every person, balance and transaction is sample data held only in this browser session — no real money, no account, nothing sent anywhere, and <b>everything resets when the page reloads</b>.";
+  }
+  if(has("statement","csv","download","export")){
+    return can("goals")?"Statements are built from the actual ledger in this session, including payments you make here, and clearly marked demo."+actions(act("goals","Goals & statements"),act("history","Transactions"))
+                       :"Staff can export the ledger and audit trail from their views; customer statements live in the customer role."+actions(act("history","Transactions"),act("audit","Audit trail"));
+  }
+  if(has("audit","who did","trail","events")){
+    return can("audit")?"<b>"+state.audit.length+" events this session.</b> Latest:<ul class='ai-list'>"+
+      state.audit.slice(0,4).map(function(a){return "<li><b>"+esc(a.action)+"</b> — "+esc(a.actor)+" · "+esc(a.time)+"</li>";}).join("")+"</ul>"+actions(act("audit","Open audit trail"))
+      :"The internal audit trail is staff-only. Your own status updates are in Notifications, and every decision on your money is recorded."+actions(act("notifications","Notifications"));
+  }
+  /* merchant / text search across the ledger */
+  var stop="what where when show find search tell about the and for with from this that have has did does payment payments money please";
+  var words=q.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(function(w){return w.length>3&&stop.indexOf(w)<0;});
+  var matches=state.transactions.filter(function(t){
+    var hay=(t.desc+" "+t.cat+" "+t.status+" "+t.id).toLowerCase();
+    return words.some(function(w){return hay.indexOf(w)>=0;});
+  }).slice(0,6);
+  if(matches.length) return "<b>Matches in this session’s ledger:</b><ul class='ai-list'>"+matches.map(txLine).join("")+"</ul>"+actions(act("history","Open transactions"));
+  return "I answer from this demo’s live data. Try <b>“What needs my attention?”</b>, <b>“Why is my wire held?”</b>, <b>“KYC and AML status”</b>, <b>“Explain my forecast”</b>, a merchant name, or a reference like TX-9033. Current total balance: "+money(totalBalance())+" · "+held.length+" held · "+unreadCount()+" unread."+
+    actions(act("insights","Analytics"),act("dashboard","Dashboard"));
+}
+
+renderLogin();
+</script>
+</body>
+</html>

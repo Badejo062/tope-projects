@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Tope Badejo — 2026 Year in Review</title>
+<meta name="description" content="Tope Badejo's 2026: 16 web apps deployed, a master's in IT & Cybersecurity underway, and a cybersecurity-first job hunt.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Archivo,system-ui,sans-serif;background:#0a0a0c;color:#fff;overflow:hidden}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:inherit}
+#app{position:relative;height:100dvh;overflow:hidden}
+.slide{position:absolute;inset:0;padding:76px clamp(20px,6vw,84px) 112px;display:none;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.slide::-webkit-scrollbar{display:none}
+.slide.active{display:block;z-index:2;animation:slidein .5s cubic-bezier(.22,1,.36,1)}
+@keyframes slidein{from{opacity:.35;transform:translateX(40px)}to{opacity:1;transform:none}}
+
+.inner{max-width:1120px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.kicker{font-family:"Space Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:34px;height:3px;background:currentColor}
+h1,h2{font-family:Anton,Archivo,sans-serif;font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em;margin:0}
+h1{font-size:clamp(60px,10.5vw,142px)}h2{font-size:clamp(48px,9vw,112px)}
+.lede{font-size:clamp(18px,2.4vw,25px);line-height:1.45;font-weight:600;max-width:680px}
+.outline{color:transparent;-webkit-text-stroke:2.5px #101204}
+.reveal{opacity:0}
+.active .reveal{animation:rise .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+/* progress */
+#chrome{position:fixed;top:0;left:0;right:0;z-index:20;padding:18px clamp(16px,4vw,42px) 0;pointer-events:none}
+#bars{display:flex;gap:6px;pointer-events:auto}
+.bar{flex:1;height:22px;border:0;background:transparent;padding:8px 0;min-height:22px}
+.bar i{display:block;height:5px;border-radius:99px;background:rgba(127,127,127,.45);overflow:hidden;position:relative}
+.bar i:after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.bar.done i:after,.bar.now i:after{transform:scaleX(1)}
+.bar.now i{box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+#brand{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;mix-blend-mode:difference;color:#fff}
+#nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(16px,4vw,42px) calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.navbtn{border:2px solid rgba(255,255,255,.9);background:rgba(10,10,12,.72);color:#fff;border-radius:99px;padding:10px 20px;font-weight:800;backdrop-filter:blur(8px);display:flex;gap:9px;align-items:center}
+.navbtn:hover{background:#fff;color:#111}.navbtn:disabled{opacity:.32;cursor:default}.navbtn:disabled:hover{background:rgba(10,10,12,.72);color:#fff}
+#count{font-family:"Space Mono",monospace;font-weight:700;font-size:13px;background:rgba(10,10,12,.65);padding:8px 13px;border-radius:99px;color:#fff}
+#hint{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,10,12,.55);color:#fff;padding:8px 12px;border-radius:99px}
+@media(max-width:700px){#hint{display:none}.navbtn{padding:10px 16px}}
+/* slide palettes */
+.s1{background:#c8f31d;color:#101204}.s2{background:#2b0a4a;color:#f3e8ff}.s3{background:#ff5c1a;color:#1c0b02}
+.s4{background:#061a24;color:#c9f6ff}.s5{background:#ffd21f;color:#211a00}.s6{background:#1238e6;color:#e7ecff}
+.s7{background:#f4efe6;color:#17120d}.s8{background:#0b3d2e;color:#d8ffe9}.s9{background:#111014;color:#fff}
+.shapes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ring{position:absolute;border:3px solid currentColor;border-radius:50%;opacity:.22}
+.disc{position:absolute;border-radius:50%;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-18px) rotate(6deg)}}
+.vinyl{position:absolute;width:min(32vw,400px);aspect-ratio:1;border-radius:50%;right:3vw;top:11%;background:repeating-radial-gradient(circle,#151515 0 7px,#242424 7px 9px);animation:spin 18s linear infinite;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.vinyl:after{content:"2026";position:absolute;inset:34%;border-radius:50%;background:#ff5c1a;color:#fff;display:grid;place-items:center;font-family:Anton;font-size:clamp(22px,4vw,44px)}
+.cover-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pill{border:2px solid currentColor;border-radius:99px;padding:9px 15px;font-weight:800;font-size:14px}
+.start{margin-top:34px;align-self:flex-start;background:#101204;color:#c8f31d;border:0;border-radius:99px;padding:16px 26px;font-weight:900;font-size:17px}
+.start:hover{transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:42px}
+.stat{border:2px solid rgba(255,255,255,.28);border-radius:22px;padding:22px;min-height:176px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.06)}
+.stat b{font-family:Anton;font-weight:400;font-size:clamp(52px,7vw,88px);line-height:.9;color:#c8f31d}
+.stat:nth-child(2) b{color:#ff8ac2}.stat:nth-child(3) b{color:#54dcff}.stat:nth-child(4) b{color:#ffd21f}
+.stat span{font-weight:700;line-height:1.35}
+.chart{margin-top:34px;display:grid;gap:11px;max-width:760px}
+.row{display:grid;grid-template-columns:190px 1fr 34px;gap:14px;align-items:center;font-weight:800;font-size:14px}
+.track{height:18px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:#c8f31d;transition:width 1s cubic-bezier(.22,1,.36,1) .25s}
+.active .fill{width:var(--w)}
+.builds{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:36px}
+.build{background:#1c0b02;color:#fff;border-radius:24px;padding:24px;text-decoration:none;display:block}
+.build.light{background:rgba(255,255,255,.9);color:#1c0b02}
+.build small{font-family:"Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.65}
+.build h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:.95;margin:10px 0}
+.build p{line-height:1.5;font-weight:600;margin:0}
+.build .go{display:inline-block;margin-top:16px;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+.suite{margin-top:16px;border:2px solid #1c0b02;border-radius:24px;padding:20px 24px;font-weight:700;line-height:1.7}
+.suite b{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:24px;letter-spacing:.02em}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px;max-width:900px}
+.tool{font-family:Anton;text-transform:uppercase;font-size:clamp(22px,4vw,44px);line-height:1;border:2px solid #54dcff;color:#e9fbff;border-radius:99px;padding:15px 22px 12px}
+.tool.hot{background:#54dcff;color:#061a24}.tool.lime{border-color:#c8f31d;color:#c8f31d}.tool.pink{border-color:#ff8ac2;color:#ff8ac2}
+.term{margin-top:34px;background:#020b10;border:1px solid rgba(84,220,255,.35);border-radius:18px;padding:20px 22px;font-family:"Space Mono",monospace;font-size:14px;line-height:1.9;max-width:760px;color:#9fe8f7}
+.term b{color:#c8f31d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px}
+.card{border-radius:24px;padding:26px;background:rgba(0,0,0,.88);color:#fff}
+.card.alt{background:transparent;border:2.5px solid currentColor;color:inherit}
+.card small{font-family:"Space Mono",monospace;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.card h3{font-size:clamp(24px,3.4vw,38px);line-height:1.05;margin:12px 0;letter-spacing:-.02em}
+.card p{line-height:1.6;font-weight:600}
+.big-gpa{font-family:Anton;font-size:clamp(70px,10vw,130px);line-height:.9;color:#ffd21f}
+.s6 .card{background:#e7ecff;color:#0b1c66}.s6 .card.alt{background:transparent;color:#e7ecff;border-color:rgba(255,255,255,.7)}
+.rank{margin-top:34px;display:grid;gap:0;max-width:820px}
+.rank div{display:flex;gap:18px;align-items:baseline;padding:15px 4px;border-top:2px solid rgba(255,255,255,.35);font-size:clamp(18px,2.6vw,26px);font-weight:800}
+.rank b{font-family:Anton;font-weight:400;font-size:34px;color:#c8f31d;min-width:52px}
+.timeline{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.moment{border-top:6px solid #ff5c1a;padding-top:18px}
+.moment:nth-child(2){border-color:#1238e6}.moment:nth-child(3){border-color:#0b7a55}.moment:nth-child(4){border-color:#7b2ff7}
+.moment small{font-family:"Space Mono",monospace;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.moment h3{font-size:23px;line-height:1.1;margin:10px 0}.moment p{line-height:1.55;font-weight:600;color:#554a3e}
+.goals{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:38px}
+.goal{background:rgba(255,255,255,.08);border:1.5px solid rgba(216,255,233,.35);border-radius:22px;padding:24px}
+.goal b{font-family:Anton;font-weight:400;font-size:42px;color:#c8f31d}
+.goal h3{font-size:24px;margin:8px 0}.goal p{line-height:1.55;font-weight:600;opacity:.88}
+.final{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,64px);align-items:center}
+.sharecard{background:#c8f31d;color:#101204;border-radius:30px;padding:30px;transform:rotate(2deg);box-shadow:18px 18px 0 #ff5c1a}
+.sharecard .yr{font-family:Anton;font-size:clamp(76px,10vw,132px);line-height:.85}
+.sharecard h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:34px;margin:14px 0 4px}
+.sharecard ul{list-style:none;padding:18px 0 0;margin:18px 0 0;border-top:2.5px solid #101204;display:grid;gap:10px;font-weight:800}
+.sharecard li{display:flex;justify-content:space-between;gap:16px}
+.actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
+.btn{border-radius:99px;padding:14px 21px;font-weight:900;text-decoration:none;border:2px solid #fff;display:inline-flex;align-items:center;min-height:48px}
+.btn.solid{background:#c8f31d;border-color:#c8f31d;color:#101204}.btn.ghost{background:transparent;color:#fff}
+#copied{font-family:"Space Mono",monospace;font-size:13px;color:#c8f31d;min-height:20px;margin-top:12px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:15}
+@media(max-width:820px){
+ .stats{grid-template-columns:1fr 1fr}.builds,.cols,.final{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}
+ .vinyl{width:46vw;right:-14vw;top:6%;opacity:.95}.slide{padding-top:84px}.inner{justify-content:flex-start;padding-top:2vh}
+ .s1 .inner{justify-content:center}.row{grid-template-columns:128px 1fr 28px;font-size:12px}
+}
+@media(max-width:520px){.goals{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.stat{min-height:150px;padding:18px}h1{font-size:64px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="chrome"><div id="bars" role="tablist" aria-label="Slides"></div><div id="brand"><span>Tope Badejo</span><span>2026 Wrapped</span></div></div>
+
+<section class="slide s1" aria-label="Cover">
+ <div class="shapes"><div class="vinyl"></div></div>
+ <div class="inner">
+  <p class="kicker reveal" style="--i:0">Malden, Massachusetts · Year in review</p>
+  <h1 class="reveal" style="--i:1">Tope's<br><span class="outline">2026</span><br>Wrapped</h1>
+  <p class="lede reveal" style="--i:2">The year I went cybersecurity-first, started a second master's, and shipped sixteen web apps into the world.</p>
+  <div class="cover-meta reveal" style="--i:3"><span class="pill">Cybersecurity</span><span class="pill">Project management</span><span class="pill">AI builds</span></div>
+  <button class="start reveal" style="--i:4" data-go="1">Press play →</button>
+ </div>
+</section>
+
+<section class="slide s2" aria-label="Year by numbers">
+ <div class="shapes"><span class="ring" style="width:460px;height:460px;right:-140px;top:-120px"></span><span class="ring" style="width:240px;height:240px;left:-80px;bottom:40px"></span></div>
+ <div class="inner">
+  <p class="kicker reveal">01 · The year by numbers</p>
+  <h2 class="reveal" style="--i:1">No quiet<br>months.</h2>
+  <div class="stats">
+   <div class="stat reveal" style="--i:2"><b data-count="16">0</b><span>web apps built &amp; deployed live</span></div>
+   <div class="stat reveal" style="--i:3"><b data-count="83">0</b><span>job applications, cybersecurity first</span></div>
+   <div class="stat reveal" style="--i:4"><b data-count="42">0</b><span>compliance controls in Tope Compliance</span></div>
+   <div class="stat reveal" style="--i:5"><b>3.973</b><span>GPA — MS Project Management, Lasell</span></div>
+  </div>
+  <div class="chart reveal" style="--i:6" aria-label="What the sixteen apps are">
+   <div class="row"><span>Product suite</span><div class="track"><div class="fill" style="--w:100%"></div></div><span>10</span></div>
+   <div class="row"><span>Security builds</span><div class="track"><div class="fill" style="--w:30%;background:#54dcff"></div></div><span>3</span></div>
+   <div class="row"><span>Game · voice AI · portfolio</span><div class="track"><div class="fill" style="--w:30%;background:#ff8ac2"></div></div><span>3</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide s3" aria-label="Biggest builds">
+ <div class="inner">
+  <p class="kicker reveal">02 · Biggest builds</p>
+  <h2 class="reveal" style="--i:1">On repeat:<br>shipping.</h2>
+  <div class="builds">
+   <a class="build reveal" style="--i:2" href="https://northbridge-bank-demo-tope.netlify.app" target="_blank" rel="noopener"><small>Secure banking demo</small><h3>Northbridge</h3><p>MFA-style sign-in, transfers with fraud-rule holds, Zelle &amp; wire, KYC/AML, role-based access and a full audit trail.</p><span class="go">Open it live ↗</span></a>
+   <a class="build light reveal" style="--i:3" href="https://sentinelops-tope.netlify.app" target="_blank" rel="noopener"><small>SOC dashboard</small><h3>SentinelOps</h3><p>A security operations console for triaging alerts the way a SOC analyst actually works.</p><span class="go">Open it live ↗</span></a>
+   <a class="build light reveal" style="--i:4" href="https://tope-compliance.netlify.app" target="_blank" rel="noopener"><small>GRC lab · 42 controls</small><h3>Tope Compliance</h3><p>Controls, evidence and framework mapping in one working lab — built to be explained in an interview.</p><span class="go">Open it live ↗</span></a>
+   <a class="build reveal" style="--i:5" href="https://nova-voice-agent-tope.netlify.app" target="_blank" rel="noopener"><small>Voice AI + game</small><h3>Nova &amp; Arena of Wits</h3><p>A personal voice AI agent, and a multiplayer game — proof the builds range from banking to play.</p><span class="go">Meet Nova ↗</span></a>
+  </div>
+  <div class="suite reveal" style="--i:6"><b>The 10-product suite — free to start</b><br>BuildQuote · PayChase · ClinicShield · BookedSolid · StockAlert · CareShift · SiteLog · MenuMargin · RentLedger · TeamShield</div>
+ </div>
+</section>
+
+<section class="slide s4" aria-label="Tools">
+ <div class="inner">
+  <p class="kicker reveal">03 · Top tools</p>
+  <h2 class="reveal" style="--i:1">Hands on<br>the wire.</h2>
+  <div class="tools reveal" style="--i:2">
+   <span class="tool hot">Wireshark</span><span class="tool">Nmap</span><span class="tool lime">Tenable Nessus</span><span class="tool">Traceroute</span><span class="tool pink">Wi-Fi analysis</span><span class="tool">Python</span><span class="tool">SQL</span><span class="tool">R</span><span class="tool">Power BI</span><span class="tool">Cursor</span>
+  </div>
+  <div class="term reveal" style="--i:3"><b>$</b> capture packets → read the story<br><b>$</b> scan the surface → rank the risk<br><b>$</b> trace the route → find where it breaks<br><b>$</b> then build the fix, and ship it_</div>
+  <p class="lede reveal" style="--i:4">Packet capture, vulnerability scanning and network tracing — then AI-assisted building to turn findings into working software, fast.</p>
+ </div>
+</section>
+
+<section class="slide s5" aria-label="Study">
+ <div class="shapes"><span class="disc" style="width:180px;height:180px;background:#ff5c1a;right:6%;top:10%;animation:float 6s ease-in-out infinite"></span></div>
+ <div class="inner">
+  <p class="kicker reveal">04 · Back to school, on purpose</p>
+  <h2 class="reveal" style="--i:1">Second<br>master's.</h2>
+  <div class="cols">
+   <div class="card reveal" style="--i:2"><small>Since July 2026 · in progress</small><h3>MS in IT &amp; Cybersecurity</h3><p>New England College. Coursework and academic papers on cloud security and ransomware — the theory behind everything I build.</p></div>
+   <div class="card alt reveal" style="--i:3"><small>Lasell University</small><div class="big-gpa" style="color:#211a00">3.973</div><p><strong>MS in Project Management.</strong> The discipline that turns security ideas into delivered, on-schedule programs.</p></div>
+  </div>
+  <p class="lede reveal" style="--i:4;margin-top:30px">Construction, healthcare and tech delivery behind me. Cybersecurity in front of me. 2026 is where the two met.</p>
+ </div>
+</section>
+
+<section class="slide s6" aria-label="Job hunt">
+ <div class="inner">
+  <p class="kicker reveal">05 · The job hunt</p>
+  <h2 class="reveal" style="--i:1">83 shots<br>taken.</h2>
+  <p class="lede reveal" style="--i:2">Every application tailored to the role, every claim something I can explain in the room. The chart, in order:</p>
+  <div class="rank reveal" style="--i:3">
+   <div><b>#1</b><span>Cybersecurity Analyst &amp; Cybersecurity PM</span></div>
+   <div><b>#2</b><span>AI roles — engineer, analyst, project manager</span></div>
+   <div><b>#3</b><span>IT &amp; Software Project Manager</span></div>
+   <div><b>#4</b><span>Construction Project Manager</span></div>
+  </div>
+  <p class="lede reveal" style="--i:4;margin-top:28px;font-size:18px">Remote anywhere in the US, on-site in Massachusetts. Available immediately — and building in public while I search.</p>
+ </div>
+</section>
+
+<section class="slide s7" aria-label="Top moments">
+ <div class="inner">
+  <p class="kicker reveal">06 · Top moments</p>
+  <h2 class="reveal" style="--i:1">The<br>highlights.</h2>
+  <div class="timeline">
+   <div class="moment reveal" style="--i:2"><small>July 2026</small><h3>A new degree begins</h3><p>Started the MS in IT &amp; Cybersecurity at New England College.</p></div>
+   <div class="moment reveal" style="--i:3"><small>December 2026</small><h3>42 controls, live</h3><p>Tope Compliance grew into a full GRC lab — then Northbridge and SentinelOps joined it.</p></div>
+   <div class="moment reveal" style="--i:4"><small>December 2026</small><h3>16 apps in my name</h3><p>The whole portfolio deployed live: banking, compliance, SOC, ten products, a game and a voice agent.</p></div>
+   <div class="moment reveal" style="--i:5"><small>December 2026</small><h3>Malden is home base</h3><p>New base in Malden, MA — and a standard for everything next: genuine, hands-on, top-ten quality.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide s8" aria-label="2027 goals">
+ <div class="inner">
+  <p class="kicker reveal">07 · Next track</p>
+  <h2 class="reveal" style="--i:1">2027,<br>louder.</h2>
+  <div class="goals">
+   <div class="goal reveal" style="--i:2"><b>01</b><h3>Land the cybersecurity role</h3><p>Analyst or PM — the seat all 83 applications and 16 builds have been pointing at.</p></div>
+   <div class="goal reveal" style="--i:3"><b>02</b><h3>Teach it on camera</h3><p>A demo series: Wireshark, Splunk, traceroute and AI for security &amp; compliance, posted so others can learn.</p></div>
+   <div class="goal reveal" style="--i:4"><b>03</b><h3>Real accounts, real users</h3><p>Take the strongest apps past demo — accounts, saved data and payments.</p></div>
+   <div class="goal reveal" style="--i:5"><b>04</b><h3>Top-ten standard</h3><p>Everything genuine, nothing assumed — building toward being one of the best PMs in the world.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide s9" aria-label="Your 2026 card">
+ <div class="inner"><div class="final">
+  <div>
+   <p class="kicker reveal">08 · That's the year</p>
+   <h2 class="reveal" style="--i:1">Built.<br>Shipped.<br><span style="color:#c8f31d">Ready.</span></h2>
+   <p class="lede reveal" style="--i:2">I'm Tope Badejo — cybersecurity and project management, from Malden, MA. If your team needs someone who can secure it and ship it, let's talk.</p>
+   <div class="actions reveal" style="--i:3">
+    <a class="btn solid" href="https://tope-badejo-portfolio.netlify.app" target="_blank" rel="noopener">See the portfolio ↗</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/tope-b-47b53a2a5/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <button class="btn ghost" id="copyBtn" type="button">Copy caption</button>
+    <button class="btn ghost" data-go="0" type="button">↺ Replay</button>
+   </div>
+   <p id="copied" role="status"></p>
+  </div>
+  <div class="sharecard reveal" style="--i:2">
+   <div class="yr">2026</div><h3>Tope Badejo</h3><strong>Cybersecurity · Project Management · Malden, MA</strong>
+   <ul>
+    <li><span>Apps deployed</span><span>16</span></li>
+    <li><span>Compliance controls</span><span>42</span></li>
+    <li><span>Applications</span><span>83</span></li>
+    <li><span>Lasell GPA</span><span>3.973</span></li>
+    <li><span>Now studying</span><span>MS Cybersecurity</span></li>
+   </ul>
+  </div>
+ </div></div>
+</section>
+
+<canvas id="confetti"></canvas>
+<nav id="nav" aria-label="Slide navigation">
+ <button class="navbtn" id="prev" type="button">← <span>Back</span></button>
+ <span id="hint">Swipe · ← → keys</span><span id="count">1 / 9</span>
+ <button class="navbtn" id="next" type="button"><span>Next</span> →</button>
+</nav>
+</div>
+<script>
+var slides=[].slice.call(document.querySelectorAll('.slide')),bars=document.getElementById('bars'),i=0;
+slides.forEach(function(s,n){var b=document.createElement('button');b.className='bar';b.type='button';b.setAttribute('aria-label','Go to slide '+(n+1)+': '+s.getAttribute('aria-label'));b.innerHTML='<i></i>';b.onclick=function(){go(n)};bars.appendChild(b)});
+var barEls=[].slice.call(bars.children);
+function countUp(s){s.querySelectorAll('[data-count]').forEach(function(el){var end=+el.dataset.count,t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach(function(s,k){s.classList.toggle('active',k===i);s.classList.toggle('before',k<i);if(k===i)s.scrollTop=0});
+ barEls.forEach(function(b,k){b.className='bar'+(k<i?' done':k===i?' now':'')});
+ document.getElementById('count').textContent=(i+1)+' / '+slides.length;
+ document.getElementById('prev').disabled=i===0;
+ document.getElementById('next').disabled=i===slides.length-1;
+ countUp(slides[i]); if(i===slides.length-1)burst();
+}
+document.getElementById('next').onclick=function(){go(i+1)};
+document.getElementById('prev').onclick=function(){go(i-1)};
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();go(+b.dataset.go)})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+ else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+});
+var x0=null,y0=null;
+document.getElementById('app').addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY});
+document.getElementById('app').addEventListener('pointerup',function(e){
+ if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)go(i+(dx<0?1:-1));
+});
+document.getElementById('copyBtn').onclick=function(){
+ var text="My 2026 Wrapped: 16 web apps deployed, 42 compliance controls, a second master's in IT & Cybersecurity underway, and 83 applications in a cybersecurity-first job hunt. Built. Shipped. Ready. Portfolio: https://tope-badejo-portfolio.netlify.app";
+ function done(){document.getElementById('copied').textContent='Caption copied — paste it anywhere.'}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
+ function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){document.getElementById('copied').textContent=text}t.remove()}
+};
+var cv=document.getElementById('confetti'),ctx=cv.getContext('2d'),parts=[],raf=null;
+function burst(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ cv.width=innerWidth;cv.height=innerHeight;
+ var cols=['#c8f31d','#ff5c1a','#54dcff','#ff8ac2','#ffd21f'];
+ for(var n=0;n<130;n++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.6,y:innerHeight*.25,vx:(Math.random()-.5)*11,vy:-Math.random()*9-3,s:6+Math.random()*7,c:cols[n%5],r:Math.random()*6,vr:(Math.random()-.5)*.3,l:1});
+ if(!raf)tick();
+}
+function tick(){ctx.clearRect(0,0,cv.width,cv.height);
+ parts=parts.filter(function(p){return p.l>0&&p.y<cv.height+30});
+ parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.r+=p.vr;p.l-=.006;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});
+ raf=parts.length?requestAnimationFrame(tick):null; if(!parts.length)ctx.clearRect(0,0,cv.width,cv.height);
+}
+go(0);
+</script>
+</body>
+</html>

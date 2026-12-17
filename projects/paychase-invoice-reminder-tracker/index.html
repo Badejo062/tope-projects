@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>PayChase — Get Paid on Time, Without the Awkward Emails</title>
+<meta name="description" content="PayChase tracks your invoices and chases late payments for you — friendly, firm, and final reminders sent on schedule, so small businesses and freelancers protect their cash flow." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef2f0; --surface:#ffffff; --surface2:#e3eae6; --ink:#10201a; --muted:#52665d;
+    --line:#d2ddd7; --brand:#0b3d2e; --brand-ink:#eafff4; --accent:#0a7a52; --accent-soft:#d9f0e4;
+    --red:#b3261e; --red-soft:#fbe3e0; --amber:#8a5a00; --amber-soft:#f7ead0;
+    --blue:#175cd3; --blue-soft:#e0ebfc; --grey-soft:#e6eae8; --shadow:0 10px 30px rgba(11,61,46,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1411; --surface:#152019; --surface2:#1c2a21; --ink:#e6f0ea; --muted:#9db3a8;
+      --line:#2a3a31; --brand:#0e4a38; --brand-ink:#eafff4; --accent:#2fbf8a; --accent-soft:#16352a;
+      --red:#ff8a80; --red-soft:#3d1d1a; --amber:#f0c36d; --amber-soft:#38300f;
+      --blue:#84adff; --blue-soft:#1b2b47; --grey-soft:#22302a; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  a{color:var(--accent)}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  nav{display:flex;align-items:center;gap:6px;padding:14px 0;flex-wrap:wrap}
+  nav .brand{font-weight:800;font-size:1.15rem;letter-spacing:-.03em;margin-right:auto;color:var(--ink);text-decoration:none;padding:6px 0}
+  nav .brand span{color:var(--accent)}
+  nav a.link{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:8px}
+  nav a.link:hover{color:var(--ink);background:var(--surface2)}
+
+  .hero{background:var(--brand);color:var(--brand-ink);border-radius:24px;padding:52px 44px;margin:8px 0 26px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;border:44px solid rgba(255,255,255,.06)}
+  .hero h1{font-size:clamp(1.9rem,4.6vw,3.1rem);font-weight:800;max-width:15ch;position:relative;z-index:1}
+  .hero h1 em{font-style:normal;color:#5ee0ae}
+  .hero .sub{margin-top:16px;max-width:58ch;color:#c6e3d5;font-size:1.05rem;position:relative;z-index:1}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:11px;
+    padding:11px 20px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;min-height:44px;transition:background .15s}
+  .btn-solid{background:#12a06c;color:#fff}
+  .btn-solid:hover{background:#0d8a5d}
+  .btn-ghost{background:transparent;color:var(--brand-ink);border-color:rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-ink{background:var(--brand);color:var(--brand-ink)}
+  .btn-line{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-line:hover{background:var(--surface2)}
+  .btn-sm{padding:8px 14px;min-height:38px;font-size:.88rem;border-radius:9px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .pain{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;position:relative;z-index:1}
+  .pain div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+  .pain b{display:block;font-size:1.35rem;letter-spacing:-.02em}
+  .pain span{font-size:.88rem;color:#b9d8c9}
+
+  section{margin:44px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-size:clamp(1.45rem,3vw,1.9rem);font-weight:800}
+  .demo-tag{background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:.76rem;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+  .sec-sub{color:var(--muted);max-width:70ch;margin-bottom:20px}
+
+  .how{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+  .how article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .how .n{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:.85rem}
+  .how h3{font-size:1.08rem;margin:8px 0 6px}
+  .how p{color:var(--muted);font-size:.93rem}
+
+  /* ---------- App ---------- */
+  .app{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .app-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .app-bar .who{margin-right:auto}
+  .app-bar .who b{display:block;letter-spacing:-.01em}
+  .app-bar .who span{font-size:.82rem;color:var(--muted)}
+  .app-body{padding:20px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat .label{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .stat .value{font-size:1.55rem;font-weight:800;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+  .stat .note{font-size:.82rem;color:var(--muted);margin-top:2px}
+  .stat.bad .value{color:var(--red)}
+  .stat.good .value{color:var(--accent)}
+
+  .cols{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 14px;
+    font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;min-height:36px}
+  .chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .inv-list{display:flex;flex-direction:column;gap:8px}
+  .inv{display:grid;grid-template-columns:1fr auto;gap:4px 14px;width:100%;text-align:left;background:var(--surface);
+    border:1px solid var(--line);border-radius:13px;padding:13px 15px;cursor:pointer;font:inherit;color:var(--ink)}
+  .inv:hover{border-color:var(--accent)}
+  .inv.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:var(--accent-soft)}
+  .inv .client{font-weight:700;letter-spacing:-.01em}
+  .inv .meta{font-size:.82rem;color:var(--muted)}
+  .inv .amt{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+  .inv .right{text-align:right}
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+  .pill.overdue{background:var(--red-soft);color:var(--red)}
+  .pill.sent{background:var(--blue-soft);color:var(--blue)}
+  .pill.paid{background:var(--accent-soft);color:var(--accent)}
+  .pill.draft{background:var(--grey-soft);color:var(--muted)}
+  .empty{border:1px dashed var(--line);border-radius:13px;padding:26px;text-align:center;color:var(--muted)}
+
+  .panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .panel + .panel{margin-top:14px}
+  .panel h3{font-size:1rem;margin-bottom:4px}
+  .panel .hint{font-size:.83rem;color:var(--muted);margin-bottom:12px}
+  .detail-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .detail-top .big{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:.88rem;margin:12px 0}
+  .kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+
+  .sched{list-style:none;margin:0;padding:0}
+  .sched li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+  .sched li:first-child{border-top:0}
+  .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.65rem;font-weight:800;margin-top:2px;background:var(--surface);color:var(--muted)}
+  .dot.done{background:var(--accent);border-color:var(--accent);color:#fff}
+  .dot.next{border-color:var(--amber);color:var(--amber)}
+  .sched b{font-size:.9rem;display:block}
+  .sched span{font-size:.8rem;color:var(--muted)}
+  .sched .when{font-size:.8rem;color:var(--muted);text-align:right;white-space:nowrap;font-family:"IBM Plex Mono",monospace}
+
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .msg{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .msg .subj{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px;white-space:normal}
+
+  .aging-row{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;font-size:.84rem;padding:5px 0}
+  .aging-row .bar{height:12px;background:var(--surface2);border-radius:6px;overflow:hidden}
+  .aging-row .fill{height:100%;border-radius:6px;background:var(--accent)}
+  .aging-row .fill.warm{background:#d99a16}.aging-row .fill.hot{background:#c8502e}.aging-row .fill.fire{background:var(--red)}
+  .aging-row .n{font-variant-numeric:tabular-nums;font-weight:600}
+
+  .log{list-style:none;margin:0;padding:0;font-size:.86rem;max-height:240px;overflow:auto}
+  .log li{padding:8px 0;border-top:1px solid var(--line)}
+  .log li:first-child{border-top:0}
+  .log time{display:block;font-size:.74rem;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+
+  form.add{display:none;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  form.add.open{display:block}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label.f{display:block;font-size:.82rem;font-weight:700;color:var(--muted)}
+  label.f input,label.f select{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+    background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;min-height:44px}
+  .form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .toast{display:none;background:var(--brand);color:var(--brand-ink);border-radius:12px;padding:12px 16px;font-size:.9rem;font-weight:600;margin-bottom:14px}
+  .toast.show{display:block}
+
+  /* ---------- Pricing / FAQ ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+  .plan.featured{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .plan .name{font-weight:800;letter-spacing:-.01em}
+  .plan .for{font-size:.86rem;color:var(--muted);margin-top:3px;min-height:2.6em}
+  .plan.featured .for{color:#b9d8c9}
+  .plan .price{font-size:2.3rem;font-weight:800;letter-spacing:-.04em;margin:14px 0 2px}
+  .plan .price span{font-size:.95rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  .plan.featured .price span{color:#b9d8c9}
+  .plan ul{list-style:none;margin:16px 0 22px;padding:0;font-size:.92rem;display:flex;flex-direction:column;gap:9px}
+  .plan li{padding-left:24px;position:relative}
+  .plan li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--accent)}
+  .plan.featured li::before{color:#5ee0ae}
+  .plan .btn{margin-top:auto}
+  .plan .pop{align-self:flex-start;background:#12a06c;color:#fff;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:12px;letter-spacing:.04em}
+
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+  summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.25rem;color:var(--accent);font-weight:600}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);font-size:.93rem;padding-bottom:16px}
+
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 34px;color:var(--muted);font-size:.88rem;
+    display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+  footer a{padding:6px 0;display:inline-block}
+
+  @media (max-width:880px){
+    .cols{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .how,.plans,.faq{grid-template-columns:1fr}
+    .pain{grid-template-columns:1fr}
+    .hero{padding:36px 24px}
+    .plan .for{min-height:0}
+  }
+  @media (max-width:520px){
+    .grid2{grid-template-columns:1fr}
+    .app-body{padding:14px}
+    .stat .value{font-size:1.3rem}
+    .sched li{grid-template-columns:22px 1fr}
+    .sched .when{grid-column:2;text-align:left}
+  }
+
+  /* ---------- Premium design system ---------- */
+  :root{
+    --grad-brand:linear-gradient(135deg,#072e22 0%,#0b4a36 52%,#0a6a4c 100%);
+    --grad-accent:linear-gradient(135deg,#0d9a68,#087a52);
+    --grad-mint:linear-gradient(120deg,#5ee0ae,#a7f3d0 58%,#5ee0ae);
+    --shadow-sm:0 1px 2px rgba(11,61,46,.06),0 4px 14px rgba(11,61,46,.06);
+    --shadow-lg:0 2px 4px rgba(11,61,46,.07),0 18px 44px -12px rgba(11,61,46,.22);
+    --ease:cubic-bezier(.22,.8,.28,1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--shadow-sm:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.28);
+      --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 18px 44px -12px rgba(0,0,0,.6)}
+  }
+  body{font-size:16.5px;letter-spacing:-.005em;text-rendering:optimizeLegibility;
+    background:
+      radial-gradient(900px 420px at 85% -80px, rgba(18,160,108,.13), transparent 62%),
+      radial-gradient(700px 380px at -10% 340px, rgba(18,160,108,.07), transparent 60%),
+      var(--bg)}
+  h1,h2,.plan .price,.stat .value,nav .brand,.detail-top .big{font-family:"Sora","Archivo",system-ui,sans-serif}
+  h1,h2{letter-spacing:-.035em;text-wrap:balance}
+  h3{letter-spacing:-.02em}
+  ::selection{background:#12a06c;color:#fff}
+  :focus-visible{outline:3px solid rgba(18,160,108,.55);outline-offset:2px;border-radius:8px}
+  nav{padding:18px 0 14px}
+  nav .brand{display:inline-flex;align-items:center;gap:9px;font-size:1.22rem}
+  nav a.link{transition:color .18s var(--ease),background .18s var(--ease)}
+  nav .brand .brand-mark{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--grad-accent);color:#fff;box-shadow:0 6px 16px -6px rgba(10,122,82,.65)}
+  .brand-mark svg{width:18px;height:18px}
+  .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;
+    background:linear-gradient(140deg,var(--accent-soft),var(--surface2));color:var(--accent);
+    border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .icon svg{width:22px;height:22px}
+  .pain .icon{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#5ee0ae;box-shadow:none;margin-bottom:12px}
+
+  .hero{background:var(--grad-brand);border-radius:28px;padding:60px 48px;box-shadow:var(--shadow-lg);
+    border:1px solid rgba(255,255,255,.08)}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(620px 380px at 88% 0%,#000,transparent 72%);
+            mask-image:radial-gradient(620px 380px at 88% 0%,#000,transparent 72%)}
+  .hero::after{border-color:rgba(94,224,174,.14)}
+  .hero h1{font-size:clamp(2rem,4.8vw,3.35rem);line-height:1.06}
+  .hero h1 em{background:var(--grad-mint);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{font-size:1.08rem;line-height:1.65}
+  .pain div{backdrop-filter:blur(6px);border-radius:16px;padding:18px;
+    transition:transform .22s var(--ease),background .22s var(--ease)}
+  .pain div:hover{transform:translateY(-3px);background:rgba(255,255,255,.11)}
+  .pain b{font-family:"Sora","Archivo",sans-serif;font-size:1.12rem;margin-bottom:4px}
+
+  .btn{border-radius:12px;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0) scale(.985)}
+  .btn-solid{background:var(--grad-accent);box-shadow:0 10px 22px -10px rgba(10,122,82,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+  .btn-solid:hover{background:var(--grad-accent);box-shadow:0 14px 28px -10px rgba(10,122,82,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+  .btn-ink{background:var(--grad-brand)}
+  .btn-line{box-shadow:var(--shadow-sm)}
+
+  section{margin:58px 0}
+  .sec-head h2{font-size:clamp(1.55rem,3.2vw,2.05rem)}
+  .sec-sub{font-size:1.02rem;line-height:1.65;margin-bottom:24px}
+  .how article,.plan,details{box-shadow:var(--shadow-sm);
+    transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+  .how article{border-radius:20px;padding:26px}
+  .how article:hover,details:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+  .how .n{letter-spacing:.08em}
+
+  .app{border-radius:24px;box-shadow:var(--shadow-lg)}
+  .app-bar{background:linear-gradient(180deg,var(--surface),var(--bg));padding:18px 22px}
+  .app-body{padding:22px}
+  .stat{border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);
+    background:linear-gradient(165deg,var(--surface),var(--bg))}
+  .stat .value{font-size:1.65rem}
+  .chip{transition:all .18s var(--ease)}
+  .chip:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-1px)}
+  .chip[aria-pressed="true"]{background:var(--grad-brand);color:var(--brand-ink)}
+  .inv{border-radius:15px;padding:14px 16px;box-shadow:var(--shadow-sm);
+    transition:transform .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease)}
+  .inv:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .panel{border-radius:18px;padding:20px}
+  .msg{border-radius:14px;padding:16px;box-shadow:var(--shadow-sm)}
+  .aging-row .fill{background:var(--grad-accent);transition:width .5s var(--ease)}
+  .aging-row .fill.warm{background:linear-gradient(90deg,#e8b23a,#d99a16)}
+  .aging-row .fill.hot{background:linear-gradient(90deg,#e06a3e,#c8502e)}
+  label.f input,label.f select{border-radius:12px;transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+  label.f input:focus,label.f select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(18,160,108,.16)}
+  .toast{background:var(--grad-brand);box-shadow:var(--shadow-lg);border-radius:14px}
+
+  .plans{gap:16px}
+  .plan{border-radius:22px;padding:30px}
+  .plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .plan.featured{background:var(--grad-brand);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+  .plan.featured::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;
+    border:28px solid rgba(94,224,174,.13);pointer-events:none}
+  .plan .name{font-family:"Sora","Archivo",sans-serif;font-size:1.08rem}
+  .plan .price{font-size:2.7rem;line-height:1}
+  .plan li{line-height:1.45}
+  .plan .pop{background:var(--grad-accent);box-shadow:0 6px 14px -6px rgba(10,122,82,.8)}
+  details{border-radius:16px}
+  summary{font-family:"Sora","Archivo",sans-serif;font-size:.98rem;letter-spacing:-.01em}
+
+  @media (max-width:880px){ .hero{padding:38px 24px} section{margin:44px 0} }
+  @media (max-width:520px){
+    body{font-size:16px}
+    .app-body{padding:14px}
+    .plan{padding:24px}
+    .how article{padding:22px}
+    .stat .value{font-size:1.32rem}
+    .hero .cta .btn{flex:1 1 auto}
+  }
+  /* ---------- Integrations ---------- */
+  .integrations-shell{background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow-lg);overflow:hidden}
+  .integrations-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 22px;
+    border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--bg))}
+  .integrations-bar .who{margin-right:auto;min-width:min(100%,240px)}
+  .integrations-bar .who b{display:block;font-family:"Sora","Archivo",sans-serif;letter-spacing:-.02em}
+  .integrations-bar .who span{font-size:.83rem;color:var(--muted)}
+  .integrations-body{padding:22px}
+  .integration-layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(260px,.78fr);gap:18px;align-items:start}
+  .integration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .plugin-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(165deg,var(--surface),var(--bg));
+    box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
+  .plugin-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .plugin-card.connected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,var(--shadow-sm)}
+  .plugin-top{display:flex;align-items:center;gap:12px;min-width:0}
+  .plugin-mark{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center;color:#fff;
+    font-family:"Sora","Archivo",sans-serif;font-weight:800;font-size:.9rem;letter-spacing:-.02em;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 18px -10px rgba(0,0,0,.55)}
+  .plugin-name{font-family:"Sora","Archivo",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .plugin-category{font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+  .plugin-purpose{color:var(--muted);font-size:.9rem;line-height:1.55;margin:14px 0 16px;flex:1}
+  .plugin-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+  .plugin-status{font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:7px;min-width:0}
+  .plugin-status::before{content:"";width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--muted)}
+  .plugin-card.connected .plugin-status{color:var(--accent)}
+  .plugin-card.connected .plugin-status::before{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .plugin-sync{font-size:.76rem;color:var(--muted);margin-top:7px}
+  .switch{width:58px;height:36px;flex:0 0 58px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);
+    padding:4px;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
+  .switch span{display:block;width:26px;height:26px;border-radius:50%;background:var(--surface);
+    box-shadow:0 2px 7px rgba(0,0,0,.22);transition:transform .2s var(--ease)}
+  .switch[aria-checked="true"]{background:var(--grad-accent);border-color:var(--accent)}
+  .switch[aria-checked="true"] span{transform:translateX(22px);background:#fff}
+  .sync-panel{background:var(--grad-brand);color:var(--brand-ink);border-radius:20px;padding:20px;position:sticky;top:16px;
+    box-shadow:var(--shadow-lg);overflow:hidden}
+  .sync-panel h3{font-family:"Sora","Archivo",sans-serif;font-size:1.05rem}
+  .sync-count{font-family:"Sora","Archivo",sans-serif;font-size:2.35rem;font-weight:800;letter-spacing:-.045em;line-height:1;margin:16px 0 4px}
+  .sync-count span{font-size:1rem;color:#b9d8c9;letter-spacing:-.01em}
+  .sync-panel .hint{color:#c6e3d5;font-size:.86rem;line-height:1.55}
+  .sync-panel .btn{width:100%;margin:16px 0 18px}
+  .sync-log{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto;scrollbar-width:thin}
+  .sync-log li{border-top:1px solid rgba(255,255,255,.14);padding:11px 0;font-size:.86rem;line-height:1.5;overflow-wrap:anywhere}
+  .sync-log li:first-child{border-top:0}
+  .sync-log time{display:block;color:#8fe6c0;font-family:"IBM Plex Mono",monospace;font-size:.72rem;margin-bottom:2px}
+  .integration-note{margin-top:16px;color:var(--muted);font-size:.86rem;line-height:1.6}
+  @media (max-width:980px){
+    .integration-layout{grid-template-columns:1fr}
+    .sync-panel{position:static}
+    .sync-log{max-height:280px}
+  }
+  @media (max-width:680px){
+    .integration-grid{grid-template-columns:1fr}
+    .integrations-body{padding:14px}
+    .integrations-bar{padding:16px}
+    .integrations-bar .btn{width:100%}
+  }
+
+  .plans{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .plan{padding:28px 22px}
+  .plan .btn{text-align:center}
+  .hero .free-note{margin-top:14px;color:#a7f3d0;font-weight:700;font-size:.95rem;position:relative;z-index:1}
+  .plan .free-pop{background:var(--grad-accent);color:#fff}
+  @media (max-width:980px){ .plans{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:620px){ .plans{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion: reduce){
+    .btn:hover,.how article:hover,.plan:hover,.inv:hover,.pain div:hover,details:hover,.chip:hover,.plugin-card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav aria-label="Main">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="m9 15 2 2 4-4"/></svg></span>Pay<span>Chase</span></a>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#demo">Live demo</a>
+    <a class="link" href="#integrations">Integrations</a>
+    <a class="link" href="#pricing">Pricing</a>
+    <a class="link" href="#faq">FAQ</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Late payments kill cash flow. <em>PayChase does the chasing.</em></h1>
+    <p class="sub">You did the work. You sent the invoice. Then… silence. PayChase tracks every invoice you send and follows up automatically — a friendly nudge before the due date, a firm reminder when it's late, and a final notice when it matters — so you get paid without writing a single awkward email.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#demo">Start free — no payment required, no card needed</a>
+      <a class="btn btn-ghost" href="#pricing">See pricing — free to start</a>
+    </div>
+    <p class="free-note">Free at first. No payment required and no card needed — upgrade only if you outgrow the Free plan.</p>
+    <div class="pain">
+      <div><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>The 30-day drift</b><span>“Net 30” quietly becomes net 60 when nobody follows up. Rent and payroll don't wait.</span></div>
+      <div><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>The awkward email</b><span>Chasing a client you want to keep feels risky — so it gets put off another week.</span></div>
+      <div><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h6M9 17h4"/></svg></span><b>The forgotten invoice</b><span>Small balances slip through spreadsheets and inboxes until they're too old to collect.</span></div>
+    </div>
+  </header>
+
+  <section id="how">
+    <div class="sec-head"><h2>How it works</h2></div>
+    <p class="sec-sub">Set it up once. PayChase watches the calendar so you don't have to.</p>
+    <div class="how">
+      <article>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M12 11v6M9 14h6"/></svg></span><span class="n">01</span>
+        <h3>Add the invoice</h3>
+        <p>Client, amount, due date — thirty seconds. PayChase builds a five-step reminder schedule around that due date automatically, from a heads-up three days before to a final notice at thirty days overdue.</p>
+      </article>
+      <article>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><span class="n">02</span>
+        <h3>Reminders escalate politely</h3>
+        <p>Friendly first, firm second, final notice last. Every message is written to protect the client relationship while making the next step unmistakable.</p>
+      </article>
+      <article>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="n">03</span>
+        <h3>See your money clearly</h3>
+        <p>Outstanding, overdue, and paid — plus an aging summary that shows exactly which dollars are getting old, before they get uncollectable.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="sec-head"><h2>The working demo</h2><span class="demo-tag">DEMO · SAMPLE DATA</span></div>
+    <p class="sec-sub">A real, clickable PayChase workspace loaded with sample invoices for a fictional design studio. Add an invoice, send a reminder, mark one paid — everything recalculates. Demo data lives only in this session and no email is actually sent.</p>
+
+    <div class="app">
+      <div class="app-bar">
+        <div class="who"><b>Harbor &amp; Pine Studio</b><span>Sample workspace · invoices &amp; reminders</span></div>
+        <button class="btn btn-line btn-sm" id="resetBtn" type="button">Reset demo</button>
+        <button class="btn btn-solid btn-sm" id="addBtn" type="button">+ New invoice</button>
+      </div>
+      <div class="app-body">
+        <div class="toast" id="toast" role="status"></div>
+
+        <form class="add" id="addForm">
+          <h3 style="margin-bottom:14px">New invoice</h3>
+          <div class="grid2">
+            <label class="f">Client name<input id="fClient" required placeholder="e.g. Brightpath Dental" autocomplete="off" /></label>
+            <label class="f">Client email<input id="fEmail" type="email" placeholder="billing@client.com" autocomplete="off" /></label>
+            <label class="f">Amount (USD)<input id="fAmount" type="number" min="1" step="0.01" required placeholder="2400" /></label>
+            <label class="f">Due date<input id="fDue" type="date" required /></label>
+            <label class="f">What it's for<input id="fDesc" placeholder="e.g. Website redesign — phase 2" autocomplete="off" /></label>
+            <label class="f">Status
+              <select id="fStatus"><option value="sent">Sent to client</option><option value="draft">Draft</option></select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-solid btn-sm" type="submit">Add invoice &amp; start chasing</button>
+            <button class="btn btn-line btn-sm" type="button" id="cancelAdd">Cancel</button>
+          </div>
+        </form>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="cols">
+          <div>
+            <div class="filters" id="filters" role="group" aria-label="Filter invoices"></div>
+            <div class="inv-list" id="invList"></div>
+            <div class="panel" style="margin-top:14px">
+              <h3>Aging summary</h3>
+              <p class="hint">Open invoices by how late they are. The older the bucket, the harder the money is to collect.</p>
+              <div id="aging"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel" id="detail"></div>
+            <div class="panel">
+              <h3>Activity log</h3>
+              <p class="hint">Every reminder and payment, in order.</p>
+              <ul class="log" id="log"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="integrations">
+    <div class="sec-head"><h2>Plug into the tools you already use</h2><span class="demo-tag">DEMO · SIMULATED CONNECTIONS</span></div>
+    <p class="sec-sub">Best-quality plugins for accounting, payments, email, alerts, automation, and CRM — so invoices, payment links, reminders, and paid status stay in sync without double entry. Try every toggle below: this preview never asks for a password, links a real account, or sends your data anywhere.</p>
+
+    <div class="integrations-shell">
+      <div class="integrations-bar">
+        <div class="who"><b>Connection center</b><span>Harbor &amp; Pine Studio · sample workspace</span></div>
+        <button class="btn btn-line btn-sm" id="resetPluginsBtn" type="button">Reset plugins</button>
+      </div>
+      <div class="integrations-body">
+        <div class="filters" id="pluginFilters" role="group" aria-label="Filter integrations"></div>
+        <div class="integration-layout">
+          <div class="integration-grid" id="pluginGrid"></div>
+          <aside class="sync-panel" aria-label="Simulated sync activity">
+            <h3>Sync activity</h3>
+            <div class="sync-count" id="pluginCount"></div>
+            <p class="hint">Connections active in this demo. Run a sync to see exactly what each plugin would check or update.</p>
+            <button class="btn btn-solid" id="syncPluginsBtn" type="button">Run simulated sync</button>
+            <ul class="sync-log" id="pluginLog" aria-live="polite"></ul>
+          </aside>
+        </div>
+        <p class="integration-note"><b>Demo only:</b> statuses, sync results, and log entries are simulated in your browser with sample data. No QuickBooks, Xero, Stripe, Square, PayPal, Gmail, Outlook, Slack, Twilio, Zapier, or HubSpot account is connected from this page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="sec-head"><h2>Free at first, then pricing that pays for itself</h2></div>
+    <p class="sec-sub">Start free — no payment required, no card needed. When you need more invoices and features, upgrades are $5, $9, or $19 a month. Cancel anytime — no contracts, no per-reminder fees.</p>
+    <div class="plans">
+      <div class="plan">
+        <span class="pop free-pop">FREE TO START</span>
+        <div class="name">Free</div>
+        <p class="for">Start chasing your first invoices today — no payment required, no card needed.</p>
+        <div class="price">$0<span> to start</span></div>
+        <ul>
+          <li>Up to 5 active invoices</li>
+          <li>Automatic friendly → firm → final reminders</li>
+          <li>Overdue dashboard &amp; aging summary</li>
+          <li>Ready-made reminder templates</li>
+          <li>No card needed</li>
+        </ul>
+        <a class="btn btn-solid" href="#demo">Start free — no payment required</a>
+      </div>
+      <div class="plan">
+        <div class="name">Starter</div>
+        <p class="for">For freelancers and solo operators with a handful of clients.</p>
+        <div class="price">$5<span>/month</span></div>
+        <ul>
+          <li>Up to 25 active invoices</li>
+          <li>Automatic friendly → firm → final reminders</li>
+          <li>Overdue dashboard &amp; aging summary</li>
+          <li>Ready-made reminder templates</li>
+          <li>Email support</li>
+        </ul>
+        <a class="btn btn-line" href="mailto:Badejotope1212@gmail.com?subject=PayChase%20Starter%20plan">Start with Starter</a>
+      </div>
+      <div class="plan featured">
+        <span class="pop">MOST POPULAR</span>
+        <div class="name">Pro</div>
+        <p class="for">For small businesses that invoice every week and can't afford drift.</p>
+        <div class="price">$9<span>/month</span></div>
+        <ul>
+          <li>Unlimited invoices &amp; clients</li>
+          <li>Custom reminder schedules and wording</li>
+          <li>Late-fee and partial-payment tracking</li>
+          <li>Weekly cash-flow digest</li>
+          <li>Your logo on every reminder</li>
+          <li>Priority support</li>
+        </ul>
+        <a class="btn btn-solid" href="mailto:Badejotope1212@gmail.com?subject=PayChase%20Pro%20plan">Start with Pro</a>
+      </div>
+      <div class="plan">
+        <div class="name">Team</div>
+        <p class="for">For agencies and firms where several people touch billing.</p>
+        <div class="price">$19<span>/month</span></div>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Up to 10 team seats with roles</li>
+          <li>Shared activity log &amp; audit trail</li>
+          <li>Client-level payment history</li>
+          <li>Monthly collections report</li>
+        </ul>
+        <a class="btn btn-line" href="mailto:Badejotope1212@gmail.com?subject=PayChase%20Team%20plan">Start with Team</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><h2>Questions, answered</h2></div>
+    <p class="sec-sub">The things every freelancer and small-business owner asks first.</p>
+    <div class="faq">
+      <details>
+        <summary>Is PayChase really free at first?</summary>
+        <p>Yes. Start free — no payment required, no card needed. The Free plan is $0 and covers your first active invoices with automatic reminders and the overdue dashboard. You only pay if you choose to upgrade to Starter ($5/month), Pro ($9/month), or Team ($19/month) for more invoices and features.</p>
+      </details>
+      <details>
+        <summary>Do I need a credit card to start?</summary>
+        <p>No. No card is needed for the Free plan, and there's no payment to set up. Try the working demo above, start with Free, and upgrade later only if PayChase is earning its keep.</p>
+      </details>
+      <details>
+        <summary>Will automated reminders annoy my clients?</summary>
+        <p>The schedule is designed not to. It starts with a friendly heads-up before the due date — most clients pay from that alone — and only escalates if the invoice actually goes late. You can preview and edit every message, and reminders stop the moment an invoice is marked paid.</p>
+      </details>
+      <details>
+        <summary>What does the reminder schedule look like?</summary>
+        <p>Five steps by default: a friendly heads-up 3 days before the due date, a gentle nudge 1 day after, firm reminders at 7 and 14 days overdue, and a final notice at 30 days. On Pro and Team you can change the timing and wording to match your terms.</p>
+      </details>
+      <details>
+        <summary>Do I need accounting software to use PayChase?</summary>
+        <p>No. PayChase works on its own — add the client, amount, and due date and it handles the follow-up. If you already invoice from another tool, PayChase simply becomes the layer that makes sure those invoices actually get paid.</p>
+      </details>
+      <details>
+        <summary>What happens when a client pays?</summary>
+        <p>Mark the invoice paid and the chase stops instantly: scheduled reminders are cancelled, the dashboard and aging summary update, and the payment is written to the activity log so you always have a clean record.</p>
+      </details>
+      <details>
+        <summary>Is this demo using real data?</summary>
+        <p>No. The workspace above is loaded with sample invoices for a fictional studio, runs only in your browser session, and sends no email. It's there so you can feel the product before you start — free, with no payment required.</p>
+      </details>
+      <details>
+        <summary>Can I cancel anytime?</summary>
+        <p>Yes. The Free plan needs no payment and no card. Paid upgrades are month-to-month with no contract and no per-reminder fees — if PayChase isn't recovering more than it costs, you shouldn't keep paying for it.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <span><b style="color:var(--ink)">PayChase</b> — invoice reminders for small businesses &amp; freelancers. Built by Tope Badejo, Malden, MA.</span>
+    <span>
+      <a href="#demo">Demo</a> · <a href="#pricing">Pricing</a> · <a href="mailto:Badejotope1212@gmail.com?subject=PayChase">Contact</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DAY = 86400000;
+  function today(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
+  function offset(n){ return new Date(today().getTime() + n*DAY); }
+  function fmt$(n){ return "$" + n.toLocaleString("en-US",{minimumFractionDigits: n%1?2:0, maximumFractionDigits:2}); }
+  function fmtDate(d){ return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); }
+  function daysBetween(a,b){ return Math.round((b - a)/DAY); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  var SCHEDULE = [
+    {key:"headsup", tone:"friendly", off:-3, title:"Friendly heads-up", desc:"3 days before due — “just a heads-up this is coming due.”"},
+    {key:"nudge",   tone:"friendly", off: 1, title:"Gentle nudge",     desc:"1 day overdue — assumes it slipped through."},
+    {key:"firm7",   tone:"firm",     off: 7, title:"Firm reminder",    desc:"7 days overdue — asks for a payment date."},
+    {key:"firm14",  tone:"firm",     off:14, title:"Second firm reminder", desc:"14 days overdue — flags late-fee terms."},
+    {key:"final",   tone:"final",    off:30, title:"Final notice",     desc:"30 days overdue — work pauses until paid."}
+  ];
+
+  var seq = 0, invoices = [], logEntries = [], filter = "all", selectedId = null, tone = "friendly";
+
+  function makeInv(o){
+    seq++;
+    return { id:"INV-" + (1040+seq), client:o.client, email:o.email||"", desc:o.desc||"",
+      amount:o.amount, due:o.due, status:o.status||"sent", paidOn:o.paidOn||null, sentSteps:o.sentSteps||[] };
+  }
+
+  function seed(){
+    seq = 0; invoices = []; logEntries = []; filter = "all"; tone = "friendly";
+    invoices = [
+      makeInv({client:"Brightpath Dental", email:"billing@brightpathdental.com", desc:"Website redesign — phase 2", amount:4800, due:offset(-18), sentSteps:["headsup","nudge","firm7","firm14"]}),
+      makeInv({client:"Kestrel Logistics", email:"ap@kestrellogistics.com", desc:"Brand identity & truck livery", amount:7250, due:offset(-41), sentSteps:["headsup","nudge","firm7","firm14","final"]}),
+      makeInv({client:"Marigold Bakery Co.", email:"hello@marigoldbakery.com", desc:"Menu & packaging design", amount:1650, due:offset(-5), sentSteps:["headsup","nudge"]}),
+      makeInv({client:"North Shore Realty", email:"office@northshorerealty.com", desc:"Listing photography retainer", amount:2900, due:offset(6)}),
+      makeInv({client:"Apex Fitness Clubs", email:"finance@apexfitness.com", desc:"Spring campaign creative", amount:5400, due:offset(13)}),
+      makeInv({client:"Juniper Law Group", email:"admin@juniperlaw.com", desc:"Client portal UX audit", amount:3800, due:offset(-72), sentSteps:["headsup","nudge","firm7","firm14","final"]}),
+      makeInv({client:"Copperline Coffee", email:"sam@copperline.coffee", desc:"Loyalty app onboarding screens", amount:2200, due:offset(-9), status:"paid", paidOn:offset(-3), sentSteps:["headsup"]}),
+      makeInv({client:"Harborview Hotels", email:"ap@harborviewhotels.com", desc:"Seasonal booking landing pages", amount:6100, due:offset(-2), status:"paid", paidOn:offset(-1), sentSteps:["headsup"]}),
+      makeInv({client:"Fernwood Interiors", email:"studio@fernwoodinteriors.com", desc:"Portfolio site — discovery", amount:1400, due:offset(21), status:"draft"})
+    ];
+    logEntries = [
+      {when:offset(-1), text:"Harborview Hotels paid INV-1048 (" + fmt$(6100) + "). Reminders cancelled."},
+      {when:offset(-3), text:"Copperline Coffee paid INV-1047 (" + fmt$(2200) + "). Reminders cancelled."},
+      {when:offset(-4), text:"Second firm reminder sent to Brightpath Dental for INV-1041."},
+      {when:offset(-11), text:"Final notice sent to Kestrel Logistics for INV-1042."}
+    ];
+    selectedId = invoices[0].id;
+  }
+
+  function statusOf(inv){
+    if (inv.status === "paid" || inv.status === "draft") return inv.status;
+    return daysBetween(inv.due, today()) > 0 ? "overdue" : "sent";
+  }
+  function daysOverdue(inv){ return Math.max(0, daysBetween(inv.due, today())); }
+  function byId(id){ for (var i=0;i<invoices.length;i++) if (invoices[i].id===id) return invoices[i]; return null; }
+  function nextStep(inv){
+    for (var i=0;i<SCHEDULE.length;i++) if (inv.sentSteps.indexOf(SCHEDULE[i].key) === -1) return SCHEDULE[i];
+    return null;
+  }
+
+  function message(inv, t){
+    var due = fmtDate(inv.due), amt = fmt$(inv.amount), over = daysOverdue(inv);
+    var what = inv.desc ? " for " + inv.desc.toLowerCase() : "";
+    if (t === "friendly") return {
+      subject: "Quick heads-up: invoice " + inv.id + " (" + amt + ")",
+      body: "Hi " + inv.client + " team,\n\nJust a friendly heads-up that invoice " + inv.id + what + " — " + amt + " — " +
+        (over > 0 ? "was due on " + due + " and may have slipped through." : "is due on " + due + ".") +
+        "\n\nIf it's already on its way, thank you — please ignore this note. If anything looks off, reply here and we'll sort it out.\n\nThanks so much,\nHarbor & Pine Studio"
+    };
+    if (t === "firm") return {
+      subject: "Reminder: invoice " + inv.id + " is " + (over || 7) + " days overdue",
+      body: "Hi " + inv.client + " team,\n\nFollowing up on invoice " + inv.id + what + " — " + amt + ", due " + due + ". It's now " + (over || 7) + " days past due.\n\nCould you confirm the payment date today? Per our agreement, balances over 14 days late may incur a late fee, and we'd both rather avoid that.\n\nIf there's an issue with the invoice, tell us now and we'll fix it right away.\n\nThank you,\nHarbor & Pine Studio"
+    };
+    return {
+      subject: "Final notice: invoice " + inv.id + " (" + amt + ") — action needed",
+      body: "Hi " + inv.client + " team,\n\nThis is a final notice for invoice " + inv.id + what + " — " + amt + ", due " + due + " (" + (over || 30) + " days overdue).\n\nPlease arrange payment within 5 business days. Until the balance is cleared, we'll need to pause further work, and the account may be referred for collections after that date.\n\nWe value working with you and hope this is simply an oversight — reply today and we'll close it out together.\n\nHarbor & Pine Studio"
+    };
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function toast(text){
+    var el = $("toast"); el.textContent = text; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ el.classList.remove("show"); }, 4200);
+  }
+  function addLog(text){ logEntries.unshift({when:new Date(), text:text}); }
+
+  function renderStats(){
+    var open = invoices.filter(function(i){ var s=statusOf(i); return s==="sent"||s==="overdue"; });
+    var over = invoices.filter(function(i){ return statusOf(i)==="overdue"; });
+    var now = today();
+    var paidMonth = invoices.filter(function(i){ return i.status==="paid" && i.paidOn &&
+      i.paidOn.getMonth()===now.getMonth() && i.paidOn.getFullYear()===now.getFullYear(); });
+    var dueSoon = open.filter(function(i){ var d=daysBetween(now,i.due); return d>=0 && d<=7; });
+    function sum(a){ return a.reduce(function(t,i){ return t+i.amount; },0); }
+    $("stats").innerHTML =
+      stat("", "Outstanding", fmt$(sum(open)), open.length + " open invoice" + (open.length===1?"":"s")) +
+      stat("bad", "Overdue", fmt$(sum(over)), over.length + " late" + (over.length ? " · oldest " + Math.max.apply(null, over.map(daysOverdue)) + " days" : "")) +
+      stat("", "Due in 7 days", fmt$(sum(dueSoon)), dueSoon.length + " invoice" + (dueSoon.length===1?"":"s") + " coming due") +
+      stat("good", "Paid this month", fmt$(sum(paidMonth)), paidMonth.length + " payment" + (paidMonth.length===1?"":"s") + " collected");
+    function stat(cls,label,value,note){
+      return '<div class="stat '+cls+'"><div class="label">'+label+'</div><div class="value">'+value+'</div><div class="note">'+esc(note)+'</div></div>';
+    }
+  }
+
+  var FILTERS = [["all","All"],["overdue","Overdue"],["sent","Sent"],["draft","Draft"],["paid","Paid"]];
+  function renderFilters(){
+    $("filters").innerHTML = FILTERS.map(function(f){
+      var n = f[0]==="all" ? invoices.length : invoices.filter(function(i){ return statusOf(i)===f[0]; }).length;
+      return '<button type="button" class="chip" data-filter="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+f[1]+" · "+n+"</button>";
+    }).join("");
+  }
+
+  function renderList(){
+    var rows = invoices.filter(function(i){ return filter==="all" || statusOf(i)===filter; })
+      .slice().sort(function(a,b){
+        var rank = {overdue:0,sent:1,draft:2,paid:3};
+        return rank[statusOf(a)]-rank[statusOf(b)] || a.due-b.due;
+      });
+    if (!rows.length){ $("invList").innerHTML = '<div class="empty">No invoices here. That\'s a good problem to have.</div>'; return; }
+    $("invList").innerHTML = rows.map(function(inv){
+      var s = statusOf(inv), over = daysOverdue(inv);
+      var meta = inv.id + " · " + (inv.desc || "Invoice") + " · due " + fmtDate(inv.due);
+      var pill = s==="overdue" ? over + " days overdue" : s==="paid" ? "Paid" + (inv.paidOn ? " " + fmtDate(inv.paidOn) : "") : s==="draft" ? "Draft" : "Sent";
+      return '<button type="button" class="inv'+(inv.id===selectedId?" sel":"")+'" data-id="'+inv.id+'">' +
+        '<span class="client">'+esc(inv.client)+'</span><span class="amt">'+fmt$(inv.amount)+'</span>' +
+        '<span class="meta">'+esc(meta)+'</span><span class="right"><span class="pill '+s+'">'+esc(pill)+'</span></span></button>';
+    }).join("");
+  }
+
+  function renderAging(){
+    var buckets = [
+      {label:"Current", cls:"", test:function(d){ return d<=0; }},
+      {label:"1–30 days", cls:"warm", test:function(d){ return d>=1 && d<=30; }},
+      {label:"31–60 days", cls:"hot", test:function(d){ return d>=31 && d<=60; }},
+      {label:"61–90 days", cls:"fire", test:function(d){ return d>=61 && d<=90; }},
+      {label:"90+ days", cls:"fire", test:function(d){ return d>90; }}
+    ];
+    var open = invoices.filter(function(i){ var s=statusOf(i); return s==="sent"||s==="overdue"; });
+    var totals = buckets.map(function(b){
+      return open.filter(function(i){ return b.test(daysBetween(i.due, today())); })
+                 .reduce(function(t,i){ return t+i.amount; },0);
+    });
+    var max = Math.max.apply(null, totals.concat([1]));
+    $("aging").innerHTML = buckets.map(function(b,i){
+      return '<div class="aging-row"><span>'+b.label+'</span><div class="bar"><div class="fill '+b.cls+'" style="width:'+
+        Math.round(totals[i]/max*100)+'%"></div></div><span class="n">'+fmt$(totals[i])+'</span></div>';
+    }).join("");
+  }
+
+  function renderDetail(){
+    var inv = byId(selectedId) || invoices[0];
+    if (!inv){ $("detail").innerHTML = "<h3>No invoice selected</h3>"; return; }
+    selectedId = inv.id;
+    var s = statusOf(inv), over = daysOverdue(inv), nxt = nextStep(inv);
+    var html = '<div class="detail-top"><div><h3>'+esc(inv.client)+'</h3><p class="hint" style="margin:0">'+
+      esc(inv.id + (inv.desc ? " · " + inv.desc : ""))+'</p></div><div class="big">'+fmt$(inv.amount)+'</div></div>';
+    html += '<dl class="kv">' +
+      "<dt>Status</dt><dd>"+(s==="overdue" ? "Overdue — "+over+" days" : s.charAt(0).toUpperCase()+s.slice(1))+"</dd>" +
+      "<dt>Due date</dt><dd>"+fmtDate(inv.due)+"</dd>" +
+      (inv.email ? "<dt>Billing email</dt><dd>"+esc(inv.email)+"</dd>" : "") +
+      (inv.paidOn ? "<dt>Paid on</dt><dd>"+fmtDate(inv.paidOn)+"</dd>" : "") +
+      "</dl>";
+
+    if (s === "paid"){
+      html += '<p class="hint">Paid in full. All scheduled reminders were cancelled automatically.</p>' +
+        '<div class="actions"><button type="button" class="btn btn-line btn-sm" id="reopenBtn">Reopen invoice</button></div>';
+    } else if (s === "draft"){
+      html += '<p class="hint">This invoice is still a draft — the chase starts when you send it.</p>' +
+        '<div class="actions"><button type="button" class="btn btn-solid btn-sm" id="sendInvBtn">Send invoice &amp; start chasing</button></div>';
+    } else {
+      html += '<div class="actions">' +
+        '<button type="button" class="btn btn-solid btn-sm" id="remindBtn"'+(nxt?"":" disabled")+'>'+
+          (nxt ? "Send next reminder now" : "All reminders sent")+'</button>' +
+        '<button type="button" class="btn btn-ink btn-sm" id="paidBtn">Mark paid</button></div>' +
+        '<p class="hint">Demo only — “sending” is simulated and written to the activity log. No email leaves this page.</p>';
+    }
+
+    if (s !== "paid"){
+      html += '<h3 style="margin-top:16px">Automatic reminder schedule</h3><ul class="sched">';
+      SCHEDULE.forEach(function(step){
+        var when = new Date(inv.due.getTime() + step.off*DAY);
+        var done = inv.sentSteps.indexOf(step.key) !== -1;
+        var isNext = nxt && nxt.key === step.key && s !== "draft";
+        html += '<li><span class="dot'+(done?" done":isNext?" next":"")+'">'+(done?"✓":"")+'</span>' +
+          "<div><b>"+step.title+(isNext?" — next up":"")+"</b><span>"+step.desc+"</span></div>" +
+          '<span class="when">'+(done?"sent · ":"")+fmtDate(when)+"</span></li>";
+      });
+      html += "</ul>";
+
+      var m = message(inv, tone);
+      html += '<h3 style="margin-top:18px">Message preview</h3><p class="hint">Exactly what your client receives at each stage.</p>' +
+        '<div class="tabs" role="group" aria-label="Reminder tone">' +
+        [["friendly","Friendly"],["firm","Firm"],["final","Final notice"]].map(function(t){
+          return '<button type="button" class="chip" data-tone="'+t[0]+'" aria-pressed="'+(tone===t[0])+'">'+t[1]+"</button>";
+        }).join("") + "</div>" +
+        '<div class="msg"><div class="subj">'+esc(m.subject)+"</div>"+esc(m.body)+"</div>" +
+        '<div class="actions"><button type="button" class="btn btn-line btn-sm" id="copyBtn">Copy this message</button></div>';
+    }
+    $("detail").innerHTML = html;
+
+    var remind = $("remindBtn");
+    if (remind && nxt) remind.addEventListener("click", function(){
+      inv.sentSteps.push(nxt.key); tone = nxt.tone;
+      addLog(nxt.title + " sent to " + inv.client + " for " + inv.id + " (" + fmt$(inv.amount) + "). [simulated]");
+      toast(nxt.title + " sent to " + inv.client + " (simulated).");
+      render();
+    });
+    var paid = $("paidBtn");
+    if (paid) paid.addEventListener("click", function(){
+      inv.status = "paid"; inv.paidOn = today();
+      addLog(inv.client + " paid " + inv.id + " (" + fmt$(inv.amount) + "). Reminders cancelled.");
+      toast("Paid — " + fmt$(inv.amount) + " from " + inv.client + ". The chase stops here.");
+      render();
+    });
+    var reopen = $("reopenBtn");
+    if (reopen) reopen.addEventListener("click", function(){
+      inv.status = "sent"; inv.paidOn = null;
+      addLog(inv.id + " for " + inv.client + " reopened; reminder schedule resumed.");
+      render();
+    });
+    var sendInv = $("sendInvBtn");
+    if (sendInv) sendInv.addEventListener("click", function(){
+      inv.status = "sent";
+      addLog("Invoice " + inv.id + " sent to " + inv.client + " (" + fmt$(inv.amount) + ", due " + fmtDate(inv.due) + "). [simulated]");
+      toast("Invoice sent — PayChase is watching the calendar.");
+      render();
+    });
+    var copy = $("copyBtn");
+    if (copy) copy.addEventListener("click", function(){
+      var m2 = message(inv, tone), text = m2.subject + "\n\n" + m2.body;
+      function done(){ toast("Reminder copied — paste it into any email."); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+      else done();
+    });
+    Array.prototype.forEach.call($("detail").querySelectorAll("[data-tone]"), function(b){
+      b.addEventListener("click", function(){ tone = b.getAttribute("data-tone"); renderDetail(); });
+    });
+  }
+
+  function renderLog(){
+    $("log").innerHTML = logEntries.length ? logEntries.map(function(e){
+      return "<li><time>"+fmtDate(e.when)+"</time>"+esc(e.text)+"</li>";
+    }).join("") : '<li style="color:var(--muted)">Nothing yet.</li>';
+  }
+
+  function render(){ renderStats(); renderFilters(); renderList(); renderAging(); renderDetail(); renderLog(); }
+
+  $("filters").addEventListener("click", function(e){
+    var b = e.target.closest("[data-filter]"); if (!b) return;
+    filter = b.getAttribute("data-filter"); renderFilters(); renderList();
+  });
+  $("invList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-id]"); if (!b) return;
+    selectedId = b.getAttribute("data-id");
+    var inv = byId(selectedId), nxt = inv && nextStep(inv);
+    if (nxt) tone = nxt.tone;
+    renderList(); renderDetail();
+  });
+
+  $("addBtn").addEventListener("click", function(){
+    var f = $("addForm"); f.classList.toggle("open");
+    if (f.classList.contains("open")){
+      var d = offset(14);
+      $("fDue").value = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      $("fClient").focus();
+    }
+  });
+  $("cancelAdd").addEventListener("click", function(){ $("addForm").classList.remove("open"); });
+  $("addForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var parts = $("fDue").value.split("-");
+    var due = new Date(+parts[0], +parts[1]-1, +parts[2]);
+    var inv = makeInv({
+      client: $("fClient").value.trim(), email: $("fEmail").value.trim(),
+      desc: $("fDesc").value.trim(), amount: parseFloat($("fAmount").value) || 0,
+      due: due, status: $("fStatus").value
+    });
+    invoices.unshift(inv); selectedId = inv.id; filter = "all"; tone = "friendly";
+    addLog("Invoice " + inv.id + " created for " + inv.client + " (" + fmt$(inv.amount) + ", due " + fmtDate(inv.due) + ")" +
+      (inv.status === "draft" ? " as a draft." : "; reminder schedule armed."));
+    e.target.reset(); $("addForm").classList.remove("open");
+    toast(inv.id + " added — five reminders scheduled around " + fmtDate(inv.due) + ".");
+    render();
+  });
+  $("resetBtn").addEventListener("click", function(){ seed(); render(); toast("Demo reset to the sample workspace."); });
+
+  seed();
+  render();
+})();
+
+(function(){
+  "use strict";
+
+  var PLUGINS = [
+    {id:"quickbooks", name:"QuickBooks", mark:"QB", color:"#167a3a", category:"Accounting", group:"accounting",
+      purpose:"Import clients and open invoices, then stop reminders automatically when a payment is recorded.",
+      sync:"QuickBooks checked 9 sample invoices; 6 open balances matched.", connected:true},
+    {id:"xero", name:"Xero", mark:"Xe", color:"#0877b8", category:"Accounting", group:"accounting",
+      purpose:"Keep clients, invoice totals, due dates, and paid status aligned without retyping a thing.",
+      sync:"Xero matched clients and invoice totals; no duplicates found.", connected:false},
+    {id:"stripe", name:"Stripe", mark:"St", color:"#635bff", category:"Payments", group:"payments",
+      purpose:"Add a secure card and ACH “Pay now” link to every reminder so clients can settle in minutes.",
+      sync:"Stripe verified payment links on 6 open sample invoices.", connected:true},
+    {id:"square", name:"Square", mark:"Sq", color:"#161616", category:"Payments", group:"payments",
+      purpose:"Accept card payments from invoice reminders and reconcile each payment against the right balance.",
+      sync:"Square checked card and ACH payment status for open invoices.", connected:false},
+    {id:"paypal", name:"PayPal", mark:"PP", color:"#005ea6", category:"Payments", group:"payments",
+      purpose:"Give clients a familiar PayPal checkout option beside card and bank payment links.",
+      sync:"PayPal verified checkout links and recent payment status.", connected:false},
+    {id:"gmail", name:"Gmail", mark:"Gm", color:"#b3261e", category:"Email", group:"communication",
+      purpose:"Send reminders from your own business address and keep client replies in the original thread.",
+      sync:"Gmail prepared reminders from the studio address; no email was sent in this demo.", connected:true},
+    {id:"outlook", name:"Outlook", mark:"Ou", color:"#0b5cab", category:"Email", group:"communication",
+      purpose:"Deliver scheduled reminders through Microsoft 365 with your business name, signature, and reply-to.",
+      sync:"Outlook checked the Microsoft 365 sender and reminder templates; no email was sent.", connected:false},
+    {id:"slack", name:"Slack", mark:"Sl", color:"#611f69", category:"Team alerts", group:"communication",
+      purpose:"Alert your team the moment an invoice goes overdue, reaches final notice, or gets paid.",
+      sync:"Slack prepared overdue and paid alerts for #billing; nothing was posted in this demo.", connected:true},
+    {id:"twilio", name:"Twilio SMS", mark:"Tw", color:"#c81e2b", category:"SMS", group:"communication",
+      purpose:"Add polite text-message reminders for clients who have opted in, alongside the email schedule.",
+      sync:"Twilio checked SMS consent and mobile numbers; no texts were sent in this demo.", connected:false},
+    {id:"zapier", name:"Zapier", mark:"Za", color:"#c2410c", category:"Automation", group:"automation",
+      purpose:"Trigger your other business apps when an invoice is created, becomes overdue, or is paid.",
+      sync:"Zapier tested invoice-overdue and invoice-paid workflow triggers.", connected:false},
+    {id:"hubspot", name:"HubSpot", mark:"Hu", color:"#b93f0f", category:"CRM", group:"automation",
+      purpose:"Sync contacts, invoice status, and collection notes so sales and billing see the same picture.",
+      sync:"HubSpot matched invoice clients to CRM contacts and payment notes.", connected:false}
+  ];
+  var FILTERS = [
+    ["all","All plugins"], ["accounting","Accounting"], ["payments","Payments"],
+    ["communication","Email & alerts"], ["automation","Automation & CRM"]
+  ];
+  var defaults = PLUGINS.map(function(p){ return p.connected; });
+  var filter = "all", entries = [];
+
+  function $(id){ return document.getElementById(id); }
+  function timeNow(){
+    return new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+  }
+  function addEntry(text){
+    entries.unshift({time:timeNow(), text:text});
+    entries = entries.slice(0, 32);
+  }
+  function connectedPlugins(){
+    return PLUGINS.filter(function(p){ return p.connected; });
+  }
+
+  function renderFilters(){
+    $("pluginFilters").innerHTML = FILTERS.map(function(f){
+      var count = f[0] === "all" ? PLUGINS.length :
+        PLUGINS.filter(function(p){ return p.group === f[0]; }).length;
+      return '<button type="button" class="chip" data-plugin-filter="' + f[0] +
+        '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + " · " + count + "</button>";
+    }).join("");
+  }
+
+  function renderPlugins(){
+    var visible = PLUGINS.filter(function(p){ return filter === "all" || p.group === filter; });
+    $("pluginGrid").innerHTML = visible.map(function(p){
+      return '<article class="plugin-card' + (p.connected ? " connected" : "") + '">' +
+        '<div class="plugin-top"><span class="plugin-mark" style="background:' + p.color + '" aria-hidden="true">' + p.mark + "</span>" +
+        '<div><div class="plugin-name">' + p.name + '</div><div class="plugin-category">' + p.category + "</div></div></div>" +
+        '<p class="plugin-purpose">' + p.purpose + "</p>" +
+        '<div class="plugin-foot"><div><div class="plugin-status">' +
+          (p.connected ? "Connected · demo" : "Not connected") + "</div>" +
+          '<div class="plugin-sync">' +
+          (p.connected ? "Last simulated sync: " + (p.lastSync || "not yet") : "Connect to preview sync") +
+          '</div></div><button type="button" class="switch" role="switch" data-plugin="' + p.id +
+          '" aria-checked="' + p.connected + '" aria-label="' + (p.connected ? "Disconnect " : "Connect ") +
+          p.name + ' in this demo"><span></span></button></div></article>';
+    }).join("");
+    $("pluginCount").innerHTML = connectedPlugins().length + ' <span>of ' + PLUGINS.length + " connected</span>";
+  }
+
+  function renderLog(){
+    $("pluginLog").innerHTML = entries.map(function(e){
+      return "<li><time>" + e.time + " · simulated</time>" + e.text + "</li>";
+    }).join("");
+  }
+  function render(){ renderFilters(); renderPlugins(); renderLog(); }
+
+  function reset(message){
+    PLUGINS.forEach(function(p,i){
+      p.connected = defaults[i];
+      p.lastSync = p.connected ? "just now" : null;
+    });
+    filter = "all";
+    entries = [];
+    addEntry("Slack prepared billing alerts for the sample workspace; nothing was posted.");
+    addEntry("Stripe verified payment links on 6 open sample invoices.");
+    addEntry("QuickBooks checked 9 sample invoices; 6 open balances matched.");
+    if (message) addEntry(message);
+    render();
+  }
+
+  $("pluginFilters").addEventListener("click", function(e){
+    var button = e.target.closest("[data-plugin-filter]");
+    if (!button) return;
+    filter = button.getAttribute("data-plugin-filter");
+    renderFilters();
+    renderPlugins();
+  });
+
+  $("pluginGrid").addEventListener("click", function(e){
+    var button = e.target.closest("[data-plugin]");
+    if (!button) return;
+    var plugin = PLUGINS.filter(function(p){ return p.id === button.getAttribute("data-plugin"); })[0];
+    if (!plugin) return;
+    plugin.connected = !plugin.connected;
+    plugin.lastSync = plugin.connected ? "not yet" : null;
+    addEntry(plugin.connected ?
+      plugin.name + " connected in demo mode. No real account was linked." :
+      plugin.name + " disconnected in demo mode. Its sample sync is paused.");
+    renderPlugins();
+    renderLog();
+  });
+
+  $("syncPluginsBtn").addEventListener("click", function(){
+    var active = connectedPlugins();
+    if (!active.length){
+      addEntry("Simulated sync skipped: connect at least one plugin first.");
+      renderLog();
+      return;
+    }
+    var stamp = timeNow();
+    var fresh = active.map(function(p){
+      p.lastSync = stamp;
+      return {time:stamp, text:p.sync};
+    });
+    entries = [{time:stamp, text:"Simulated sync complete for " + active.length +
+      " connected plugin" + (active.length === 1 ? "" : "s") + ". Sample data only."}]
+      .concat(fresh, entries).slice(0, 32);
+    renderPlugins();
+    renderLog();
+  });
+
+  $("resetPluginsBtn").addEventListener("click", function(){
+    reset("Plugin demo reset to the sample connection center.");
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>

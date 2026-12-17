@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Tope Business OS — Run Your Whole Small Business From One Screen</title>
+<meta name="description" content="CRM, invoicing, bookings, inventory, marketing, reports and an AI assistant in one affordable system for small businesses. Free to start, no card required."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+:root{
+--bg:#eef1f4;--surface:#ffffff;--surface2:#f6f8f9;--ink:#0a1420;--muted:#5a6a7a;--line:#dbe2e8;
+--navy:#081522;--navy2:#0d2236;--teal:#0aa37c;--teal-d:#07795c;--lime:#b8e62e;--amber:#e8930c;--red:#d64545;--blue:#2563eb;--violet:#7c5cff;
+--shadow:0 18px 50px rgba(8,21,34,.12);--r:18px;
+}
+@media(prefers-color-scheme:dark){
+:root{--bg:#070e16;--surface:#0e1a27;--surface2:#122233;--ink:#eef4f8;--muted:#9db0c0;--line:#203447;--shadow:0 18px 50px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.sora{font-family:Sora,Manrope,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+p{margin:0}a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(8,21,34,.94);backdrop-filter:blur(10px);color:#e8f1f7}
+.nav-in{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 20px;max-width:1220px;margin:auto}
+.nav-in .sp{flex:1}
+nav a{text-decoration:none;font-weight:700;font-size:.92rem;padding:9px 12px;border-radius:999px;color:#c7d6e2}
+nav a:hover{background:#14304a;color:#fff}
+nav a.cta{background:var(--lime);color:#12240a}
+.free-pill{font-size:.78rem;font-weight:800;color:#8fe6c8;border:1px solid #1e5a48;padding:6px 11px;border-radius:999px}
+/* hero */
+.hero{background:radial-gradient(900px 480px at 85% -10%,#14506b 0%,transparent 60%),radial-gradient(700px 420px at 0% 110%,#0b3d31 0%,transparent 55%),var(--navy);color:#eef6fa;padding:56px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8fe6c8}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--lime);display:inline-block}
+h1{font-size:clamp(2.3rem,5.2vw,4rem);font-weight:800;margin:16px 0 18px}
+h1 em{font-style:normal;color:var(--lime)}
+.lede{font-size:1.13rem;color:#b9cbd9;max-width:36rem}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 22px;font-size:.98rem;min-height:48px}
+.btn-lime{background:var(--lime);color:#12240a}.btn-lime:hover{background:#c9f24d}
+.btn-ghost{background:transparent;color:#e8f1f7;border:1.5px solid #33506a}.btn-ghost:hover{border-color:#5b7d9b}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal-d)}
+.btn-line{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.micro{font-size:.86rem;color:#8fa6b8;font-weight:600}
+.replace{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.replace span{font-size:.82rem;font-weight:700;color:#a9bfd0;border:1px solid #24405a;border-radius:999px;padding:6px 12px}
+.replace b{color:#fff}
+/* hero preview */
+.preview{background:#0d2236;border:1px solid #1e3a54;border-radius:22px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.preview-head b{font-family:Sora}
+.sample-tag{font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:#173a2e;color:#8fe6c8;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.pv-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv-kpi{background:#102a42;border:1px solid #1d3c5a;border-radius:14px;padding:14px}
+.pv-kpi small{display:block;color:#8fa6b8;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
+.pv-kpi strong{font-family:Sora;font-size:1.45rem}
+.pv-kpi .up{color:#8fe6c8;font-size:.8rem;font-weight:800}
+.pv-insight{margin-top:12px;background:linear-gradient(120deg,#123527,#0f2c3f);border:1px solid #1e5a48;border-radius:14px;padding:14px 16px;font-size:.92rem;color:#cfe8dc}
+.pv-insight b{color:var(--lime)}
+/* sections */
+section{padding:64px 0}
+.sec-head{max-width:44rem;margin-bottom:30px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;margin:10px 0}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.kick{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-d)}
+@media(prefers-color-scheme:dark){.kick{color:#4fd6b2}}
+.problems{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.prob{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.prob .n{font-family:Sora;font-weight:800;font-size:.85rem;color:var(--red)}
+.prob h3{font-size:1.12rem;margin:8px 0 6px}
+.prob p{color:var(--muted);font-size:.94rem}
+.prob .fix{margin-top:12px;font-size:.9rem;font-weight:700;color:var(--teal-d)}
+@media(prefers-color-scheme:dark){.prob .fix{color:#4fd6b2}}
+/* console */
+.console-sec{padding-top:10px}
+.console{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.console-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.biz{display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--lime);display:grid;place-items:center;font-family:Sora;font-weight:800}
+.biz b{display:block;font-family:Sora;line-height:1.15}
+.biz small{color:var(--muted);font-weight:600}
+.tag-sample{font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:#e2f4ec;color:#07795c;padding:5px 9px;border-radius:999px}
+@media(prefers-color-scheme:dark){.tag-sample{background:#123527;color:#8fe6c8}}
+.console-body{display:grid;grid-template-columns:208px 1fr;min-height:640px}
+.side{border-right:1px solid var(--line);padding:16px 12px;background:var(--surface2)}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:11px 12px;font-weight:700;color:var(--muted);font-size:.95rem;min-height:44px}
+.side button:hover{background:var(--surface);color:var(--ink)}
+.side button.on{background:var(--navy);color:#fff}
+.side button .dot{width:8px;height:8px;border-radius:3px;background:currentColor;opacity:.55;flex:none}
+.side button.on .dot{background:var(--lime);opacity:1}
+.side .badge{margin-left:auto;font-size:.72rem;font-weight:800;background:var(--red);color:#fff;border-radius:999px;padding:1px 7px}
+.view{padding:24px;min-width:0}
+.view h2{font-size:1.55rem;font-weight:800}
+.view .sub{color:var(--muted);margin:4px 0 20px;font-size:.96rem}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface)}
+.kpi small{display:block;color:var(--muted);font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.kpi strong{font-family:Sora;font-size:1.6rem;letter-spacing:-.02em}
+.kpi span{display:block;font-size:.82rem;font-weight:700;color:var(--muted)}
+.kpi .good{color:var(--teal-d)}.kpi .warn{color:var(--amber)}.kpi .bad{color:var(--red)}
+@media(prefers-color-scheme:dark){.kpi .good{color:#4fd6b2}}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface)}
+.panel h3{font-size:1.02rem;margin-bottom:4px}
+.panel .hint{color:var(--muted);font-size:.86rem;margin-bottom:12px}
+.insight{display:flex;gap:11px;padding:12px 0;border-top:1px solid var(--line);font-size:.93rem}
+.insight:first-of-type{border-top:0}
+.insight i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
+.insight b{display:block}
+.insight span{color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .main{flex:1;min-width:150px}
+.row b{display:block;line-height:1.25}
+.row small{color:var(--muted);font-weight:600}
+.amt{font-family:Sora;font-weight:800}
+.chip{font-size:.74rem;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.c-green{background:#e2f4ec;color:#07795c}.c-amber{background:#fdf0dc;color:#9a6104}.c-red{background:#fbe4e4;color:#a92f2f}.c-blue{background:#e3ebfd;color:#1d4fc4}.c-gray{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}.c-violet{background:#ece7ff;color:#5a3fd6}
+@media(prefers-color-scheme:dark){.c-green{background:#123527;color:#8fe6c8}.c-amber{background:#3a2a0e;color:#f5c36b}.c-red{background:#3d1717;color:#f3a3a3}.c-blue{background:#16294f;color:#a3c0f7}.c-violet{background:#271d52;color:#c2b3ff}}
+.small-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:.85rem;border-radius:999px;padding:8px 14px;min-height:38px}
+.small-btn:hover{border-color:var(--teal);color:var(--teal-d)}
+.small-btn.solid{background:var(--navy);color:#fff;border-color:var(--navy)}
+.small-btn.solid:hover{color:var(--lime)}
+form.add{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px}
+form.add input,form.add select{flex:1;min-width:130px;border:1.5px solid var(--line);border-radius:12px;padding:10px 13px;font:inherit;font-weight:600;background:var(--surface);color:var(--ink);min-height:44px}
+form.add button{background:var(--teal);color:#fff;border:0;font-weight:800;border-radius:12px;padding:10px 18px;min-height:44px}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:start}
+.col{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.col h4{margin:2px 4px 4px;font-family:Sora;font-size:.92rem;display:flex;justify-content:space-between}
+.col .colsum{color:var(--muted);font-size:.8rem;font-weight:700;margin:0 4px 10px}
+.deal{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:9px}
+.deal b{display:block;line-height:1.25;font-size:.94rem}
+.deal small{color:var(--muted);font-weight:600;font-size:.8rem}
+.deal .amt{display:block;margin:7px 0}
+.deal button{width:100%}
+.empty{color:var(--muted);font-size:.86rem;font-weight:600;padding:8px 4px}
+.search{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;font-weight:600;background:var(--surface);color:var(--ink);margin-bottom:14px;min-height:46px}
+.stockbar{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:7px;max-width:220px}
+.stockbar i{display:block;height:100%;background:var(--teal)}
+.stockbar i.low{background:var(--red)}
+.assistant{margin-top:14px;background:var(--navy);color:#e6f0f7;border-radius:18px;padding:20px}
+.assistant h3{color:#fff}
+.assistant .hint{color:#93aabd}
+.chat{display:grid;gap:9px;margin:12px 0;max-height:300px;overflow:auto}
+.msg{border-radius:14px;padding:11px 14px;font-size:.93rem;max-width:88%}
+.msg.bot{background:#122a42;justify-self:start}
+.msg.me{background:var(--teal);color:#fff;justify-self:end;font-weight:700}
+.prompts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.prompts button{background:#122a42;color:#bfe3d6;border:1px solid #1e4a3c;border-radius:999px;padding:8px 13px;font-weight:700;font-size:.85rem;min-height:38px}
+.ask{display:flex;gap:9px}
+.ask input{flex:1;min-width:0;border:1.5px solid #27465f;background:#0d2236;color:#fff;border-radius:12px;padding:11px 14px;font:inherit;font-weight:600;min-height:46px}
+.ask button{background:var(--lime);color:#12240a;border:0;font-weight:800;border-radius:12px;padding:0 20px;min-height:46px}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.day{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface)}
+.day h4{margin:0 0 10px;font-family:Sora;font-size:.95rem}
+.appt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:8px;font-size:.9rem}
+.appt b{display:block;line-height:1.25}
+.appt small{color:var(--muted);font-weight:600}
+.appt .foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.int-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.int{border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;gap:13px;align-items:flex-start}
+.int .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:Sora;font-weight:800;color:#fff}
+.int b{display:block}.int p{color:var(--muted);font-size:.88rem;margin:2px 0 10px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.pills button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;border-radius:999px;padding:9px 16px;min-height:42px}
+.pills button.on{background:var(--navy);color:var(--lime);border-color:var(--navy)}
+.progress{height:12px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin:8px 0 18px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--lime));transition:width .35s}
+.step{display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.tick{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:transparent;font-weight:800}
+.step.done .tick{background:var(--teal);border-color:var(--teal);color:#fff}
+.step b{display:block}.step p{color:var(--muted);font-size:.9rem}
+.step.done b{text-decoration:line-through;opacity:.65}
+/* advanced modules */
+.dispatch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.crew{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:13px}
+.crew h4{margin:2px 2px 2px;font-family:Sora;font-size:1rem;display:flex;justify-content:space-between;gap:8px}
+.crew .crewmeta{color:var(--muted);font-size:.8rem;font-weight:700;margin:0 2px 11px}
+.stop{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px}
+.stop .seq{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--lime);font-family:Sora;font-weight:800;font-size:.8rem;margin-right:7px;vertical-align:middle}
+.stop b{line-height:1.25;font-size:.94rem}
+.stop small{display:block;color:var(--muted);font-weight:600;margin:5px 0 9px}
+.stop select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-weight:700;font-size:.85rem;background:var(--surface);color:var(--ink)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.toolbar .note{color:var(--muted);font-size:.88rem;font-weight:700}
+.portal-hero{background:var(--navy);color:#e6f0f7;border-radius:18px;padding:22px;margin-bottom:14px}
+.portal-hero h3{color:#fff;font-size:1.25rem}
+.portal-hero p{color:#a9bfd0;font-size:.94rem;margin-top:5px}
+.timeline{display:grid;gap:0}
+.tl{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:.93rem}
+.tl:first-child{border-top:0}
+.tl i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--line)}
+.tl.done i{background:var(--teal)}.tl.now i{background:var(--amber)}
+.tl b{display:block}.tl span{color:var(--muted)}
+.switch{flex:none;width:56px;height:32px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);position:relative;padding:0}
+.switch i{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch.on{background:var(--teal);border-color:var(--teal)}
+.switch.on i{left:27px;background:#fff}
+.cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cost{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface)}
+.cost h3{font-size:1rem;margin-bottom:3px}
+.cost .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
+.cost .nums div{background:var(--surface2);border-radius:11px;padding:10px}
+.cost .nums small{display:block;color:var(--muted);font-weight:800;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em}
+.cost .nums strong{font-family:Sora;font-size:1.02rem}
+.cost label{display:block;font-size:.78rem;font-weight:800;color:var(--muted);margin-top:9px}
+.cost input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;font:inherit;font-weight:700;background:var(--surface);color:var(--ink);margin-top:3px}
+.marginbar{height:10px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.marginbar i{display:block;height:100%;background:var(--teal)}
+.marginbar i.risk{background:var(--amber)}.marginbar i.loss{background:var(--red)}
+.log{display:grid;gap:8px}
+.log div{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:.9rem;font-weight:600}
+/* compare */
+.compare{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.cmp-row{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr 1.2fr;gap:0;border-top:1px solid var(--line)}
+.cmp-row:first-child{border-top:0;background:var(--navy);color:#fff;font-family:Sora;font-weight:700}
+.cmp-row:first-child small{display:block;font-family:Manrope;color:#93aabd;font-weight:700;margin-top:3px}
+.cmp-row>div{padding:15px 17px;font-size:.9rem}
+.cmp-row>div+div{border-left:1px solid var(--line)}
+.cmp-row .feat{font-weight:800}
+.cmp-row .us{font-weight:800;color:var(--teal-d);background:#eef8f3}
+@media(prefers-color-scheme:dark){.cmp-row .us{color:#8fe6c8;background:#0f2a20}}
+.cmp-row:first-child .us{background:#123527;color:var(--lime)}
+.cmp-row:first-child .us small{color:#8fe6c8}
+.cmp-row .them{color:var(--muted)}
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.price{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.price.hot{background:var(--navy);color:#e8f1f7;border-color:var(--navy);box-shadow:var(--shadow)}
+.price h3{font-size:1.1rem}
+.price .num{font-family:Sora;font-size:2.7rem;font-weight:800;letter-spacing:-.03em;margin:12px 0 2px}
+.price .num small{font-size:.95rem;color:var(--muted);font-weight:700}
+.price.hot .num small{color:#93aabd}
+.price .who{color:var(--muted);font-size:.93rem;margin-bottom:18px}
+.price.hot .who{color:#a9bfd0}
+.price ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px;font-size:.94rem;font-weight:600}
+.price li::before{content:"✓ ";color:var(--teal);font-weight:800}
+.price.hot li::before{color:var(--lime)}
+.price .btn{margin-top:auto;width:100%}
+.hot-tag{align-self:flex-start;background:var(--lime);color:#12240a;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:12px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.faq h3{font-size:1.05rem;margin-bottom:7px}.faq p{color:var(--muted);font-size:.95rem}
+footer{background:var(--navy);color:#a9bfd0;padding:48px 0 56px;margin-top:20px}
+footer h2{color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);max-width:30rem}
+.foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+footer a{color:var(--lime);font-weight:800}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--navy);color:#fff;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 16px 44px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center;font-size:.93rem}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){
+.hero-grid{grid-template-columns:1fr}
+.problems,.prices{grid-template-columns:1fr 1fr}
+.kpis{grid-template-columns:1fr 1fr}
+.pipeline{grid-template-columns:1fr 1fr}
+.dispatch{grid-template-columns:1fr 1fr}
+.cal{grid-template-columns:1fr 1fr}
+.cmp-row{grid-template-columns:1fr}
+.cmp-row:first-child{display:none}
+.cmp-row>div+div{border-left:0;border-top:1px dashed var(--line)}
+.cmp-row>div{padding:10px 16px}
+.cmp-row .feat{font-family:Sora;padding-top:16px}
+.cmp-row [data-label]::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.grid2{grid-template-columns:1fr}
+.console-body{grid-template-columns:1fr}
+.side{border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+.side button{width:auto;padding:9px 13px}
+.side .badge{margin-left:2px}
+}
+@media(max-width:620px){
+section{padding:46px 0}
+.problems,.prices,.faq,.int-grid,.cal,.cost-grid{grid-template-columns:1fr}
+.pipeline,.dispatch{grid-template-columns:1fr}
+.view{padding:18px 14px}
+.cmp-row{grid-template-columns:1fr}
+.cmp-row>div+div{border-left:0;border-top:1px dashed var(--line)}
+.cmp-row:first-child{display:none}
+.cmp-row>div{padding:11px 16px}
+.cmp-row .feat{font-family:Sora;font-weight:700;padding-top:16px}
+.kpis{grid-template-columns:1fr 1fr}
+.hero{padding:40px 0 48px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* benchmark upgrade */
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--lime);color:#12240a;font-weight:800;padding:10px 16px;border-radius:10px}.skip:focus{top:12px}
+body.large-text{font-size:18px}
+body.high-contrast{--muted:#243746;--line:#7d90a2}
+@media(prefers-color-scheme:dark){body.high-contrast{--muted:#d7e5ef;--line:#5b7d9b}}
+.dd{position:relative}
+.dd>button,.icon-btn{background:none;border:0;color:#c7d6e2;font-weight:700;font-size:.92rem;padding:9px 12px;border-radius:999px;min-height:40px}
+.dd>button:hover,.icon-btn:hover{background:#14304a;color:#fff}
+.dd-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:230px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;display:none;z-index:80}
+.dd.open .dd-menu{display:block}
+.dd-menu button,.dd-menu a{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px;font-size:.92rem}
+.dd-menu button:hover,.dd-menu a:hover{background:var(--surface2);color:var(--ink)}
+.icon-btn{position:relative}
+.n-badge{position:absolute;top:2px;right:2px;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+.drawer{position:fixed;top:64px;right:16px;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);z-index:120;padding:20px;display:none}
+.drawer.open{display:block}
+.drawer h2{font-size:1.25rem}
+.notif{padding:13px 0;border-top:1px solid var(--line)}
+.notif b{display:block}.notif p{color:var(--muted);font-size:.9rem;margin:3px 0 8px}
+.ai-fab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:130;background:var(--navy);color:#fff;border:2px solid var(--lime);border-radius:999px;padding:13px 19px;font-weight:800;box-shadow:0 18px 44px rgba(0,0,0,.35);min-height:52px}
+.ai-fab span{color:var(--lime)}
+.ai-panel{position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:140;width:min(410px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;background:var(--navy);color:#e6f0f7;border:1px solid #27465f;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5);padding:20px;display:none}
+.ai-panel.open{display:block}
+.ai-panel h2{color:#fff;font-size:1.3rem}
+.ai-panel .hint{color:#93aabd;font-size:.86rem;margin:5px 0 12px}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.x{background:#122a42;color:#fff;border:1px solid #27465f;border-radius:50%;width:38px;height:38px;font-weight:800;flex:none}
+.drawer .x{background:var(--surface2);color:var(--ink);border-color:var(--line)}
+.ai-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.ai-actions button{background:var(--lime);color:#12240a;border:0;border-radius:999px;padding:9px 13px;font-weight:800;font-size:.85rem}
+.ai-form{display:grid;gap:8px;background:#0d2236;border:1px solid #27465f;border-radius:16px;padding:14px;margin:12px 0}
+.ai-form label{font-size:.8rem;font-weight:800;color:#b9cbd9}
+.ai-form input,.ai-form select{width:100%;border:1.5px solid #27465f;background:#081522;color:#fff;border-radius:10px;padding:10px 12px;font:inherit;margin-top:3px}
+.ai-form button{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px;font-weight:800}
+.tour{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:150;width:min(480px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px;display:none}
+.tour.open{display:block}.tour h2{font-size:1.3rem;margin:6px 0}.tour p{color:var(--muted)}
+.tour-nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.analytics{margin-top:14px}
+@media(max-width:700px){.dd-menu{left:auto;right:0}nav a{padding:8px 9px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to live demo</a>
+<nav aria-label="Main navigation"><div class="nav-in" id="mainNav">
+<span class="free-pill">Free to start · No card</span><span class="sp"></span>
+<a href="#problems">Problems we solve</a><a href="#demo">Live demo</a><a href="#compare">Vs. the giants</a><a href="#pricing">Pricing</a>
+<a class="cta" href="#demo">Try it free</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow"><i></i> Built for small business, not enterprise</span>
+<h1>Run your whole business from <em>one screen.</em></h1>
+<p class="lede">Leads, dispatch with route optimization, a client portal, automatic follow-ups, job costing, invoices, bookings, inventory, marketing and reports — plus an assistant that tells you what needs attention today. Set against Jobber, Housecall Pro and HubSpot below, and built to put more of the work in one place for one low price.</p>
+<div class="hero-cta">
+<a class="btn btn-lime" href="#demo">Open the live demo</a>
+<a class="btn btn-ghost" href="#pricing">See honest pricing</a>
+</div>
+<p class="micro">Free first. No credit card. No contracts. Set up in minutes, not weeks.</p>
+<div class="replace" aria-label="Tools this replaces">
+<span><b>1</b> login instead of 5</span><span>CRM</span><span>Dispatch + routes</span><span>Client portal</span><span>Automations</span><span>Job costing</span><span>Invoicing</span><span>Inventory</span><span>AI assistant</span>
+</div>
+</div>
+<div class="preview" aria-label="Demo preview">
+<div class="preview-head"><b>Today at a glance</b><span class="sample-tag">Sample data</span></div>
+<div class="pv-kpis" id="pvKpis"></div>
+<div class="pv-insight" id="pvInsight"></div>
+</div>
+</div></header>
+
+<section id="problems"><div class="wrap">
+<div class="sec-head"><span class="kick">The real problems</span><h2>Small businesses don't fail from lack of effort. They leak.</h2>
+<p>Leads forgotten in a notebook. Invoices paid three weeks late. No-shows. Empty shelves. Every leak below has a working fix in the demo — try each one yourself.</p></div>
+<div class="problems" id="problemsGrid"></div>
+</div></section>
+
+<section class="console-sec" id="demo"><div class="wrap">
+<div class="sec-head"><span class="kick">Live demo — click everything</span><h2>A working interactive demo, not screenshots.</h2>
+<p>Add a lead, optimize the crew's routes, approve work in the client portal, run automatic follow-ups, test a job's margin, send an invoice and mark it paid. Every number on the dashboard updates instantly.</p></div>
+<div class="console">
+<div class="console-bar">
+<div class="biz"><span class="avatar">B</span><span><b>Brightline Home Services</b><small>Malden, MA · 6-person team</small></span></div>
+<span class="tag-sample">Sample demo business</span>
+<span style="flex:1"></span>
+<button class="small-btn" id="resetBtn" type="button">Reset demo</button>
+<button class="small-btn solid" id="setupBtn" type="button">Set up my business</button>
+</div>
+<div class="console-body">
+<aside class="side" id="side" aria-label="Business modules"></aside>
+<main class="view" id="view"></main>
+</div>
+</div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:14px;font-weight:600">This is an interactive early-access demo: sample data lives only in this tab so you can experiment freely. Saved accounts and live payments arrive with the early-access launch — email Tope to join it.</p>
+</div></section>
+
+<section id="compare"><div class="wrap">
+<div class="sec-head"><span class="kick">Head to head</span><h2>The big names, side by side.</h2>
+<p>Compared here at entry prices of $29/month for Jobber Core, $59/month for Housecall Pro, and free or $9 per seat for HubSpot — before higher plans, hubs and add-ons. Tope Business OS puts field operations, CRM, money, marketing and an assistant in one system: free first, $12 Pro.</p></div>
+<div class="compare" id="compareTable"></div>
+<p style="color:var(--muted);font-size:.86rem;margin-top:13px;font-weight:600">Entry prices are shown for comparison. Competitor features vary by plan, hub and add-on, and pricing changes — check each company's site for current details. Tope features marked “in the demo” work in the interactive demo above; saved accounts and live payments arrive with early access.</p>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<div class="sec-head"><span class="kick">Pricing</span><h2>Free first. Cheap forever.</h2>
+<p>The demo is free with no card. Early-access tiers are priced below one missed job — no contracts, cancel any month.</p></div>
+<div class="prices">
+<div class="price"><h3>Starter</h3><div class="num">$0<small> / forever</small></div><p class="who">For owners getting organized. No card, ever, to begin.</p>
+<ul><li>CRM pipeline &amp; contacts</li><li>Invoicing &amp; payment tracking</li><li>Booking calendar</li><li>Dashboard &amp; daily insights</li><li>1 user · 100 customers</li></ul>
+<a class="btn btn-line" href="#demo">Start free in the demo</a></div>
+<div class="price hot"><span class="hot-tag">Most popular</span><h3>Pro</h3><div class="num">$12<small> / month</small></div><p class="who">The full operating system for a growing business.</p>
+<ul><li>Everything in Starter, unlimited customers</li><li>Crew dispatch &amp; route optimization</li><li>Client portal with approvals &amp; messages</li><li>Automatic follow-ups &amp; job costing</li><li>Inventory, marketing &amp; AI assistant</li><li>Reports, exports &amp; integrations</li><li>Up to 5 team members — one flat price, not per seat</li></ul>
+<a class="btn btn-lime" href="mailto:Badejotope1212@gmail.com?subject=Tope%20Business%20OS%20Pro%20%E2%80%94%20early%20access&body=Hi%20Tope%2C%20I%20run%20a%20small%20business%20and%20want%20early%20access%20to%20Tope%20Business%20OS%20Pro.">Get Pro early access</a></div>
+<div class="price"><h3>Team</h3><div class="num">$29<small> / month</small></div><p class="who">For crews, clinics and shops with people in the field.</p>
+<ul><li>Everything in Pro</li><li>Unlimited team members &amp; roles</li><li>Multi-location inventory &amp; crews</li><li>Approval queues &amp; advanced reports</li><li>Priority support from a real human</li></ul>
+<a class="btn btn-line" href="mailto:Badejotope1212@gmail.com?subject=Tope%20Business%20OS%20Team%20%E2%80%94%20early%20access&body=Hi%20Tope%2C%20I%20run%20a%20team%20and%20want%20early%20access%20to%20Tope%20Business%20OS%20Team.">Get Team early access</a></div>
+</div>
+</div></section>
+
+<section style="padding-top:6px"><div class="wrap">
+<div class="sec-head"><span class="kick">Straight answers</span><h2>No enterprise games.</h2></div>
+<div class="faq">
+<div><h3>Do I need a credit card to start?</h3><p>No. The free tier is free first, with no card and no trial countdown. Paid early-access tiers come later, only if you want them.</p></div>
+<div><h3>I'm not technical. Can I actually use this?</h3><p>Yes — the guided setup asks what kind of business you run and turns on only the modules you need, in plain language. Try the “Set up my business” flow in the demo.</p></div>
+<div><h3>Does it replace my accountant?</h3><p>No, and it shouldn't. It keeps invoices, payments and exports clean so your accountant — or QuickBooks — gets tidy numbers instead of a shoebox.</p></div>
+<div><h3>Who builds and supports it?</h3><p>Tope Badejo, an IT project manager specializing in cybersecurity &amp; AI, based in Malden, MA. You talk to the person who built it, not a ticket queue.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap foot-grid">
+<div><h2>Stop renting five systems. Own one.</h2>
+<p style="margin-top:12px">Built by Tope Badejo · Malden, MA · <a href="mailto:Badejotope1212@gmail.com">Badejotope1212@gmail.com</a></p></div>
+<a class="btn btn-lime" href="#demo">Try the free demo</a>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<aside class="drawer" id="notifDrawer" role="dialog" aria-modal="false" aria-labelledby="notifTitle"></aside>
+<button class="ai-fab" id="aiFab" type="button" aria-haspopup="dialog" aria-expanded="false"><span>●</span> Ask Business AI</button>
+<section class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle"></section>
+<div class="tour" id="tourCard" role="dialog" aria-modal="false" aria-labelledby="tourTitle"></div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+var toastT;
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2600)}
+
+var STAGES=["New lead","Contacted","Quoted","Won"];
+var seed=function(){return{
+leads:[
+{name:"Maria Santos",job:"Kitchen remodel estimate",value:18400,stage:2,days:1,source:"Google"},
+{name:"James O'Neill",job:"Water heater replacement",value:2350,stage:1,days:4,source:"Referral"},
+{name:"Priya Nair",job:"Bathroom tile + vanity",value:6900,stage:0,days:0,source:"Website"},
+{name:"Derek Walsh",job:"Deck repair",value:4100,stage:2,days:6,source:"Google"},
+{name:"Alicia Gomez",job:"Full home deep clean plan",value:1200,stage:0,days:1,source:"Instagram"},
+{name:"Tom Becker",job:"Electrical panel upgrade",value:3800,stage:1,days:2,source:"Referral"},
+{name:"Grace Liu",job:"Basement finishing",value:26500,stage:3,days:0,source:"Website"},
+{name:"Samir Haddad",job:"HVAC tune-up contract",value:1800,stage:3,days:0,source:"Repeat client"}],
+invoices:[
+{id:"INV-1042",client:"Grace Liu",amount:7950,status:"Paid",due:"Deposit · basement"},
+{id:"INV-1043",client:"Samir Haddad",amount:1800,status:"Paid",due:"HVAC contract"},
+{id:"INV-1044",client:"Rosa Delgado",amount:3260,status:"Overdue",due:"9 days overdue"},
+{id:"INV-1045",client:"Kevin Doyle",amount:1475,status:"Sent",due:"Due in 4 days"},
+{id:"INV-1046",client:"Brightline Property Mgmt",amount:5680,status:"Sent",due:"Due in 7 days"},
+{id:"INV-1047",client:"Helen Park",amount:920,status:"Overdue",due:"3 days overdue"}],
+bookings:[
+{day:"Monday",time:"8:00 AM",client:"Grace Liu",service:"Basement framing — day 1",status:"Confirmed"},
+{day:"Monday",time:"1:30 PM",client:"Priya Nair",service:"Bathroom measure & quote",status:"Pending"},
+{day:"Tuesday",time:"9:00 AM",client:"Samir Haddad",service:"HVAC tune-up",status:"Confirmed"},
+{day:"Wednesday",time:"10:00 AM",client:"Maria Santos",service:"Kitchen design review",status:"Confirmed"},
+{day:"Thursday",time:"8:30 AM",client:"Kevin Doyle",service:"Faucet + disposal install",status:"Pending"},
+{day:"Friday",time:"11:00 AM",client:"Helen Park",service:"Punch-list walkthrough",status:"Confirmed"}],
+inventory:[
+{item:"Copper pipe 3/4in (10 ft)",sku:"PL-034",stock:6,min:12,price:28},
+{item:"GFCI outlets",sku:"EL-112",stock:44,min:20,price:19},
+{item:"Drywall sheets 4x8",sku:"BD-208",stock:18,min:15,price:16},
+{item:"Water heater 50 gal",sku:"PL-500",stock:2,min:3,price:689},
+{item:"Paint — interior eggshell (gal)",sku:"PT-077",stock:31,min:10,price:42},
+{item:"HVAC filters MERV-11",sku:"HV-311",stock:9,min:16,price:14}],
+campaigns:[
+{name:"Spring tune-up offer",channel:"Email",status:"Live",sent:412,replies:38},
+{name:"Past clients: $50 off repairs",channel:"Text",status:"Live",sent:186,replies:27},
+{name:"Review request after every job",channel:"Automatic",status:"Live",sent:94,replies:61},
+{name:"Kitchen remodel showcase",channel:"Instagram",status:"Draft",sent:0,replies:0}],
+months:[["Jul",14200],["Aug",16850],["Sep",15900],["Oct",19300],["Nov",22100],["Dec",24600]],
+dispatch:[
+{client:"Grace Liu",job:"Basement framing",area:"Malden",window:"8–10 AM",tech:"Maya",mins:150,x:9,y:8,priority:"High"},
+{client:"Kevin Doyle",job:"Faucet + disposal",area:"Medford",window:"10 AM–12 PM",tech:"Maya",mins:90,x:2,y:3,priority:"Normal"},
+{client:"Helen Park",job:"Punch-list walkthrough",area:"Melrose",window:"1–3 PM",tech:"Maya",mins:60,x:10,y:2,priority:"Normal"},
+{client:"Priya Nair",job:"Bathroom measure",area:"Somerville",window:"3–5 PM",tech:"Maya",mins:60,x:3,y:9,priority:"High"},
+{client:"Samir Haddad",job:"HVAC tune-up",area:"Everett",window:"8–10 AM",tech:"Jordan",mins:90,x:8,y:3,priority:"Normal"},
+{client:"Rosa Delgado",job:"Water-heater check",area:"Revere",window:"10 AM–12 PM",tech:"Jordan",mins:60,x:12,y:9,priority:"High"},
+{client:"Tom Becker",job:"Panel-upgrade survey",area:"Medford",window:"1–3 PM",tech:"Jordan",mins:75,x:2,y:5,priority:"Normal"},
+{client:"Maria Santos",job:"Kitchen design review",area:"Malden",window:"8–10 AM",tech:"Luis",mins:90,x:6,y:7,priority:"High"},
+{client:"Derek Walsh",job:"Deck repair",area:"Stoneham",window:"10 AM–1 PM",tech:"Luis",mins:180,x:4,y:12,priority:"Normal"},
+{client:"Alicia Gomez",job:"Deep-clean walkthrough",area:"Chelsea",window:"2–4 PM",tech:"Luis",mins:60,x:11,y:4,priority:"Normal"}],
+routeSaved:null,
+costing:[
+{job:"Grace Liu — Basement finishing",revenue:26500,hours:180,rate:38,materials:7200,other:1400,target:30},
+{job:"Maria Santos — Kitchen remodel",revenue:18400,hours:150,rate:38,materials:6800,other:1100,target:30},
+{job:"Derek Walsh — Deck repair",revenue:4100,hours:42,rate:36,materials:1500,other:320,target:28},
+{job:"Samir Haddad — HVAC contract",revenue:1800,hours:12,rate:42,materials:260,other:120,target:35}],
+automations:{quiet:true,quote:true,invoice:true,booking:true,review:true,stock:false},
+customRules:[],activity:[],
+portal:{approved:false,paidChange:false,messages:[["Brightline","Framing starts Monday at 8:00 AM. Maya is your crew lead — everything you need is right here."]],requests:[]},
+setupType:"Home services",setupDone:[0],integrations:[],chat:[]
+}};
+var S=seed(), view="dashboard", crmQuery="";
+
+var MODULES=[["dashboard","Dashboard"],["crm","CRM pipeline"],["dispatch","Dispatch & routes"],["portal","Client portal"],["automations","Automatic follow-ups"],["costing","Job costing"],["money","Invoicing"],["bookings","Bookings"],["inventory","Inventory"],["marketing","Marketing"],["reports","Reports"],["integrations","Integrations"],["setup","Set up"]];
+var TECHS=["Maya","Jordan","Luis"];
+function legMiles(a,b){return Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2))*1.25}
+function routeMiles(list){var depot={x:6,y:5},m=0,prev=depot;list.forEach(function(j){m+=legMiles(prev,j);prev=j});if(list.length)m+=legMiles(prev,depot);return m}
+function totalMiles(){return TECHS.reduce(function(a,t){return a+routeMiles(S.dispatch.filter(function(j){return j.tech===t}))},0)}
+function jobCost(c){var labor=c.hours*c.rate,total=labor+c.materials+c.other,profit=c.revenue-total;return{labor:labor,total:total,profit:profit,margin:c.revenue?profit/c.revenue*100:0}}
+
+function totals(){
+var paid=S.invoices.filter(function(i){return i.status==="Paid"}).reduce(function(a,i){return a+i.amount},0);
+var open=S.invoices.filter(function(i){return i.status!=="Paid"});
+var overdue=open.filter(function(i){return i.status==="Overdue"});
+var pipe=S.leads.filter(function(l){return l.stage<3}).reduce(function(a,l){return a+l.value},0);
+var low=S.inventory.filter(function(i){return i.stock<i.min});
+return{paid:paid,open:open,openAmt:open.reduce(function(a,i){return a+i.amount},0),overdue:overdue,overdueAmt:overdue.reduce(function(a,i){return a+i.amount},0),pipe:pipe,low:low,
+pending:S.bookings.filter(function(b){return b.status==="Pending"}),stale:S.leads.filter(function(l){return l.stage<3&&l.days>=4})};
+}
+function insights(){
+var t=totals(),out=[];
+if(t.overdue.length)out.push(["var(--red)",money(t.overdueAmt)+" is overdue across "+t.overdue.length+" invoice"+(t.overdue.length>1?"s":""),"Send a polite reminder today — late invoices rarely fix themselves.","money"]);
+if(t.stale.length)out.push(["var(--amber)",t.stale.length+" lead"+(t.stale.length>1?"s have":" has")+" gone quiet",t.stale.map(function(l){return l.name+" ("+l.days+" days)"}).join(", ")+". A 2-minute follow-up wins jobs.","crm"]);
+if(t.low.length)out.push(["var(--red)",t.low.length+" item"+(t.low.length>1?"s":"")+" below minimum stock",t.low.map(function(i){return i.item}).join(", ")+". Reorder before a job stalls.","inventory"]);
+if(t.pending.length)out.push(["var(--blue)",t.pending.length+" booking"+(t.pending.length>1?"s":"")+" still unconfirmed","Confirm now to cut no-shows and protect the crew's schedule.","bookings"]);
+var risk=S.costing.filter(function(c){return jobCost(c).margin<c.target});
+if(risk.length)out.push(["var(--amber)",risk.length+" job"+(risk.length>1?"s are":" is")+" below target margin",risk.map(function(c){return c.job.split(" — ")[0]+" at "+Math.round(jobCost(c).margin)+"%"}).join(", ")+". Check labor and materials before the job ends, not after.","costing"]);
+out.push(["var(--teal)","Pipeline is worth "+money(t.pipe),"Quoted work is your fastest revenue — chase quotes before hunting new leads.","crm"]);
+return out;
+}
+function chartSVG(h){
+var max=Math.max.apply(null,S.months.map(function(m){return m[1]}));
+var w=560,bw=58,gap=(w-bw*S.months.length)/(S.months.length+1),bars="";
+S.months.forEach(function(m,i){
+var bh=Math.round((m[1]/max)*(h-46)),x=gap+i*(bw+gap),y=h-26-bh,last=i===S.months.length-1;
+bars+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="8" fill="'+(last?"#0aa37c":"#c3d2de")+'"/>'
++'<text x="'+(x+bw/2)+'" y="'+(y-7)+'" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">$'+Math.round(m[1]/1000)+'k</text>'
++'<text x="'+(x+bw/2)+'" y="'+(h-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#7d90a2">'+m[0]+'</text>';});
+return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="Sample monthly revenue chart, July to December">'+bars+'</svg>';
+}
+function kpiCards(){
+var t=totals();
+return '<div class="kpis">'
++'<div class="kpi"><small>Collected</small><strong>'+money(t.paid)+'</strong><span class="good">Paid invoices in demo</span></div>'
++'<div class="kpi"><small>Outstanding</small><strong>'+money(t.openAmt)+'</strong><span class="'+(t.overdue.length?"bad":"good")+'">'+(t.overdue.length?money(t.overdueAmt)+" overdue":"Nothing overdue")+'</span></div>'
++'<div class="kpi"><small>Open pipeline</small><strong>'+money(t.pipe)+'</strong><span>'+S.leads.filter(function(l){return l.stage<3}).length+' active leads</span></div>'
++'<div class="kpi"><small>Jobs this week</small><strong>'+S.bookings.length+'</strong><span class="'+(t.pending.length?"warn":"good")+'">'+(t.pending.length?t.pending.length+" to confirm":"All confirmed")+'</span></div></div>';
+}
+function chip(s){var m={Paid:"c-green",Overdue:"c-red",Sent:"c-blue",Confirmed:"c-green",Pending:"c-amber",Live:"c-green",Draft:"c-gray"};return '<span class="chip '+(m[s]||"c-gray")+'">'+esc(s)+'</span>'}
+
+var VIEWS={
+dashboard:function(){
+var ins=insights();
+return '<h2>Good morning. Here is your business.</h2><p class="sub">Sample data for Brightline Home Services — every action you take in any module updates this screen.</p>'
++kpiCards()
++'<div class="grid2"><div class="panel"><h3>Revenue trend</h3><p class="hint">Sample monthly revenue · December is the current month</p>'+chartSVG(210)+'</div>'
++'<div class="panel"><h3>Assistant insights</h3><p class="hint">Computed live from your demo data — not generic tips</p>'
++ins.map(function(x){return '<div class="insight"><i style="background:'+x[0]+'"></i><div style="flex:1"><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div><button class="small-btn" data-go="'+x[3]+'">Fix it</button></div>'}).join("")
++'</div></div>'
++'<div class="assistant"><h3>Ask your business assistant</h3><p class="hint">It answers from the numbers in this demo — invoices, leads, stock and bookings.</p>'
++'<div class="prompts">'+["What needs attention today?","Who owes me money?","Which job has the thinnest margin?","How do the crew routes look?","How do you compare to Jobber?"].map(function(q){return '<button data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("")+'</div>'
++'<div class="chat" id="chat">'+(S.chat.length?S.chat.map(function(m){return '<div class="msg '+m[0]+'">'+esc(m[1])+'</div>'}).join(""):'<div class="msg bot">Ask me about overdue money, quiet leads, low stock, or this week\'s jobs.</div>')+'</div>'
++'<form class="ask" id="askForm"><input id="askInput" placeholder="e.g. Who owes me money?" aria-label="Ask the assistant"/><button>Ask</button></form></div>';
+},
+crm:function(){
+var q=crmQuery.toLowerCase();
+var leads=S.leads.filter(function(l){return !q||(l.name+" "+l.job+" "+l.source).toLowerCase().indexOf(q)>-1});
+return '<h2>CRM pipeline</h2><p class="sub">No lead lives in a notebook again. Move a deal forward and watch the dashboard react.</p>'
++'<form class="add" id="leadForm"><input name="name" required placeholder="Customer name" aria-label="Customer name"/><input name="job" required placeholder="What do they need?" aria-label="Job"/><input name="value" type="number" min="1" required placeholder="Value $" aria-label="Value in dollars" style="max-width:140px"/><button>Add lead</button></form>'
++'<input class="search" id="crmSearch" placeholder="Search customers, jobs or sources…" value="'+esc(crmQuery)+'" aria-label="Search leads"/>'
++'<div class="pipeline">'+STAGES.map(function(st,si){
+var col=leads.filter(function(l){return l.stage===si});
+return '<div class="col"><h4>'+st+'<span>'+col.length+'</span></h4><p class="colsum">'+money(col.reduce(function(a,l){return a+l.value},0))+'</p>'
++(col.length?col.map(function(l){var i=S.leads.indexOf(l);
+return '<div class="deal"><b>'+esc(l.name)+'</b><small>'+esc(l.job)+' · '+esc(l.source)+(l.days>=4&&si<3?' · <span style="color:var(--red);font-weight:800">'+l.days+' days quiet</span>':'')+'</small><span class="amt">'+money(l.value)+'</span>'
++(si<3?'<button class="small-btn solid" data-advance="'+i+'">Move to '+STAGES[si+1]+' →</button>':'<span class="chip c-green">Won — invoice it</span>')+'</div>'}).join(""):'<p class="empty">Nothing here yet.</p>')
++'</div>'}).join("")+'</div>';
+},
+dispatch:function(){
+var mins=S.dispatch.reduce(function(a,j){return a+j.mins},0);
+return '<h2>Dispatch &amp; route optimization</h2><p class="sub">Today\'s crew board. Reassign any job, then optimize — the demo recalculates every route from the shop and back.</p>'
++'<div class="kpis"><div class="kpi"><small>Jobs today</small><strong>'+S.dispatch.length+'</strong><span>Across '+TECHS.length+' crew leads</span></div>'
++'<div class="kpi"><small>Route miles</small><strong>'+totalMiles().toFixed(1)+'</strong><span>Sample distances, shop round trip</span></div>'
++'<div class="kpi"><small>Crew hours booked</small><strong>'+(mins/60).toFixed(1)+'</strong><span>Before travel time</span></div>'
++'<div class="kpi"><small>Optimization</small><strong>'+(S.routeSaved==null?"—":S.routeSaved.toFixed(1)+" mi")+'</strong><span class="'+(S.routeSaved>0?"good":"")+'">'+(S.routeSaved==null?"Not run yet":S.routeSaved>0?"Saved vs. previous order":"Already the shortest order")+'</span></div></div>'
++'<div class="toolbar"><button class="btn btn-teal" id="optimizeBtn" type="button">Optimize all routes</button><span class="note">Nearest-stop sequencing per crew, computed live from the sample job locations. Time windows stay visible so a human can override.</span></div>'
++'<div class="dispatch">'+TECHS.map(function(t){
+var list=S.dispatch.filter(function(j){return j.tech===t}),load=list.reduce(function(a,j){return a+j.mins},0);
+return '<div class="crew"><h4>'+t+'<span>'+list.length+' jobs</span></h4><p class="crewmeta">'+(load/60).toFixed(1)+' hrs booked · '+routeMiles(list).toFixed(1)+' route miles'+(load>450?' · overloaded':'')+'</p>'
++(list.length?list.map(function(j,n){var i=S.dispatch.indexOf(j);
+return '<div class="stop"><span class="seq">'+(n+1)+'</span><b>'+esc(j.client)+'</b> '+(j.priority==="High"?'<span class="chip c-amber">High</span>':'')
++'<small>'+esc(j.job)+' · '+esc(j.area)+'<br>'+esc(j.window)+' · '+j.mins+' min on site</small>'
++'<select data-tech="'+i+'" aria-label="Assign '+esc(j.client)+' to crew lead">'+TECHS.map(function(x){return '<option'+(x===t?" selected":"")+'>'+x+'</option>'}).join("")+'</select></div>'}).join(""):'<p class="empty">No jobs — available for emergencies.</p>')
++'</div>'}).join("")+'</div>';
+},
+portal:function(){
+var p=S.portal,inv=S.invoices.map(function(x,i){return[x,i]}).filter(function(x){return x[0].client==="Grace Liu"});
+return '<h2>Client portal</h2><p class="sub">What your customer sees — no app download, no phone tag. Try it as Grace Liu.</p>'
++'<div class="portal-hero"><span class="sample-tag">Sample client view</span><h3 style="margin-top:10px">Hi Grace — your basement finishing project</h3><p>Contract '+money(26500)+' · Crew lead Maya · Framing starts Monday 8:00 AM · 38% through the plan</p><div class="progress" style="margin:14px 0 0"><i style="width:38%"></i></div></div>'
++'<div class="grid2"><div class="panel"><h3>Project timeline</h3><p class="hint">Updated by the crew, visible without calling the office</p><div class="timeline">'
++[["done","Contract signed & deposit paid","Deposit invoice INV-1042 · "+money(7950)],["done","Permits & materials","Materials staged, inspection booked"],["now","Framing — starts Monday","Maya and crew, 8:00 AM arrival window"],["","Electrical, plumbing & inspection","Scheduled after framing sign-off"],["","Finishes & final walkthrough","Punch list agreed together in the portal"]].map(function(x){return '<div class="tl '+x[0]+'"><i></i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join("")
++'</div></div>'
++'<div class="panel"><h3>Needs your approval</h3><p class="hint">Change orders approved here flow straight into invoicing and job costing</p>'
++(p.approved?'<div class="row"><div class="main"><b>Egress window upgrade</b><small>Approved in the portal · invoice created automatically</small></div><span class="amt">'+money(1850)+'</span><span class="chip c-green">Approved</span></div>'
+:'<div class="row"><div class="main"><b>Egress window upgrade</b><small>Larger egress window + well, installed during framing</small></div><span class="amt">'+money(1850)+'</span></div><button class="btn btn-teal" id="approveChange" type="button" style="width:100%;margin-top:8px">Approve change order</button>')
++'<h3 style="margin-top:20px">Your invoices</h3>'
++inv.map(function(x){return '<div class="row"><div class="main"><b>'+x[0].id+'</b><small>'+esc(x[0].due)+'</small></div><span class="amt">'+money(x[0].amount)+'</span>'+chip(x[0].status)+(x[0].status!=="Paid"?'<button class="small-btn solid" data-pay="'+x[1]+'">Pay in demo</button>':'')+'</div>'}).join("")
++'</div></div>'
++'<div class="grid2" style="margin-top:14px"><div class="panel"><h3>Messages</h3><p class="hint">One thread per job — not lost across texts and email</p>'
++p.messages.map(function(m){return '<div class="row"><div class="main"><b>'+esc(m[0])+'</b><small>'+esc(m[1])+'</small></div></div>'}).join("")
++'<form class="add" id="portalMsg" style="margin:14px 0 0"><input name="msg" required placeholder="Message Brightline…" aria-label="Message"/><button>Send</button></form></div>'
++'<div class="panel"><h3>Request more work</h3><p class="hint">Requests land in the CRM pipeline instantly — try it, then check CRM</p>'
++'<form class="add" id="portalRequest" style="margin:0"><input name="req" required placeholder="e.g. Add a bathroom rough-in" aria-label="New request"/><button>Request</button></form>'
++(p.requests.length?p.requests.map(function(r){return '<div class="row"><div class="main"><b>'+esc(r)+'</b><small>Sent to Brightline · now a CRM lead</small></div><span class="chip c-blue">Received</span></div>'}).join(""):'<p class="empty" style="margin-top:10px">No extra requests yet.</p>')
++'</div></div>';
+},
+automations:function(){
+var t=totals();
+var rules=[
+["quiet","Quiet-lead rescue","A lead untouched for 4+ days gets a friendly check-in and a task for the owner.",t.stale.length+" waiting"],
+["quote","Quote follow-up","Day 2 and day 5 nudges on every open quote, with one-tap approval in the client portal.",S.leads.filter(function(l){return l.stage===2}).length+" open quotes"],
+["invoice","Overdue-invoice sequence","Polite, firm reminders with a card-payment link until the invoice is paid.",t.overdue.length+" overdue"],
+["booking","Booking confirmations","Confirmations and day-before reminders so crews never arrive to a locked door.",t.pending.length+" unconfirmed"],
+["review","Review requests","Every finished job asks for a review while the customer is still delighted.",S.leads.filter(function(l){return l.stage===3}).length+" won jobs"],
+["stock","Low-stock reorder alerts","The owner is warned before a missing part stalls a job.",t.low.length+" low items"]];
+return '<h2>Automatic follow-ups</h2><p class="sub">The follow-up work owners forget, done on schedule. Toggle rules, then run today\'s queue in the demo.</p>'
++'<div class="toolbar"><button class="btn btn-teal" id="runAutos" type="button">Run today\'s automations (demo)</button><span class="note">Demo simulation only — nothing is emailed or texted from this page.</span></div>'
++'<div class="panel">'+rules.map(function(r){
+var on=S.automations[r[0]];
+return '<div class="row"><div class="main"><b>'+r[1]+'</b><small>'+r[2]+'</small></div><span class="chip '+(on?"c-green":"c-gray")+'">'+r[3]+'</span><button class="switch'+(on?" on":"")+'" data-auto="'+r[0]+'" role="switch" aria-checked="'+on+'" aria-label="Toggle '+r[1]+'"><i></i></button></div>'}).join("")+'</div>'
++'<div class="panel" style="margin-top:14px"><h3>Build your own rule</h3><p class="hint">Trigger, timing, channel — no developer, no add-on fee</p>'
++'<form class="add" id="ruleForm" style="margin:0"><select name="trigger" aria-label="Trigger"><option>New lead arrives</option><option>Quote sent</option><option>Job finished</option><option>Invoice overdue</option><option>Client quiet 6 months</option></select><select name="delay" aria-label="Timing"><option>Immediately</option><option>After 2 days</option><option>After 5 days</option><option>After 30 days</option></select><select name="channel" aria-label="Channel"><option>Text</option><option>Email</option><option>Client portal</option><option>Owner task</option></select><button>Add rule</button></form>'
++(S.customRules.length?S.customRules.map(function(r){return '<div class="row"><div class="main"><b>'+esc(r)+'</b></div><span class="chip c-violet">Your rule</span></div>'}).join(""):'')
++'</div>'
++'<div class="panel" style="margin-top:14px"><h3>Automation activity</h3><p class="hint">Exactly what the system did, in plain language</p>'
++(S.activity.length?'<div class="log">'+S.activity.map(function(a){return '<div>'+esc(a)+'</div>'}).join("")+'</div>':'<p class="empty">Nothing run yet — press the green button above.</p>')+'</div>';
+},
+costing:function(){
+var rev=S.costing.reduce(function(a,c){return a+c.revenue},0),prof=S.costing.reduce(function(a,c){return a+jobCost(c).profit},0);
+var risk=S.costing.filter(function(c){return jobCost(c).margin<c.target});
+return '<h2>Job costing</h2><p class="sub">Know a job\'s real margin while you can still fix it. Change any number — profit recalculates instantly.</p>'
++'<div class="kpis"><div class="kpi"><small>Contract value</small><strong>'+money(rev)+'</strong><span>'+S.costing.length+' sample jobs</span></div>'
++'<div class="kpi"><small>Projected profit</small><strong>'+money(prof)+'</strong><span>After labor, materials &amp; other costs</span></div>'
++'<div class="kpi"><small>Blended margin</small><strong>'+Math.round(prof/rev*100)+'%</strong><span>Across all sample jobs</span></div>'
++'<div class="kpi"><small>Below target</small><strong>'+risk.length+'</strong><span class="'+(risk.length?"warn":"good")+'">'+(risk.length?"Needs attention now":"Every job on target")+'</span></div></div>'
++'<div class="cost-grid">'+S.costing.map(function(c,i){var k=jobCost(c),cls=k.margin<0?"loss":k.margin<c.target?"risk":"";
+return '<div class="cost"><h3>'+esc(c.job)+'</h3><span class="chip '+(k.margin<0?"c-red":k.margin<c.target?"c-amber":"c-green")+'">'+Math.round(k.margin)+'% margin · target '+c.target+'%</span>'
++'<div class="marginbar"><i class="'+cls+'" style="width:'+Math.max(0,Math.min(100,k.margin*2))+'%"></i></div>'
++'<div class="nums"><div><small>Revenue</small><strong>'+money(c.revenue)+'</strong></div><div><small>True cost</small><strong>'+money(k.total)+'</strong></div><div><small>Profit</small><strong>'+money(k.profit)+'</strong></div></div>'
++'<p style="color:var(--muted);font-size:.85rem;font-weight:700">Labor '+money(k.labor)+' · Materials '+money(c.materials)+' · Other '+money(c.other)+(k.margin<c.target?' · <span style="color:var(--red)">'+money(c.revenue*c.target/100-k.profit)+' short of target profit</span>':'')+'</p>'
++'<label>Labor hours<input type="number" min="0" value="'+c.hours+'" data-cost="'+i+':hours" aria-label="Labor hours for '+esc(c.job)+'"/></label>'
++'<label>Labor rate $/hr<input type="number" min="0" value="'+c.rate+'" data-cost="'+i+':rate" aria-label="Labor rate for '+esc(c.job)+'"/></label>'
++'<label>Materials $<input type="number" min="0" value="'+c.materials+'" data-cost="'+i+':materials" aria-label="Materials cost for '+esc(c.job)+'"/></label>'
++'</div>'}).join("")+'</div>';
+},
+money:function(){
+var t=totals();
+return '<h2>Invoicing &amp; payments</h2><p class="sub">Send it, track it, get paid. '+money(t.openAmt)+' outstanding'+(t.overdue.length?', '+money(t.overdueAmt)+' of it overdue':'')+'.</p>'
++'<form class="add" id="invForm"><input name="client" required placeholder="Client name" aria-label="Client"/><input name="amount" type="number" min="1" required placeholder="Amount $" aria-label="Amount" style="max-width:150px"/><input name="due" placeholder="For what? (e.g. Deck repair)" aria-label="Description"/><button>Create invoice</button></form>'
++'<div class="panel">'+S.invoices.map(function(iv,i){
+return '<div class="row"><div class="main"><b>'+esc(iv.client)+'</b><small>'+iv.id+' · '+esc(iv.due)+'</small></div><span class="amt">'+money(iv.amount)+'</span>'+chip(iv.status)
++(iv.status!=="Paid"&&iv.status!=="Draft"?'<button class="small-btn" data-remind="'+i+'">Draft reminder</button><button class="small-btn solid" data-pay="'+i+'">Mark paid</button>':'')
++'</div>'}).join("")+'</div>'
++'<p style="margin-top:14px"><button class="small-btn" id="csvBtn">Download invoices as CSV</button> <span style="color:var(--muted);font-size:.88rem;font-weight:600">Clean numbers your accountant will love.</span></p>';
+},
+bookings:function(){
+var days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+return '<h2>Booking calendar</h2><p class="sub">The week at a glance. Confirm pending jobs to cut no-shows.</p>'
++'<form class="add" id="bookForm"><input name="client" required placeholder="Client" aria-label="Client"/><input name="service" required placeholder="Job / appointment" aria-label="Service"/><select name="day" aria-label="Day">'+days.map(function(d){return '<option>'+d+'</option>'}).join("")+'</select><input name="time" placeholder="9:00 AM" aria-label="Time" style="max-width:120px"/><button>Book it</button></form>'
++'<div class="cal">'+days.map(function(d){
+var list=S.bookings.filter(function(b){return b.day===d});
+return '<div class="day"><h4>'+d+'</h4>'+(list.length?list.map(function(b){var i=S.bookings.indexOf(b);
+return '<div class="appt"><b>'+esc(b.time)+' · '+esc(b.client)+'</b><small>'+esc(b.service)+'</small><div class="foot">'+chip(b.status)+(b.status==="Pending"?'<button class="small-btn solid" data-confirm="'+i+'">Confirm</button>':'')+'</div></div>'}).join(""):'<p class="empty">Open — room to sell.</p>')+'</div>'}).join("")+'</div>';
+},
+inventory:function(){
+var t=totals();
+return '<h2>Inventory</h2><p class="sub">'+(t.low.length?t.low.length+" item(s) below minimum — reorder before a job stalls.":"Everything is above minimum stock. Nice.")+'</p>'
++'<div class="panel">'+S.inventory.map(function(it,i){
+var low=it.stock<it.min,pct=Math.min(100,Math.round(it.stock/(it.min*2)*100));
+return '<div class="row"><div class="main"><b>'+esc(it.item)+'</b><small>'+it.sku+' · '+money(it.price)+' each · minimum '+it.min+'</small><div class="stockbar"><i class="'+(low?"low":"")+'" style="width:'+pct+'%"></i></div></div>'
++'<span class="amt">'+it.stock+'</span>'+(low?'<span class="chip c-red">Low stock</span>':'<span class="chip c-green">In stock</span>')
++'<button class="small-btn" data-stock="'+i+':-1" aria-label="Use one '+esc(it.item)+'">−1</button><button class="small-btn" data-stock="'+i+':1" aria-label="Add one '+esc(it.item)+'">+1</button>'
++(low?'<button class="small-btn solid" data-stock="'+i+':10">Reorder +10</button>':'')+'</div>'}).join("")+'</div>'
++'<p style="color:var(--muted);font-size:.9rem;margin-top:14px;font-weight:600">Stock value on hand: <b style="color:var(--ink)">'+money(S.inventory.reduce(function(a,i){return a+i.stock*i.price},0))+'</b> (sample)</p>';
+},
+marketing:function(){
+return '<h2>Marketing campaigns</h2><p class="sub">Your past customers are your cheapest new jobs. Bring them back on purpose.</p>'
++'<form class="add" id="campForm"><input name="name" required placeholder="Campaign name (e.g. Winter pipe check)" aria-label="Campaign name"/><select name="channel" aria-label="Channel"><option>Email</option><option>Text</option><option>Instagram</option><option>Automatic</option></select><button>Create draft</button></form>'
++'<div class="panel">'+S.campaigns.map(function(c,i){
+var rate=c.sent?Math.round(c.replies/c.sent*100):0;
+return '<div class="row"><div class="main"><b>'+esc(c.name)+'</b><small>'+esc(c.channel)+(c.sent?' · '+c.sent+' sent · '+c.replies+' replies ('+rate+'%)':' · not sent yet')+'</small></div>'+chip(c.status)
++(c.status==="Draft"?'<button class="small-btn solid" data-launch="'+i+'">Launch</button>':'<span class="chip c-violet">'+rate+'% response</span>')+'</div>'}).join("")+'</div>'
++'<div class="panel" style="margin-top:14px"><h3>Built-in plays that print money</h3><p class="hint">Included, not upsold</p>'
++["Review request after every finished job","Quote follow-up at day 2 and day 5","Win-back offer to clients quiet for 6 months","Overdue-invoice reminder sequence, polite but firm"].map(function(x){return '<div class="insight"><i style="background:var(--teal)"></i><div><b>'+x+'</b></div></div>'}).join("")+'</div>';
+},
+reports:function(){
+var t=totals(),won=S.leads.filter(function(l){return l.stage===3});
+var src={};S.leads.forEach(function(l){src[l.source]=(src[l.source]||0)+l.value});
+return '<h2>Reports</h2><p class="sub">Sample revenue history, live demo totals. No spreadsheet wrestling.</p>'+kpiCards()
++'<div class="grid2"><div class="panel"><h3>Revenue by month</h3><p class="hint">Sample data · July–December</p>'+chartSVG(230)+'</div>'
++'<div class="panel"><h3>Where work comes from</h3><p class="hint">Pipeline + won value by source, from your demo leads</p>'
++Object.keys(src).sort(function(a,b){return src[b]-src[a]}).map(function(k){return '<div class="row"><div class="main"><b>'+esc(k)+'</b></div><span class="amt">'+money(src[k])+'</span></div>'}).join("")
++'<div class="row"><div class="main"><b>Won deals</b><small>'+won.length+' closed in demo</small></div><span class="amt">'+money(won.reduce(function(a,l){return a+l.value},0))+'</span></div>'
++'</div></div>'
++'<p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="small-btn solid" id="csvBtn">Export invoices CSV</button><button class="small-btn" id="printHint">Owner summary</button></p><div id="summaryOut"></div>';
+},
+integrations:function(){
+var list=[["Stripe","#635bff","Card payments on every invoice"],["Square","#111111","In-person payments & point of sale"],["QuickBooks","#2ca01c","Sync clean books to your accountant"],["Google Calendar","#2563eb","Bookings on the calendar you already check"],["Gmail","#d64545","Quotes and reminders from your address"],["Twilio","#e01e2b","Text confirmations and follow-ups"],["Zapier","#ff4f00","Connect thousands of other tools"],["Slack","#611f69","Crew alerts when a job is won or paid"]];
+return '<h2>Integrations</h2><p class="sub">Pick what you already use — connections are configured with you during onboarding, no developer needed.</p>'
++'<div class="int-grid">'+list.map(function(x){
+var on=S.integrations.indexOf(x[0])>-1;
+return '<div class="int"><span class="ic" style="background:'+x[1]+'">'+x[0][0]+'</span><div style="flex:1"><b>'+x[0]+'</b><p>'+x[2]+'</p><button class="small-btn'+(on?" solid":"")+'" data-int="'+esc(x[0])+'">'+(on?"✓ In my setup plan":"Add to my setup")+'</button></div></div>'}).join("")+'</div>'
++'<p style="color:var(--muted);font-size:.9rem;margin-top:16px;font-weight:600">'+(S.integrations.length?S.integrations.length+" integration(s) in your setup plan: "+esc(S.integrations.join(", "))+".":"Nothing selected yet — the system works fully on its own, integrations are a bonus.")+'</p>';
+},
+setup:function(){
+var types={"Home services":["CRM pipeline","Quotes & invoicing","Crew bookings","Parts inventory","Review requests"],
+"Clinic / care":["Patient pipeline","Appointments","Billing & reminders","Supplies inventory","Recall campaigns"],
+"Shop / retail":["Customers","Point-of-sale invoices","Inventory & reorders","Loyalty campaigns","Daily reports"],
+"Restaurant":["Reservations","Menu & stock","Supplier invoices","Regulars marketing","Margin reports"],
+"Agency / freelancer":["Client pipeline","Proposals & invoices","Project bookings","Retainer reminders","Revenue reports"]};
+var steps=[["Tell us your business type","We turn on only the modules you need — nothing to configure."],
+["Import your customers","From a spreadsheet, phone contacts, or your old system."],
+["Set your services & prices","Quotes and invoices fill themselves in from then on."],
+["Connect payments","Cards on invoices, so “the check is in the mail” dies forever."],
+["Invite your team","Everyone sees the same schedule, customers and jobs."],
+["Send your first invoice","Your first win in the demo — and on day one of early access."]];
+var pct=Math.round(S.setupDone.length/steps.length*100);
+return '<h2>Set up in minutes</h2><p class="sub">No consultant, no 6-week implementation. Pick your business and walk the list.</p>'
++'<div class="pills">'+Object.keys(types).map(function(t){return '<button class="'+(S.setupType===t?"on":"")+'" data-type="'+esc(t)+'">'+esc(t)+'</button>'}).join("")+'</div>'
++'<div class="panel" style="margin-bottom:14px"><h3>Your '+esc(S.setupType.toLowerCase())+' system includes</h3><p class="hint">Turned on automatically for your business type</p><div class="pills" style="margin:0">'
++types[S.setupType].map(function(m){return '<span class="chip c-green" style="font-size:.85rem;padding:8px 13px">'+esc(m)+'</span>'}).join("")+'</div></div>'
++'<div class="panel"><h3>Launch checklist — '+pct+'% done</h3><div class="progress"><i style="width:'+pct+'%"></i></div>'
++steps.map(function(s,i){var d=S.setupDone.indexOf(i)>-1;
+return '<div class="step'+(d?" done":"")+'"><button class="tick" data-step="'+i+'" aria-label="Toggle step: '+esc(s[0])+'">✓</button><div><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div></div>'}).join("")
++(pct===100?'<p style="margin-top:16px;font-weight:800;color:var(--teal-d)">That is a business running on one system. <a href="mailto:Badejotope1212@gmail.com?subject=Tope%20Business%20OS%20%E2%80%94%20set%20me%20up">Email Tope to go live free →</a></p>':'')
++'</div>';
+}
+};
+
+function answer(q){
+q=q.toLowerCase();var t=totals();
+if(/owe|overdue|money|invoice|paid|pay/.test(q))return t.overdue.length?("You are owed "+money(t.openAmt)+" in total. Overdue right now: "+t.overdue.map(function(i){return i.client+" ("+money(i.amount)+", "+i.due+")"}).join("; ")+". Open Invoicing and draft the reminders — it takes one click each."):("Good news: nothing is overdue. Outstanding total is "+money(t.openAmt)+", and you have collected "+money(t.paid)+" in this demo.");
+if(/reorder|stock|inventory|supply|supplies/.test(q))return t.low.length?("Reorder these before they stall a job: "+t.low.map(function(i){return i.item+" ("+i.stock+" left, minimum "+i.min+")"}).join("; ")+"."): "Stock is healthy — everything is above its minimum.";
+if(/lead|revenue|pipeline|next|sales|sell|quote/.test(q)){var quoted=S.leads.filter(function(l){return l.stage===2});
+return "Your open pipeline is "+money(t.pipe)+". Fastest money is quoted work: "+(quoted.length?quoted.map(function(l){return l.name+" — "+money(l.value)}).join("; "):"none quoted yet, so move contacted leads to quotes")+". Follow up quotes before buying new leads."}
+if(/book|week|schedule|calendar|appointment/.test(q))return "You have "+S.bookings.length+" jobs this week"+(t.pending.length?", with "+t.pending.length+" still unconfirmed ("+t.pending.map(function(b){return b.client+" on "+b.day}).join(", ")+"). Confirm them to cut no-shows.":", all confirmed.");
+if(/route|dispatch|crew|drive|miles|truck/.test(q))return "Today has "+S.dispatch.length+" jobs across "+TECHS.length+" crew leads, "+totalMiles().toFixed(1)+" sample route miles in the current order"+(S.routeSaved>0?". Optimization already saved "+S.routeSaved.toFixed(1)+" miles.":". Open Dispatch & routes and press Optimize to resequence every crew.");
+if(/margin|profit|cost|losing|job costing/.test(q)){var sorted=S.costing.slice().sort(function(a,b){return jobCost(a).margin-jobCost(b).margin});
+return "Thinnest job first: "+sorted.map(function(c){return c.job+" at "+Math.round(jobCost(c).margin)+"% margin ("+money(jobCost(c).profit)+" profit, target "+c.target+"%)"}).join("; ")+". Open Job costing to test labor and materials before the job ends."}
+if(/automation|follow|reminder|automatic/.test(q)){var on=Object.keys(S.automations).filter(function(k){return S.automations[k]}).length;
+return on+" of 6 automatic follow-up rules are on, plus "+S.customRules.length+" rule(s) you built. They cover quiet leads, quote nudges, overdue invoices, booking confirmations, reviews and low stock — run today's queue in Automatic follow-ups."}
+if(/portal|client view|customer see|approve/.test(q))return S.portal.approved?"Grace Liu approved the $1,850 egress-window change order in her portal, and the invoice was created automatically. She can also see her timeline, message the crew and request more work.":"Grace Liu's portal shows her timeline, invoices and messages — and a $1,850 change order is waiting for her approval. Open Client portal to try it as the customer.";
+if(/jobber|housecall|hubspot|compare|competitor|cheaper|price/.test(q))return "The comparison table below uses entry prices of $29/month for Jobber Core, $59/month for Housecall Pro, and free or $9 per seat for HubSpot, before higher plans and add-ons — check their sites for current pricing. Tope Business OS is free first and $12 Pro flat — CRM, dispatch and routes, client portal, automations, job costing, invoicing, inventory, marketing and this assistant in one system. The full table is below the demo.";
+if(/market|campaign|review|customer/.test(q)){var best=S.campaigns.filter(function(c){return c.sent}).sort(function(a,b){return b.replies/b.sent-a.replies/a.sent})[0];
+return best?("Your hardest-working campaign is “"+best.name+"” at "+Math.round(best.replies/best.sent*100)+"% response. Past customers beat cold ads every time."):"Launch a campaign to past customers first — they already trust you."}
+return "Today's priorities: "+insights().slice(0,3).map(function(x){return x[1]}).join("; ")+". Ask me about money, leads, stock, bookings or marketing for detail.";
+}
+function renderSide(){
+var t=totals(),badges={money:t.overdue.length,inventory:t.low.length,bookings:t.pending.length};
+$("#side").innerHTML=MODULES.map(function(m){
+return '<button class="'+(view===m[0]?"on":"")+'" data-go="'+m[0]+'"><span class="dot"></span>'+m[1]+(badges[m[0]]?'<span class="badge">'+badges[m[0]]+'</span>':'')+'</button>'}).join("");
+}
+function renderPreview(){
+var t=totals();
+$("#pvKpis").innerHTML=
+'<div class="pv-kpi"><small>Outstanding</small><strong>'+money(t.openAmt)+'</strong><div class="up">'+(t.overdue.length?money(t.overdueAmt)+" overdue":"All on time")+'</div></div>'
++'<div class="pv-kpi"><small>Pipeline</small><strong>'+money(t.pipe)+'</strong><div class="up">'+S.leads.filter(function(l){return l.stage<3}).length+' active leads</div></div>'
++'<div class="pv-kpi"><small>Jobs this week</small><strong>'+S.bookings.length+'</strong><div class="up">'+t.pending.length+' to confirm</div></div>'
++'<div class="pv-kpi"><small>Price to start</small><strong>$0</strong><div class="up">No card required</div></div>';
+var ins=insights()[0];
+$("#pvInsight").innerHTML='<b>Assistant:</b> '+esc(ins[1])+'. '+esc(ins[2]);
+}
+function render(){renderSide();$("#view").innerHTML=VIEWS[view]();renderPreview();bind()}
+function downloadCSV(){
+var rows=[["Invoice","Client","Amount","Status","Detail"]].concat(S.invoices.map(function(i){return[i.id,i.client,i.amount,i.status,i.due]}));
+var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="tope-business-os-invoices.csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+toast("Invoices CSV downloaded");
+}
+function bind(){
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){view=b.getAttribute("data-go");render()}});
+var f;
+if(f=$("#leadForm"))f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);
+S.leads.unshift({name:d.get("name"),job:d.get("job"),value:+d.get("value")||0,stage:0,days:0,source:"Added by you"});render();toast("Lead added — it is already on your dashboard")};
+var cs=$("#crmSearch");if(cs)cs.oninput=function(){crmQuery=cs.value;var p=cs.selectionStart;render();var n=$("#crmSearch");n.focus();n.setSelectionRange(p,p)};
+if(f=$("#invForm"))f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);
+S.invoices.unshift({id:"INV-"+(1048+S.invoices.length),client:d.get("client"),amount:+d.get("amount")||0,status:"Sent",due:d.get("due")||"Due in 14 days"});render();toast("Invoice created and tracked")};
+if(f=$("#bookForm"))f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);
+S.bookings.push({day:d.get("day"),time:d.get("time")||"9:00 AM",client:d.get("client"),service:d.get("service"),status:"Pending"});render();toast("Booked — confirm it to lock the slot")};
+if(f=$("#campForm"))f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);
+S.campaigns.unshift({name:d.get("name"),channel:d.get("channel"),status:"Draft",sent:0,replies:0});render();toast("Campaign draft ready")};
+if(f=$("#askForm"))f.onsubmit=function(e){e.preventDefault();var q=$("#askInput").value.trim();if(!q)return;
+S.chat.push(["me",q],["bot",answer(q)]);render();var c=$("#chat");if(c)c.scrollTop=c.scrollHeight};
+document.querySelectorAll("[data-q]").forEach(function(b){b.onclick=function(){var q=b.getAttribute("data-q");S.chat.push(["me",q],["bot",answer(q)]);render();var c=$("#chat");if(c)c.scrollTop=c.scrollHeight}});
+document.querySelectorAll("[data-advance]").forEach(function(b){b.onclick=function(){var l=S.leads[+b.getAttribute("data-advance")];l.stage=Math.min(3,l.stage+1);l.days=0;render();toast(l.stage===3?"Deal won: "+l.name+" — now invoice it":l.name+" moved to "+STAGES[l.stage])}});
+document.querySelectorAll("[data-pay]").forEach(function(b){b.onclick=function(){var i=S.invoices[+b.getAttribute("data-pay")];i.status="Paid";i.due="Paid in full";render();toast(money(i.amount)+" collected from "+i.client)}});
+document.querySelectorAll("[data-remind]").forEach(function(b){b.onclick=function(){var i=S.invoices[+b.getAttribute("data-remind")];
+toast("Reminder drafted: “Hi "+i.client+", friendly nudge on "+i.id+" ("+money(i.amount)+"). Pay by card here.”")}});
+document.querySelectorAll("[data-confirm]").forEach(function(b){b.onclick=function(){var x=S.bookings[+b.getAttribute("data-confirm")];x.status="Confirmed";render();toast(x.client+" confirmed for "+x.day+" "+x.time)}});
+document.querySelectorAll("[data-stock]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-stock").split(":");var it=S.inventory[+p[0]];it.stock=Math.max(0,it.stock+ +p[1]);render();if(+p[1]===10)toast("Reorder placed in demo: +10 "+it.item)}});
+document.querySelectorAll("[data-launch]").forEach(function(b){b.onclick=function(){var c=S.campaigns[+b.getAttribute("data-launch")];c.status="Live";render();toast("“"+c.name+"” is live in the demo")}});
+document.querySelectorAll("[data-int]").forEach(function(b){b.onclick=function(){var n=b.getAttribute("data-int"),i=S.integrations.indexOf(n);
+if(i>-1)S.integrations.splice(i,1);else S.integrations.push(n);render()}});
+document.querySelectorAll("[data-type]").forEach(function(b){b.onclick=function(){S.setupType=b.getAttribute("data-type");if(S.setupDone.indexOf(0)<0)S.setupDone.push(0);render()}});
+document.querySelectorAll("[data-step]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-step"),x=S.setupDone.indexOf(i);
+if(x>-1)S.setupDone.splice(x,1);else S.setupDone.push(i);render()}});
+document.querySelectorAll("[data-tech]").forEach(function(sel){sel.onchange=function(){var j=S.dispatch[+sel.getAttribute("data-tech")];j.tech=sel.value;S.routeSaved=null;render();toast(j.client+" reassigned to "+j.tech+" — optimize to resequence")}});
+var ob=$("#optimizeBtn");if(ob)ob.onclick=function(){
+var before=totalMiles(),out=[];
+TECHS.forEach(function(t){
+var left=S.dispatch.filter(function(j){return j.tech===t}).slice(),prev={x:6,y:5};
+while(left.length){var best=0;left.forEach(function(j,i){if(legMiles(prev,j)<legMiles(prev,left[best]))best=i});prev=left.splice(best,1)[0];out.push(prev)}});
+S.dispatch=out;S.routeSaved=Math.max(0,before-totalMiles());render();
+toast(S.routeSaved>0.05?"Routes optimized: "+S.routeSaved.toFixed(1)+" sample miles saved today":"Routes were already in the shortest order")};
+var ac=$("#approveChange");if(ac)ac.onclick=function(){S.portal.approved=true;
+S.invoices.unshift({id:"INV-"+(1048+S.invoices.length),client:"Grace Liu",amount:1850,status:"Sent",due:"Egress window upgrade · approved in portal"});
+S.costing[0].revenue+=1850;S.costing[0].materials+=620;S.costing[0].hours+=8;
+S.portal.messages.push(["Brightline","Change order approved — thank you. The egress window is added to framing, and the invoice is in your portal."]);
+render();toast("Approved — invoice created and job costing updated")};
+if(f=$("#portalMsg"))f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);
+S.portal.messages.push(["Grace Liu",d.get("msg")],["Brightline","Got it — Maya will confirm details before Monday. (Demo reply)"]);render()};
+if(f=$("#portalRequest"))f.onsubmit=function(e){e.preventDefault();var d=new FormData(f),r=d.get("req");
+S.portal.requests.push(r);S.leads.unshift({name:"Grace Liu",job:r,value:0,stage:0,days:0,source:"Client portal"});render();toast("Request sent — it is already a CRM lead")};
+document.querySelectorAll("[data-auto]").forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-auto");S.automations[k]=!S.automations[k];render()}});
+if(f=$("#ruleForm"))f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);
+S.customRules.push(d.get("trigger")+" → "+d.get("delay").toLowerCase()+", send by "+d.get("channel").toLowerCase());render();toast("Your automation rule is live in the demo")};
+var ra=$("#runAutos");if(ra)ra.onclick=function(){var t=totals(),log=[];
+if(S.automations.quiet&&t.stale.length){log.push("Quiet-lead rescue: check-ins drafted for "+t.stale.map(function(l){return l.name}).join(", ")+".");t.stale.forEach(function(l){l.days=0})}
+if(S.automations.quote){var q=S.leads.filter(function(l){return l.stage===2});if(q.length)log.push("Quote follow-up: nudges queued for "+q.map(function(l){return l.name+" ("+money(l.value)+")"}).join(", ")+".")}
+if(S.automations.invoice&&t.overdue.length)log.push("Overdue sequence: reminders with payment links queued for "+t.overdue.map(function(i){return i.client+" ("+money(i.amount)+")"}).join(", ")+".");
+if(S.automations.booking&&t.pending.length)log.push("Confirmations: requests queued for "+t.pending.map(function(b){return b.client+" on "+b.day}).join(", ")+".");
+if(S.automations.review){var w=S.leads.filter(function(l){return l.stage===3});if(w.length)log.push("Review requests: queued for "+w.map(function(l){return l.name}).join(", ")+".")}
+if(S.automations.stock&&t.low.length)log.push("Low-stock alert: "+t.low.map(function(i){return i.item}).join(", ")+".");
+S.customRules.forEach(function(r){log.push("Your rule checked: "+r+".")});
+S.activity=(log.length?log:["All clear — no enabled rule had anything waiting today."]).concat(S.activity);render();
+toast(log.length?log.length+" automation(s) run in the demo":"Nothing waiting today")};
+document.querySelectorAll("[data-cost]").forEach(function(inp){inp.onchange=function(){var p=inp.getAttribute("data-cost").split(":");S.costing[+p[0]][p[1]]=Math.max(0,+inp.value||0);render()}});
+var cb=$("#csvBtn");if(cb)cb.onclick=downloadCSV;
+var ph=$("#printHint");if(ph)ph.onclick=function(){var t=totals();
+$("#summaryOut").innerHTML='<div class="panel" style="margin-top:14px"><h3>Owner summary</h3><p style="color:var(--muted);font-size:.95rem;margin-top:6px">Collected '+money(t.paid)+' · Outstanding '+money(t.openAmt)+' ('+money(t.overdueAmt)+' overdue) · Pipeline '+money(t.pipe)+' · '+S.bookings.length+' jobs this week · '+t.low.length+' low-stock item(s). Top priority: '+esc(insights()[0][1])+'.</p></div>'};
+}
+
+var PROBLEMS=[
+["Leads die in notebooks","A call comes in on a job site, gets scribbled down, and is never followed up. That was a $6,000 job.","CRM pipeline with quiet-lead alerts"],
+["Invoices paid weeks late","You did the work, then became a collections department — awkward texts and all.","One-click invoices, reminders & payment tracking"],
+["No-shows burn the schedule","An unconfirmed job means a crew standing around and a day you cannot sell twice.","Booking calendar with confirmations"],
+["Stockouts stall jobs","The part you needed is not on the shelf, so the job stops and the client waits.","Inventory with low-stock reorders"],
+["Marketing by guesswork","Ads to strangers while 300 happy past customers never hear from you again.","Campaigns, reviews & win-back plays"],
+["Five apps, five bills","CRM here, invoices there, bookings somewhere else — and none of them talk.","One system, one login, from $0"]];
+$("#problemsGrid").innerHTML=PROBLEMS.map(function(p,i){
+return '<div class="prob"><span class="n">LEAK 0'+(i+1)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p><p class="fix">Fix: '+p[2]+' →</p></div>'}).join("");
+
+var CMP_HEAD=[["",""],["Jobber","Core · $29/month"],["Housecall Pro","$59/month"],["HubSpot","Free · $9/seat paid"],["Tope Business OS","$0 first · $12 Pro flat"]];
+var CMP=[
+["Core focus","Home-service operations","Home-service operations","CRM, marketing & sales hubs","The whole business: field ops + CRM + money + marketing"],
+["Entry price","$29/month Core","$59/month","Free, then $9 per seat — 5 people is $45","$0 with no card; Pro $12 flat for up to 5 people"],
+["CRM pipeline","Service-focused client records","Service-focused customer records","Its core strength","Pipeline wired to jobs, invoices and the portal — in the demo"],
+["Dispatch & routes","Scheduling & dispatch; depth varies by plan","Scheduling & dispatch; depth varies by plan","Meeting scheduling, not crew dispatch","Crew board + one-click route optimization — in the demo"],
+["Client portal","Client hub","Customer experience tools vary by plan","Portal options vary by hub and plan","Timeline, approvals, invoices, messages & requests — in the demo"],
+["Automatic follow-ups","Automations vary by plan and add-on","Automations vary by plan","Workflows grow with higher hubs","6 built-in rules + build your own, no add-on — in the demo"],
+["Job costing","Varies by plan","Varies by plan","Not a field-operations tool","Live margin per job with target alerts — in the demo"],
+["Invoicing & inventory","Invoicing included; inventory depth varies","Invoicing included; inventory depth varies","Commerce tools; no parts inventory","Both included, with low-stock reorders — in the demo"],
+["Marketing","Marketing tools and add-ons vary","Marketing tools vary by plan","Its core strength, priced by hub and contacts","Campaigns, reviews & win-back plays included — in the demo"],
+["AI assistant","AI features vary by plan","AI features vary by plan","AI across hubs, varies by plan","One assistant over money, leads, routes, margins & stock"],
+["What a small team still needs","Separate CRM/marketing depth as you grow","Separate CRM/marketing depth as you grow","Separate field-operations software","One login. One customer record. One low price"],
+["Support","Support team and help center","Support team and help center","Support by plan","Tope, the person who built it, by email"]];
+$("#compareTable").innerHTML='<div class="cmp-row">'+CMP_HEAD.map(function(h,i){
+return '<div class="'+(i===4?"us":i===0?"feat":"")+'">'+esc(h[0])+(h[1]?'<small>'+esc(h[1])+'</small>':'')+'</div>'}).join("")+'</div>'
++CMP.map(function(r){
+return '<div class="cmp-row"><div class="feat">'+esc(r[0])+'</div>'
++'<div class="them" data-label="Jobber Core · $29/mo">'+esc(r[1])+'</div>'
++'<div class="them" data-label="Housecall Pro · $59/mo">'+esc(r[2])+'</div>'
++'<div class="them" data-label="HubSpot · Free / $9 seat">'+esc(r[3])+'</div>'
++'<div class="us" data-label="Tope Business OS · $0 → $12">'+esc(r[4])+'</div></div>'}).join("");
+
+$("#resetBtn").onclick=function(){S=seed();crmQuery="";view="dashboard";render();toast("Demo reset to the sample business")};
+$("#setupBtn").onclick=function(){view="setup";render();document.getElementById("demo").scrollIntoView({behavior:"smooth"})};
+render();
+</script>
+<script>
+"use strict";
+(function(){
+/* Draft invoices are not money owed until they are sent. */
+totals=function(){
+var paid=S.invoices.filter(function(i){return i.status==="Paid"}).reduce(function(a,i){return a+i.amount},0);
+var open=S.invoices.filter(function(i){return i.status!=="Paid"&&i.status!=="Draft"});
+var overdue=open.filter(function(i){return i.status==="Overdue"});
+var pipe=S.leads.filter(function(l){return l.stage<3}).reduce(function(a,l){return a+l.value},0);
+var low=S.inventory.filter(function(i){return i.stock<i.min});
+return{paid:paid,open:open,openAmt:open.reduce(function(a,i){return a+i.amount},0),overdue:overdue,overdueAmt:overdue.reduce(function(a,i){return a+i.amount},0),pipe:pipe,low:low,
+pending:S.bookings.filter(function(b){return b.status==="Pending"}),stale:S.leads.filter(function(l){return l.stage<3&&l.days>=4})};
+};
+
+function analyticsHTML(){
+var t=totals(),won=S.leads.filter(function(l){return l.stage===3}),open=S.leads.filter(function(l){return l.stage<3});
+var sent=S.campaigns.reduce(function(a,c){return a+c.sent},0),replies=S.campaigns.reduce(function(a,c){return a+c.replies},0);
+var rev=S.costing.reduce(function(a,c){return a+c.revenue},0),prof=S.costing.reduce(function(a,c){return a+jobCost(c).profit},0);
+var collect=(t.paid+t.openAmt)?Math.round(t.paid/(t.paid+t.openAmt)*100):100;
+var cards=[
+["Collection rate",collect+"%",money(t.paid)+" collected · "+money(t.openAmt)+" still open",collect>=60?"good":"warn"],
+["Pipeline quality",open.length?money(t.pipe/open.length):"$0","Average open deal · "+won.length+" of "+S.leads.length+" leads won in demo",""],
+["Marketing response",sent?Math.round(replies/sent*100)+"%":"—",replies+" replies from "+sent+" sample sends","good"],
+["Projected margin",rev?Math.round(prof/rev*100)+"%":"—",money(prof)+" projected profit across costed jobs",prof/rev>=.28?"good":"warn"]];
+return '<div class="panel analytics"><h3>Analytics insights</h3><p class="hint">Computed live from the CRM, invoices, campaigns and job costing in this tab — change the data and these move.</p><div class="kpis" style="margin:0">'
++cards.map(function(c){return '<div class="kpi"><small>'+c[0]+'</small><strong>'+c[1]+'</strong><span class="'+c[3]+'">'+esc(c[2])+'</span></div>'}).join("")
++'</div><p style="margin-top:14px;font-size:.93rem"><b>Next best move:</b> '+esc(insights()[0][1])+'. '+esc(insights()[0][2])+'</p></div>';
+}
+var baseDashboard=VIEWS.dashboard,baseReports=VIEWS.reports;
+VIEWS.dashboard=function(){return baseDashboard()+analyticsHTML()};
+VIEWS.reports=function(){return baseReports()+analyticsHTML()};
+
+/* Dropdown navigation + notifications button */
+var nav=document.getElementById("mainNav"),cta=nav.querySelector(".cta");
+var tools=document.createElement("span");tools.style.display="contents";
+tools.innerHTML=
+'<span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Modules ▾</button><span class="dd-menu" role="menu">'
++MODULES.map(function(m){return '<button type="button" role="menuitem" data-module="'+m[0]+'">'+m[1]+'</button>'}).join("")+'</span></span>'
++'<span class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Help &amp; access ▾</button><span class="dd-menu" role="menu">'
++'<button type="button" role="menuitem" id="startTour">Start guided tour</button>'
++'<button type="button" role="menuitem" id="askAiNav">Ask Business AI</button>'
++'<button type="button" role="menuitem" id="largeText" aria-pressed="false">Larger text</button>'
++'<button type="button" role="menuitem" id="contrast" aria-pressed="false">Higher contrast</button>'
++'<a role="menuitem" href="#pricing">Free-first pricing</a><a role="menuitem" href="#compare">Benchmark comparison</a></span></span>'
++'<button class="icon-btn" id="notifBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open notifications">Alerts<span class="n-badge" id="notifBadge">0</span></button>';
+nav.insertBefore(tools,cta);
+
+function closeDropdowns(){document.querySelectorAll(".dd.open").forEach(function(d){d.classList.remove("open");d.querySelector("button").setAttribute("aria-expanded","false")})}
+document.querySelectorAll(".dd > button").forEach(function(b){b.onclick=function(e){e.stopPropagation();var d=b.parentElement,was=d.classList.contains("open");closeDropdowns();if(!was){d.classList.add("open");b.setAttribute("aria-expanded","true")}}});
+document.addEventListener("click",function(e){if(!e.target.closest(".dd"))closeDropdowns()});
+function goView(v){view=v;render();document.getElementById("demo").scrollIntoView({behavior:"smooth"})}
+document.querySelectorAll("[data-module]").forEach(function(b){b.onclick=function(){closeDropdowns();goView(b.getAttribute("data-module"))}});
+document.getElementById("largeText").onclick=function(){var on=document.body.classList.toggle("large-text");this.setAttribute("aria-pressed",on);closeDropdowns()};
+document.getElementById("contrast").onclick=function(){var on=document.body.classList.toggle("high-contrast");this.setAttribute("aria-pressed",on);closeDropdowns()};
+
+/* Notifications center */
+var read={};
+function notifs(){return insights().map(function(x,i){return{id:x[1],color:x[0],title:x[1],body:x[2],view:x[3]}})}
+function updateBadge(){var n=notifs().filter(function(x){return !read[x.id]}).length,b=document.getElementById("notifBadge");b.textContent=n;b.style.display=n?"grid":"none"}
+function renderNotifs(){
+var list=notifs();
+document.getElementById("notifDrawer").innerHTML='<div class="panel-head"><div><h2 id="notifTitle">Notifications</h2><p style="color:var(--muted);font-size:.88rem">Live alerts from this demo tab. Nothing is emailed or texted.</p></div><button class="x" id="closeNotif" aria-label="Close notifications">×</button></div>'
++(list.length?list.map(function(n,i){return '<div class="notif" style="'+(read[n.id]?"opacity:.55":"")+'"><b>'+esc(n.title)+'</b><p>'+esc(n.body)+'</p><button class="small-btn solid" data-notif-go="'+i+'">Open</button> <button class="small-btn" data-notif-read="'+i+'">'+(read[n.id]?"Read":"Mark read")+'</button></div>'}).join(""):'<p class="empty">All clear.</p>')
++'<p style="margin-top:14px"><button class="small-btn" id="readAll">Mark all read</button></p>';
+document.getElementById("closeNotif").onclick=closeNotifs;
+document.querySelectorAll("[data-notif-go]").forEach(function(b){b.onclick=function(){var n=list[+b.getAttribute("data-notif-go")];read[n.id]=true;closeNotifs();goView(n.view);updateBadge()}});
+document.querySelectorAll("[data-notif-read]").forEach(function(b){b.onclick=function(){read[list[+b.getAttribute("data-notif-read")].id]=true;renderNotifs();updateBadge()}});
+document.getElementById("readAll").onclick=function(){list.forEach(function(n){read[n.id]=true});renderNotifs();updateBadge()};
+}
+function closeNotifs(){document.getElementById("notifDrawer").classList.remove("open");document.getElementById("notifBtn").setAttribute("aria-expanded","false")}
+document.getElementById("notifBtn").onclick=function(){var d=document.getElementById("notifDrawer"),open=d.classList.toggle("open");this.setAttribute("aria-expanded",open);if(open)renderNotifs()};
+
+/* Floating AI assistant */
+var aiMsgs=[["bot","I can read the CRM, invoices, bookings, inventory, marketing, routes and job margins in this demo — and draft the next action for you."]],aiForm="";
+var PROMPTS=["What needs attention today?","Who owes me money?","Which leads should I chase?","What stock should I reorder?","How does this week look?","Which campaign works best?","Which job has the thinnest margin?"];
+function aiFormHTML(){
+if(aiForm==="invoice")return '<form class="ai-form" id="aiDraftForm"><b>Invoice draft</b><label>Client<input name="client" required placeholder="e.g. Maria Santos"></label><label>Amount ($)<input name="amount" type="number" min="1" required placeholder="1200"></label><label>For what?<input name="detail" placeholder="Kitchen deposit"></label><button>Save draft in Invoicing</button><small>Draft only — not sent, and not counted as money owed.</small></form>';
+if(aiForm==="booking")return '<form class="ai-form" id="aiDraftForm"><b>Booking draft</b><label>Client<input name="client" required placeholder="e.g. Priya Nair"></label><label>Job<input name="detail" required placeholder="Bathroom measure"></label><label>Day<select name="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label><label>Time<input name="time" placeholder="9:00 AM"></label><button>Add pending booking</button><small>Saved as Pending until you confirm it.</small></form>';
+if(aiForm==="campaign")return '<form class="ai-form" id="aiDraftForm"><b>Campaign draft</b><label>Name<input name="detail" required placeholder="Past clients: winter check"></label><label>Channel<select name="channel"><option>Email</option><option>Text</option><option>Instagram</option><option>Automatic</option></select></label><button>Save campaign draft</button><small>Draft only — nothing is sent from this page.</small></form>';
+return "";
+}
+function renderAI(){
+var p=document.getElementById("aiPanel");
+p.innerHTML='<div class="panel-head"><div><h2 id="aiTitle">Business AI</h2><p class="hint">Answers from the live demo data in this tab. It is a built-in demo assistant, not a live external model, and no data leaves this page.</p></div><button class="x" id="closeAi" aria-label="Close Business AI">×</button></div>'
++'<div class="prompts">'+PROMPTS.map(function(q){return '<button type="button" data-ai-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("")+'</div>'
++'<div class="chat" id="aiChat" aria-live="polite">'+aiMsgs.map(function(m){return '<div class="msg '+m[0]+'">'+esc(m[1])+'</div>'}).join("")+'</div>'
++aiFormHTML()
++'<div class="ai-actions" aria-label="Assistant actions"><button type="button" data-ai-action="invoice">+ Invoice draft</button><button type="button" data-ai-action="booking">+ Booking draft</button><button type="button" data-ai-action="campaign">+ Campaign draft</button></div>'
++'<form class="ask" id="aiAsk"><input id="aiInput" placeholder="Ask about money, leads, stock…" aria-label="Ask Business AI"><button>Ask</button></form>'
++'<p class="hint" style="margin:12px 0 0">Free to start, no card. Sample data lives only in this tab; saved accounts, real sending and live payments arrive with early access.</p>';
+document.getElementById("closeAi").onclick=closeAI;
+document.querySelectorAll("[data-ai-q]").forEach(function(b){b.onclick=function(){askAI(b.getAttribute("data-ai-q"))}});
+document.querySelectorAll("[data-ai-action]").forEach(function(b){b.onclick=function(){aiForm=b.getAttribute("data-ai-action");renderAI();var i=p.querySelector(".ai-form input");if(i)i.focus()}});
+document.getElementById("aiAsk").onsubmit=function(e){e.preventDefault();var q=document.getElementById("aiInput").value.trim();if(q)askAI(q)};
+var f=document.getElementById("aiDraftForm");
+if(f)f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);
+if(aiForm==="invoice"){var id="INV-"+(1048+S.invoices.length);S.invoices.unshift({id:id,client:d.get("client"),amount:+d.get("amount")||0,status:"Draft",due:(d.get("detail")||"Work to be invoiced")+" · Draft, not sent"});aiMsgs.push(["bot","Draft "+id+" for "+d.get("client")+" ("+money(+d.get("amount")||0)+") is in Invoicing. It has not been sent."]);view="money"}
+else if(aiForm==="booking"){S.bookings.push({day:d.get("day"),time:d.get("time")||"9:00 AM",client:d.get("client"),service:d.get("detail"),status:"Pending"});aiMsgs.push(["bot","Pending booking added: "+d.get("client")+", "+d.get("day")+" "+(d.get("time")||"9:00 AM")+". Confirm it in Bookings when ready."]);view="bookings"}
+else{S.campaigns.unshift({name:d.get("detail"),channel:d.get("channel"),status:"Draft",sent:0,replies:0});aiMsgs.push(["bot","Campaign draft saved in Marketing. Nothing has been sent."]);view="marketing"}
+aiForm="";render();renderAI();document.getElementById("demo").scrollIntoView({behavior:"smooth"})};
+var c=document.getElementById("aiChat");c.scrollTop=c.scrollHeight;
+}
+function askAI(q){
+aiMsgs.push(["me",q]);var low=q.toLowerCase();
+if(/create|draft|make/.test(low)&&/invoice/.test(low)){aiForm="invoice";aiMsgs.push(["bot","Here is an invoice draft — fill it in and I will file it in Invoicing, unsent."])}
+else if(/create|draft|book|schedule/.test(low)&&/booking|appointment|job/.test(low)){aiForm="booking";aiMsgs.push(["bot","Here is a booking draft. It stays Pending until you confirm it."])}
+else if(/campaign|marketing draft/.test(low)&&/create|draft|make/.test(low)){aiForm="campaign";aiMsgs.push(["bot","Here is a campaign draft. Nothing sends from this demo."])}
+else aiMsgs.push(["bot",answer(q)]);
+renderAI();
+}
+function openAI(){renderAI();document.getElementById("aiPanel").classList.add("open");document.getElementById("aiFab").setAttribute("aria-expanded","true");document.getElementById("aiInput").focus()}
+function closeAI(){document.getElementById("aiPanel").classList.remove("open");document.getElementById("aiFab").setAttribute("aria-expanded","false");document.getElementById("aiFab").focus()}
+document.getElementById("aiFab").onclick=function(){document.getElementById("aiPanel").classList.contains("open")?closeAI():openAI()};
+document.getElementById("askAiNav").onclick=function(){closeDropdowns();openAI()};
+
+/* Guided onboarding tour */
+var STEPS=[
+["dashboard","Start with today","Money owed, pipeline, jobs and the next best move — computed from every module, with analytics underneath."],
+["crm","Never lose a lead","Add a customer, search the pipeline and move deals from new lead to won. Quiet leads flag themselves."],
+["dispatch","Run the crew","Reassign jobs and optimize routes in one click, then check the client portal your customer sees."],
+["money","Get paid faster","Create invoices, draft reminders, mark payments and export clean CSV numbers for your accountant."],
+["reports","Know your numbers","Revenue, sources, collection rate, marketing response and projected margin — then ask Business AI what to do next."]];
+var step=0;
+function renderTour(){
+var s=STEPS[step],card=document.getElementById("tourCard");goView(s[0]);
+card.innerHTML='<span class="kick">Guided tour · '+(step+1)+' of '+STEPS.length+'</span><h2 id="tourTitle">'+s[1]+'</h2><p>'+s[2]+'</p><div class="progress" style="margin:16px 0 0"><i style="width:'+Math.round((step+1)/STEPS.length*100)+'%"></i></div>'
++'<div class="tour-nav">'+(step?'<button class="small-btn" id="tourBack">Back</button>':'')+'<button class="small-btn solid" id="tourNext">'+(step===STEPS.length-1?"Finish &amp; ask Business AI":"Next")+'</button><button class="small-btn" id="tourEnd">End tour</button></div>';
+card.classList.add("open");
+var b=document.getElementById("tourBack");if(b)b.onclick=function(){step--;renderTour()};
+document.getElementById("tourEnd").onclick=function(){card.classList.remove("open")};
+document.getElementById("tourNext").onclick=function(){if(step<STEPS.length-1){step++;renderTour()}else{card.classList.remove("open");openAI()}};
+}
+document.getElementById("startTour").onclick=function(){closeDropdowns();step=0;renderTour()};
+
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDropdowns();closeNotifs();document.getElementById("tourCard").classList.remove("open");if(document.getElementById("aiPanel").classList.contains("open"))closeAI()}});
+var baseRender=render;
+render=function(){baseRender();updateBadge();if(document.getElementById("notifDrawer").classList.contains("open"))renderNotifs()};
+render();
+})();
+</script>
+</body>
+</html>

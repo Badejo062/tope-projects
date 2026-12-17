@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Personal Voice AI Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#e9eef7; --bg2:#f7f9ff; --card:rgba(255,255,255,.86); --card-solid:#ffffff;
+  --ink:#10162b; --muted:#5b657f; --line:rgba(24,34,72,.12);
+  --violet:#6d4aff; --violet2:#8b5cf6; --cyan:#06a8c7; --coral:#ff6a5e; --mint:#0d9b76; --amber:#d9820a;
+  --soft:#eef1ff; --soft2:#e6f7fa; --shadow:0 24px 60px rgba(31,38,92,.14); --shadow-sm:0 10px 28px rgba(31,38,92,.09);
+  --orb-core:#ffffff; --input:#ffffff; --chip:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#060a1a; --bg2:#0b1128; --card:rgba(17,23,48,.88); --card-solid:#111730;
+    --ink:#f2f4ff; --muted:#a7b0cf; --line:rgba(170,182,255,.16);
+    --violet:#8b6cff; --violet2:#a78bfa; --cyan:#22c7e6; --coral:#ff7d6e; --mint:#2fd3a3; --amber:#ffb84d;
+    --soft:#1a2050; --soft2:#0e2c3d; --shadow:0 24px 60px rgba(0,0,0,.42); --shadow-sm:0 10px 28px rgba(0,0,0,.30);
+    --orb-core:#1b2350; --input:#0d1330; --chip:#151c42;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(109,74,255,.22), transparent 62%),
+    radial-gradient(800px 480px at 96% 4%, rgba(6,168,199,.18), transparent 60%),
+    radial-gradient(700px 500px at 55% 108%, rgba(255,106,94,.10), transparent 62%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+  min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select{font:inherit}
+button,[role="button"],select,input:not([type="checkbox"]):not([type="radio"]){min-height:2.5rem}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1220px;margin:0 auto;padding:22px 18px 56px}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+p{margin:0}
+
+/* ---------- top strip ---------- */
+.strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:var(--card);
+  border:1px solid var(--line);font-size:.82rem;font-weight:800;box-shadow:var(--shadow-sm)}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(13,155,118,.18)}
+.pill.free{background:linear-gradient(120deg,var(--violet),var(--cyan));color:#fff;border:none}
+.strip .spacer{flex:1}
+.clock{font-family:"Sora";font-weight:700;font-size:.92rem;color:var(--muted)}
+.clock b{color:var(--ink)}
+
+/* ---------- console ---------- */
+.console{display:grid;grid-template-columns:minmax(320px,5fr) minmax(0,7fr);gap:18px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.voice-panel{padding:28px 26px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;position:relative}
+.voice-panel::before{content:"";position:absolute;inset:0 0 auto;height:230px;
+  background:radial-gradient(340px 200px at 50% 0%,rgba(109,74,255,.20),transparent 70%);pointer-events:none}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);position:relative}
+.voice-panel h1{font-size:2.35rem;line-height:1.06;margin:8px 0 8px;position:relative}
+.voice-panel h1 .grad{background:linear-gradient(100deg,var(--violet),var(--cyan) 60%,var(--coral));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);line-height:1.55;font-size:.98rem;max-width:36ch;position:relative}
+
+.orb-zone{position:relative;width:230px;height:230px;margin:24px auto 4px;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1.5px solid rgba(109,74,255,.30)}
+.ring.r1{inset:14px}.ring.r2{inset:0;border-style:dashed;border-color:rgba(6,168,199,.34);animation:spin 46s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(109,74,255,.34),transparent 68%);
+  opacity:.55;animation:breathe 4.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.08)}}
+body[data-state="listening"] .pulse{animation-duration:1.1s;opacity:1;background:radial-gradient(circle,rgba(6,168,199,.46),transparent 68%)}
+body[data-state="speaking"] .pulse{animation-duration:.7s;opacity:1;background:radial-gradient(circle,rgba(255,106,94,.40),transparent 68%)}
+#orb{position:relative;width:156px;height:156px;border-radius:50%;border:none;padding:0;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.95), rgba(255,255,255,.12) 34%, transparent 55%),
+    conic-gradient(from 210deg,#6d4aff,#22c7e6 28%,#2fd3a3 46%,#ffb84d 64%,#ff6a5e 80%,#6d4aff);
+  box-shadow:0 22px 54px rgba(109,74,255,.45), inset 0 -18px 34px rgba(10,8,60,.35), inset 0 10px 22px rgba(255,255,255,.35);
+  transition:transform .18s ease;display:grid;place-items:center}
+#orb:hover{transform:scale(1.035)}
+#orb:active{transform:scale(.975)}
+#orb .core{width:86px;height:86px;border-radius:50%;background:var(--orb-core);display:grid;place-items:center;
+  box-shadow:inset 0 2px 10px rgba(24,34,72,.12),0 8px 20px rgba(10,8,60,.22)}
+#orb svg{width:38px;height:38px;color:var(--violet)}
+body[data-state="listening"] #orb{box-shadow:0 22px 60px rgba(6,168,199,.55),inset 0 -18px 34px rgba(10,8,60,.35)}
+#wave{width:100%;max-width:360px;height:54px;display:block}
+.status{font-family:"Sora";font-weight:700;font-size:1rem;margin-top:2px;min-height:1.4em}
+.status-sub{color:var(--muted);font-size:.87rem;min-height:1.3em;margin-top:2px;max-width:38ch;line-height:1.45}
+.heard{margin-top:10px;font-size:.92rem;font-weight:700;color:var(--cyan);min-height:1.35em;max-width:38ch}
+
+.talk-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.btn{border:none;border-radius:999px;padding:12px 20px;font-weight:800;font-size:.94rem;display:inline-flex;align-items:center;gap:8px;
+  transition:transform .15s ease,box-shadow .15s ease;text-decoration:none}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(120deg,var(--violet),#4f7cff 55%,var(--cyan));color:#fff;box-shadow:0 12px 28px rgba(109,74,255,.38)}
+.btn.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:linear-gradient(120deg,#e5484d,var(--coral));color:#fff}
+.btn[hidden]{display:none}
+
+.voice-settings{width:100%;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);text-align:left;display:grid;gap:12px}
+.voice-settings label{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.voice-settings select{width:100%;padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:var(--input);color:var(--ink);font-weight:600}
+.sliders{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+input[type="range"]{width:100%;accent-color:var(--violet);min-height:2rem}
+.toggles{display:grid;gap:8px}
+.toggle{display:flex;align-items:center;gap:11px;background:var(--soft);border:1px solid var(--line);border-radius:15px;
+  padding:10px 13px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:46px}
+.toggle small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
+.switch{margin-left:auto;flex:none;width:48px;height:28px;border-radius:999px;background:rgba(120,130,170,.35);position:relative;transition:background .18s;border:none;padding:0;min-height:28px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 7px rgba(0,0,0,.28);transition:left .18s}
+.switch[aria-checked="true"]{background:linear-gradient(120deg,var(--violet),var(--cyan))}
+.switch[aria-checked="true"]::after{left:23px}
+
+/* ---------- chat ---------- */
+.chat-panel{padding:22px;display:flex;flex-direction:column;min-height:640px}
+.chat-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.avatar{width:48px;height:48px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;
+  background:conic-gradient(from 210deg,#6d4aff,#22c7e6 35%,#ff6a5e 75%,#6d4aff);box-shadow:0 10px 22px rgba(109,74,255,.35)}
+.avatar svg{width:24px;height:24px}
+.chat-head h2{font-size:1.18rem}
+.chat-head .sub{color:var(--muted);font-size:.85rem;font-weight:600}
+.chat-head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.icon-btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:800;font-size:.83rem;min-height:40px}
+#transcript{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:6px 2px 10px;max-height:560px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:13px 16px;border-radius:20px;line-height:1.58;font-size:.96rem;white-space:pre-wrap;word-break:break-word}
+.msg .who{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.72;margin-bottom:4px}
+.msg.nova{align-self:flex-start;background:var(--soft);border:1px solid var(--line);border-bottom-left-radius:7px}
+.msg.me{align-self:flex-end;background:linear-gradient(130deg,var(--violet),#4f7cff);color:#fff;border-bottom-right-radius:7px;box-shadow:0 10px 24px rgba(109,74,255,.30)}
+.msg a{font-weight:800;color:var(--cyan)}
+.msg .replay{margin-top:9px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;
+  padding:6px 12px;font-size:.78rem;font-weight:800;min-height:36px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:9px 14px;
+  font-size:.85rem;font-weight:700;min-height:40px;transition:border-color .15s,transform .15s}
+.chip:hover{border-color:var(--violet);transform:translateY(-1px)}
+.composer{display:flex;gap:10px;align-items:stretch}
+.composer input{flex:1;min-width:0;padding:13px 17px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--input);color:var(--ink);font-size:1rem;font-weight:600}
+.composer input::placeholder{color:var(--muted)}
+.mic-btn{flex:none;width:52px;border-radius:50%;border:none;color:#fff;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--coral),#e5484d);box-shadow:0 10px 24px rgba(229,72,77,.35)}
+.mic-btn svg{width:22px;height:22px}
+.send-btn{flex:none;border:none;border-radius:999px;padding:0 22px;font-weight:800;color:#fff;
+  background:linear-gradient(120deg,var(--violet),var(--cyan));box-shadow:0 10px 24px rgba(109,74,255,.32)}
+.limits{margin-top:12px;font-size:.8rem;color:var(--muted);line-height:1.55;background:var(--soft2);
+  border:1px solid var(--line);border-radius:14px;padding:10px 13px}
+
+/* ---------- sections ---------- */
+section{margin-top:40px}
+.sec-head{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-size:1.65rem}
+.sec-head p{color:var(--muted);line-height:1.55;max-width:62ch;margin-top:5px}
+.sec-head .right{margin-left:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+.stat .n{font-family:"Sora";font-size:1.7rem;font-weight:800}
+.stat .l{color:var(--muted);font-size:.82rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+.stat:nth-child(1) .n{color:var(--violet)} .stat:nth-child(2) .n{color:var(--coral)}
+.stat:nth-child(3) .n{color:var(--cyan)} .stat:nth-child(4) .n{color:var(--mint)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow-sm)}
+.card-head{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.badge{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none}
+.badge svg{width:21px;height:21px}
+.b-violet{background:linear-gradient(140deg,#6d4aff,#8b5cf6)} .b-coral{background:linear-gradient(140deg,#ff6a5e,#e5484d)}
+.b-cyan{background:linear-gradient(140deg,#06a8c7,#22c7e6)} .b-mint{background:linear-gradient(140deg,#0d9b76,#2fd3a3)}
+.b-amber{background:linear-gradient(140deg,#d9820a,#ffb84d)} .b-blue{background:linear-gradient(140deg,#3563e9,#4f7cff)}
+.card h3{font-size:1.06rem}
+.card .hint{overflow-wrap:anywhere;color:var(--muted);font-size:.84rem;line-height:1.5}
+.card-head .count{margin-left:auto;font-family:"Sora";font-weight:800;color:var(--muted)}
+.items{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:8px}
+.items li{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);
+  border-radius:15px;padding:10px 12px;font-weight:700;font-size:.92rem;line-height:1.4}
+.items li .grow{flex:1;min-width:0}
+.items li small{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+.items li.done .grow{text-decoration:line-through;color:var(--muted)}
+.mini{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;
+  font-size:.79rem;font-weight:800;min-height:38px;flex:none}
+.mini.go{background:linear-gradient(120deg,var(--mint),#12b5a5);color:#fff;border:none}
+.mini.x{color:var(--coral)}
+.empty{color:var(--muted);font-size:.9rem;line-height:1.55;padding:14px;border:1.5px dashed var(--line);border-radius:15px;margin-top:13px}
+.empty b{color:var(--ink)}
+.add-row{display:flex;gap:8px;margin-top:13px}
+.add-row input{flex:1;min-width:0;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--input);color:var(--ink);font-weight:600}
+.add-row button{flex:none;border:none;border-radius:999px;padding:0 17px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--violet),#4f7cff)}
+.timer-face{font-family:"Sora";font-size:2.5rem;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bar{height:9px;border-radius:999px;background:rgba(120,130,170,.22);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--coral));transition:width .4s linear}
+
+/* plan */
+.plan-card{padding:0;overflow:hidden}
+.plan-top{padding:24px 24px 18px;background:linear-gradient(120deg,rgba(109,74,255,.16),rgba(6,168,199,.12) 55%,rgba(255,106,94,.12));
+  border-bottom:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.plan-top h3{font-size:1.25rem}
+.plan-top p{color:var(--muted);line-height:1.55;margin-top:5px;max-width:64ch;font-size:.93rem}
+.plan-top .actions{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+.timeline{list-style:none;margin:0;padding:10px 14px 16px}
+.timeline li{display:grid;grid-template-columns:104px 14px minmax(0,1fr) auto;gap:13px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line)}
+.timeline li:last-child{border-bottom:none}
+.timeline .time{font-family:"Sora";font-weight:800;font-size:.9rem}
+.timeline .node{width:13px;height:13px;border-radius:50%;background:linear-gradient(140deg,var(--violet),var(--cyan));box-shadow:0 0 0 4px rgba(109,74,255,.16)}
+.timeline b{display:block;font-size:.96rem}
+.timeline small{color:var(--muted);line-height:1.45;font-weight:600}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+
+/* mood */
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.mood{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:18px;padding:15px 8px;
+  font-weight:800;font-size:.9rem;display:grid;gap:5px;justify-items:center;min-height:78px}
+.mood svg{width:26px;height:26px}
+.mood:hover{border-color:var(--violet)}
+#mood-out{margin-top:13px;line-height:1.6;color:var(--muted);font-size:.94rem}
+#mood-out b{color:var(--ink)}
+
+/* commands */
+.cmds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cmd{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow-sm);text-align:left;color:var(--ink);width:100%}
+.cmd:hover{border-color:var(--violet)}
+.cmd .say{font-family:"Sora";font-weight:700;font-size:.98rem;line-height:1.4}
+.cmd .does{color:var(--muted);font-size:.85rem;line-height:1.5;margin-top:5px;font-weight:600}
+.cmd .k{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:7px}
+
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.app{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:15px;text-decoration:none;box-shadow:var(--shadow-sm);transition:transform .15s,border-color .15s;min-height:76px}
+.app:hover{transform:translateY(-2px);border-color:var(--violet)}
+.app .ic{width:48px;height:48px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;font-family:"Sora";font-weight:800;font-size:1.02rem}
+.app b{display:block;font-size:.97rem}
+.app small{color:var(--muted);font-weight:600;line-height:1.4;display:block}
+.app .arrow{margin-left:auto;color:var(--muted);font-weight:800}
+
+/* free */
+.free-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:0;overflow:hidden;padding:0}
+.free-left{padding:28px}
+.free-left h3{font-size:1.5rem;line-height:1.2}
+.free-left p{color:var(--muted);line-height:1.65;margin-top:9px}
+.free-list{list-style:none;margin:17px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 18px;font-weight:700;font-size:.92rem}
+.free-list li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.free-list svg{width:19px;height:19px;flex:none;color:var(--mint);margin-top:1px}
+.free-right{background:linear-gradient(155deg,#241263,#4f2fd6 45%,#0787a8);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.free-right .price{font-family:"Sora";font-size:3.6rem;font-weight:800;line-height:1}
+.free-right .per{opacity:.85;font-weight:700;margin-top:5px}
+.free-right p{opacity:.9;line-height:1.6;margin:14px 0 18px;font-size:.93rem}
+.free-right .btn{background:#fff;color:#2a1470;align-self:flex-start}
+footer{margin-top:38px;color:var(--muted);font-size:.86rem;line-height:1.65;text-align:center}
+#toast{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--card-solid);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px;
+  padding:14px 18px;font-weight:800;font-size:.92rem;z-index:50;max-width:min(92vw,460px);transition:transform .3s ease;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .console{grid-template-columns:minmax(0,1fr)}
+  .chat-panel{min-height:0}
+  #transcript{max-height:440px}
+  .cmds,.apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .free-card{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:16px 12px 48px}
+  .voice-panel{padding:24px 18px 20px}
+  .voice-panel h1{font-size:2rem}
+  .orb-zone{width:205px;height:205px}
+  #orb{width:140px;height:140px}
+  .chat-panel{padding:17px 14px}
+  .msg{max-width:94%}
+  .grid,.cmds,.apps{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .moods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .free-list{grid-template-columns:minmax(0,1fr)}
+  .timeline li{grid-template-columns:82px 12px minmax(0,1fr)}
+  .timeline .tag{display:none}
+  .composer{flex-wrap:wrap}
+  .composer input{flex:1 1 100%;order:-1}
+  .send-btn{flex:1;padding:13px}
+  .mic-btn{width:52px;height:52px}
+  .sec-head h2{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body data-state="idle">
+<main class="wrap">
+
+  <div class="strip">
+    <span class="pill"><span class="dot"></span> Nova is ready</span>
+    <span class="pill free">Free · no payment required</span>
+    <span class="spacer"></span>
+    <span class="clock" id="clock"></span>
+  </div>
+
+  <!-- ============ CONSOLE ============ -->
+  <div class="console">
+    <div class="panel voice-panel">
+      <p class="eyebrow">Your personal voice agent</p>
+      <h1>Hey Quee,<br><span class="grad">talk to Nova.</span></h1>
+      <p class="lede">Tap the orb and speak. Nova runs your reminders, tasks, notes, timers, calculations, daily plan and app launcher — and answers out loud.</p>
+
+      <div class="orb-zone">
+        <div class="ring r2"></div><div class="ring r1"></div><div class="pulse"></div>
+        <button id="orb" type="button" aria-label="Tap to talk to Nova">
+          <span class="core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          </span>
+        </button>
+      </div>
+      <canvas id="wave" width="720" height="108" aria-hidden="true"></canvas>
+      <p class="status" id="status">Tap the orb to talk</p>
+      <p class="status-sub" id="status-sub">Or type below — typing always works, on every device.</p>
+      <p class="heard" id="heard" aria-live="polite"></p>
+
+      <div class="talk-row">
+        <button class="btn primary" id="talk-btn" type="button">Start talking</button>
+        <button class="btn danger" id="stop-btn" type="button" hidden>Stop</button>
+        <button class="btn ghost" id="brief-btn" type="button">Morning briefing</button>
+      </div>
+
+      <div class="voice-settings">
+        <div>
+          <label for="voice-picker">Nova's voice</label>
+          <select id="voice-picker"><option>Loading voices from your device…</option></select>
+        </div>
+        <div class="sliders">
+          <div><label for="rate">Speed <span id="rate-v">1.0×</span></label><input id="rate" type="range" min="0.7" max="1.3" step="0.05" value="1"></div>
+          <div><label for="pitch">Warmth <span id="pitch-v">1.05</span></label><input id="pitch" type="range" min="0.8" max="1.3" step="0.05" value="1.05"></div>
+        </div>
+        <div class="toggles">
+          <div class="toggle"><div>Voice replies<small>Nova speaks every answer out loud</small></div>
+            <button class="switch" id="sw-speak" role="switch" aria-checked="true" aria-label="Voice replies"></button></div>
+          <div class="toggle"><div>Continuous conversation<small>Mic reopens after Nova answers</small></div>
+            <button class="switch" id="sw-cont" role="switch" aria-checked="false" aria-label="Continuous conversation"></button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel chat-panel">
+      <div class="chat-head">
+        <div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"/></svg></div>
+        <div><h2>Conversation</h2><p class="sub">Live transcript · this session</p></div>
+        <div class="actions">
+          <button class="icon-btn" id="copy-btn" type="button">Copy</button>
+          <button class="icon-btn" id="download-btn" type="button">Download</button>
+          <button class="icon-btn" id="clear-btn" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div id="transcript" aria-live="polite"></div>
+
+      <div class="chips" id="chips"></div>
+
+      <form class="composer" id="composer">
+        <button class="mic-btn" id="mic-btn" type="button" aria-label="Speak instead of typing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        </button>
+        <input id="text-in" type="text" autocomplete="off" placeholder="Ask Nova… “remind me to apply in 20 minutes”" aria-label="Type a command for Nova">
+        <button class="send-btn" type="submit">Send</button>
+      </form>
+
+      <p class="limits"><b>How the voice works:</b> Nova uses your browser's built-in speech recognition and voices, so there's no account and no payment. Microphone listening works best in Chrome and Edge and needs your mic permission; Safari and Firefox may block it — typing always works. Depending on your browser, microphone audio may be transcribed by the browser maker's speech service; Nova's commands, notes and memory run right here in the page, so she handles the commands on this page rather than live news or weather, and her memory lasts for this session.</p>
+    </div>
+  </div>
+
+  <!-- ============ TODAY ============ -->
+  <section id="today">
+    <div class="sec-head">
+      <div><h2>Your day, run by voice</h2>
+      <p>Everything you say lands here instantly — tasks, reminders that ring, notes, timers and what Nova remembers for you.</p></div>
+      <div class="right"><button class="btn ghost" id="summary-btn" type="button">Read my day aloud</button></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="st-tasks">0</div><div class="l">Open tasks</div></div>
+      <div class="stat"><div class="n" id="st-rem">0</div><div class="l">Reminders set</div></div>
+      <div class="stat"><div class="n" id="st-notes">0</div><div class="l">Notes captured</div></div>
+      <div class="stat"><div class="n" id="st-done">0</div><div class="l">Finished today</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <div class="badge b-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg></div>
+          <div><h3>To-do list</h3><p class="hint">Say “add task tailor my cybersecurity resume”</p></div>
+          <span class="count" id="c-tasks"></span>
+        </div>
+        <div id="task-list"></div>
+        <form class="add-row" id="task-form"><input id="task-in" placeholder="Add a task…" aria-label="Add a task"><button type="submit">Add</button></form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="badge b-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+          <div><h3>Reminders</h3><p class="hint">Say “remind me to follow up in 15 minutes” — Nova rings and speaks it</p></div>
+          <span class="count" id="c-rem"></span>
+        </div>
+        <div id="rem-list"></div>
+        <form class="add-row" id="rem-form"><input id="rem-in" placeholder="Remind me to… in 10 minutes" aria-label="Add a reminder"><button type="submit">Set</button></form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="badge b-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+          <div><h3>Focus timer</h3><p class="hint">Say “set a timer for 25 minutes” or “start a focus session”</p></div>
+        </div>
+        <p class="timer-face" id="timer-face">00:00</p>
+        <p class="hint" id="timer-label">No timer running. Pick a preset or just ask Nova.</p>
+        <div class="bar"><i id="timer-bar"></i></div>
+        <div class="preset-row">
+          <button class="chip" type="button" data-timer="300">5 min</button>
+          <button class="chip" type="button" data-timer="900">15 min</button>
+          <button class="chip" type="button" data-timer="1500">25 min focus</button>
+          <button class="chip" type="button" data-timer="3000">50 min deep work</button>
+          <button class="chip" type="button" id="timer-cancel">Cancel</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="badge b-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <div><h3>Notes</h3><p class="hint">Say “note: the recruiter wants the SOC resume”</p></div>
+          <span class="count" id="c-notes"></span>
+        </div>
+        <div id="note-list"></div>
+        <form class="add-row" id="note-form"><input id="note-in" placeholder="Capture a note…" aria-label="Add a note"><button type="submit">Save</button></form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="badge b-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9 1-1.4 2-1.4 3.4H9c0-1.4-.5-2.4-1.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7Z"/><path d="M9 22h6"/></svg></div>
+          <div><h3>What Nova remembers</h3><p class="hint">Say “remember that my interview is on Friday” · session memory</p></div>
+          <span class="count" id="c-mem"></span>
+        </div>
+        <div id="mem-list"></div>
+        <form class="add-row" id="mem-form"><input id="mem-in" placeholder="Remember that…" aria-label="Add a memory"><button type="submit">Remember</button></form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="badge b-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></div>
+          <div><h3>Check-in</h3><p class="hint">How are you doing right now, Quee?</p></div>
+        </div>
+        <div class="moods" id="moods"></div>
+        <p id="mood-out">Tap how you feel, or say <b>“give me a check-in”</b> and Nova will talk you through it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DAILY PLAN ============ -->
+  <section id="plan">
+    <div class="sec-head"><div><h2>Job-search daily plan</h2>
+      <p>Cybersecurity first, then AI and project manager roles — the order that gets you interviews fastest. Ask Nova to read it, or drop the whole day into your to-do list.</p></div></div>
+    <div class="card plan-card">
+      <div class="plan-top">
+        <div><h3 id="plan-title">Today's mission</h3>
+        <p>Remote roles anywhere in the US, on-site and hybrid in Massachusetts. Entry, junior and associate roles first — every resume tailored to the job description before it goes out.</p></div>
+        <div class="actions">
+          <button class="btn primary" id="plan-add" type="button">Add plan to my tasks</button>
+          <button class="btn ghost" id="plan-read" type="button">Read it aloud</button>
+        </div>
+      </div>
+      <ul class="timeline" id="timeline"></ul>
+    </div>
+  </section>
+
+  <!-- ============ COMMANDS ============ -->
+  <section id="commands">
+    <div class="sec-head"><div><h2>Just say it</h2>
+      <p>Tap any card to run it right now, or say it in your own words — Nova understands natural phrasing, not just exact scripts.</p></div></div>
+    <div class="cmds" id="cmds"></div>
+  </section>
+
+  <!-- ============ APPS ============ -->
+  <section id="apps">
+    <div class="sec-head"><div><h2>Your apps, one tap away</h2>
+      <p>Say “open BuildQuote” or “open my portfolio” and Nova takes you straight there.</p></div></div>
+    <div class="apps" id="apps-grid"></div>
+  </section>
+
+  <!-- ============ FREE ============ -->
+  <section id="free">
+    <div class="card free-card">
+      <div class="free-left">
+        <h3>Everything Nova does, free from day one</h3>
+        <p>No account, no card, no trial clock. Your commands, notes and session memory run right on this page, and the microphone and voices come from your browser — that's why it can be free.</p>
+        <ul class="free-list" id="free-list"></ul>
+      </div>
+      <div class="free-right">
+        <div class="price">$0</div>
+        <div class="per">free · no payment required</div>
+        <p>Tap the orb and start talking. If your browser blocks the microphone, typing gives you every single feature.</p>
+        <button class="btn" id="free-talk" type="button">Talk to Nova now</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Nova, your personal voice agent · built for Tope Badejo, Malden, MA<br>
+  Voice recognition and voices come from your browser; memory, tasks and notes live in this session, so download your transcript before you close the tab if you want to keep it.</footer>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function cap(s){s=String(s||"").trim();return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function pad(n){return (n<10?"0":"")+n}
+
+/* ---------------- data ---------------- */
+var APPS=[
+ {n:"My Portfolio",d:"Every project and product, live",c:"#6d4aff",i:"TB",k:["portfolio","my portfolio","projects"],u:"https://muse.ai/s/tope-badejo-portfolio-qxm6zjxu0fxtlu/5fZakzYB7fPjx1eE72gBE5fbbti_TiLVcwQCN_gawsg"},
+ {n:"BuildQuote",d:"Construction estimating suite",c:"#d9820a",i:"BQ",k:["buildquote","build quote"],u:"https://muse.ai/s/buildquote-contractor-quote-builder-xmh6zkb1xzxvgxg/MPdKrnLvQ5bgZqFy0fnrRP-H71Ss5T-g4OzxmT9mp3s"},
+ {n:"PayChase",d:"Invoice reminders that get you paid",c:"#0d9b76",i:"PC",k:["paychase","pay chase"],u:"https://muse.ai/s/paychase-invoice-reminder-tracker-qz6zkxizxtxoxixi/Su-8d4Lng8iFZ9DQfw4K3D8MzCwy4lRKNLgJAEmIkaQ"},
+ {n:"ClinicShield",d:"HIPAA readiness for small clinics",c:"#06a8c7",i:"CS",k:["clinicshield","clinic shield"],u:"https://muse.ai/s/clinicshield-hipaa-readiness-xzw6zkxlcx0xvxkz/N2CQC-UMsNG-HiSdkyplj0Zdh7Jw-nJlMUDHo02qb2Y"},
+ {n:"BookedSolid",d:"Booking with deposits, fewer no-shows",c:"#3563e9",i:"BS",k:["bookedsolid","booked solid"],u:"https://muse.ai/s/bookedsolid-appointment-booking-sv6zkxmm3xcxgxk/YEnr4djtmswJichhvsGGg5mMA5lOT-j_lAiE0twrur0"},
+ {n:"StockAlert",d:"Inventory alerts and purchase orders",c:"#7c4dff",i:"SA",k:["stockalert","stock alert"],u:"https://muse.ai/s/stockalert-inventory-tracker-uy6zkxj3xg0xoc/0jJhFCpVGhZJeHRcE5CQltC_Ee1EBpjnwP87ooo-2xo"},
+ {n:"CareShift",d:"Home-care visits and missed-visit alerts",c:"#e5484d",i:"CA",k:["careshift","care shift"],u:"https://muse.ai/s/careshift-home-care-tracker-pi6zkxl8ucxhxr/5sD_lY7GplQVx9e5AUjjSjc_1Dt-iKWwOKk4UWSl0OI"},
+ {n:"SiteLog",d:"Construction daily reports and RFIs",c:"#b26a00",i:"SL",k:["sitelog","site log"],u:"https://muse.ai/s/sitelog-construction-daily-reports-xuxp6zkxla46xlxu/oVSRuZxQx5Ue0g12TtLMSH2CevsOTx0VnxMJLQ5wFBA"},
+ {n:"MenuMargin",d:"Recipe costing that protects margins",c:"#ff6a5e",i:"MM",k:["menumargin","menu margin"],u:"https://muse.ai/s/menumargin-recipe-cost-calculator-gi6zkxkxfnxy4xg/qXamx_d4FAwGZXS2M5K2c3IoRx79GzJGCA4ssDWKSEg"},
+ {n:"RentLedger",d:"Rent tracking for small landlords",c:"#0e7c86",i:"RL",k:["rentledger","rent ledger"],u:"https://muse.ai/s/rentledger-landlord-tracker-axq6zkxkzwk7m/2zG-dDmNjebtg8lWN4VTYeCF1qsCt95KutWB9Rp_DY0"},
+ {n:"TeamShield",d:"Security training and phishing readiness",c:"#4f2fd6",i:"TS",k:["teamshield","team shield"],u:"https://muse.ai/s/teamshield-security-training-tracker-ik6zkxj1xs7xaxi/0tMW9wVXORK9ouwjfWNz9lR3GM7HoBx9_NEQXyDYUck"},
+ {n:"Northbridge",d:"Secure banking demo — MFA, fraud holds, audit trail",c:"#123a7a",i:"NB",k:["northbridge","north bridge","banking"],u:"https://muse.ai/s/secure-banking-app-kxa6zixfxoxwcxtk/ZlQLePJAKPF0pUwB0x_e3J9eZvo3gmbKlrsvD6c0h7w"},
+ {n:"Tope Compliance",d:"42-control lab — NIST, ISO 27001, HIPAA, PCI, CIS",c:"#5b21b6",i:"TC",k:["tope compliance","compliance lab","compliance"],u:"https://muse.ai/s/cybersecurity-compliance-lab-xbt6wxbxnxbxw9rxj/5iTwjBpaRgK2xy74E13ViXIjB6r1f0n-v4avretQt5Y"}
+];
+var PLAN=[
+ {t:"8:00 AM",b:"Morning briefing",s:"Check employer replies and new alerts. Anything from a recruiter gets answered first.",tag:"Inbox"},
+ {t:"8:30 AM",b:"Cybersecurity sweep",s:"Cybersecurity Analyst, SOC Analyst and Cybersecurity PM roles. Junior and associate first, remote or Massachusetts.",tag:"Priority 1"},
+ {t:"10:00 AM",b:"Tailor and apply",s:"Reframe your real experience into each job description's language, then submit. Quality over spray.",tag:"Applications"},
+ {t:"11:30 AM",b:"AI roles",s:"AI Engineer, AI Project Manager, AI Business Analyst — your voice bot and these deployed apps are the proof.",tag:"Priority 2"},
+ {t:"1:00 PM",b:"Reset and recharge",s:"Lunch, a walk, no screens. Stamina is a job-search skill.",tag:"Break"},
+ {t:"2:00 PM",b:"IT and software PM",s:"IT Project Manager, then Software PM, then construction PM where the fit is clean.",tag:"Priority 3"},
+ {t:"3:30 PM",b:"Build in public",s:"One improvement to a product or your portfolio, then post it. Recruiters hire people they can see working.",tag:"Portfolio"},
+ {t:"5:00 PM",b:"Follow-ups",s:"Nudge every application older than five days with a short, warm note and a live demo link.",tag:"Follow-up"},
+ {t:"6:00 PM",b:"Interview reps",s:"Twenty minutes out loud: Northbridge, Tope Compliance, the voice bot. Explain the security decisions like an owner.",tag:"Practice"},
+ {t:"7:00 PM",b:"Close the day",s:"Log what went out, note one win, set tomorrow's first task. Then stop — rest is part of the plan.",tag:"Review"}
+];
+var COMMANDS=[
+ {k:"Briefing",say:"“Give me my morning briefing”",does:"Time, tasks, reminders and your first move today.",run:"give me my morning briefing"},
+ {k:"Reminders",say:"“Remind me to follow up in 15 minutes”",does:"Nova rings and speaks it back when it's due.",run:"remind me to follow up on applications in 15 minutes"},
+ {k:"Tasks",say:"“Add task tailor my SOC resume”",does:"Builds your to-do list; say “what are my tasks” any time.",run:"add task tailor my SOC resume"},
+ {k:"Focus",say:"“Start a 25 minute focus session”",does:"A real countdown with a chime at the end.",run:"start a 25 minute focus session"},
+ {k:"Notes",say:"“Note: recruiter wants the SOC resume”",does:"Captures it instantly, no typing.",run:"note: recruiter wants the SOC resume"},
+ {k:"Memory",say:"“Remember that my interview is Friday”",does:"Ask “what do you remember” and she'll tell you.",run:"remember that my interview is on Friday"},
+ {k:"Math",say:"“What is 18 percent of 4,500?”",does:"Percentages, totals, splits — spoken answer.",run:"what is 18 percent of 4500"},
+ {k:"Plan",say:"“What's my job-search plan today?”",does:"Cybersecurity first, block by block.",run:"what is my job search plan today"},
+ {k:"Apps",say:"“Open my portfolio”",does:"Launches any of your thirteen live apps by name.",run:"show my apps"},
+ {k:"Check-in",say:"“Give me a check-in”",does:"A warm reset when the day gets heavy.",run:"give me a check-in"},
+ {k:"Calm",say:"“Start a breathing exercise”",does:"One guided minute to slow everything down.",run:"start a breathing exercise"},
+ {k:"Time",say:"“What time is it?”",does:"Date, time and how much of the day is left.",run:"what time is it"}
+];
+var MOODS=[
+ {n:"Great",c:"#0d9b76",p:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 9.5h.01M15 9.5h.01"/>'},
+ {n:"Okay",c:"#06a8c7",p:'<circle cx="12" cy="12" r="9"/><path d="M8.5 15h7"/><path d="M9 9.5h.01M15 9.5h.01"/>'},
+ {n:"Tired",c:"#d9820a",p:'<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/>'},
+ {n:"Stressed",c:"#e5484d",p:'<circle cx="12" cy="12" r="9"/><path d="M8.5 16.5s1.2-1.8 3.5-1.8 3.5 1.8 3.5 1.8"/><path d="M9 9.5h.01M15 9.5h.01"/>'}
+];
+var MOOD_LINES={
+ Great:"Love to hear it, Quee. Energy like this is exactly when the hard applications go out — pick the strongest cybersecurity role on your list and tailor that resume while you're flying. Want me to start a 25 minute focus session?",
+ Okay:"Okay is a perfectly good place to build from. Let's make today simple: one tailored application, one follow-up, one small thing shipped. Small, finished beats big and pending every time.",
+ Tired:"Then we protect the battery. Water, ten minutes away from the screen, and we shrink today to the single most important task. You have built thirteen deployed apps and sent out application after application — tired makes sense, and rest is part of the strategy, not a break from it.",
+ Stressed:"Come here. Breathe in slowly with me, and let it out even slower. The search is a numbers game and you are playing it well: real degrees, real deployed software, real follow-through. One next step only — I'll hold the rest of the list for you. Say “breathing exercise” and we'll take a minute together."
+};
+var FREE=["Tap-to-talk voice with a live transcript","Warm American voice replies, your pick","Continuous conversation mode","Reminders that ring and speak","Tasks, notes and session memory","Focus timers and breathing breaks","Spoken calculations and briefings","Job-search daily plan","Launcher for all thirteen of your apps","Copy or download your whole day"];
+
+var tasks=[],reminders=[],notes=[],memory=[],transcript=[],timer=null,doneCount=0,seq=1;
+var settings={speak:true,continuous:false};
+
+/* ---------------- toast / chime ---------------- */
+var toastT=null;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},3600)}
+var actx=null;
+function chime(){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended")actx.resume();
+    [880,1174.66,1567.98].forEach(function(f,i){
+      var o=actx.createOscillator(),g=actx.createGain(),s=actx.currentTime+i*0.16;
+      o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.22,s+.03);g.gain.exponentialRampToValueAtTime(.0001,s+1.1);
+      o.connect(g);g.connect(actx.destination);o.start(s);o.stop(s+1.2);
+    });
+  }catch(e){}
+}
+
+/* ---------------- speech out ---------------- */
+var voices=[],chosenVoice=null;
+var FEMALE=["samantha","jenny","aria","zira","joanna","salli","kendra","kimberly","amy","emma","ava","allison","susan","catherine","nicky","victoria","karen","moira","tessa","fiona","google us english","microsoft jenny","microsoft aria","natural"];
+function voiceScore(v){
+  var n=(v.name||"").toLowerCase(),l=(v.lang||"").toLowerCase(),s=0;
+  if(l==="en-us")s+=60; else if(l.indexOf("en")===0)s+=25;
+  FEMALE.forEach(function(f,i){if(n.indexOf(f)>-1)s+=50-i});
+  if(/david|daniel|alex|fred|guy|christopher|eric|brian|matthew|justin|kevin|george|ryan|thomas/.test(n))s-=70;
+  if(v.default)s+=4;
+  return s;
+}
+function loadVoices(){
+  if(!("speechSynthesis" in window)){$("voice-picker").innerHTML="<option>Speech is not available in this browser</option>";return}
+  voices=window.speechSynthesis.getVoices()||[];
+  if(!voices.length)return;
+  var english=voices.filter(function(v){return (v.lang||"").toLowerCase().indexOf("en")===0});
+  var list=(english.length?english:voices).slice().sort(function(a,b){return voiceScore(b)-voiceScore(a)});
+  var sel=$("voice-picker"),keep=chosenVoice?chosenVoice.name:null;
+  sel.innerHTML="";
+  list.forEach(function(v,i){
+    var o=document.createElement("option");
+    o.value=v.name;o.textContent=v.name.replace(/^(Microsoft|Google)\s+/,"")+" · "+v.lang+(i===0?"  ★ warm US pick":"");
+    sel.appendChild(o);
+  });
+  chosenVoice=list.filter(function(v){return v.name===keep})[0]||list[0];
+  sel.value=chosenVoice.name;
+}
+if("speechSynthesis" in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,600)}
+$("voice-picker").addEventListener("change",function(){
+  chosenVoice=voices.filter(function(v){return v.name===$("voice-picker").value})[0]||chosenVoice;
+  speak("Hi Quee, it's Nova. This is how I'll sound.",true);
+});
+$("rate").addEventListener("input",function(){$("rate-v").textContent=Number(this.value).toFixed(2).replace(/0$/,"")+"×"});
+$("pitch").addEventListener("input",function(){$("pitch-v").textContent=Number(this.value).toFixed(2)});
+
+function setState(s,main,sub){
+  document.body.setAttribute("data-state",s);
+  if(main)$("status").textContent=main;
+  if(sub!==undefined)$("status-sub").textContent=sub;
+  $("stop-btn").hidden=(s==="idle");
+  $("talk-btn").textContent=(s==="listening")?"Listening…":"Start talking";
+}
+function speak(text,force){
+  if(!("speechSynthesis" in window))return;
+  if(!settings.speak&&!force)return;
+  try{
+    window.speechSynthesis.cancel();
+    var clean=String(text).replace(/[★·—]/g,", ").replace(/\s+/g," ").trim();
+    var u=new SpeechSynthesisUtterance(clean);
+    if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang}else u.lang="en-US";
+    u.rate=Number($("rate").value);u.pitch=Number($("pitch").value);
+    u.onstart=function(){setState("speaking","Nova is speaking","Tap Stop any time to interrupt.")};
+    u.onend=u.onerror=function(){
+      if(settings.continuous&&recognition){setTimeout(startListening,350)}
+      else setState("idle","Tap the orb to talk","Or type below — typing always works, on every device.");
+    };
+    window.speechSynthesis.speak(u);
+  }catch(e){setState("idle","Tap the orb to talk","Or type below — typing always works, on every device.")}
+}
+
+/* ---------------- speech in ---------------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var recognition=null,listening=false,gotResult=false;
+if(SR){
+  recognition=new SR();
+  recognition.lang="en-US";recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;
+  recognition.onresult=function(e){
+    var interim="",final="";
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)final+=e.results[i][0].transcript;
+      else interim+=e.results[i][0].transcript;
+    }
+    $("heard").textContent=final||interim?("“"+(final||interim).trim()+"”"):"";
+    if(final.trim()){gotResult=true;handle(final.trim())}
+  };
+  recognition.onerror=function(e){
+    listening=false;
+    var m={ "not-allowed":"Microphone permission was blocked. Allow the mic in your browser settings, or just type — every feature works by typing.",
+      "service-not-allowed":"This browser is blocking speech recognition. Typing gives you everything.",
+      "no-speech":"I didn't catch that. Tap the orb and try again, a little closer to the mic.",
+      "audio-capture":"No microphone was found on this device. Typing works for everything.",
+      "network":"Speech recognition needs a connection right now. Typing still works."}[e.error]
+      ||"Listening stopped ("+e.error+"). Typing always works.";
+    setState("idle","Tap the orb to talk",m);toast(m);
+  };
+  recognition.onend=function(){
+    listening=false;
+    if(document.body.getAttribute("data-state")==="listening")
+      setState("idle","Tap the orb to talk","Or type below — typing always works, on every device.");
+  };
+}
+function startListening(){
+  if(!recognition){
+    var m="This browser doesn't offer microphone speech recognition — Chrome or Edge will. Here, just type: Nova still speaks her answers out loud.";
+    setState("idle","Typing mode",m);toast(m);$("text-in").focus();return;
+  }
+  if(listening)return;
+  try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}
+  gotResult=false;$("heard").textContent="";
+  try{
+    recognition.start();listening=true;
+    setState("listening","Listening…","Say it naturally — “remind me to apply in twenty minutes.”");
+  }catch(e){ /* already started */ }
+}
+function stopAll(){
+  settings.continuous=false;$("sw-cont").setAttribute("aria-checked","false");
+  try{recognition&&recognition.stop()}catch(e){}
+  try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}
+  listening=false;setState("idle","Tap the orb to talk","Or type below — typing always works, on every device.");
+}
+$("orb").addEventListener("click",function(){listening?stopAll():startListening()});
+$("talk-btn").addEventListener("click",startListening);
+$("mic-btn").addEventListener("click",startListening);
+$("free-talk").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});setTimeout(startListening,450)});
+$("stop-btn").addEventListener("click",stopAll);
+$("brief-btn").addEventListener("click",function(){handle("give me my morning briefing")});
+function wireSwitch(id,key,on){
+  $(id).addEventListener("click",function(){
+    settings[key]=!settings[key];
+    this.setAttribute("aria-checked",String(settings[key]));
+    if(on)on(settings[key]);
+  });
+}
+wireSwitch("sw-speak","speak",function(v){if(!v){try{window.speechSynthesis.cancel()}catch(e){}}toast(v?"Nova will speak her answers.":"Voice replies off — answers stay on screen.")});
+wireSwitch("sw-cont","continuous",function(v){toast(v?"Continuous conversation on — the mic reopens after Nova answers. Tap Stop to end it.":"Continuous conversation off.");if(v)startListening()});
+
+/* ---------------- waveform ---------------- */
+(function(){
+  var cv=$("wave"),ctx=cv.getContext("2d"),t=0;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw(){
+    var w=cv.width,h=cv.height,state=document.body.getAttribute("data-state");
+    var amp=state==="listening"?1:state==="speaking"?.82:.22;
+    ctx.clearRect(0,0,w,h);
+    var bars=44,bw=w/bars;
+    for(var i=0;i<bars;i++){
+      var x=i/bars;
+      var env=Math.sin(x*Math.PI);
+      var v=(Math.sin(t*2.2+i*.62)*.5+Math.sin(t*3.7+i*1.31)*.3+Math.sin(t*1.3-i*.4)*.2);
+      var bh=Math.max(5,Math.abs(v)*h*.92*env*amp+5);
+      var g=ctx.createLinearGradient(0,h/2-bh/2,0,h/2+bh/2);
+      g.addColorStop(0,"#22c7e6");g.addColorStop(.5,"#6d4aff");g.addColorStop(1,"#ff6a5e");
+      ctx.fillStyle=g;
+      var bx=i*bw+bw*.24,bwid=bw*.52,by=h/2-bh/2,r=Math.min(bwid/2,bh/2);
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(bx,by,bwid,bh,r);else ctx.rect(bx,by,bwid,bh);
+      ctx.fill();
+    }
+    t+=state==="idle"?.018:.055;
+    if(!reduced)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ---------------- clock ---------------- */
+function tickClock(){
+  var d=new Date();
+  $("clock").innerHTML="<b>"+esc(d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}))+"</b> · "+
+    esc(d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"}));
+}
+tickClock();setInterval(tickClock,15000);
+$("plan-title").textContent="Today's mission · "+new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"});
+
+/* ---------------- transcript ---------------- */
+function addMsg(who,text,link){
+  transcript.push({who:who,text:text,at:new Date()});
+  var d=document.createElement("div");
+  d.className="msg "+(who==="Nova"?"nova":"me");
+  d.innerHTML='<div class="who">'+esc(who==="Nova"?"Nova":"You")+"</div>"+esc(text)+
+    (link?'\n<a href="'+esc(link.u)+'" target="_blank" rel="noopener">Open '+esc(link.n)+" →</a>":"");
+  if(who==="Nova"){
+    var b=document.createElement("button");b.type="button";b.className="replay";b.textContent="▶ Hear it again";
+    b.addEventListener("click",function(){speak(text,true)});
+    d.appendChild(document.createElement("br"));d.appendChild(b);
+  }
+  $("transcript").appendChild(d);
+  $("transcript").scrollTop=$("transcript").scrollHeight;
+}
+function say(text,link){addMsg("Nova",text,link);speak(text)}
+$("clear-btn").addEventListener("click",function(){
+  transcript=[];$("transcript").innerHTML="";
+  say("Fresh page, Quee. Your tasks, notes and reminders are still right where you left them.");
+});
+function dayText(){
+  var L=["Nova — personal voice agent","Saved "+new Date().toLocaleString(),""];
+  L.push("TASKS");L.push(tasks.length?tasks.map(function(t){return (t.done?"[done] ":"[ ] ")+t.text}).join("\n"):"(none)");L.push("");
+  L.push("REMINDERS");L.push(reminders.length?reminders.map(function(r){return "- "+r.text+" ("+new Date(r.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+")"}).join("\n"):"(none)");L.push("");
+  L.push("NOTES");L.push(notes.length?notes.map(function(n){return "- "+n.text}).join("\n"):"(none)");L.push("");
+  L.push("REMEMBERED");L.push(memory.length?memory.map(function(m){return "- "+m.text}).join("\n"):"(none)");L.push("");
+  L.push("TRANSCRIPT");
+  L.push(transcript.map(function(m){return m.who+": "+m.text}).join("\n\n"));
+  return L.join("\n");
+}
+$("copy-btn").addEventListener("click",function(){
+  var t=dayText();
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t).then(function(){toast("Your whole day is copied.")},function(){toast("Copy was blocked — use Download instead.")});
+  else toast("Copy isn't available here — use Download.");
+});
+$("download-btn").addEventListener("click",function(){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([dayText()],{type:"text/plain"}));
+  a.download="nova-my-day.txt";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("Downloaded — tasks, notes, memory and transcript.");
+});
+
+/* ---------------- lists ---------------- */
+function fmtClock(ts){return new Date(ts).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
+function inWords(ms){
+  if(ms<=0)return "now";
+  var s=Math.round(ms/1000);
+  if(s<60)return "in "+s+" second"+(s===1?"":"s");
+  var m=Math.round(s/60);
+  if(m<60)return "in "+m+" minute"+(m===1?"":"s");
+  var h=Math.floor(m/60),r=m%60;
+  return "in "+h+" hour"+(h===1?"":"s")+(r?" "+r+" min":"");
+}
+function render(){
+  var open=tasks.filter(function(t){return !t.done});
+  $("st-tasks").textContent=open.length;$("st-rem").textContent=reminders.length;
+  $("st-notes").textContent=notes.length;$("st-done").textContent=doneCount;
+  $("c-tasks").textContent=tasks.length?open.length+" open":"";
+  $("c-rem").textContent=reminders.length||"";$("c-notes").textContent=notes.length||"";
+  $("c-mem").textContent=memory.length||"";
+
+  $("task-list").innerHTML=tasks.length?'<ul class="items">'+tasks.map(function(t,i){
+    return '<li class="'+(t.done?"done":"")+'"><span class="grow">'+esc(t.text)+"</span>"+
+      (t.done?'<button class="mini" data-act="undo" data-i="'+i+'">Undo</button>'
+             :'<button class="mini go" data-act="done" data-i="'+i+'">Done</button>')+
+      '<button class="mini x" data-act="del-task" data-i="'+i+'" aria-label="Delete task">✕</button></li>';
+  }).join("")+"</ul>"
+  :'<p class="empty">Nothing here yet. Say <b>“add task apply to three SOC roles”</b> or add today’s whole plan below.</p>';
+
+  $("rem-list").innerHTML=reminders.length?'<ul class="items">'+reminders.slice().sort(function(a,b){return a.at-b.at}).map(function(r){
+    return '<li><span class="grow">'+esc(r.text)+"<small>"+esc(fmtClock(r.at))+" · "+esc(inWords(r.at-Date.now()))+"</small></span>"+
+      '<button class="mini x" data-act="del-rem" data-id="'+r.id+'" aria-label="Delete reminder">✕</button></li>';
+  }).join("")+"</ul>"
+  :'<p class="empty">No reminders set. Say <b>“remind me to follow up in 15 minutes”</b> and Nova will ring.</p>';
+
+  $("note-list").innerHTML=notes.length?'<ul class="items">'+notes.map(function(n,i){
+    return '<li><span class="grow">'+esc(n.text)+"<small>"+esc(fmtClock(n.at))+"</small></span>"+
+      '<button class="mini x" data-act="del-note" data-i="'+i+'" aria-label="Delete note">✕</button></li>';
+  }).join("")+"</ul>"
+  :'<p class="empty">No notes yet. Say <b>“note:”</b> and then anything you want kept.</p>';
+
+  $("mem-list").innerHTML=memory.length?'<ul class="items">'+memory.map(function(m,i){
+    return '<li><span class="grow">'+esc(m.text)+'</span><button class="mini x" data-act="del-mem" data-i="'+i+'" aria-label="Forget this">✕</button></li>';
+  }).join("")+"</ul>"
+  :'<p class="empty">Nova starts each session fresh. Say <b>“remember that…”</b> and she will hold it here for you.</p>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-act]"):null;
+  if(!b)return;
+  var act=b.getAttribute("data-act"),i=Number(b.getAttribute("data-i"));
+  if(act==="done"){tasks[i].done=true;doneCount++;toast("Done — "+tasks[i].text);chime()}
+  else if(act==="undo"){tasks[i].done=false;doneCount=Math.max(0,doneCount-1)}
+  else if(act==="del-task"){if(tasks[i].done)doneCount=Math.max(0,doneCount-1);tasks.splice(i,1)}
+  else if(act==="del-note")notes.splice(i,1);
+  else if(act==="del-mem")memory.splice(i,1);
+  else if(act==="del-rem"){var id=Number(b.getAttribute("data-id"));reminders=reminders.filter(function(r){return r.id!==id})}
+  render();
+});
+function addTask(text){text=cap(text.replace(/[.\s]+$/,""));if(!text)return null;var t={id:seq++,text:text,done:false};tasks.push(t);render();return t}
+function addNote(text){text=cap(text.replace(/\s+$/,""));if(!text)return null;var n={id:seq++,text:text,at:Date.now()};notes.unshift(n);render();return n}
+function addMemory(text){text=cap(text.replace(/[.\s]+$/,""));if(!text)return null;var m={id:seq++,text:text};memory.push(m);render();return m}
+function addReminder(text,at){var r={id:seq++,text:cap(text.replace(/[.\s]+$/,"")),at:at};reminders.push(r);render();return r}
+
+$("task-form").addEventListener("submit",function(e){e.preventDefault();var v=$("task-in").value.trim();if(v){addTask(v);toast("Task added.");$("task-in").value=""}});
+$("note-form").addEventListener("submit",function(e){e.preventDefault();var v=$("note-in").value.trim();if(v){addNote(v);toast("Note saved.");$("note-in").value=""}});
+$("mem-form").addEventListener("submit",function(e){e.preventDefault();var v=$("mem-in").value.trim();if(v){addMemory(v.replace(/^that\s+/i,""));toast("Nova will remember that this session.");$("mem-in").value=""}});
+$("rem-form").addEventListener("submit",function(e){
+  e.preventDefault();var v=$("rem-in").value.trim();if(!v)return;
+  $("rem-in").value="";
+  handle(/remind/i.test(v)?v:"remind me to "+v);
+});
+
+/* reminders + timer engine */
+setInterval(function(){
+  var now=Date.now(),due=reminders.filter(function(r){return r.at<=now});
+  if(due.length){
+    reminders=reminders.filter(function(r){return r.at>now});
+    due.forEach(function(r){chime();say("Reminder, Quee: "+r.text+".");toast("Reminder: "+r.text)});
+    render();
+  }
+  if(timer){
+    var left=timer.end-now;
+    if(left<=0){
+      var label=timer.label;timer=null;
+      $("timer-face").textContent="00:00";$("timer-bar").style.width="100%";
+      $("timer-label").textContent="Finished — "+label+".";
+      chime();setTimeout(chime,700);
+      say("Time's up, Quee. "+cap(label)+" is done. Stand up, roll your shoulders, and take the win — then tell me what's next.");
+    }else{
+      var s=Math.ceil(left/1000);
+      $("timer-face").textContent=(s>=3600?Math.floor(s/3600)+":"+pad(Math.floor(s%3600/60)):pad(Math.floor(s/60)))+":"+pad(s%60);
+      $("timer-bar").style.width=Math.min(100,(1-left/timer.total)*100)+"%";
+    }
+  }
+},500);
+setInterval(function(){if(reminders.length)render()},30000);
+function startTimer(seconds,label){
+  timer={end:Date.now()+seconds*1000,total:seconds*1000,label:label||"your timer"};
+  $("timer-label").textContent=cap(timer.label)+" · ends "+fmtClock(timer.end);
+  $("timer-bar").style.width="0%";
+  var s=seconds;
+  $("timer-face").textContent=(s>=3600?Math.floor(s/3600)+":"+pad(Math.floor(s%3600/60)):pad(Math.floor(s/60)))+":"+pad(s%60);
+}
+document.querySelectorAll("[data-timer]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var s=Number(b.getAttribute("data-timer"));
+    startTimer(s,s>=1500?"your focus session":"your timer");
+    say("Timer set for "+durWords(s)+", Quee. Go — I'll chime when it's done.");
+  });
+});
+$("timer-cancel").addEventListener("click",function(){
+  if(!timer){toast("No timer is running.");return}
+  timer=null;$("timer-face").textContent="00:00";$("timer-bar").style.width="0%";
+  $("timer-label").textContent="No timer running. Pick a preset or just ask Nova.";
+  toast("Timer cancelled.");
+});
+function durWords(s){
+  if(s<60)return s+" second"+(s===1?"":"s");
+  if(s%3600===0)return (s/3600)+" hour"+(s===3600?"":"s");
+  if(s>3600)return Math.floor(s/3600)+" hour"+(s>=7200?"s":"")+" and "+Math.round(s%3600/60)+" minutes";
+  var m=s/60;return (Math.round(m*10)/10)+" minute"+(m===1?"":"s");
+}
+
+/* ---------------- parsing helpers ---------------- */
+var WORDNUM={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,
+ thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,
+ fifty:50,sixty:60,ninety:90,half:.5};
+function numOf(tok){
+  if(tok===undefined||tok===null)return null;
+  tok=String(tok).toLowerCase().replace(/,/g,"");
+  if(/^\d+(\.\d+)?$/.test(tok))return Number(tok);
+  if(WORDNUM.hasOwnProperty(tok))return WORDNUM[tok];
+  var parts=tok.split(/[-\s]+/);
+  if(parts.length===2&&WORDNUM[parts[0]]!==undefined&&WORDNUM[parts[1]]!==undefined)return WORDNUM[parts[0]]+WORDNUM[parts[1]];
+  return null;
+}
+function parseDuration(text){
+  var t=" "+text.toLowerCase().replace(/-/g," ")+" ";
+  if(/\bhalf an hour\b/.test(t))return 1800;
+  if(/\ban hour and a half\b/.test(t))return 5400;
+  var m=t.match(/\b(\d+(?:\.\d+)?|[a-z]+(?:\s(?:one|two|three|four|five|six|seven|eight|nine))?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/);
+  if(!m)return null;
+  var n=numOf(m[1]);if(n===null)return null;
+  var u=m[2];
+  return Math.round(n*(/^h/.test(u)?3600:/^m/.test(u)?60:1));
+}
+/* safe arithmetic — no eval */
+function calc(expr){
+  var s=expr.toLowerCase()
+    .replace(/,/g,"").replace(/\$/g,"")
+    .replace(/\bpercent of\b/g,"/100*").replace(/%/g,"/100")
+    .replace(/\bdivided by\b/g,"/").replace(/\bmultiplied by\b/g,"*")
+    .replace(/\btimes\b/g,"*").replace(/\bplus\b/g,"+").replace(/\bminus\b/g,"-")
+    .replace(/\bover\b/g,"/").replace(/[×x](?=\s*\d)/g,"*").replace(/÷/g,"/")
+    .replace(/\bto the power of\b/g,"^").replace(/\bsquared\b/g,"^2").replace(/\bcubed\b/g,"^3")
+    .replace(/[^0-9.+\-*/()^\s]/g," ").trim();
+  if(!/\d/.test(s)||!/[-+*/^]/.test(s.replace(/^-/,"")))return null;
+  var toks=s.match(/\d+\.?\d*|\.\d+|[+\-*/()^]/g);
+  if(!toks)return null;
+  var pos=0;
+  function peek(){return toks[pos]}
+  function parseExpr(){
+    var v=parseTerm();
+    while(peek()==="+"||peek()==="-"){var op=toks[pos++];var r=parseTerm();v=op==="+"?v+r:v-r}
+    return v;
+  }
+  function parseTerm(){
+    var v=parseFactor();
+    while(peek()==="*"||peek()==="/"){var op=toks[pos++];var r=parseFactor();v=op==="*"?v*r:v/r}
+    return v;
+  }
+  function parseFactor(){
+    var v=parseUnary();
+    if(peek()==="^"){pos++;v=Math.pow(v,parseFactor())}
+    return v;
+  }
+  function parseUnary(){
+    if(peek()==="-"){pos++;return -parseUnary()}
+    if(peek()==="+"){pos++;return parseUnary()}
+    if(peek()==="("){pos++;var v=parseExpr();if(peek()===")")pos++;return v}
+    var n=Number(toks[pos++]);
+    return n;
+  }
+  var out=parseExpr();
+  if(pos<toks.length||!isFinite(out)||isNaN(out))return null;
+  return Math.round(out*1e10)/1e10;
+}
+function numFmt(n){
+  return Number.isInteger(n)?n.toLocaleString("en-US")
+    :n.toLocaleString("en-US",{maximumFractionDigits:4});
+}
+
+/* ---------------- the brain ---------------- */
+var ENCOURAGEMENT=[
+ "You are not waiting for permission, Quee — you built the proof. Thirteen deployed apps, a compliance lab, a secure banking demo. Somebody's team is about to get very lucky.",
+ "Every tailored application is a rep, and reps compound. The interview is not a matter of if, it's a matter of volume plus quality, and you have both.",
+ "Degrees in project management and cybersecurity, construction grit, healthcare IT, and software you actually shipped. That combination is rare. Walk like it.",
+ "Hard days are part of the data, not the verdict. Send one more, follow up once more, then rest like it's your job too.",
+ "You have already done the hardest part: starting over in a new field and building in public. Everything from here is momentum."
+];
+function greetingWord(){var h=new Date().getHours();return h<12?"Good morning":h<18?"Good afternoon":"Good evening"}
+function daySummary(){
+  var open=tasks.filter(function(t){return !t.done});
+  var parts=[];
+  parts.push(open.length?("You have "+open.length+" open task"+(open.length===1?"":"s")+": "+open.slice(0,4).map(function(t){return t.text}).join("; ")+(open.length>4?"; and "+(open.length-4)+" more":"")+".")
+    :"Your task list is clear.");
+  if(reminders.length)parts.push(reminders.length+" reminder"+(reminders.length===1?"":"s")+" set, next one "+inWords(Math.min.apply(null,reminders.map(function(r){return r.at}))-Date.now())+".");
+  if(notes.length)parts.push(notes.length+" note"+(notes.length===1?"":"s")+" captured.");
+  if(doneCount)parts.push("And you have already finished "+doneCount+" thing"+(doneCount===1?"":"s")+" today. That counts.");
+  return parts.join(" ");
+}
+function planSpeech(){
+  return "Here's today, Quee. "+PLAN.map(function(p){return p.t+", "+p.b.toLowerCase()}).join(". ")+
+    ". Cybersecurity gets your freshest hours, always. Say “add the plan to my tasks” and I'll load the whole day.";
+}
+function findApp(q){
+  q=q.toLowerCase();
+  for(var i=0;i<APPS.length;i++)
+    for(var j=0;j<APPS[i].k.length;j++)
+      if(q.indexOf(APPS[i].k[j])>-1)return APPS[i];
+  return null;
+}
+function stripLead(s){
+  return s.replace(/^(hey|hi|hello|ok|okay|please|nova|can you|could you|would you|i want you to|i need you to)[,\s]+/i,"")
+          .replace(/^(hey|hi|nova|please)[,\s]+/i,"").trim();
+}
+
+function brain(raw){
+  var input=stripLead(raw.trim());
+  var q=input.toLowerCase().replace(/[?!]+$/,"").trim();
+  var m;
+
+  if(!q)return {t:"I'm listening, Quee. Try “give me my morning briefing.”"};
+
+  /* apps */
+  if(/^(show|list|what are|open all)?\s*(my\s+)?(apps|products|launcher)\b/.test(q)||q==="apps"){
+    document.getElementById("apps").scrollIntoView({behavior:"smooth"});
+    return {t:"Here they are — all thirteen, live: "+APPS.map(function(a){return a.n}).join(", ")+". Say “open” and any name, and I'll take you there."};
+  }
+  if(/^(open|launch|go to|take me to|show me)\b/.test(q)){
+    var app=findApp(q);
+    if(app){
+      var w=null;try{w=window.open(app.u,"_blank","noopener")}catch(e){}
+      return {t:(w?"Opening ":"Here is ")+app.n+" — "+app.d.toLowerCase()+"."+(w?"":" Tap the link, your browser held the new tab."),link:app};
+    }
+    return {t:"I can open any of your thirteen apps by name — try “open BuildQuote”, “open Northbridge” or “open my portfolio.”"};
+  }
+
+  /* briefing / summary */
+  if(/briefing|brief me|start my day|how does (my|the) day look|what'?s (on )?(my day|today looking)/.test(q)){
+    var d=new Date();
+    return {t:greetingWord()+", Quee. It's "+d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" on "+
+      d.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"})+". "+daySummary()+
+      " Your first move: the cybersecurity sweep, junior and associate roles first, every resume tailored before it goes out. "+
+      ENCOURAGEMENT[d.getDate()%ENCOURAGEMENT.length]};
+  }
+  if(/read my day|my day aloud|summary|summarise|summarize|where do i stand|status/.test(q))
+    return {t:daySummary()+" "+(timer?"A timer is running, ending "+fmtClock(timer.end)+".":"No timer running.")};
+
+  /* plan */
+  if(/(add|load|put).*(plan).*(task|list)|plan to my tasks/.test(q)){
+    var added=0;
+    PLAN.forEach(function(p){
+      var text=p.t+" — "+p.b;
+      if(!tasks.some(function(t){return t.text===text})){addTask(text);added++}
+    });
+    return {t:added?("Done. Today's full plan is in your to-do list, "+added+" blocks from the morning briefing to closing the day. Start at the top, Quee.")
+                   :"Today's plan is already in your task list, Quee."};
+  }
+  if(/job.?search plan|plan (for )?today|today'?s plan|daily plan|what should i do today|my plan/.test(q)){
+    document.getElementById("plan").scrollIntoView({behavior:"smooth"});
+    return {t:planSpeech()};
+  }
+
+  /* reminders */
+  if(/^remind\b/.test(q)||/\bremind me\b/.test(q)||/^set a reminder\b/.test(q)){
+    var secs=parseDuration(q);
+    var body=input.replace(/^.*?remind(er)?\s+(me\s+)?(to\s+)?/i,"").replace(/^set a reminder\s+(to\s+|for\s+)?/i,"");
+    body=body.replace(/\b(in|after|for)\s+(\d+(?:\.\d+)?|[a-z]+(?:[-\s][a-z]+)?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/i,"")
+             .replace(/\s{2,}/g," ").replace(/[.\s]+$/,"").trim();
+    if(!body||/^me$/i.test(body))body="your reminder";
+    if(secs===null)secs=600;
+    var r=addReminder(body,Date.now()+secs*1000);
+    return {t:"Set. I'll remind you to "+r.text.charAt(0).toLowerCase()+r.text.slice(1)+" "+inWords(secs*1000)+", at "+fmtClock(r.at)+". Keep this tab open and I'll ring and say it out loud."};
+  }
+  if(/what are my reminders|list (my )?reminders|my reminders/.test(q))
+    return {t:reminders.length?("You have "+reminders.length+": "+reminders.map(function(r){return r.text+", "+inWords(r.at-Date.now())}).join("; ")+".")
+                               :"No reminders set. Say “remind me to follow up in fifteen minutes.”"};
+
+  /* timers / focus / breathing */
+  if(/breath|calm me|relax/.test(q)){
+    startTimer(60,"your breathing minute");
+    document.getElementById("today").scrollIntoView({behavior:"smooth"});
+    return {t:"One minute, just us. Sit tall, drop your shoulders. Breathe in through your nose for four counts. Hold for four. Out slowly for six. Again — in for four, hold for four, out for six. Keep that rhythm until you hear my chime. You're safe, you're capable, and this day is smaller than you are."};
+  }
+  if(/(cancel|stop|clear).*(timer|focus)/.test(q)){
+    if(!timer)return {t:"No timer is running, Quee."};
+    timer=null;$("timer-face").textContent="00:00";$("timer-bar").style.width="0%";
+    $("timer-label").textContent="No timer running. Pick a preset or just ask Nova.";
+    return {t:"Timer cancelled."};
+  }
+  if(/timer|focus session|pomodoro|deep work|count ?down/.test(q)){
+    var s=parseDuration(q);
+    if(s===null)s=/focus|pomodoro/.test(q)?1500:300;
+    var label=/focus|pomodoro|deep work/.test(q)?"your focus session":"your timer";
+    startTimer(s,label);
+    return {t:"Go, Quee. "+cap(label)+" is running for "+durWords(s)+", ending at "+fmtClock(timer.end)+". One thing at a time — I'll chime when you're done."};
+  }
+  if(/how (much )?time (is )?left|time left on/.test(q))
+    return {t:timer?("About "+durWords(Math.max(1,Math.round((timer.end-Date.now())/1000)))+" left on "+timer.label+"."):"No timer is running right now."};
+
+  /* tasks */
+  m=input.match(/^(?:add|create|new|put)\s+(?:a\s+)?(?:task|to ?do|todo)\s*(?:to\s+|for\s+|:\s*)?(.+)$/i)
+    ||input.match(/^(?:task|to ?do|todo)\s*:\s*(.+)$/i)
+    ||input.match(/^add\s+(.+?)\s+to (?:my\s+)?(?:task|to ?do|todo)(?:\s+list)?$/i)
+    ||input.match(/^i need to\s+(.+)$/i);
+  if(m&&m[1]){
+    var t=addTask(m[1]);
+    return {t:"Added: "+t.text+". That's "+tasks.filter(function(x){return !x.done}).length+" open task"+(tasks.filter(function(x){return !x.done}).length===1?"":"s")+"."};
+  }
+  if(/what are my tasks|list (my )?tasks|my to ?do|what do i have to do|show (my )?tasks/.test(q)){
+    var open=tasks.filter(function(t){return !t.done});
+    return {t:open.length?("Here's your list, Quee. "+open.map(function(t,i){return (i+1)+". "+t.text}).join(" ")+". Say “complete task one” as you knock them out.")
+                          :"Your list is clear. Say “add task” and whatever's next, or “add the plan to my tasks” for the whole day."};
+  }
+  m=q.match(/(?:complete|finish|done with|mark|check off)\s+(?:task\s+)?(\d+|[a-z]+)/);
+  if(m&&/complete|finish|done|mark|check/.test(q)){
+    var n=numOf(m[1]),openT=tasks.filter(function(t){return !t.done});
+    if(n&&openT[n-1]){openT[n-1].done=true;doneCount++;render();chime();
+      return {t:"Done and dusted: "+openT[n-1].text+". "+(openT.length-1?((openT.length-1)+" to go."):"That was the last one — list clear, Quee.")};}
+    if(openT.length===1){openT[0].done=true;doneCount++;render();chime();return {t:"Done: "+openT[0].text+". List clear."}}
+    return {t:openT.length?"Tell me the number — like “complete task two.”":"Nothing open to complete. You're clear, Quee."};
+  }
+  if(/clear (my )?(tasks|to ?do|list)/.test(q)){tasks=[];doneCount=0;render();return {t:"Task list cleared. Clean slate."}}
+
+  /* notes */
+  m=input.match(/^(?:take a note|note|write down|jot down|save a note|new note)\s*[:,-]?\s*(?:that\s+)?(.+)$/i);
+  if(m&&m[1]){var nt=addNote(m[1]);return {t:"Noted: "+nt.text+"."}}
+  if(/what are my notes|list (my )?notes|read (my )?notes|my notes/.test(q))
+    return {t:notes.length?("Your notes: "+notes.map(function(n){return n.text}).join(". ")+"."):"No notes yet. Say “note” and then anything you want kept."};
+
+  /* memory */
+  if(/what do you remember|what have you remembered|your memory|what did i tell you/.test(q))
+    return {t:memory.length?("Here's what I'm holding for you this session: "+memory.map(function(x){return x.text}).join(". ")+".")
+                            :"Nothing yet this session. Say “remember that” and I'll hold it for you."};
+  if(/^forget (everything|it all|all)/.test(q)){memory=[];render();return {t:"Forgotten. Fresh memory."}}
+  m=input.match(/^remember\s+(?:that\s+|this\s*:\s*)?(.+)$/i);
+  if(m&&m[1]){var mm=addMemory(m[1]);return {t:"I'll remember that this session: "+mm.text+"."}}
+  m=q.match(/when is my (.+)|what is my (.+)/);
+  if(m){
+    var key=(m[1]||m[2]||"").trim();
+    var hit=memory.filter(function(x){return x.text.toLowerCase().indexOf(key.split(" ")[0])>-1})[0];
+    if(hit)return {t:"You told me: "+hit.text+"." };
+  }
+
+  /* date / time */
+  if(/what time|time is it|current time/.test(q)){
+    var now=new Date(),end=new Date(now);end.setHours(19,0,0,0);
+    var left=end-now;
+    return {t:"It's "+now.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" on "+
+      now.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"})+". "+
+      (left>0?("You have about "+durWords(Math.round(left/1000))+" of working day left before seven. Plenty, if we protect it.")
+             :"The working day is done, Quee. Log the win and rest.")};
+  }
+  if(/what('?s| is) (the )?date|what day is|today'?s date/.test(q))
+    return {t:"Today is "+new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"})+"."};
+
+  /* check-in / motivation */
+  if(/check.?in|how am i|i'?m (feeling )?(tired|stressed|down|sad|anxious|overwhelmed|great|good|okay|ok)\b|i feel/.test(q)){
+    var mood=/tired|exhausted|sleepy/.test(q)?"Tired":/stress|anxious|overwhelmed|down|sad|worried/.test(q)?"Stressed"
+      :/great|amazing|good|fantastic|strong/.test(q)?"Great":/okay|ok\b|fine|alright/.test(q)?"Okay":null;
+    if(mood){showMood(mood,false);return {t:MOOD_LINES[mood]}}
+    document.getElementById("today").scrollIntoView({behavior:"smooth"});
+    return {t:"Okay, real check-in, Quee. How's the body — water, food, sleep? How's the head — one clear next step, or everything at once? And what's one thing you already did today that counts? Tap how you feel in the check-in card, or just tell me: great, okay, tired, or stressed. "+ENCOURAGEMENT[new Date().getDate()%ENCOURAGEMENT.length]};
+  }
+  if(/motivat|encourage|inspire|hype me|pep talk|i can'?t|give up|keep going/.test(q))
+    return {t:ENCOURAGEMENT[Math.floor(Math.random()*ENCOURAGEMENT.length)]+" Now — one application, tailored properly. I'll time you if you want."};
+  if(/interview (prep|practice|tip)|prepare me|practice with me/.test(q))
+    return {t:"Let's rehearse out loud. Question one: tell me about Northbridge. Your answer: a secure banking demo you built and deployed — MFA style sign-in, fraud rule holds on transfers, KYC and AML checks, role based access, and a full audit trail. Question two: Tope Compliance — forty-two controls across NIST, ISO 27001, HIPAA, PCI DSS and CIS. Question three: why you? Because you manage projects and you ship software. Say it back to me in your own words, Quee."};
+
+  /* math */
+  if(/^(what is|what'?s|calculate|compute|how much is|solve)\b/.test(q)||/\b(percent of|divided by|multiplied by|plus|minus|times)\b/.test(q)||/\d\s*[-+*/x×÷^]\s*\d/.test(q)){
+    var expr=input.replace(/^(what is|what'?s|calculate|compute|how much is|solve)\s+/i,"").replace(/[?]+$/,"");
+    var val=calc(expr);
+    if(val!==null)return {t:cap(expr.trim())+" is "+numFmt(val)+"."};
+    if(/^(what is|calculate|how much)/.test(q)&&/\d/.test(q))
+      return {t:"I couldn't read that sum cleanly. Try “what is 18 percent of 4500” or “1250 times 12.”"};
+  }
+  m=q.match(/split\s+\$?([\d,]+(?:\.\d+)?)\s+(?:between|among|by)\s+(\d+|[a-z]+)/);
+  if(m){var total=Number(m[1].replace(/,/g,"")),people=numOf(m[2]);
+    if(people)return {t:numFmt(total)+" split between "+people+" is "+numFmt(Math.round(total/people*100)/100)+" each."};}
+  m=q.match(/\$?([\d,]+(?:\.\d+)?)\s*(?:a|per)\s+month.*(?:year|annual)|annual.*\$?([\d,]+)/);
+  if(m){var mo=Number(String(m[1]||m[2]).replace(/,/g,""));if(mo)return {t:numFmt(mo)+" a month is "+numFmt(mo*12)+" a year."};}
+
+  /* small talk / identity / help */
+  if(/^(hi|hello|hey|good morning|good afternoon|good evening|yo)\b/.test(q))
+    return {t:greetingWord()+", Quee. I'm right here. Want your briefing, a focus timer, or shall we load today's plan?"};
+  if(/who are you|your name|what are you/.test(q))
+    return {t:"I'm Nova, your personal voice agent — built for you, free, and running entirely in this browser page. I keep your tasks, reminders, notes and memory for the session, run your timers, do your math, walk your job-search plan, and open any of your thirteen apps by name."};
+  if(/who am i|about me|my name/.test(q))
+    return {t:"You're Tope Badejo, based in Malden, Massachusetts — a master's in project management, a master's in IT and cybersecurity in progress, and a builder with thirteen deployed apps. Cybersecurity first, then AI and project manager roles. I know the mission, Quee."};
+  if(/thank/.test(q))return {t:"Always, Quee. That's what I'm here for. What's next?"};
+  if(/^(bye|goodbye|good night|see you)/.test(q))
+    return {t:"Good night, Quee. Download your day first if you want to keep your notes — then rest. Tomorrow we go again."};
+  if(/joke|make me laugh/.test(q))
+    return {t:"Why do cybersecurity analysts make great project managers? They already assume everything will be attacked, so the risk register writes itself. Okay, back to work, superstar."};
+  if(/weather|news|stock price|score/.test(q))
+    return {t:"I run entirely inside this page, Quee, so I don't pull live weather or news — I'd rather be honest than guess. What I do perfectly: your reminders, tasks, notes, timers, math, daily plan and apps. Which one?"};
+  if(/help|what can you do|commands|options|features/.test(q)){
+    document.getElementById("commands").scrollIntoView({behavior:"smooth"});
+    return {t:"Here's my whole toolkit. Briefings: “give me my morning briefing.” Reminders: “remind me to follow up in fifteen minutes.” Tasks: “add task”, “what are my tasks”, “complete task one.” Timers: “start a twenty five minute focus session.” Notes and memory: “note this”, “remember that.” Math: “what is eighteen percent of forty five hundred.” Your plan, check-ins, breathing breaks, interview practice, and “open” plus any of your thirteen apps. Tap any card below to run it."};
+  }
+  if(/^(yes|yeah|sure|ok|okay|please do|go ahead)$/.test(q))
+    return {t:"Say the word and I'll do it — a focus timer, today's plan in your tasks, or your briefing?"};
+  if(/^(no|nope|not now)$/.test(q))return {t:"No problem. I'm here when you need me."};
+  if(/download|export|save my day/.test(q)){$("download-btn").click();return {t:"Saved. Your tasks, notes, memory and our whole conversation are in that file."}}
+  if(/stop|quiet|silence|shut up/.test(q)){setTimeout(stopAll,50);return {t:"Okay.",silent:true}}
+
+  return {t:"I heard “"+input+"”. I run right here in the page, so my strengths are your day itself: reminders, tasks, notes, memory, timers, math, your job-search plan, check-ins and your apps. Want me to save that as a note? Just say “note: "+input+"” — or say “help” for everything I can do."};
+}
+
+function handle(raw){
+  raw=String(raw||"").trim();if(!raw)return;
+  addMsg("You",raw);
+  $("heard").textContent="";
+  var out;
+  try{out=brain(raw)}catch(e){out={t:"That one tripped me up, Quee. Try “help” and I'll show you everything I can do."}}
+  addMsg("Nova",out.t,out.link);
+  if(!out.silent)speak(out.t);
+  render();
+}
+$("composer").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("text-in").value.trim();if(!v)return;
+  $("text-in").value="";handle(v);
+});
+$("summary-btn").addEventListener("click",function(){handle("read my day aloud")});
+$("plan-add").addEventListener("click",function(){handle("add the plan to my tasks")});
+$("plan-read").addEventListener("click",function(){handle("what is my job search plan today")});
+
+/* ---------------- build static sections ---------------- */
+var CHIPS=["Morning briefing","Today's plan","25 min focus","Check-in","What are my tasks?","18% of 4,500","Open my portfolio","Help"];
+var CHIP_RUN={"Morning briefing":"give me my morning briefing","Today's plan":"what is my job search plan today",
+ "25 min focus":"start a 25 minute focus session","Check-in":"give me a check-in","What are my tasks?":"what are my tasks",
+ "18% of 4,500":"what is 18 percent of 4500","Open my portfolio":"open my portfolio","Help":"help"};
+$("chips").innerHTML=CHIPS.map(function(c){return '<button class="chip" type="button" data-chip="'+esc(c)+'">'+esc(c)+"</button>"}).join("");
+$("chips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-chip]");if(b)handle(CHIP_RUN[b.getAttribute("data-chip")]);
+});
+$("timeline").innerHTML=PLAN.map(function(p){
+  return '<li><span class="time">'+esc(p.t)+'</span><span class="node"></span><span><b>'+esc(p.b)+"</b><small>"+esc(p.s)+
+    '</small></span><span class="tag">'+esc(p.tag)+"</span></li>";
+}).join("");
+$("cmds").innerHTML=COMMANDS.map(function(c,i){
+  return '<button class="cmd" type="button" data-cmd="'+i+'"><div class="k">'+esc(c.k)+'</div><div class="say">'+esc(c.say)+
+    '</div><div class="does">'+esc(c.does)+"</div></button>";
+}).join("");
+$("cmds").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cmd]");if(!b)return;
+  window.scrollTo({top:0,behavior:"smooth"});
+  handle(COMMANDS[Number(b.getAttribute("data-cmd"))].run);
+});
+$("apps-grid").innerHTML=APPS.map(function(a){
+  return '<a class="app" href="'+esc(a.u)+'" target="_blank" rel="noopener"><span class="ic" style="background:'+esc(a.c)+'">'+esc(a.i)+
+    "</span><span><b>"+esc(a.n)+"</b><small>"+esc(a.d)+'</small></span><span class="arrow">→</span></a>';
+}).join("");
+$("free-list").innerHTML=FREE.map(function(f){
+  return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'+esc(f)+"</li>";
+}).join("");
+$("moods").innerHTML=MOODS.map(function(m){
+  return '<button class="mood" type="button" data-mood="'+esc(m.n)+'"><svg viewBox="0 0 24 24" fill="none" stroke="'+esc(m.c)+
+    '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+m.p+"</svg>"+esc(m.n)+"</button>";
+}).join("");
+function showMood(name,announce){
+  $("mood-out").innerHTML="<b>"+esc(name)+".</b> "+esc(MOOD_LINES[name]);
+  if(announce){addMsg("You","I'm feeling "+name.toLowerCase()+".");say(MOOD_LINES[name])}
+}
+$("moods").addEventListener("click",function(e){
+  var b=e.target.closest("[data-mood]");if(b)showMood(b.getAttribute("data-mood"),true);
+});
+
+/* ---------------- hello ---------------- */
+render();
+if(!recognition)$("status-sub").textContent="This browser blocks microphone listening, so type below — Nova still speaks. Chrome or Edge unlocks the mic.";
+addMsg("Nova",greetingWord()+", Quee — I'm Nova, your personal voice agent. Tap the orb and talk to me, or type below.\n\nTry: “give me my morning briefing”, “remind me to follow up in 15 minutes”, “start a 25 minute focus session”, or “what's my job-search plan today?”");
+})();
+</script>
+</body>
+</html>

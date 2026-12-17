@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><link rel="icon" href="data:,">
+<title>SOC Security Operations Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#070b12;--bg2:#0b111d;--panel:#0e1624;--panel2:#121d2f;--line:#1d2c44;--line2:#2a3d5c;--ink:#eef4ff;--mut:#93a4bd;--dim:#64748f;--cyan:#22d3ee;--teal:#2dd4bf;--green:#34d399;--amber:#fbbf24;--orange:#fb923c;--red:#fb4d6d;--violet:#a78bfa;--blue:#60a5fa;--r:16px}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#12314a55,transparent 60%),radial-gradient(700px 420px at -10% 20%,#1b154455,transparent 60%),var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{font:inherit;min-height:38px}button{cursor:pointer}h1,h2,h3{font-family:Sora,sans-serif;margin:0;letter-spacing:-.02em}p{margin:0}a{color:var(--cyan)}
+.mono{font-family:"JetBrains Mono",monospace}.mut{color:var(--mut)}.small{font-size:12.5px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 22px 64px}
+/* header */
+.top{display:flex;align-items:center;gap:16px;padding:20px 0 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto}
+.shield{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#0e7490,#164e63 55%,#312e81);display:grid;place-items:center;border:1px solid #22d3ee66;box-shadow:0 8px 24px #0891b233}
+.logo b{font-family:Sora;font-size:20px;display:block;line-height:1}.logo span{font-size:12px;color:var(--mut)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--green);border:1px solid #34d39944;background:#34d39912;padding:7px 12px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #34d39966}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+select,input[type=text],input[type=search]{background:#0a1220;border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:8px 11px;font-size:13.5px}
+.btn{background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;border:0;border-radius:11px;padding:9px 16px;font-weight:800;font-size:13.5px}
+.btn:hover{filter:brightness(1.12)}
+.ghost{background:#132036;color:var(--ink);border:1px solid var(--line2);border-radius:11px;padding:8px 14px;font-weight:700;font-size:13px}
+.ghost:hover{border-color:var(--cyan)}
+.danger{background:#fb4d6d18;color:#fda4af;border:1px solid #fb4d6d55;border-radius:10px;padding:7px 12px;font-weight:800;font-size:12.5px}
+.ok{background:#34d39918;color:#6ee7b7;border:1px solid #34d39955;border-radius:10px;padding:7px 12px;font-weight:800;font-size:12.5px}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin:8px 0 18px}
+.hero-main{border:1px solid var(--line);border-radius:22px;padding:30px;background:linear-gradient(135deg,#0d1a2e,#0a1120 60%),var(--panel);position:relative;overflow:hidden}
+.hero-main:after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;border:1px solid #22d3ee33;box-shadow:0 0 0 34px #22d3ee08,0 0 0 72px #22d3ee05}
+.eyebrow{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:700}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.04;margin:12px 0 14px;max-width:640px;position:relative;z-index:1}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);line-height:1.65;max-width:600px;position:relative;z-index:1}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.posture{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.score{font-family:Sora;font-size:56px;font-weight:800;line-height:1}.score small{font-size:18px;color:var(--dim)}
+.meter{height:9px;background:#16233a;border-radius:99px;overflow:hidden;margin:10px 0 14px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--cyan));border-radius:99px}
+.prow{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid var(--line);color:var(--mut)}.prow b{color:var(--ink)}
+/* layout */
+.shell{display:grid;grid-template-columns:216px 1fr;gap:18px;align-items:start}
+nav{position:sticky;top:14px;border:1px solid var(--line);background:#0b1322ee;border-radius:18px;padding:10px;display:grid;gap:3px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--mut);padding:10px 12px;border-radius:11px;font-weight:700;font-size:13.5px}
+nav button:hover{background:#132036;color:var(--ink)}
+nav button.on{background:linear-gradient(135deg,#0e749033,#2563eb2e);color:#fff;box-shadow:inset 0 0 0 1px #22d3ee44}
+nav .n{margin-left:auto;font-family:"JetBrains Mono";font-size:11px;background:#1a2a44;color:#bcd0ec;padding:2px 7px;border-radius:99px}
+nav .n.hot{background:#fb4d6d;color:#fff}
+.navlab{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.15em;color:var(--dim);padding:12px 12px 5px}
+.view{display:none}.view.on{display:block}
+.vhead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:4px 0 16px}
+.vhead h2{font-size:26px}.vhead p{color:var(--mut);font-size:13.5px;margin-top:4px}.vhead .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.kpi{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:18px}
+.kpi .lab{font-size:11.5px;font-weight:800;letter-spacing:.07em;color:var(--dim);text-transform:uppercase}
+.kpi .val{font-family:Sora;font-size:32px;font-weight:800;margin:6px 0 2px}.kpi .val small{font-size:14px;color:var(--mut)}
+.kpi .sub{font-size:12.5px;color:var(--mut)}.up{color:var(--green);font-weight:800}.down{color:var(--red);font-weight:800}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:12px}.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:20px}
+.card h3{font-size:15.5px;margin-bottom:4px}.card .hint{font-size:12.5px;color:var(--dim);margin-bottom:16px}
+.bar{display:grid;grid-template-columns:118px 1fr 34px;gap:10px;align-items:center;font-size:12.5px;color:var(--mut);margin:9px 0}
+.bar .t{height:9px;background:#16233a;border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%;border-radius:99px}
+.bar b{color:var(--ink);font-family:"JetBrains Mono";font-size:12px;text-align:right}
+.donutwrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.donut{width:138px;height:138px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut>div{width:92px;height:92px;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center}
+.donut b{font-family:Sora;font-size:24px;display:block;line-height:1}.donut span{font-size:10.5px;color:var(--dim)}
+.leg{display:grid;gap:8px;font-size:13px;color:var(--mut)}.leg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:8px}.leg b{color:var(--ink)}
+/* rows */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters input{flex:1;min-width:180px}
+.rows{display:grid;gap:9px}
+.row{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:15px 17px;display:grid;grid-template-columns:auto 1fr auto;gap:15px;align-items:center}
+.row:hover{border-color:var(--line2)}
+.sev{font-family:"JetBrains Mono";font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:5px 9px;border-radius:7px;white-space:nowrap;text-align:center}
+.s-Critical{background:#fb4d6d22;color:#fda4af;border:1px solid #fb4d6d66}.s-High{background:#fb923c1e;color:#fdba74;border:1px solid #fb923c55}
+.s-Medium{background:#fbbf2418;color:#fcd34d;border:1px solid #fbbf2444}.s-Low{background:#60a5fa18;color:#93c5fd;border:1px solid #60a5fa44}
+.row h4{margin:0 0 4px;font-size:14.5px;font-family:Sora}
+.meta{font-size:12.5px;color:var(--mut);display:flex;gap:6px 14px;flex-wrap:wrap}.meta .mono{color:#bcd0ec;font-size:11.5px}
+.chip{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:#16263f;color:#bcd0ec;border:1px solid var(--line2);white-space:nowrap}
+.chip.g{background:#34d39915;color:#6ee7b7;border-color:#34d39944}.chip.r{background:#fb4d6d15;color:#fda4af;border-color:#fb4d6d44}.chip.a{background:#fbbf2412;color:#fcd34d;border-color:#fbbf243d}.chip.v{background:#a78bfa15;color:#c4b5fd;border-color:#a78bfa44}
+.acts{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.sla{font-family:"JetBrains Mono";font-size:12px;font-weight:700}.sla.warn{color:var(--amber)}.sla.breach{color:var(--red)}.sla.fine{color:var(--green)}
+.empty{border:1px dashed var(--line2);border-radius:14px;padding:34px;text-align:center;color:var(--mut)}
+/* incidents */
+.inc{display:grid;grid-template-columns:340px 1fr;gap:12px;align-items:start}
+.incitem{width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:15px;margin-bottom:9px;display:block}
+.incitem.on{border-color:var(--cyan);background:#0d1c30}
+.incitem h4{margin:7px 0 4px;font-family:Sora;font-size:14px}
+.tl{border-left:2px solid var(--line2);margin:18px 0 0 6px;padding-left:22px;display:grid;gap:18px}
+.tl>div{position:relative}.tl>div:before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+.tl time{font-family:"JetBrains Mono";font-size:11px;color:var(--dim)}.tl p{font-size:13.5px;color:var(--mut);line-height:1.55;margin-top:2px}.tl b{font-size:13.5px}
+.noteform{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}.noteform input{flex:1;min-width:200px}
+/* integrations */
+.intgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.int{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:18px}
+.int-top{display:flex;gap:12px;align-items:center}
+.mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:15px;color:#fff;flex:none}
+.switch{margin-left:auto;width:50px;height:28px;min-height:28px;border-radius:99px;border:1px solid var(--line2);background:#16233a;position:relative;flex:none}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#64748f;transition:.2s}
+.switch[aria-checked="true"]{background:#065f46;border-color:#34d399}.switch[aria-checked="true"]:after{left:25px;background:var(--green)}
+.log{font-family:"JetBrains Mono";font-size:12px;line-height:2;color:var(--mut);background:#080e18;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow-wrap:anywhere}
+.log b{color:var(--teal)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.plan{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.plan.best{border-color:#22d3ee88;background:linear-gradient(170deg,#0d2236,#0e1624 55%)}
+.plan .price{font-family:Sora;font-size:38px;font-weight:800;margin:12px 0 2px}.plan .price small{font-size:13px;color:var(--dim)}
+.plan ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:9px;font-size:13px;color:var(--mut);flex:1}
+.plan li:before{content:"✓ ";color:var(--teal);font-weight:800}
+.plan button{width:100%}
+.tag{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--cyan);border:1px solid #22d3ee55;padding:4px 9px;border-radius:99px}
+.notice{border:1px solid #fbbf2433;background:#fbbf240c;color:#e7d6a8;border-radius:12px;padding:12px 15px;font-size:12.5px;line-height:1.55;margin-bottom:14px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;display:flex;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;line-height:1.7}
+footer b{color:var(--ink);font-family:Sora}
+#toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#0d2b22;border:1px solid #34d39977;color:#d1fae5;padding:13px 20px;border-radius:13px;font-weight:700;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 16px 40px #000a}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:1020px){.kpis,.plans{grid-template-columns:repeat(2,1fr)}.grid2,.grid2b,.inc,.hero{grid-template-columns:1fr}.shell{grid-template-columns:1fr}
+nav{position:static;display:flex;flex-wrap:wrap}nav button{width:auto}.navlab{display:none}nav .n{margin-left:2px}}
+@media(max-width:620px){.wrap{padding:0 14px 50px}.kpis,.plans,.intgrid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.acts{justify-content:flex-start}
+.hero-main{padding:24px 20px}.bar{grid-template-columns:96px 1fr 30px}nav button{padding:9px 10px;font-size:12.5px}.top{gap:10px}}
+</style></head>
+<body><div class="wrap">
+<header class="top">
+  <div class="logo"><div class="shield" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6l8-3Z" stroke="#67e8f9" stroke-width="1.8"/><path d="m8.5 12 2.4 2.4 4.6-4.9" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div><b>SentinelOps</b><span>Security operations, in one console · by Tope Badejo</span></div></div>
+  <span class="live"><span class="dot"></span>Demo environment</span>
+  <label class="small mut" for="role">View as</label>
+  <select id="role" aria-label="Role view"><option>Admin</option><option>Manager</option><option>Analyst</option></select>
+  <button class="btn" data-go="pricing">Start free — $0</button>
+</header>
+
+<section class="hero">
+  <div class="hero-main">
+    <div class="eyebrow">SIEM · EDR · IAM · VULNERABILITY · THREAT INTEL</div>
+    <h1>Every alert triaged. Every incident <em>under control.</em></h1>
+    <p>I built SentinelOps to run a security operations center the way I run programs: one queue, clear owners, SLA timers on everything, and evidence you can hand to an auditor. Splunk, CrowdStrike, Okta, Entra ID, Nessus, ServiceNow, Jira and Proofpoint feed a single working console.</p>
+    <div class="hero-cta"><button class="btn" data-go="alerts">Open the alert queue</button><button class="ghost" data-go="incidents">See incident timelines</button><button class="ghost" id="simBtn">Simulate an incoming alert</button></div>
+    <p class="small" style="margin-top:14px;color:var(--dim)">Free to start · no payment, no card required · sample data, session only</p>
+  </div>
+  <aside class="posture" aria-label="Security posture">
+    <span class="eyebrow">SECURITY POSTURE</span>
+    <div class="score" id="score">—<small>/100</small></div>
+    <div class="meter"><i id="scoreBar" style="width:0%"></i></div>
+    <div id="postureRows"></div>
+  </aside>
+</section>
+
+<div class="shell">
+<nav id="nav" aria-label="Console sections"></nav>
+<main id="main"></main>
+</div>
+
+<footer>
+  <div style="flex:1;min-width:240px"><b>SentinelOps</b><br>Designed and built by Tope Badejo — cybersecurity &amp; IT project management, Malden, MA.<br>Hands-on with Wireshark, Nmap, Tenable Nessus, Splunk, Okta, ServiceNow and traceroute / Wi-Fi analysis.</div>
+  <div>Contact<br><a href="mailto:Badejotope1212@gmail.com">Badejotope1212@gmail.com</a><br><a href="https://www.linkedin.com/in/tope-b-47b53a2a5/" target="_blank" rel="noopener">LinkedIn profile</a></div>
+  <div>Demo note<br>All records on this page are labeled sample data<br>and reset when you leave. Integrations are simulated.</div>
+</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},3200)}
+var start=Date.now(), role="Admin", view="overview";
+var ANALYSTS=["Unassigned","Tope B. (Lead)","M. Alvarez","J. Chen","S. Okafor","R. Patel"];
+var FLOW=["New","Triaging","Contained","Resolved"];
+
+var alerts=[
+{id:"ALT-9041",sev:"Critical",t:"Impossible travel + MFA fatigue — finance admin",src:"Okta",kind:"IAM",asset:"okta / a.rivera@corp",status:"Triaging",owner:"Tope B. (Lead)",sla:24,mitre:"TA0006 Credential Access",age:"11 min ago"},
+{id:"ALT-9040",sev:"Critical",t:"Ransomware canary file modified on file server",src:"CrowdStrike",kind:"EDR",asset:"FS-02 · 10.20.4.18",status:"New",owner:"Unassigned",sla:18,mitre:"TA0040 Impact",age:"6 min ago"},
+{id:"ALT-9039",sev:"High",t:"C2 beaconing pattern to newly registered domain",src:"Splunk",kind:"SIEM",asset:"WS-1184 · 10.20.9.44",status:"Triaging",owner:"J. Chen",sla:52,mitre:"TA0011 Command & Control",age:"28 min ago"},
+{id:"ALT-9038",sev:"High",t:"Credential-harvesting phish delivered to 14 inboxes",src:"Proofpoint",kind:"Email",asset:"Exchange Online",status:"Contained",owner:"S. Okafor",sla:95,mitre:"TA0001 Initial Access",age:"1 h ago"},
+{id:"ALT-9037",sev:"High",t:"Privileged role granted outside change window",src:"Microsoft Entra ID",kind:"IAM",asset:"Entra / Global Reader",status:"New",owner:"Unassigned",sla:64,mitre:"TA0004 Privilege Escalation",age:"19 min ago"},
+{id:"ALT-9036",sev:"Medium",t:"Port scan sweep across DMZ from single external IP",src:"Firewall",kind:"Firewall",asset:"FW-EDGE-01",status:"Triaging",owner:"M. Alvarez",sla:170,mitre:"TA0043 Reconnaissance",age:"42 min ago"},
+{id:"ALT-9035",sev:"Medium",t:"Nmap service scan detected from guest Wi-Fi VLAN",src:"Splunk",kind:"SIEM",asset:"WLC-01 · VLAN 60",status:"New",owner:"Unassigned",sla:210,mitre:"TA0007 Discovery",age:"55 min ago"},
+{id:"ALT-9034",sev:"Medium",t:"Dormant service account authenticated after 96 days",src:"Okta",kind:"IAM",asset:"svc-backup-legacy",status:"Triaging",owner:"R. Patel",sla:140,mitre:"TA0003 Persistence",age:"2 h ago"},
+{id:"ALT-9033",sev:"Medium",t:"Large outbound transfer to personal cloud storage",src:"Firewall",kind:"Firewall",asset:"WS-0771 · 10.20.7.31",status:"Contained",owner:"Tope B. (Lead)",sla:260,mitre:"TA0010 Exfiltration",age:"3 h ago"},
+{id:"ALT-9032",sev:"Low",t:"Expired TLS certificate on internal wiki",src:"Splunk",kind:"SIEM",asset:"wiki.corp.local",status:"New",owner:"Unassigned",sla:720,mitre:"— hygiene",age:"4 h ago"},
+{id:"ALT-9031",sev:"Low",t:"USB mass-storage blocked by device policy",src:"CrowdStrike",kind:"EDR",asset:"LT-2210",status:"Resolved",owner:"J. Chen",sla:900,mitre:"TA0009 Collection",age:"5 h ago"},
+{id:"ALT-9030",sev:"Low",t:"Wireshark capture flagged unencrypted LDAP binds",src:"Splunk",kind:"SIEM",asset:"DC-01 · 10.20.1.10",status:"Resolved",owner:"S. Okafor",sla:900,mitre:"TA0006 Credential Access",age:"Yesterday"}];
+
+var incidents=[
+{id:"INC-2214",sev:"Critical",t:"Suspected ransomware staging on FS-02",status:"Contained",owner:"Tope B. (Lead)",opened:"Today 09:14",sla:"P1 · 4 h",sum:"Canary file encryption plus shadow-copy deletion attempt. Host isolated in CrowdStrike, account disabled in Okta, backups verified clean as of 02:00.",tl:[
+["09:14","Detection","CrowdStrike canary alert fired; Splunk correlation added vssadmin delete shadows on the same host."],
+["09:19","Triage","Confirmed true positive. Process tree traced to a macro-enabled invoice attachment."],
+["09:26","Containment","Host network-isolated, user session revoked in Okta and Entra ID, firewall block pushed for the C2 domain."],
+["10:02","Eradication","Malicious scheduled task removed; Wireshark capture reviewed — no lateral SMB movement found."],
+["10:40","Recovery plan","Restore from 02:00 snapshot scheduled; Nessus rescan queued before the host rejoins the domain."]]},
+{id:"INC-2213",sev:"High",t:"Executive mailbox phishing campaign",status:"Triaging",owner:"S. Okafor",opened:"Today 08:02",sla:"P2 · 8 h",sum:"14 inboxes received a credential harvester impersonating payroll. Proofpoint clawback complete; 2 clicks, 0 credential submissions confirmed.",tl:[
+["08:02","Detection","Proofpoint TAP flagged URL rewrite detonation as credential phishing."],
+["08:20","Containment","Messages clawed back tenant-wide; sender domain added to the IOC watchlist."],
+["09:05","Investigation","Two users clicked. Okta logs show MFA challenges denied; passwords rotated as a precaution."]]},
+{id:"INC-2211",sev:"High",t:"Dormant service account reactivation",status:"Triaging",owner:"R. Patel",opened:"Yesterday 16:47",sla:"P2 · 8 h",sum:"svc-backup-legacy authenticated after 96 days dormant, from a jump host it never used before. Access suspended pending owner confirmation.",tl:[
+["16:47","Detection","Okta dormant-account rule fired in Splunk."],
+["17:10","Containment","Account suspended; ServiceNow change search found no approved work."],
+["09:30","Follow-up","Infrastructure owner asked to confirm or retire the account by end of day."]]},
+{id:"INC-2208",sev:"Medium",t:"Guest Wi-Fi scanning into corporate VLAN",status:"Contained",owner:"M. Alvarez",opened:"Yesterday 11:20",sla:"P3 · 24 h",sum:"Nmap service scan from VLAN 60 reached two printers through a stale ACL. ACL corrected; traceroute verified isolation.",tl:[
+["11:20","Detection","Firewall deny-log spike correlated in Splunk."],
+["12:05","Investigation","Nmap from the SOC jump box reproduced the printer exposure; ACL entry dated to a 2024 migration."],
+["13:40","Remediation","ACL removed, Wi-Fi controller policy re-pushed, isolation verified with traceroute."]]},
+{id:"INC-2201",sev:"Medium",t:"Unencrypted LDAP binds on DC-01",status:"Resolved",owner:"J. Chen",opened:"Mon 10:15",sla:"P3 · closed in 19 h",sum:"Wireshark capture during a hunt showed simple binds from a legacy app. Moved to LDAPS and enforced channel binding.",tl:[
+["10:15","Hunt finding","Packet capture showed cleartext bind requests."],
+["15:30","Fix","Application repointed to LDAPS 636 with a valid certificate."],
+["09:00","Verified","Repeat capture clean; Nessus plugin 131763 now passes."]]}];
+
+var vulns=[
+{id:"CVE-2026-1187",cvss:9.8,t:"Remote code execution in edge VPN gateway",asset:"VPN-GW-01 · internet-facing",owner:"Network team",due:"In 1 day",status:"Open",src:"Tenable Nessus"},
+{id:"CVE-2026-0942",cvss:9.1,t:"Authentication bypass in file-transfer appliance",asset:"MFT-01 · DMZ",owner:"Infrastructure",due:"In 2 days",status:"In progress",src:"Tenable Nessus"},
+{id:"CVE-2025-7741",cvss:8.8,t:"Privilege escalation in endpoint agent",asset:"412 Windows endpoints",owner:"Endpoint team",due:"In 5 days",status:"In progress",src:"Tenable Nessus"},
+{id:"CVE-2025-6620",cvss:8.1,t:"SQL injection in legacy reporting app",asset:"RPT-APP-02",owner:"App team",due:"Overdue 3 days",status:"Open",src:"Tenable Nessus"},
+{id:"CVE-2025-5188",cvss:7.5,t:"SMB signing not required on file servers",asset:"FS-01, FS-02, FS-03",owner:"Infrastructure",due:"In 7 days",status:"Open",src:"Nessus + Nmap"},
+{id:"CVE-2025-4023",cvss:6.5,t:"Weak TLS ciphers on internal load balancer",asset:"LB-INT-01",owner:"Network team",due:"In 12 days",status:"Accepted risk",src:"Tenable Nessus"},
+{id:"CVE-2025-3390",cvss:5.9,t:"Outdated OpenSSH on Linux jump hosts",asset:"JUMP-01, JUMP-02",owner:"Platform",due:"In 14 days",status:"In progress",src:"Nessus + Nmap"},
+{id:"CVE-2025-2104",cvss:4.3,t:"Verbose error pages disclose stack traces",asset:"wiki.corp.local",owner:"App team",due:"In 21 days",status:"Remediated",src:"Tenable Nessus"}];
+
+var access=[
+{who:"a.rivera@corp",what:"Okta Super Admin",sys:"Okta",risk:"Critical",why:"Standing admin, used twice in 90 days",status:"Pending"},
+{who:"svc-backup-legacy",what:"Domain backup operators",sys:"Entra ID",risk:"Critical",why:"Dormant 96 days, then reactivated",status:"Pending"},
+{who:"j.mensah@corp",what:"AWS AdministratorAccess",sys:"Entra ID → AWS",risk:"High",why:"No MFA hardware key enrolled",status:"Pending"},
+{who:"contractor-118",what:"VPN + file shares (FS-02)",sys:"Okta",risk:"High",why:"Contract ended 12 days ago",status:"Pending"},
+{who:"l.nguyen@corp",what:"ServiceNow admin",sys:"Okta",risk:"Medium",why:"Role changed teams last month",status:"Pending"},
+{who:"d.silva@corp",what:"Splunk power user",sys:"Entra ID",risk:"Medium",why:"Quarterly recertification due",status:"Pending"},
+{who:"m.alvarez@corp",what:"CrowdStrike responder",sys:"Okta",risk:"Low",why:"Matches SOC analyst role",status:"Pending"},
+{who:"r.patel@corp",what:"Nessus scan operator",sys:"Entra ID",risk:"Low",why:"Matches vulnerability role",status:"Pending"}];
+
+var iocs=[
+{v:"payroll-secure-login[.]top",type:"Domain",sev:"Critical",src:"Proofpoint TAP",seen:"Today 08:02",blocked:true},
+{v:"185.220.14[.]77",type:"IP address",sev:"High",src:"Splunk C2 correlation",seen:"Today 09:14",blocked:true},
+{v:"a91f…c204 (SHA-256)",type:"File hash",sev:"High",src:"CrowdStrike",seen:"Today 09:19",blocked:true},
+{v:"invoice_Q4_final.xlsm",type:"Attachment",sev:"High",src:"Proofpoint",seen:"Today 08:31",blocked:false},
+{v:"91.198.5[.]140",type:"IP address",sev:"Medium",src:"Firewall scan sweep",seen:"Today 07:48",blocked:false},
+{v:"cdn-update-mirror[.]xyz",type:"Domain",sev:"Medium",src:"Threat intel feed",seen:"Yesterday",blocked:false}];
+
+var assets=[
+{n:"VPN-GW-01",type:"Edge gateway",ip:"203.0.113.10",owner:"Network",edr:"N/A",risk:92,seen:"2 min ago"},
+{n:"FS-02",type:"File server",ip:"10.20.4.18",owner:"Infrastructure",edr:"Isolated",risk:88,seen:"6 min ago"},
+{n:"DC-01",type:"Domain controller",ip:"10.20.1.10",owner:"Identity",edr:"Healthy",risk:64,seen:"1 min ago"},
+{n:"MFT-01",type:"File transfer",ip:"10.20.2.40",owner:"Infrastructure",edr:"Healthy",risk:79,seen:"4 min ago"},
+{n:"RPT-APP-02",type:"Reporting app",ip:"10.20.6.22",owner:"App team",edr:"Healthy",risk:71,seen:"9 min ago"},
+{n:"WLC-01",type:"Wi-Fi controller",ip:"10.20.1.60",owner:"Network",edr:"N/A",risk:38,seen:"3 min ago"},
+{n:"JUMP-01",type:"Linux jump host",ip:"10.20.1.30",owner:"Platform",edr:"Healthy",risk:45,seen:"5 min ago"},
+{n:"WS-1184",type:"Workstation",ip:"10.20.9.44",owner:"Finance",edr:"Healthy",risk:66,seen:"12 min ago"},
+{n:"LT-2210",type:"Laptop",ip:"10.20.8.15",owner:"Sales",edr:"Healthy",risk:22,seen:"18 min ago"},
+{n:"PRN-114",type:"Printer",ip:"10.20.5.114",owner:"Facilities",edr:"No agent",risk:54,seen:"1 h ago"}];
+
+var integrations=[
+{n:"Splunk",c:"SIEM",col:"#e20082",d:"Correlation searches, notable events and risk-based alerting stream into the queue.",on:true,last:"38 sec ago"},
+{n:"CrowdStrike",c:"EDR",col:"#c81e1e",d:"Endpoint detections, host isolation and process trees on every alert.",on:true,last:"1 min ago"},
+{n:"Okta",c:"Identity",col:"#007dc1",d:"MFA events, session revocation and access reviews for workforce apps.",on:true,last:"2 min ago"},
+{n:"Microsoft Entra ID",c:"Identity",col:"#2563eb",d:"Conditional Access, risky sign-ins and privileged role changes.",on:true,last:"3 min ago"},
+{n:"Tenable Nessus",c:"Vulnerability",col:"#0e7490",d:"Authenticated scan findings with CVSS, asset and remediation owner.",on:true,last:"Today 02:00"},
+{n:"ServiceNow",c:"ITSM",col:"#16a34a",d:"Incidents open change and problem records without re-typing anything.",on:true,last:"6 min ago"},
+{n:"Jira",c:"Engineering",col:"#1d4ed8",d:"Remediation tickets for app and platform teams, linked to the finding.",on:false,last:"Not connected"},
+{n:"Proofpoint",c:"Email security",col:"#7c3aed",d:"TAP clicks, delivered phish and one-click clawback status.",on:true,last:"4 min ago"}];
+var syncLog=["<b>09:41</b> Splunk — 3 notable events ingested, 1 deduplicated","<b>09:40</b> CrowdStrike — FS-02 isolation state confirmed","<b>09:38</b> Okta — 8 access review items refreshed","<b>02:00</b> Tenable Nessus — nightly authenticated scan, 8 tracked findings","<b>01:30</b> ServiceNow — INC-2214 mirrored to change record"];
+
+var NAV=[["overview","◈","Overview"],["alerts","⬢","Alert queue"],["incidents","⬣","Incidents"],["vulns","◎","Vulnerabilities"],["access","◉","Access reviews"],["intel","⬡","Threat intel"],["assets","▦","Assets"],["integrations","⇄","Integrations"],["reports","▤","Reports"],["pricing","◆","Pricing"]];
+function counts(){return{alerts:alerts.filter(function(a){return a.status!=="Resolved"}).length,incidents:incidents.filter(function(i){return i.status!=="Resolved"}).length,vulns:vulns.filter(function(v){return v.status==="Open"}).length,access:access.filter(function(a){return a.status==="Pending"}).length,intel:iocs.length,assets:assets.length}}
+function renderNav(){var c=counts();$("#nav").innerHTML='<div class="navlab">SECURITY OPERATIONS</div>'+NAV.map(function(n){
+ return '<button data-go="'+n[0]+'" class="'+(view===n[0]?"on":"")+'" aria-current="'+(view===n[0])+'"><span aria-hidden="true">'+n[1]+'</span>'+n[2]+(c[n[0]]!=null?'<span class="n'+(n[0]==="alerts"?" hot":"")+'">'+c[n[0]]+'</span>':"")+"</button>"}).join("")+
+ '<div class="navlab">SIGNED IN AS</div><div style="padding:4px 12px 10px;font-size:12.5px" class="mut"><b style="color:var(--ink)">Tope Badejo</b><br><span id="roleLab">'+role+' view</span></div>'}
+function posture(){
+ var openCrit=alerts.filter(function(a){return a.sev==="Critical"&&a.status!=="Resolved"}).length;
+ var overdue=vulns.filter(function(v){return /Overdue/.test(v.due)&&v.status!=="Remediated"}).length;
+ var pend=access.filter(function(a){return a.status==="Pending"&&(a.risk==="Critical"||a.risk==="High")}).length;
+ var score=Math.max(38,96-openCrit*7-overdue*4-pend*2);
+ $("#score").innerHTML=score+"<small>/100</small>";$("#scoreBar").style.width=score+"%";
+ $("#postureRows").innerHTML=[["Open critical alerts",openCrit],["Overdue vulnerabilities",overdue],["Risky access pending review",pend],["EDR coverage","97.4%"],["MFA enrollment","99.1%"]].map(function(r){return '<div class="prow"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("");
+ return score}
+function head(t,p,acts){return '<div class="vhead"><div><h2>'+t+'</h2><p>'+p+'</p></div><div class="sp">'+(acts||"")+"</div></div>"}
+function slaText(a){if(a.status==="Resolved")return '<span class="sla fine">SLA met</span>';
+ var left=a.sla*60-Math.floor((Date.now()-start)/1000);
+ if(left<=0)return '<span class="sla breach">SLA breached</span>';
+ var h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
+ var txt=h?h+"h "+String(m).padStart(2,"0")+"m":m+"m "+String(s).padStart(2,"0")+"s";
+ return '<span class="sla '+(left<3600?"warn":"fine")+'" data-sla="'+a.id+'">SLA '+txt+"</span>"}
+
+/* ---------- views ---------- */
+function vOverview(){
+ var sevs=["Critical","High","Medium","Low"],cols={Critical:"#fb4d6d",High:"#fb923c",Medium:"#fbbf24",Low:"#60a5fa"};
+ var open=alerts.filter(function(a){return a.status!=="Resolved"});
+ var n={};sevs.forEach(function(s){n[s]=open.filter(function(a){return a.sev===s}).length});
+ var tot=open.length||1,acc=0,grad=sevs.map(function(s){var a=acc/tot*360;acc+=n[s];return cols[s]+" "+a+"deg "+(acc/tot*360)+"deg"}).join(",");
+ var srcs={};alerts.forEach(function(a){srcs[a.kind]=(srcs[a.kind]||0)+1});
+ var maxS=Math.max.apply(null,Object.keys(srcs).map(function(k){return srcs[k]}));
+ var trend=[18,24,21,31,27,38,26,22,34,29,41,alerts.length+14];
+ var W=640,H=180,mx=Math.max.apply(null,trend)*1.15;
+ var pts=trend.map(function(v,i){return [i/(trend.length-1)*(W-20)+10,H-14-(v/mx)*(H-36)]});
+ var line=pts.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}).join(" ");
+ var resolved=alerts.filter(function(a){return a.status==="Resolved"}).length;
+ return head("Operations overview","Sample SOC data · shift handover view for the "+role.toLowerCase()+" role · everything below updates as you work the queues.",
+  '<button class="ghost" data-go="reports">Export shift report</button><button class="btn" data-go="alerts">Work the queue</button>')
+ +'<div class="kpis">'
+ +kpi("Open alerts",open.length,'<span class="down">'+n.Critical+' critical</span> · '+alerts.filter(function(a){return a.owner==="Unassigned"&&a.status!=="Resolved"}).length+" unassigned")
+ +kpi("Mean time to detect",'4.2<small> min</small>','<span class="up">▼ 38%</span> vs last quarter (sample)')
+ +kpi("Mean time to respond",'37<small> min</small>','<span class="up">▼ 21%</span> vs last quarter (sample)')
+ +kpi("SLA compliance",'96.8<small>%</small>',resolved+" alerts resolved this shift · P1 target 4 h")
+ +"</div>"
+ +'<div class="grid2"><section class="card"><h3>Alert volume — last 12 shifts</h3><p class="hint">Sample trend · SIEM, EDR, identity, firewall and email combined</p>'
+ +'<svg viewBox="0 0 '+W+" "+H+'" width="100%" role="img" aria-label="Line chart of sample alert volume across twelve shifts, peaking at '+Math.max.apply(null,trend)+' alerts">'
+ +[0.25,0.5,0.75,1].map(function(f){var y=H-14-f*(H-36);return '<line x1="10" x2="'+(W-10)+'" y1="'+y+'" y2="'+y+'" stroke="#1d2c44"/>' }).join("")
+ +'<path d="'+line+' L '+(W-10)+" "+(H-14)+" L 10 "+(H-14)+' Z" fill="#22d3ee18"/><path d="'+line+'" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round"/>'
+ +pts.map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===pts.length-1?4.5:2.5)+'" fill="'+(i===pts.length-1?"#2dd4bf":"#22d3ee")+'"/>'}).join("")
+ +'<text x="'+(W-14)+'" y="'+(pts[pts.length-1][1]-12)+'" fill="#eef4ff" font-size="13" font-weight="700" text-anchor="end">'+trend[trend.length-1]+" this shift</text></svg>"
+ +'<div class="meta" style="margin-top:8px"><span>Peak '+Math.max.apply(null,trend)+' alerts</span><span>False-positive rate 11%</span><span>Auto-closed by playbooks 34%</span></div></section>'
+ +'<section class="card"><h3>Open alerts by severity</h3><p class="hint">Live from the queue — resolve one and this moves</p><div class="donutwrap">'
+ +'<div class="donut" style="background:conic-gradient('+grad+')"><div><div><b>'+open.length+'</b><span>OPEN</span></div></div></div>'
+ +'<div class="leg">'+sevs.map(function(s){return "<span><i style=\"background:"+cols[s]+'\"></i>'+s+" <b>"+n[s]+"</b></span>"}).join("")+"</div></div></section></div>"
+ +'<div class="grid2b"><section class="card"><h3>Alerts by source</h3><p class="hint">Where detections actually come from</p>'
+ +Object.keys(srcs).sort(function(a,b){return srcs[b]-srcs[a]}).map(function(k){return '<div class="bar"><span>'+k+'</span><div class="t"><i style="width:'+(srcs[k]/maxS*100)+'%;background:linear-gradient(90deg,#0e7490,#22d3ee)"></i></div><b>'+srcs[k]+"</b></div>"}).join("")
+ +'</section><section class="card"><h3>MITRE ATT&amp;CK coverage</h3><p class="hint">Detection rules mapped per tactic (sample)</p>'
+ +[["Initial Access",92],["Credential Access",88],["Persistence",74],["Lateral Movement",69],["Exfiltration",81],["Impact",95]].map(function(r){return '<div class="bar"><span>'+r[0]+'</span><div class="t"><i style="width:'+r[1]+'%;background:linear-gradient(90deg,#5b21b6,#a78bfa)"></i></div><b>'+r[1]+"%</b></div>"}).join("")
+ +"</section></div>"
+ +'<section class="card"><h3>Needs a decision first</h3><p class="hint">Critical and high alerts still open, soonest SLA at the top</p><div class="rows">'
+ +(open.filter(function(a){return a.sev==="Critical"||a.sev==="High"}).sort(function(a,b){return a.sla-b.sla}).map(alertRow).join("")||'<div class="empty">Queue clear — nothing critical or high is open.</div>')
+ +"</div></section>"}
+function kpi(l,v,s){return '<div class="kpi"><div class="lab">'+l+'</div><div class="val">'+v+'</div><div class="sub">'+s+"</div></div>"}
+function alertRow(a){
+ var next=FLOW[FLOW.indexOf(a.status)+1];
+ return '<article class="row"><span class="sev s-'+a.sev+'">'+a.sev.toUpperCase()+'</span><div><h4>'+esc(a.t)+'</h4>'
+ +'<div class="meta"><span class="mono">'+a.id+'</span><span>'+esc(a.src)+" · "+esc(a.kind)+'</span><span class="mono">'+esc(a.asset)+'</span><span>'+esc(a.mitre)+'</span><span>'+a.age+"</span></div>"
+ +'<div class="meta" style="margin-top:7px"><span class="chip '+(a.status==="Resolved"?"g":a.status==="New"?"r":"a")+'">'+a.status+"</span>"+slaText(a)+"</div></div>"
+ +'<div class="acts"><select aria-label="Assign '+a.id+'" data-assign="'+a.id+'">'+ANALYSTS.map(function(x){return "<option"+(x===a.owner?" selected":"")+">"+x+"</option>"}).join("")+"</select>"
+ +(next?'<button class="ghost" data-advance="'+a.id+'">Mark '+next.toLowerCase()+"</button>":'<span class="chip g">Closed</span>')
+ +(a.status!=="Resolved"?'<button class="ghost" data-escalate="'+a.id+'">Escalate</button>':"")
+ +"</div></article>"}
+var fQ="",fSev="All",fSt="All";
+function vAlerts(){
+ var list=alerts.filter(function(a){return (fSev==="All"||a.sev===fSev)&&(fSt==="All"||a.status===fSt)&&(!fQ||(a.t+a.src+a.asset+a.id+a.mitre).toLowerCase().indexOf(fQ.toLowerCase())>-1)});
+ return head("Alert queue","SIEM, EDR, firewall, identity and email detections in one workflow: New → Triaging → Contained → Resolved. Sample data.",
+   '<button class="btn" id="simBtn2">Simulate incoming alert</button>')
+ +'<div class="filters"><input type="search" id="fq" placeholder="Search alerts, assets, MITRE tactics…" value="'+esc(fQ)+'" aria-label="Search alerts">'
+ +'<select id="fsev" aria-label="Filter by severity">'+["All","Critical","High","Medium","Low"].map(function(s){return "<option"+(s===fSev?" selected":"")+">"+s+"</option>"}).join("")+"</select>"
+ +'<select id="fst" aria-label="Filter by status">'+["All"].concat(FLOW).map(function(s){return "<option"+(s===fSt?" selected":"")+">"+s+"</option>"}).join("")+"</select></div>"
+ +'<p class="small mut" style="margin-bottom:10px">'+list.length+" of "+alerts.length+" alerts · SLA timers count down live</p>"
+ +'<div class="rows">'+(list.map(alertRow).join("")||'<div class="empty">No alerts match those filters.</div>')+"</div>"}
+var selInc="INC-2214";
+function vIncidents(){
+ var i=incidents.filter(function(x){return x.id===selInc})[0]||incidents[0];
+ return head("Incident management","Cases with owners, timelines and evidence — the record an auditor or insurer will ask for. Sample data.")
+ +'<div class="inc"><div>'+incidents.map(function(x){return '<button class="incitem'+(x.id===i.id?" on":"")+'" data-inc="'+x.id+'"><span class="sev s-'+x.sev+'">'+x.sev.toUpperCase()+'</span> <span class="mono small mut">'+x.id+'</span><h4>'+esc(x.t)+'</h4><div class="meta"><span>'+x.status+"</span><span>"+esc(x.owner)+"</span><span>"+x.opened+"</span></div></button>"}).join("")+"</div>"
+ +'<section class="card"><div class="meta"><span class="mono">'+i.id+'</span><span class="chip '+(i.status==="Resolved"?"g":"a")+'">'+i.status+'</span><span class="chip v">'+i.sla+'</span><span>Owner: '+esc(i.owner)+"</span></div>"
+ +'<h3 style="font-size:20px;margin:12px 0 8px">'+esc(i.t)+'</h3><p class="mut" style="line-height:1.65;font-size:14px">'+esc(i.sum)+"</p>"
+ +'<div class="acts" style="justify-content:flex-start;margin-top:16px">'+FLOW.map(function(s){return '<button class="'+(s===i.status?"btn":"ghost")+'" data-incstatus="'+s+'">'+s+"</button>"}).join("")
+ +'<button class="ghost" id="snowBtn">Mirror to ServiceNow</button></div>'
+ +'<div class="tl">'+i.tl.map(function(e){return "<div><time>"+esc(e[0])+"</time><br><b>"+esc(e[1])+"</b><p>"+esc(e[2])+"</p></div>"}).join("")+"</div>"
+ +'<form class="noteform" id="noteForm"><input type="text" id="noteIn" placeholder="Add a case note — what you checked, what you found…" aria-label="Case note" required><button class="btn" type="submit">Add to timeline</button></form>'
+ +"</section></div>"}
+function vVulns(){
+ var sorted=vulns.slice().sort(function(a,b){return b.cvss-a.cvss});
+ return head("Vulnerability management","Tenable Nessus authenticated findings, cross-checked with Nmap service scans. CVSS, owner and due date on every line. Sample data.",
+  '<button class="ghost" id="rescan">Queue Nessus rescan</button>')
+ +'<div class="kpis">'+kpi("Critical (9.0+)",vulns.filter(function(v){return v.cvss>=9&&v.status!=="Remediated"}).length,"Internet-facing first")
+ +kpi("Open findings",vulns.filter(function(v){return v.status==="Open"}).length,"Of "+vulns.length+" tracked")
+ +kpi("Overdue",vulns.filter(function(v){return /Overdue/.test(v.due)&&v.status!=="Remediated"}).length,"Escalated to owners")
+ +kpi("Remediated",vulns.filter(function(v){return v.status==="Remediated"}).length,"Verified by rescan")+"</div>"
+ +'<div class="rows">'+sorted.map(function(v){
+   var sev=v.cvss>=9?"Critical":v.cvss>=7?"High":v.cvss>=5?"Medium":"Low";
+   return '<article class="row"><span class="sev s-'+sev+'">CVSS '+v.cvss.toFixed(1)+'</span><div><h4>'+esc(v.t)+'</h4><div class="meta"><span class="mono">'+v.id+'</span><span>'+esc(v.asset)+'</span><span>Owner: '+esc(v.owner)+'</span><span>'+esc(v.src)+'</span></div>'
+   +'<div class="meta" style="margin-top:7px"><span class="chip '+(v.status==="Remediated"?"g":v.status==="Open"?"r":"a")+'">'+v.status+'</span><span class="'+(/Overdue/.test(v.due)?"down":"")+'">'+v.due+"</span></div></div>"
+   +'<div class="acts">'+(v.status!=="Remediated"?'<button class="ghost" data-vuln="'+v.id+'">'+(v.status==="Open"?"Start remediation":v.status==="Accepted risk"?"Reopen":"Mark remediated")+'</button><button class="ghost" data-jira="'+v.id+'">Jira ticket</button>':'<span class="chip g">Verified closed</span>')+"</div></article>"}).join("")+"</div>"}
+function vAccess(){
+ return head("IAM access reviews","Okta and Microsoft Entra ID entitlements that look wrong: standing admins, dormant accounts, people who left. Approve or revoke. Sample data.")
+ +'<div class="notice">Least privilege, enforced politely: revoking here removes the entitlement in the demo and writes the decision to the audit trail. In production this calls the Okta / Entra ID APIs and notifies the owner.</div>'
+ +'<div class="rows">'+access.map(function(a,i){
+  return '<article class="row"><span class="sev s-'+a.risk+'">'+a.risk.toUpperCase()+'</span><div><h4>'+esc(a.what)+' <span class="mut" style="font-weight:600">— '+esc(a.who)+'</span></h4>'
+  +'<div class="meta"><span>'+esc(a.sys)+'</span><span>'+esc(a.why)+"</span></div>"
+  +'<div class="meta" style="margin-top:7px"><span class="chip '+(a.status==="Approved"?"g":a.status==="Revoked"?"r":"a")+'">'+a.status+"</span></div></div>"
+  +'<div class="acts">'+(a.status==="Pending"?'<button class="ok" data-acc="'+i+':Approved">Approve</button><button class="danger" data-acc="'+i+':Revoked">Revoke access</button>':'<button class="ghost" data-acc="'+i+':Pending">Undo</button>')+"</div></article>"}).join("")+"</div>"}
+function vIntel(){
+ return head("Threat intel & IOC watchlist","Indicators from Proofpoint, CrowdStrike, Splunk and feeds — blocked at the firewall and email gateway. Sample data.")
+ +'<form class="filters" id="iocForm"><input type="text" id="iocIn" placeholder="Add an indicator — domain, IP or hash…" aria-label="New indicator" required>'
+ +'<select id="iocType" aria-label="Indicator type"><option>Domain</option><option>IP address</option><option>File hash</option><option>Attachment</option></select>'
+ +'<button class="btn" type="submit">Add to watchlist</button></form>'
+ +'<div class="rows">'+iocs.map(function(x,i){
+  return '<article class="row"><span class="sev s-'+x.sev+'">'+x.sev.toUpperCase()+'</span><div><h4 class="mono" style="font-size:13.5px">'+esc(x.v)+'</h4>'
+  +'<div class="meta"><span>'+x.type+'</span><span>Source: '+esc(x.src)+'</span><span>First seen '+esc(x.seen)+"</span></div>"
+  +'<div class="meta" style="margin-top:7px"><span class="chip '+(x.blocked?"g":"a")+'">'+(x.blocked?"Blocked everywhere":"Watching only")+"</span></div></div>"
+  +'<div class="acts"><button class="'+(x.blocked?"ghost":"danger")+'" data-ioc="'+i+'">'+(x.blocked?"Unblock":"Block now")+"</button></div></article>"}).join("")+"</div>"}
+var aQ="";
+function vAssets(){
+ var list=assets.filter(function(a){return !aQ||(a.n+a.type+a.owner+a.ip).toLowerCase().indexOf(aQ.toLowerCase())>-1});
+ return head("Asset inventory","Discovered by Nessus and Nmap, reconciled with EDR and identity. If it has an IP, it is on this list. Sample data.",
+  '<button class="ghost" id="discover">Run discovery scan</button>')
+ +'<div class="filters"><input type="search" id="aq" placeholder="Search hosts, IPs, owners…" value="'+esc(aQ)+'" aria-label="Search assets"></div>'
+ +'<div class="rows">'+(list.map(function(a){
+  var sev=a.risk>=80?"Critical":a.risk>=60?"High":a.risk>=40?"Medium":"Low";
+  return '<article class="row"><span class="sev s-'+sev+'">RISK '+a.risk+'</span><div><h4>'+esc(a.n)+' <span class="mut" style="font-weight:600">· '+esc(a.type)+'</span></h4>'
+  +'<div class="meta"><span class="mono">'+a.ip+'</span><span>Owner: '+esc(a.owner)+'</span><span>Last seen '+a.seen+"</span></div></div>"
+  +'<div class="acts"><span class="chip '+(a.edr==="Healthy"?"g":a.edr==="Isolated"?"r":"a")+'">EDR: '+a.edr+'</span><button class="ghost" data-scan="'+esc(a.n)+'">Scan host</button></div></article>'}).join("")||'<div class="empty">No assets match that search.</div>')+"</div>"}
+function vIntegrations(){
+ return head("Integrations","The stack I work in, connected in one place. Demo toggles — nothing here touches a real tenant.",
+  '<button class="btn" id="syncAll">Sync everything</button>')
+ +'<div class="notice">Clearly a demo: connect toggles and the sync log are simulated in your browser. Production connections use each vendor’s API with scoped, read-first credentials'+(role!=="Admin"?' — and in the '+role+' view, changing connections requires an Admin.':".")+"</div>"
+ +'<div class="intgrid">'+integrations.map(function(x,i){
+  return '<section class="int"><div class="int-top"><div class="mark" style="background:'+x.col+'">'+esc(x.n[0])+'</div><div><h3>'+esc(x.n)+'</h3><span class="small" style="color:var(--dim)">'+x.c+'</span></div>'
+  +'<button class="switch" role="switch" aria-checked="'+x.on+'" aria-label="'+esc(x.n)+' connection" data-int="'+i+'"></button></div>'
+  +'<p class="mut small" style="line-height:1.6;margin:13px 0">'+esc(x.d)+"</p>"
+  +'<div class="meta"><span class="chip '+(x.on?"g":"")+'">'+(x.on?"Connected (demo)":"Not connected")+'</span><span>Last sync: '+esc(x.last)+"</span></div></section>"}).join("")+"</div>"
+ +'<h3 style="margin:22px 0 10px;font-size:15.5px">Sync log</h3><div class="log">'+syncLog.map(function(l){return "<div>"+l+"</div>"}).join("")+"</div>"}
+function vReports(){
+ var open=alerts.filter(function(a){return a.status!=="Resolved"}).length;
+ return head("Reports & exports","Shift handover, board summary and audit evidence — generated from whatever is in the queues right now.")
+ +'<div class="grid2b"><section class="card"><h3>Executive summary</h3><p class="hint">Plain language, updated live from the demo queues</p>'
+ +'<p class="mut" style="line-height:1.75;font-size:14px" id="execSum">Posture score '+posture()+'/100. '+open+" alerts open ("+alerts.filter(function(a){return a.sev==="Critical"&&a.status!=="Resolved"}).length+" critical), "
+ +incidents.filter(function(i){return i.status!=="Resolved"}).length+" active incidents, "+vulns.filter(function(v){return v.status==="Open"}).length+" unstarted vulnerabilities and "
+ +access.filter(function(a){return a.status==="Pending"}).length+" access reviews awaiting a decision. Mean time to detect 4.2 minutes, mean time to respond 37 minutes, SLA compliance 96.8% (sample metrics).</p>"
+ +'<div class="acts" style="justify-content:flex-start;margin-top:16px"><button class="btn" id="copySum">Copy summary</button></div></section>'
+ +'<section class="card"><h3>Downloads</h3><p class="hint">CSV evidence packs, generated in your browser</p><div style="display:grid;gap:9px">'
+ +[["alerts","Alert queue ("+alerts.length+" records)"],["vulns","Vulnerability register ("+vulns.length+")"],["access","Access review decisions ("+access.length+")"],["assets","Asset inventory ("+assets.length+")"],["incidents","Incident register ("+incidents.length+")"]].map(function(r){return '<button class="ghost" style="text-align:left" data-csv="'+r[0]+'">↓ &nbsp;'+r[1]+"</button>"}).join("")
+ +"</div></section></div>"
+ +'<section class="card"><h3>Compliance evidence map</h3><p class="hint">How this console answers the questions auditors actually ask</p>'
+ +[["SOC 2 CC7.2","System monitoring — SIEM/EDR alert queue with SLA timers and owners"],["SOC 2 CC6.1","Logical access — Okta / Entra ID reviews with approve-revoke trail"],["ISO 27001 A.8.8","Technical vulnerabilities — Nessus register, CVSS, due dates, rescan proof"],["ISO 27001 A.5.24","Incident management — timelines from detection to recovery"],["HIPAA §164.312(b)","Audit controls — every decision timestamped to a named analyst"]].map(function(r){return '<div class="prow"><span class="mono" style="color:var(--cyan)">'+r[0]+'</span><span style="text-align:right;max-width:70%">'+r[1]+"</span></div>"}).join("")
+ +"</section>"}
+function vPricing(){
+ var plans=[
+ ["Free","$0","forever","For a one-person security team getting organized.",["Alert queue + incident timelines","Up to 100 assets","2 integrations","Access review queue","CSV exports","No payment, no card required"],true,"Start free"],
+ ["Team","$19","per analyst / month","For small SOCs that share a shift.",["Everything in Free","Up to 1,000 assets","All 8 integrations","SLA policies + escalations","Threat intel watchlist","Shift handover reports"],false,"Choose Team"],
+ ["Business","$39","per analyst / month","For regulated companies with auditors.",["Everything in Team","Unlimited assets","SOC 2 / ISO 27001 evidence map","Custom roles + SSO (Okta, Entra ID)","Playbook automation","Priority support"],false,"Choose Business"],
+ ["Enterprise","$99","per analyst / month","For multi-site, 24/7 operations.",["Everything in Business","Multi-tenant / MSSP workspaces","Dedicated environment + data residency","Custom retention","Onboarding with Tope","99.9% uptime SLA"],false,"Talk to Tope"]];
+ return head("Pricing","Free at first — no payment required, no card, no trial clock. Paid tiers exist for when the team grows, and they stay affordable on purpose.")
+ +'<div class="plans">'+plans.map(function(p){
+  return '<section class="plan'+(p[5]?" best":"")+'">'+(p[5]?'<span class="tag">START HERE · FREE</span>':'<span class="tag" style="color:var(--dim);border-color:var(--line2)">'+p[0].toUpperCase()+"</span>")
+  +'<div class="price">'+p[1]+'<small> '+p[2]+'</small></div><p class="mut small" style="line-height:1.6">'+p[3]+"</p><ul>"
+  +p[4].map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul><button class="'+(p[5]?"btn":"ghost")+'" data-plan="'+p[0]+'">'+p[6]+"</button></section>"}).join("")+"</div>"
+ +'<p class="small mut" style="margin-top:16px;line-height:1.7">Compare honestly: enterprise SIEM and SOAR suites routinely quote six figures before services. SentinelOps keeps the working console — queue, cases, vulnerabilities, access, intel, evidence — at a price a small team can approve without a committee. This page is a working demo with sample data; paid plans are arranged directly with <a href="mailto:Badejotope1212@gmail.com">Tope</a>.</p>'}
+
+var VIEWS={overview:vOverview,alerts:vAlerts,incidents:vIncidents,vulns:vVulns,access:vAccess,intel:vIntel,assets:vAssets,integrations:vIntegrations,reports:vReports,pricing:vPricing};
+function render(){renderNav();posture();$("#main").innerHTML='<section class="view on">'+VIEWS[view]()+"</section>";bind()}
+function go(v){view=v;render();window.scrollTo({top:Math.min(window.scrollY,340),behavior:"smooth"})}
+
+var simPool=[
+["High","Password spray against VPN gateway","Firewall","Firewall","VPN-GW-01","TA0006 Credential Access"],
+["Medium","New local admin created on workstation","CrowdStrike","EDR","WS-0930","TA0003 Persistence"],
+["High","Risky sign-in: anonymizing proxy, finance user","Microsoft Entra ID","IAM","Entra / k.osei@corp","TA0001 Initial Access"],
+["Medium","DNS tunneling volume anomaly","Splunk","SIEM","LT-1877","TA0010 Exfiltration"],
+["Low","Certificate expiring in 7 days — intranet","Splunk","SIEM","intranet.corp.local","— hygiene"]];
+var simN=0;
+function simulate(){var p=simPool[simN%simPool.length];simN++;
+ var a={id:"ALT-"+(9042+simN-1),sev:p[0],t:p[1],src:p[2],kind:p[3],asset:p[4],status:"New",owner:"Unassigned",sla:p[0]==="High"?60:p[0]==="Medium"?240:720,mitre:p[5],age:"Just now"};
+ alerts.unshift(a);toast("New "+p[0].toLowerCase()+" alert from "+p[2]+": "+p[1]);
+ if(view!=="alerts")go("alerts");else render()}
+
+function csv(kind){
+ var rows,head2;
+ if(kind==="alerts"){head2=["ID","Severity","Alert","Source","Asset","Status","Owner","MITRE"];rows=alerts.map(function(a){return[a.id,a.sev,a.t,a.src,a.asset,a.status,a.owner,a.mitre]})}
+ else if(kind==="vulns"){head2=["CVE","CVSS","Finding","Asset","Owner","Due","Status","Scanner"];rows=vulns.map(function(v){return[v.id,v.cvss,v.t,v.asset,v.owner,v.due,v.status,v.src]})}
+ else if(kind==="access"){head2=["Account","Entitlement","System","Risk","Reason","Decision"];rows=access.map(function(a){return[a.who,a.what,a.sys,a.risk,a.why,a.status]})}
+ else if(kind==="assets"){head2=["Host","Type","IP","Owner","EDR","Risk","Last seen"];rows=assets.map(function(a){return[a.n,a.type,a.ip,a.owner,a.edr,a.risk,a.seen]})}
+ else{head2=["ID","Severity","Incident","Status","Owner","Opened","Summary"];rows=incidents.map(function(i){return[i.id,i.sev,i.t,i.status,i.owner,i.opened,i.sum]})}
+ var q=function(c){return '"'+String(c).replace(/"/g,'""')+'"'};
+ var text=[head2].concat(rows).map(function(r){return r.map(q).join(",")}).join("\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));a.download="sentinelops-"+kind+"-sample.csv";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Downloaded sentinelops-"+kind+"-sample.csv")}
+
+function bind(){
+ $$("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+ var s=$("#simBtn2");if(s)s.onclick=simulate;
+ $$("[data-advance]").forEach(function(b){b.onclick=function(){var a=alerts.filter(function(x){return x.id===b.dataset.advance})[0];
+   a.status=FLOW[FLOW.indexOf(a.status)+1];if(a.owner==="Unassigned"&&a.status!=="New")a.owner="Tope B. (Lead)";
+   toast(a.id+" → "+a.status+(a.status==="Resolved"?" · SLA met, evidence saved":""));render()}});
+ $$("[data-assign]").forEach(function(sel){sel.onchange=function(){var a=alerts.filter(function(x){return x.id===sel.dataset.assign})[0];a.owner=sel.value;
+   if(a.status==="New"&&sel.value!=="Unassigned")a.status="Triaging";toast(a.id+" assigned to "+sel.value);render()}});
+ $$("[data-escalate]").forEach(function(b){b.onclick=function(){var a=alerts.filter(function(x){return x.id===b.dataset.escalate})[0];
+   var id="INC-"+(2215+incidents.length-5);
+   incidents.unshift({id:id,sev:a.sev,t:a.t,status:"Triaging",owner:a.owner==="Unassigned"?"Tope B. (Lead)":a.owner,opened:"Just now",sla:a.sev==="Critical"?"P1 · 4 h":"P2 · 8 h",
+    sum:"Escalated from "+a.id+" ("+a.src+"). Asset "+a.asset+". "+a.mitre+".",
+    tl:[["Now","Escalated","Alert "+a.id+" promoted to a case by "+role+" (Tope Badejo)."],["Now","Triage started","Evidence collection and scoping in progress."]]});
+   a.status="Triaging";selInc=id;toast(a.id+" escalated to incident "+id);go("incidents")}});
+ var fq=$("#fq");if(fq){fq.oninput=function(){fQ=fq.value;var p=fq.selectionStart;render();var n=$("#fq");n.focus();n.setSelectionRange(p,p)};
+  $("#fsev").onchange=function(e){fSev=e.target.value;render()};$("#fst").onchange=function(e){fSt=e.target.value;render()}}
+ $$("[data-inc]").forEach(function(b){b.onclick=function(){selInc=b.dataset.inc;render()}});
+ $$("[data-incstatus]").forEach(function(b){b.onclick=function(){var i=incidents.filter(function(x){return x.id===selInc})[0];i.status=b.dataset.incstatus;
+   i.tl.push(["Now","Status: "+i.status,"Updated by Tope Badejo ("+role+" view)."]);toast(i.id+" is now "+i.status);render()}});
+ var nf=$("#noteForm");if(nf)nf.onsubmit=function(e){e.preventDefault();var i=incidents.filter(function(x){return x.id===selInc})[0];
+   i.tl.push(["Now","Case note — Tope B.",$("#noteIn").value.trim()]);toast("Note added to "+i.id);render()};
+ var sn=$("#snowBtn");if(sn)sn.onclick=function(){syncLog.unshift("<b>Now</b> ServiceNow — "+selInc+" mirrored (demo)");toast(selInc+" mirrored to ServiceNow (demo connection)")};
+ $$("[data-vuln]").forEach(function(b){b.onclick=function(){var v=vulns.filter(function(x){return x.id===b.dataset.vuln})[0];
+   v.status=v.status==="Open"?"In progress":v.status==="Accepted risk"?"Open":"Remediated";
+   toast(v.id+" → "+v.status+(v.status==="Remediated"?" · rescan will verify":""));render()}});
+ $$("[data-jira]").forEach(function(b){b.onclick=function(){toast("Remediation ticket drafted for "+b.dataset.jira+" (demo — connect Jira to push it)")}});
+ var rs=$("#rescan");if(rs)rs.onclick=function(){syncLog.unshift("<b>Now</b> Tenable Nessus — authenticated rescan queued (demo)");toast("Nessus authenticated rescan queued for all tracked assets (demo)")};
+ $$("[data-acc]").forEach(function(b){b.onclick=function(){var p=b.dataset.acc.split(":");var a=access[+p[0]];a.status=p[1];
+   toast(p[1]==="Revoked"?"Revoked "+a.what+" for "+a.who+" — written to the audit trail":p[1]==="Approved"?"Approved "+a.what+" for "+a.who:"Decision undone");render()}});
+ var iof=$("#iocForm");if(iof)iof.onsubmit=function(e){e.preventDefault();
+   iocs.unshift({v:$("#iocIn").value.trim(),type:$("#iocType").value,sev:"High",src:"Analyst entry — Tope B.",seen:"Just now",blocked:false});
+   toast("Indicator added to the watchlist");render()};
+ $$("[data-ioc]").forEach(function(b){b.onclick=function(){var x=iocs[+b.dataset.ioc];x.blocked=!x.blocked;
+   toast(x.blocked?"Blocked at firewall + email gateway: "+x.v:"Unblocked: "+x.v);render()}});
+ var aq=$("#aq");if(aq)aq.oninput=function(){aQ=aq.value;var p=aq.selectionStart;render();var n=$("#aq");n.focus();n.setSelectionRange(p,p)};
+ var dc=$("#discover");if(dc)dc.onclick=function(){toast("Discovery scan queued — Nmap sweep + Nessus host discovery (demo)")};
+ $$("[data-scan]").forEach(function(b){b.onclick=function(){toast("Authenticated Nessus scan queued for "+b.dataset.scan+" (demo)")}});
+ $$("[data-int]").forEach(function(b){b.onclick=function(){
+   if(role!=="Admin"){toast("Changing integrations needs the Admin view — switch roles at the top");return}
+   var x=integrations[+b.dataset.int];x.on=!x.on;x.last=x.on?"Just now":"Not connected";
+   syncLog.unshift("<b>Now</b> "+esc(x.n)+" — "+(x.on?"connected (demo), first sync complete":"disconnected (demo)"));
+   toast(x.n+(x.on?" connected (demo)":" disconnected"));render()}});
+ var sa=$("#syncAll");if(sa)sa.onclick=function(){var n=integrations.filter(function(x){return x.on}).length;
+   integrations.forEach(function(x){if(x.on)x.last="Just now"});
+   syncLog.unshift("<b>Now</b> Manual sync — "+n+" connected sources refreshed (demo)");toast(n+" integrations synced (demo)");render()};
+ $$("[data-csv]").forEach(function(b){b.onclick=function(){csv(b.dataset.csv)}});
+ var cs=$("#copySum");if(cs)cs.onclick=function(){var t=$("#execSum").textContent;
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("Executive summary copied")},function(){toast("Copy blocked by the browser — select the text instead")});
+   else toast("Select the summary text to copy it")};
+ $$("[data-plan]").forEach(function(b){b.onclick=function(){
+   toast(b.dataset.plan==="Free"?"You're on Free — $0, no payment, no card. The full console above is yours to work.":b.dataset.plan+" is arranged directly with Tope — Badejotope1212@gmail.com")}});
+}
+$("#role").onchange=function(e){role=e.target.value;toast(role+" view — "+(role==="Admin"?"full control, including integrations":role==="Manager"?"metrics, SLAs and approvals front and center":"queue-first, integrations read-only"));render()};
+$("#simBtn").onclick=simulate;
+$$(".top [data-go], .hero [data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+setInterval(function(){$$("[data-sla]").forEach(function(el){var a=alerts.filter(function(x){return x.id===el.dataset.sla})[0];
+ if(a){var tmp=document.createElement("span");tmp.innerHTML=slaText(a);el.textContent=tmp.textContent;el.className=tmp.firstChild.className}})},1000);
+render();
+</script></body></html>

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PipelinePilot — AI Sales SDR Agent | Tope Badejo</title><meta name="description" content="Find, research and engage qualified prospects with personalized outreach — meetings booked, CRM always updated.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff}a{color:#f59e0b}
+header{padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:rgba(11,16,32,.9);backdrop-filter:blur(8px);z-index:5}
+.logo{font-weight:800;font-size:22px}.logo span{color:#f59e0b}nav a{margin-left:18px;color:#cbd5e1;text-decoration:none;font-size:14px}
+.hero{padding:64px 5vw 40px;background:radial-gradient(900px 420px at 20% 0%,#b45309,transparent),#0b1020}
+.badge{display:inline-block;border:1px solid #f59e0b;color:#f59e0b;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em}
+h1{font-size:clamp(34px,5.5vw,58px);line-height:1.05;margin:18px 0 14px;max-width:900px}.sub{color:#cbd5e1;font-size:18px;max-width:760px;line-height:1.6}
+.btn{display:inline-block;background:#f59e0b;color:#08111f;font-weight:800;padding:14px 24px;border-radius:12px;text-decoration:none;margin:18px 10px 0 0;border:0;cursor:pointer;font-size:16px}
+.btn2{background:transparent;color:#fff;border:1px solid #475569}
+section{padding:44px 5vw;max-width:1240px;margin:auto}h2{font-size:30px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#121a33;border:1px solid #24304f;border-radius:16px;padding:20px}.kpi{font-size:32px;font-weight:800}.muted{color:#94a3b8;font-size:14px;line-height:1.55}
+table{width:100%;border-collapse:collapse;background:#121a33;border-radius:16px;overflow:hidden}th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #24304f;font-size:14px}th{color:#94a3b8}
+.pill{padding:3px 10px;border-radius:999px;background:#1e293b;font-size:12px;font-weight:700}
+.chat{background:#0f1730;border:1px solid #24304f;border-radius:18px;padding:20px}
+.msg{background:#1a2547;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6;font-size:15px}.msg.agent{border-left:4px solid #f59e0b}
+textarea{width:100%;background:#0b1020;color:#fff;border:1px solid #334155;border-radius:12px;padding:14px;font-size:15px;min-height:64px}
+.chip{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:999px;padding:8px 14px;margin:4px;cursor:pointer;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.step b{color:#f59e0b}
+.price{font-size:34px;font-weight:800}ul{line-height:1.9;color:#cbd5e1;padding-left:20px}
+footer{padding:36px 5vw;border-top:1px solid #24304f;color:#94a3b8;font-size:14px;line-height:1.7}
+@media(max-width:640px){nav{display:none}th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body>
+<header><div class="logo">PipelinePilot<span>.</span></div><nav><a href="#demo">Live demo</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="https://tope-badejo-portfolio.netlify.app">Portfolio</a></nav></header>
+<div class="hero"><span class="badge">AI AGENT DEMO · BUILT BY TOPE BADEJO · MALDEN, MA</span>
+<h1>AI Sales SDR Agent</h1><p class="sub">Find, research and engage qualified prospects with personalized outreach — meetings booked, CRM always updated.</p>
+<a class="btn" href="#demo">Try the live demo — free</a><a class="btn btn2" href="#pricing">Start free, no card needed</a>
+<p class="muted">Benchmarked against 11x / Artisan / Apollo AI. Demo uses sample data; integrations shown are simulated until connected with real accounts.</p></div>
+<section><div class="grid"><div class="card"><div class="muted">Prospects researched</div><div class="kpi">2,480</div><div class="muted">this month</div></div><div class="card"><div class="muted">Reply rate</div><div class="kpi">11.4%</div><div class="muted">+3.1 pts</div></div><div class="card"><div class="muted">Meetings booked</div><div class="kpi">37</div><div class="muted">62% show rate</div></div><div class="card"><div class="muted">Pipeline created</div><div class="kpi">$412K</div><div class="muted">attributed</div></div></div></section>
+<section id="demo"><h2>Live agent demo</h2><div class="chat" id="chat">
+<div class="msg agent"><b>PipelinePilot agent:</b> Hi, I'm your AI Sales SDR Agent. Pick a task below or type your own — I'll show my work, then wait for human approval before anything external happens.</div>
+<div id="log"></div>
+<div><button class="chip" onclick="run(this.textContent)">Research Acme Health and draft a cold email</button><button class="chip" onclick="run(this.textContent)">Write a LinkedIn touch for a VP Operations</button><button class="chip" onclick="run(this.textContent)">Handle objection: &#x27;we already have a tool&#x27;</button><button class="chip" onclick="run(this.textContent)">Score these leads by fit and intent</button></div>
+<textarea id="inp" aria-label="Ask the agent" placeholder="Ask the agent to do a task..."></textarea>
+<button class="btn" onclick="run()">Run agent</button>
+<button class="btn btn2" onclick="exportLog()">Export run log (JSON)</button>
+</div></section>
+<section><h2>Work queue</h2><table><tr><th>Item</th><th>Task</th><th>Priority</th><th>Status / owner</th><th>Action</th></tr><tr><td><b>Acme Health</b></td><td>VP Operations — hiring 12</td><td><span class="pill">High</span></td><td>Sequence step 2</td><td><button class="chip" onclick="run('Handle: VP Operations — hiring 12')">Run agent</button></td></tr><tr><td><b>Northwind Retail</b></td><td>Head of CX — new store</td><td><span class="pill">High</span></td><td>Replied ✓</td><td><button class="chip" onclick="run('Handle: Head of CX — new store')">Run agent</button></td></tr><tr><td><b>Globex Logistics</b></td><td>IT Director — RFP signal</td><td><span class="pill">Medium</span></td><td>Researching</td><td><button class="chip" onclick="run('Handle: IT Director — RFP signal')">Run agent</button></td></tr><tr><td><b>Initech</b></td><td>Ops Manager — funding</td><td><span class="pill">Medium</span></td><td>Draft ready</td><td><button class="chip" onclick="run('Handle: Ops Manager — funding')">Run agent</button></td></tr></table></section>
+<section><h2>How it works</h2><div class="steps"><div class="card step"><b>Step 1</b><p class="muted">Builds ICP list & enriches contacts (demo)</p></div><div class="card step"><b>Step 2</b><p class="muted">Researches company signals & pain</p></div><div class="card step"><b>Step 3</b><p class="muted">Writes personalized multichannel sequence</p></div><div class="card step"><b>Step 4</b><p class="muted">Handles replies & books meetings</p></div></div></section>
+<section id="features"><h2>Features</h2><div class="grid"><div class="card"><ul><li>ICP targeting & lead enrichment</li><li>Signal-based personalization (hiring, funding, tech)</li><li>Email + LinkedIn sequences with A/B tests</li><li>Reply classification & objection handling</li><li>Meeting booking with calendar sync</li><li>CRM auto-update & dedupe</li><li>Deliverability guardrails & opt-out compliance</li></ul></div>
+<div class="card"><h3>Integrations (demo)</h3><p class="muted">HubSpot · Salesforce · Apollo · LinkedIn · Gmail · Outlook · Calendly · Slack</p><h3>Human-in-the-loop</h3><p class="muted">Every external action — send, book, isolate, publish — waits for human approval. Full audit trail, role-based access, and data stays in your workspace in production.</p>
+<h3>Built with</h3><p class="muted">Python agent design (LangGraph-style orchestration), LLM tool-calling, REST APIs, Slack/CRM/SIEM integration patterns, evaluation &amp; guardrails. This page is a working front-end demo with sample data.</p></div></div></section>
+<section id="pricing"><h2>Pricing — free first</h2><div class="grid"><div class="card"><h3>Free</h3><div class="price">$0</div><p class="muted">25 prospects/mo, email drafts</p></div><div class="card"><h3>Pro</h3><div class="price">$29/mo</div><p class="muted">500 prospects, sequences, CRM sync</p></div><div class="card"><h3>Team</h3><div class="price">$79/mo</div><p class="muted">Multichannel, A/B tests, intent data</p></div></div>
+<p class="muted">Start free — no payment required, no card needed. Paid tiers are upgrades only.</p></section>
+<footer><b>PipelinePilot</b> — AI Sales SDR Agent, designed &amp; built by Tope Badejo, Malden, MA.<br>
+Portfolio: <a href="https://tope-badejo-portfolio.netlify.app">tope-badejo-portfolio.netlify.app</a> · GitHub: <a href="https://github.com/Badejo062/tope-projects">github.com/Badejo062/tope-projects</a><br>
+Demo with sample data. No real customer data is processed on this page.</footer>
+<script>
+const ANSWER="Draft for Acme Health (VP Operations): 'Saw you're hiring 12 ops roles after the new clinic launch \u2014 teams scaling that fast usually lose hours to manual scheduling. We helped a similar group cut that by 40%. Open to a 15-min look Thursday?' Personalization: hiring signal + expansion. Queued for your approval \u2014 not sent.";let runs=[];
+function add(cls,txt){const d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;document.getElementById('log').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});return d}
+function run(p){const q=p||document.getElementById('inp').value.trim();if(!q){alert('Type a task or pick one above.');return}
+add('','You: '+q);const t=add('agent','PipelinePilot is working: understanding → gathering context → drafting → checking guardrails...');
+setTimeout(()=>{t.innerHTML='<b>PipelinePilot agent:</b> '+ANSWER+'<br><br><button class="chip" onclick="this.textContent=\'Approved ✓ logged\'">Approve</button><button class="chip" onclick="this.textContent=\'Rejected — sent back for revision\'">Reject</button>';runs.push({q,answer:ANSWER,ts:new Date().toISOString()})},900)}
+function exportLog(){const b=new Blob([JSON.stringify(runs,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sdr-agent-tope-run-log.json';a.click()}
+</script></body></html>
