@@ -1,0 +1,2332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>BuildQuote Contractor Quote Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#e7e8ea; --surface:#ffffff; --surface2:#f1f2f3; --ink:#16181b; --ink2:#23262b;
+  --text:#1b1e22; --muted:#5b6169; --line:#d2d5d9; --line2:#b9bec5;
+  --amber:#f5a800; --amber-ink:#1a1400; --orange:#d95d0f; --green:#147a4d; --red:#b3261e;
+  --green-bg:#e2f2e9; --red-bg:#fbe7e5; --amber-bg:#fdf0d2;
+  --shadow:0 18px 45px rgba(18,20,24,.14);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#111316; --surface:#1b1e23; --surface2:#23272e; --ink:#0c0e10; --ink2:#191c20;
+    --text:#f0f1f3; --muted:#a6adb7; --line:#30353d; --line2:#454c57;
+    --amber:#ffb51e; --orange:#ff7d2e; --green:#4cc38a; --red:#ff8a80;
+    --green-bg:#16301f; --red-bg:#3a1c1a; --amber-bg:#372a10;
+    --shadow:0 18px 45px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.5rem}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Barlow",sans-serif;line-height:.98;letter-spacing:.01em;margin:0;text-transform:uppercase}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* ---------- top switcher ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:9px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase}
+.mark i{width:26px;height:26px;background:var(--amber);display:grid;place-items:center;border-radius:5px;font-style:normal;color:var(--amber-ink);font-size:1rem}
+.tabs{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:6px 16px;border-radius:999px;font-weight:600;font-size:.92rem}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+@media (prefers-color-scheme:dark){.tabs button[aria-selected="true"]{background:var(--amber);color:var(--amber-ink)}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--surface);color:var(--text);
+  padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none;transition:transform .12s,background .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+.btn-dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-sm{padding:6px 12px;font-size:.9rem;border-radius:8px}
+.btn-ghost{background:transparent}
+
+/* ---------- hero ---------- */
+.hero{background:
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),
+  var(--ink);
+  background-size:44px 44px,44px 44px,auto;color:#f4f5f6;border-bottom:6px solid var(--amber)}
+.hero-in{max-width:1180px;margin:0 auto;padding:56px 18px 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
+  border:1px solid rgba(245,168,0,.5);padding:5px 10px;border-radius:4px;margin-bottom:20px}
+.hero h1{font-size:clamp(3rem,7.2vw,5.4rem);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lede{font-size:1.16rem;color:#c6cbd2;max-width:34rem;margin:20px 0 8px}
+.hero .pain{color:#8f97a2;max-width:34rem;margin:0 0 28px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero .btn-ghost{color:#e8eaed;border-color:#454c57}
+.hero-note{font-size:.88rem;color:#8f97a2;margin-top:14px}
+
+/* hero mock quote */
+.mock{background:#fff;color:#1b1e22;border-radius:10px;box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden;transform:rotate(1.2deg)}
+.mock-head{background:#1d2025;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.mock-head b{font-family:"Barlow Condensed",sans-serif;font-size:1.3rem;text-transform:uppercase;letter-spacing:.03em;display:block;line-height:1}
+.mock-head small{color:#9aa2ad}
+.mock-badge{background:var(--amber);color:var(--amber-ink);font-weight:700;font-size:.75rem;padding:4px 9px;border-radius:4px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.mock-body{padding:18px 20px 20px}
+.mock-body h3{font-size:1.35rem}
+.mock-body .sub{color:#68707a;font-size:.9rem;margin:2px 0 14px}
+.mock-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed #d8dbdf;font-size:.94rem}
+.mock-row span:last-child{font-family:"IBM Plex Mono",monospace;font-size:.9rem;white-space:nowrap}
+.mock-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
+.mock-total .cond{font-size:1.15rem}
+.mock-total b{font-family:"IBM Plex Mono",monospace;font-size:1.45rem}
+.mock-profit{margin-top:14px;background:#e2f2e9;color:#0e5c3a;border-radius:8px;padding:10px 12px;font-size:.9rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mock-profit b{font-family:"IBM Plex Mono",monospace}
+
+/* ---------- sections ---------- */
+section.block{padding:64px 0}
+.sec-head{max-width:42rem;margin-bottom:34px}
+.sec-head h2{font-size:clamp(2.1rem,4.5vw,3.2rem);font-weight:700}
+.sec-head p{color:var(--muted);margin:12px 0 0;font-size:1.05rem}
+.rule{width:56px;height:5px;background:var(--amber);margin-bottom:18px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.step{padding:28px 26px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font-family:"IBM Plex Mono",monospace;color:var(--orange);font-weight:600;font-size:.9rem}
+.step h3{font-size:1.55rem;margin:10px 0 8px}
+.step p{color:var(--muted);margin:0}
+
+.features{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.feat{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line2)}
+.feat .ic{width:40px;height:40px;border:1.5px solid var(--ink);border-radius:9px;display:grid;place-items:center;color:var(--text)}
+@media (prefers-color-scheme:dark){.feat .ic{border-color:var(--line2)}}
+.feat .ic svg{width:21px;height:21px}
+.feat h3{font-size:1.35rem;margin-bottom:5px}
+.feat p{margin:0;color:var(--muted)}
+
+/* profit strip */
+.strip{background:var(--ink);color:#f4f5f6;border-radius:var(--radius);padding:38px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.strip h2{font-size:clamp(2rem,4vw,2.9rem)}
+.strip h2 em{font-style:normal;color:var(--amber)}
+.strip p{color:#b7bdc6;margin:14px 0 0;max-width:32rem}
+.ledger{font-family:"IBM Plex Mono",monospace;font-size:.95rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:20px}
+.ledger div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.15)}
+.ledger div:last-child{border-bottom:0}
+.ledger .bad{color:#ff9d94}.ledger .good{color:#6fe3a8;font-weight:600}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan.free .tag{color:var(--green)}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0;display:flex;flex-direction:column}
+.plan.featured{background:var(--ink);color:#f4f5f6;border-color:var(--ink);box-shadow:var(--shadow)}
+.plan .tag{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.plan.featured .tag{color:var(--amber)}
+.plan h3{font-size:1.9rem;margin:6px 0 2px}
+.plan .who{color:var(--muted);font-size:.94rem;margin:0 0 18px}
+.plan.featured .who{color:#aab1bb}
+.price{display:flex;align-items:baseline;gap:5px}
+.price b{font-family:"Barlow Condensed",sans-serif;font-size:3.4rem;line-height:1}
+.price span{color:var(--muted)} .plan.featured .price span{color:#aab1bb}
+.plan ul{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:10px}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:9px;font-size:.97rem}
+.plan li::before{content:"";width:15px;height:8px;border-left:3px solid var(--amber);border-bottom:3px solid var(--amber);transform:rotate(-45deg) translateY(2px)}
+.plan .btn{margin-top:auto;width:100%}
+.pricing-note{color:var(--muted);font-size:.92rem;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:800px}
+details{border-top:1px solid var(--line2)}
+details:last-child{border-bottom:1px solid var(--line2)}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem;padding:18px 34px 18px 2px;list-style:none;position:relative;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;font-size:1.5rem;color:var(--orange);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{margin:0 2px 20px;color:var(--muted);max-width:44rem}
+
+.cta-band{background:var(--amber);color:var(--amber-ink);border-radius:var(--radius);padding:40px;display:flex;justify-content:space-between;gap:26px;align-items:center;flex-wrap:wrap}
+.cta-band h2{font-size:clamp(2rem,4vw,3rem)}
+.cta-band p{margin:8px 0 0;font-weight:500}
+footer{padding:34px 0 44px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line);margin-top:64px}
+
+/* ---------- app ---------- */
+.app-head{padding:30px 0 6px;display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.app-head h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.app-head p{color:var(--muted);margin:8px 0 0;max-width:36rem}
+.demo-chip{display:inline-block;background:var(--amber-bg);color:var(--text);border:1px solid var(--amber);font-size:.8rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:4px;margin-bottom:12px}
+.app-actions{display:flex;gap:9px;flex-wrap:wrap}
+.app-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.85fr);gap:22px;align-items:start;padding:24px 0 60px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px}
+.panel h3{font-size:1.45rem;display:flex;align-items:center;gap:10px}
+.panel h3 .stepn{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--ink);color:#fff;width:24px;height:24px;border-radius:6px;display:grid;place-items:center}
+@media (prefers-color-scheme:dark){.panel h3 .stepn{background:var(--amber);color:var(--amber-ink)}}
+.panel .hint{color:var(--muted);font-size:.92rem;margin:6px 0 0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.fields .full{grid-column:1/-1}
+label{display:block;font-size:.83rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{width:100%;margin-top:5px;background:var(--surface2);border:1px solid var(--line);border-radius:9px;color:var(--text);
+  font:inherit;padding:10px 12px;font-size:1rem;text-transform:none;letter-spacing:0}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+input[type="number"]{font-family:"IBM Plex Mono",monospace}
+
+.status-seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;margin-top:5px}
+.status-seg button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:7px;font-weight:600;padding:7px 6px;font-size:.92rem}
+.status-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media (prefers-color-scheme:dark){.status-seg button[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink)}}
+
+.templates{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.templates .tlabel{width:100%;font-size:.83rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.chip{border:1px dashed var(--line2);background:transparent;color:var(--text);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.9rem}
+.chip:hover{border-color:var(--amber);background:var(--amber-bg)}
+
+.lines{display:grid;gap:12px;margin-top:18px}
+.line{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.line-top{display:grid;grid-template-columns:1fr 150px;gap:10px}
+.line-grid{display:grid;grid-template-columns:90px 96px 1fr auto;gap:10px;margin-top:10px;align-items:end}
+.line label{font-size:.72rem}
+.line-total{text-align:right;min-width:104px}
+.line-total small{display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.line-total b{font-family:"IBM Plex Mono",monospace;font-size:1.05rem}
+.line-total .client{display:block;font-size:.8rem;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.line-tools{display:flex;gap:6px;margin-top:10px;justify-content:flex-end}
+.tool{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:8px;padding:5px 11px;font-size:.85rem;font-weight:600;min-height:36px}
+.tool:hover{color:var(--text)}
+.tool.danger:hover{color:var(--red);border-color:var(--red)}
+.cat-pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--surface2);border:1px solid var(--line)}
+.empty{border:1.5px dashed var(--line2);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+.add-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+
+/* summary */
+.sticky{position:sticky;top:76px}
+.summary{background:var(--ink);color:#f4f5f6;border-radius:var(--radius);padding:24px;margin-bottom:18px}
+.summary h3{font-size:1.5rem;color:#fff}
+.sum-rows{margin-top:16px;font-size:.97rem}
+.sum-rows div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.15)}
+.sum-rows span:first-child{color:#aab1bb}
+.sum-rows span:last-child{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-top:16px}
+.sum-total .cond{font-size:1.2rem;color:#aab1bb}
+.sum-total b{font-family:"IBM Plex Mono",monospace;font-size:1.8rem;color:var(--amber)}
+.deposit-line{display:flex;justify-content:space-between;gap:14px;margin-top:8px;font-size:.95rem}
+.deposit-line span:last-child{font-family:"IBM Plex Mono",monospace}
+.profit{margin-top:18px;border-radius:10px;padding:15px;font-size:.93rem}
+.profit.good{background:rgba(76,195,138,.15);border:1px solid rgba(76,195,138,.45)}
+.profit.ok{background:rgba(245,168,0,.13);border:1px solid rgba(245,168,0,.5)}
+.profit.bad{background:rgba(255,110,95,.13);border:1px solid rgba(255,110,95,.5)}
+.profit b.title{display:block;font-size:1rem;margin-bottom:4px}
+.profit .nums{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;margin-top:9px;font-size:.9rem}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;display:flex;margin-top:11px}
+.bar i{display:block;height:100%}
+.bar .c{background:#7d8590}.bar .p{background:var(--amber)}
+.bar-legend{display:flex;gap:16px;font-size:.8rem;color:#aab1bb;margin-top:6px;flex-wrap:wrap}
+.cat-sums{margin-top:16px;font-size:.9rem}
+.cat-sums div{display:flex;justify-content:space-between;padding:5px 0;color:#aab1bb}
+.cat-sums span:last-child{font-family:"IBM Plex Mono",monospace;color:#e8eaed}
+
+/* client preview = paper, always light */
+.preview-wrap h3{font-size:1.45rem;margin-bottom:4px}
+.preview-wrap .hint{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+.paper{background:#fff;color:#1b1e22;border-radius:8px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
+.paper-head{background:#1d2025;color:#fff;padding:22px 24px;border-bottom:5px solid var(--amber)}
+.paper-head .co{font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;font-weight:700;text-transform:uppercase;line-height:1}
+.paper-head .contact{color:#aab1bb;font-size:.9rem;margin-top:5px;overflow-wrap:anywhere}
+.paper-meta{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:.88rem}
+.paper-meta small{display:block;color:#8f97a2;text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;font-weight:700}
+.paper-meta .mono{font-size:.92rem}
+.status-badge{font-weight:700;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border-radius:4px;background:#3a3f47;color:#fff}
+.status-badge.sent{background:var(--amber);color:var(--amber-ink)}
+.status-badge.accepted{background:#147a4d;color:#fff}
+.paper-body{padding:24px}
+.paper-body .for{font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#8a919b}
+.paper-body h4{font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;text-transform:uppercase;margin:4px 0 2px;line-height:1}
+.paper-body .client{color:#5b6169;font-size:.95rem;overflow-wrap:anywhere}
+.qtable{margin-top:20px}
+.qcat{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c24e08;margin:16px 0 4px}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:9px 0;border-bottom:1px solid #e5e7ea}
+.qrow .d{font-weight:600;overflow-wrap:anywhere}
+.qrow .q{color:#68707a;font-size:.88rem;font-family:"IBM Plex Mono",monospace}
+.qrow .a{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap;text-align:right}
+.qtotals{margin-top:18px;margin-left:auto;max-width:300px;font-size:.97rem}
+.qtotals div{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+.qtotals span:first-child{color:#5b6169}
+.qtotals span:last-child{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.qtotals .grand{border-top:2.5px solid #1b1e22;margin-top:6px;padding-top:12px;font-size:1.12rem}
+.qtotals .grand span{color:#1b1e22;font-weight:700}
+.qtotals .due{background:#fdf0d2;border-radius:8px;padding:10px 12px;margin-top:10px}
+.qtotals .due span{color:#1b1e22;font-weight:700}
+.terms{margin-top:24px;border-top:1px solid #e5e7ea;padding-top:16px}
+.terms h5{margin:0 0 6px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:#8a919b}
+.terms p{margin:0;color:#454b53;font-size:.93rem;white-space:pre-line;overflow-wrap:anywhere}
+.sign{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;margin-top:38px}
+.sign div{border-top:1.5px solid #1b1e22;padding-top:7px;font-size:.85rem;color:#68707a}
+.preview-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:60;box-shadow:var(--shadow);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+
+/* ---------- suite ---------- */
+.subnav{display:flex;gap:6px;flex-wrap:wrap;padding:18px 0 2px}
+.subnav button{border:1px solid var(--line2);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem}
+.subnav button[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+.suite{padding:22px 0 60px}
+.suite h3.big{font-size:1.9rem;margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{background:var(--ink);color:#f4f5f6;border-radius:var(--radius);padding:20px}
+.kpi small{display:block;color:#aab1bb;text-transform:uppercase;letter-spacing:.07em;font-size:.72rem;font-weight:700}
+.kpi b{font-family:"IBM Plex Mono",monospace;font-size:1.65rem;color:var(--amber);display:block;margin:6px 0 2px;overflow-wrap:anywhere}
+.kpi span{color:#aab1bb;font-size:.88rem}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}
+.pipe-col{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.pipe-col h4{margin:0 0 10px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.1rem;display:flex;justify-content:space-between}
+.pipe-col h4 span{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted)}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.qcard b{display:block;line-height:1.25}.qcard small{color:var(--muted);display:block}
+.qcard .v{font-family:"IBM Plex Mono",monospace;font-weight:600;margin-top:6px;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h4{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.35rem;margin:0 0 4px;line-height:1}
+.card p{color:var(--muted);margin:0 0 12px;font-size:.93rem}
+.card .meta{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.rowline{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rowline:last-child{border-bottom:0}
+.rowline small{color:var(--muted);display:block}
+.rowline .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--surface2);border:1px solid var(--line2)}
+.pill.approved{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+.pill.declined{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+.pill.sent,.pill.viewed{background:var(--amber-bg);border-color:var(--amber)}
+.inline-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-top:14px}
+.hbar{display:grid;grid-template-columns:110px 1fr 90px;gap:12px;align-items:center;padding:7px 0;font-size:.92rem}
+.hbar .track{height:14px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.hbar .fill{height:100%;background:var(--amber)}
+.hbar .n{font-family:"IBM Plex Mono",monospace;text-align:right;font-size:.85rem}
+.suite-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.suite-feats div{padding:18px 0;border-top:1px solid var(--line2)}
+.suite-feats h3{font-size:1.3rem;margin-bottom:4px}
+.suite-feats p{margin:0;color:var(--muted);font-size:.95rem}
+.status-seg{flex-wrap:wrap}.status-seg button{flex:1 1 30%}
+.line-top{grid-template-columns:1fr 132px 132px}
+.opt-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed #d8dbdf;flex-wrap:wrap}
+.opt-row small{color:#68707a;display:block;font-size:.85rem}
+.toggle{border:1.5px solid #b9bec5;background:#fff;color:#1b1e22;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.88rem;min-height:38px}
+.toggle[aria-pressed="true"]{background:#1d2025;color:#ffb51e;border-color:#1d2025}
+.tier-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.approval{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:18px}
+.approval h3{font-size:1.4rem}
+.sig{font-family:Georgia,serif;font-style:italic;font-size:1.4rem;color:#1b1e22}
+.attach-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.attach-tiles div{border:1.5px dashed var(--line2);border-radius:10px;padding:18px 12px;text-align:center;color:var(--muted);font-size:.9rem;font-weight:600}
+.status-badge.approved{background:#147a4d;color:#fff}
+.status-badge.declined{background:#b3261e;color:#fff}
+.status-badge.viewed{background:#f5a800;color:#1a1400}
+.note-box{background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;padding:12px 14px;font-size:.92rem;margin-top:14px}
+@media (max-width:920px){.kpis{grid-template-columns:1fr 1fr}.pipeline{grid-template-columns:1fr 1fr}.grid3,.suite-feats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media (max-width:560px){.kpis,.pipeline,.grid3,.suite-feats,.attach-tiles{grid-template-columns:1fr}.line-top{grid-template-columns:1fr}.hbar{grid-template-columns:82px 1fr 74px}}
+@media print{.subnav,.suite,.approval{display:none!important}}
+
+@media (max-width:920px){
+  .hero-in{grid-template-columns:1fr;gap:38px;padding-top:42px}
+  .mock{transform:none;max-width:520px}
+  .steps{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr 1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)} .step:last-child{border-bottom:0}
+  .features{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr;padding:28px}
+  .app-grid{grid-template-columns:1fr}
+  .sticky{position:static}
+}
+@media (max-width:560px){
+  section.block{padding:46px 0}
+  .fields{grid-template-columns:1fr}
+  .line-top{grid-template-columns:1fr}
+  .line-grid{grid-template-columns:1fr 1fr}
+  .line-total{text-align:left}
+  .panel{padding:18px}
+  .paper-body{padding:18px}
+  .sign{grid-template-columns:1fr;gap:34px}
+  .cta-band{padding:28px}
+  .tabs button{padding:6px 12px}
+  .qtotals{max-width:none}
+  .plans{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .topbar,#landing,.app-head,.builder-col,.summary,.preview-actions,.preview-wrap>h3,.preview-wrap>.hint,.toast{display:none!important}
+  #app{display:block!important}
+  .app-grid{display:block;padding:0}
+  .paper{box-shadow:none;border:0;border-radius:0}
+}
+
+/* ---------- premium polish ---------- */
+body{font-size:16.5px;letter-spacing:.002em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 82%,#f5a800 4%),var(--bg) 420px)}
+h1,h2,h3{letter-spacing:.015em}
+.hero{background:
+  radial-gradient(720px 380px at 88% -10%,rgba(245,168,0,.28),transparent 62%),
+  radial-gradient(560px 320px at -8% 108%,rgba(217,93,15,.18),transparent 60%),
+  linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),
+  linear-gradient(145deg,#20242b,var(--ink) 58%);
+  background-size:auto,auto,44px 44px,44px 44px,auto}
+.hero h1{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.mock{box-shadow:0 34px 80px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mock:hover{transform:rotate(0deg) translateY(-4px)}
+.btn{transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .15s,background .15s,border-color .15s;box-shadow:0 1px 2px rgba(18,20,24,.08)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(18,20,24,.14)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(180deg,#ffc233,var(--amber));box-shadow:0 6px 18px rgba(245,168,0,.35)}
+.btn-primary:hover{box-shadow:0 10px 26px rgba(245,168,0,.45)}
+.btn-dark{background:linear-gradient(180deg,var(--ink2),var(--ink))}
+.panel,.card,.plan,.approval{box-shadow:0 1px 3px rgba(18,20,24,.06),0 12px 32px rgba(18,20,24,.06)}
+.card,.qcard,.plan{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s}
+.card:hover,.qcard:hover{transform:translateY(-3px);border-color:var(--amber);box-shadow:0 16px 36px rgba(18,20,24,.12)}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.plan.featured{background:linear-gradient(160deg,#262b33,var(--ink) 62%);border-top:5px solid var(--amber)}
+.kpi{background:linear-gradient(150deg,#262b33,var(--ink) 65%);border:1px solid rgba(245,168,0,.22);box-shadow:0 14px 34px rgba(18,20,24,.18)}
+.summary{background:linear-gradient(160deg,#262b33,var(--ink) 60%);border:1px solid rgba(245,168,0,.25);box-shadow:var(--shadow)}
+.strip{background:linear-gradient(145deg,#262b33,var(--ink) 60%)}
+.cta-band{background:linear-gradient(120deg,#ffc233,var(--amber) 55%,#e89400);box-shadow:0 18px 44px rgba(245,168,0,.3)}
+.subnav{position:sticky;top:57px;z-index:30;padding:12px 0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+.subnav button{transition:all .15s}
+.subnav button:hover{border-color:var(--amber);color:var(--text);transform:translateY(-1px)}
+.subnav button[aria-selected="true"]{box-shadow:0 6px 16px rgba(245,168,0,.35)}
+input,select,textarea{transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,168,0,.25);outline:none;background:var(--surface)}
+.line{transition:border-color .15s,box-shadow .15s}
+.line:hover{border-color:var(--line2);box-shadow:0 6px 18px rgba(18,20,24,.07)}
+.chip,.toggle,.tool{transition:all .15s}
+.chip:hover{transform:translateY(-1px)}
+.toggle[aria-pressed="true"]{box-shadow:0 6px 16px rgba(18,20,24,.22)}
+.hbar .fill{background:linear-gradient(90deg,var(--orange),var(--amber));border-radius:99px}
+.paper{box-shadow:0 24px 60px rgba(18,20,24,.18)}
+.feat .ic{background:linear-gradient(150deg,var(--amber-bg),transparent);border-color:var(--amber);color:var(--orange)}
+.rule{border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--amber))}
+.mark i{background:linear-gradient(150deg,#ffc233,var(--amber));box-shadow:0 4px 12px rgba(245,168,0,.4)}
+.pipe-col{box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+@media (prefers-color-scheme:dark){.pipe-col{box-shadow:none}.feat .ic{color:var(--amber)}}
+@media (max-width:760px){.subnav{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.mock:hover,.card:hover,.plan:hover,.btn:hover{transform:none}}
+
+/* ---------- integrations ---------- */
+.int-landing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.int-mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;
+  box-shadow:0 1px 3px rgba(18,20,24,.06),0 12px 32px rgba(18,20,24,.05);transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s}
+.int-mini:hover{transform:translateY(-3px);border-color:var(--amber);box-shadow:0 16px 36px rgba(18,20,24,.11)}
+.int-mini h3{font-size:1.28rem;margin:12px 0 3px;overflow-wrap:anywhere}
+.int-mini .cat,.int-card .cat{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--orange)}
+.int-mini p{color:var(--muted);font-size:.9rem;line-height:1.45;margin:7px 0 0}
+.int-mark{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:0 0 auto;
+  font-family:"Barlow Condensed",sans-serif;font-size:1.12rem;font-weight:700;letter-spacing:.03em;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--brand) 78%,#fff),var(--brand) 62%);box-shadow:0 7px 16px rgba(18,20,24,.18)}
+.int-demo-note{display:flex;gap:12px;align-items:flex-start;background:var(--amber-bg);border:1px solid var(--amber);
+  border-radius:12px;padding:14px 16px;margin:18px 0 0;font-size:.94rem}
+.int-demo-note b{white-space:nowrap}
+.int-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin:20px 0 8px}
+.int-controls label{max-width:420px}
+.int-filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 20px}
+.int-filters button{border:1px solid var(--line2);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.9rem;transition:all .15s}
+.int-filters button:hover{border-color:var(--amber);color:var(--text)}
+.int-filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (prefers-color-scheme:dark){.int-filters button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}}
+.int-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.int-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line2);border-radius:var(--radius);
+  padding:20px;min-width:0;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(18,20,24,.06),0 12px 32px rgba(18,20,24,.06);
+  transition:border-color .2s,box-shadow .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.int-card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(18,20,24,.12)}
+.int-card.on{border-top-color:var(--brand)}
+.int-head{display:flex;gap:13px;align-items:flex-start;min-width:0}
+.int-head>div:last-child{min-width:0;flex:1}
+.int-head .int-mark{flex:0 0 46px}
+.int-head h4{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.45rem;line-height:1;margin:2px 0 2px;overflow-wrap:anywhere}
+.int-purpose{color:var(--muted);font-size:.94rem;line-height:1.5;margin:14px 0 12px}
+.int-syncs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.int-syncs span{font-size:.76rem;font-weight:700;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.int-statusrow{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.int-status{font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:8px;min-width:0}
+.int-status i{width:10px;height:10px;border-radius:50%;background:var(--line2);flex:0 0 auto}
+.int-status.on i{background:var(--green);box-shadow:0 0 0 4px var(--green-bg)}
+.int-status small{display:block;color:var(--muted);font-weight:500;font-size:.78rem}
+.int-switch{width:56px;min-height:40px;height:40px;border-radius:999px;border:1px solid var(--line2);background:var(--surface2);
+  position:relative;flex:0 0 auto;padding:0;transition:background .18s,border-color .18s}
+.int-switch::after{content:"";position:absolute;top:5px;left:5px;width:28px;height:28px;border-radius:50%;background:var(--surface);
+  border:1px solid var(--line2);box-shadow:0 2px 7px rgba(18,20,24,.2);transition:left .18s cubic-bezier(.2,.8,.2,1)}
+.int-switch[aria-checked="true"]{background:var(--green);border-color:var(--green)}
+.int-switch[aria-checked="true"]::after{left:21px;background:#fff;border-color:#fff}
+.int-switch:disabled{opacity:.55;cursor:wait}
+.int-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.int-actions .btn{flex:1}
+.int-actions .btn:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+.int-log{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-top:12px;font-size:.84rem}
+.int-log h5{margin:0 0 7px;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.int-log ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.int-log li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;line-height:1.4}
+.int-log time{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted);padding-top:2px;white-space:nowrap}
+.int-log p{margin:0;color:var(--muted)}
+.int-empty{grid-column:1/-1}
+@media (max-width:1020px){.int-landing{grid-template-columns:repeat(3,minmax(0,1fr))}.int-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.int-landing{grid-template-columns:repeat(2,minmax(0,1fr))}.int-controls{grid-template-columns:1fr}.int-controls .btn{width:100%}}
+@media (max-width:560px){.int-landing,.int-grid{grid-template-columns:1fr}.int-demo-note{display:block}.int-demo-note b{display:block;margin-bottom:3px}.int-log li{grid-template-columns:58px minmax(0,1fr)}}
+@media print{#integrations{display:none!important}}
+
+/* ---------- advanced modules ---------- */
+.adv-note{background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;padding:12px 14px;font-size:.92rem;margin:14px 0}
+.adv-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.ai-out{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px;background:var(--surface2)}
+.ai-out ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.conf{height:10px;background:var(--surface);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.conf i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--amber))}
+.takeoff-stage{position:relative;aspect-ratio:4/3;border:1.5px dashed var(--line2);border-radius:12px;overflow:hidden;cursor:crosshair;
+  background:linear-gradient(rgba(127,127,127,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(127,127,127,.16) 1px,transparent 1px),linear-gradient(145deg,var(--surface2),var(--amber-bg));background-size:32px 32px,32px 32px,auto}
+.takeoff-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.takeoff-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.takeoff-label{position:absolute;left:12px;bottom:12px;background:var(--ink);color:#fff;padding:6px 10px;border-radius:7px;font-size:.82rem;font-weight:700;pointer-events:none}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.cal-day{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}
+.cal-day h4{margin:0 0 9px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.12rem}
+.shift{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:9px;padding:10px;margin-bottom:8px;font-size:.88rem;overflow-wrap:anywhere}
+.shift b{display:block;line-height:1.25}.shift small{color:var(--muted);display:block}
+.cost-row{display:grid;grid-template-columns:minmax(0,1.4fr) 110px 130px 90px 120px;gap:10px;align-items:end;padding:11px 0;border-bottom:1px solid var(--line)}
+.cost-row small{color:var(--muted);display:block}.cost-row .num{font-family:"IBM Plex Mono",monospace;font-size:.9rem;text-align:right}
+.over{color:var(--red);font-weight:700}.under{color:var(--green);font-weight:700}
+.timeline{display:grid;gap:0;margin-top:14px}
+.tl{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.tl i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line2);margin-top:3px}
+.tl.done i{background:var(--green);border-color:var(--green)}.tl.now i{background:var(--amber);border-color:var(--amber)}
+.tl small{color:var(--muted);display:block}
+.msg{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;overflow-wrap:anywhere}
+.msg small{color:var(--muted);display:block}
+.stars{color:var(--orange);letter-spacing:.12em}
+@media (max-width:920px){.cal{grid-template-columns:1fr 1fr}.cost-row{grid-template-columns:1fr 1fr}.cost-row .num{text-align:left}}
+@media (max-width:560px){.cal,.cost-row{grid-template-columns:1fr}.tl{grid-template-columns:24px minmax(0,1fr)}.tl .pill{grid-column:2;justify-self:start}}
+@media print{#view-ai,#view-operations,#view-portal{display:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="mark"><i aria-hidden="true">B</i> BuildQuote</div>
+    <nav class="tabs" aria-label="Views">
+      <button type="button" id="tab-landing" aria-selected="true">Overview</button>
+      <button type="button" id="tab-app" aria-selected="false">Try the builder</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= LANDING ================= -->
+<main id="landing">
+  <div class="hero">
+    <div class="hero-in">
+      <div>
+        <span class="eyebrow">For remodelers · handymen · small GCs · trades</span>
+        <h1>The job goes to whoever quotes <em>first.</em></h1>
+        <p class="lede">BuildQuote turns a walkthrough into a professional, priced quote in minutes — right from your phone, before you leave the driveway.</p>
+        <p class="pain">No more Sunday nights with a spreadsheet. No more quotes that take four days, look homemade, or quietly lose money because one line of math was wrong.</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-primary" data-open-app>Start free — no payment required, no card needed</button>
+          <a class="btn btn-ghost" href="#pricing">See pricing</a>
+        </div>
+        <p class="hero-note">Free at first, with the core quote builder included — upgrade only if you want more. The demo opens with a sample kitchen remodel loaded; change any number and watch the quote — and your profit — update.</p>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-head">
+          <div><b>Rivera Remodeling Co.</b><small>Quote BQ-1042 · valid 30 days</small></div>
+          <span class="mock-badge">Viewed</span>
+        </div>
+        <div class="mock-body">
+          <h3>Kitchen remodel</h3>
+          <p class="sub">Prepared for Dana Whitfield</p>
+          <div class="mock-row"><span>Demolition &amp; disposal</span><span>$1,840</span></div>
+          <div class="mock-row"><span>Shaker cabinets, installed</span><span>$11,040</span></div>
+          <div class="mock-row"><span>Quartz countertop</span><span>$4,416</span></div>
+          <div class="mock-row"><span>Electrical &amp; plumbing rough-in</span><span>$4,600</span></div>
+          <div class="mock-row"><span>Flooring, tile, paint, dumpster &amp; permits</span><span>$6,348</span></div>
+          <div class="mock-row"><span>Tax on materials</span><span>$1,179</span></div>
+          <div class="mock-total"><span class="cond">Project total</span><b>$29,423</b></div>
+          <div class="mock-profit"><span>Only you see this: gross profit</span><b>$3,684 · 13%</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="block">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Walkthrough to signed quote, same day</h2>
+        <p>Homeowners hire the contractor who looks organized and answers first. BuildQuote removes every excuse for being second.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>Build the job</h3><p>Add materials, labor, and equipment line by line — or tap a preset like demolition, drywall, or flooring and adjust the numbers. Quantity times unit cost, totaled for you.</p></div>
+        <div class="step"><span class="n">02</span><h3>Check the profit</h3><p>Set your markup, tax, discount, and deposit. BuildQuote shows your true cost against the client price and warns you before you send a job that makes no money.</p></div>
+        <div class="step"><span class="n">03</span><h3>Send it clean</h3><p>The client gets a sharp, branded quote with scope, totals, deposit due, terms, and a signature line. Your costs and markup never appear on their copy.</p></div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Everything a quote needs. Nothing it doesn't.</h2>
+      </div>
+      <div class="features">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          <div><h3>Line-item builder</h3><p>Materials, labor, equipment, and other — with quantities, units, and per-line totals. Duplicate a line, delete it, reorder your thinking without breaking a formula.</p></div></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9m5.5 10V5M15 19v-8m5 8V7"/></svg></div>
+          <div><h3>Profit check on every job</h3><p>Cost versus price, gross profit, and margin — live, while you type. If a discount eats your margin, you see it before the client does.</p></div></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <div><h3>Presets for common work</h3><p>Demolition, drywall, painting, flooring, tile, electrical, permits, dumpster. One tap adds the line with sensible starting numbers you can edit.</p></div></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.2c.6-.8 1.5-1.2 2.5-1.2 1.4 0 2.5.9 2.5 2s-1 1.7-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2c1 0 1.9-.4 2.5-1.2"/></svg></div>
+          <div><h3>Markup, tax, deposit — handled</h3><p>Markup percentage, tax on the full job or materials only, dollar or percent discounts, deposit due at signing, and how long the price holds.</p></div></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 17c2-3 4-3 6 0"/></svg></div>
+          <div><h3>A quote clients trust</h3><p>Your business name and contact details, scope grouped by category, clear totals, your terms, and a signature line. Print it or save it as a PDF.</p></div></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+          <div><h3>Built for the truck, not the desk</h3><p>Big tap targets, one column on a phone, numbers you can read in sunlight. Price the job in the driveway while the walkthrough is fresh.</p></div></div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="strip">
+        <div>
+          <h2>One bad line of math can erase <em>the whole job's profit.</em></h2>
+          <p>Forget the dumpster, undercount the tile, discount without checking — small errors are how busy contractors end the month broke. BuildQuote recalculates every line, every time, and puts your margin in front of you before you commit to a price.</p>
+        </div>
+        <div class="ledger" aria-label="Example profit check">
+          <div><span>Your job cost</span><span>$24,560</span></div>
+          <div><span>Markup at 15%</span><span>+$3,684</span></div>
+          <div><span>Discount promised</span><span class="bad">−$1,500</span></div>
+          <div><span>Profit left</span><span class="good">$2,184 · 8%</span></div>
+          <div><span>BuildQuote says</span><span class="bad">Margin too thin</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="block" style="padding-top:0">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>One suite, from first lead to final payment</h2>
+        <p>Quoting is only the middle of the job. BuildQuote carries the whole construction workflow — pipeline, clients, estimating, approvals, change orders, invoices, and the reports that tell you what's actually making money.</p>
+      </div>
+      <div class="suite-feats">
+        <div><h3>Quote pipeline dashboard</h3><p>Draft, sent, viewed, approved, declined — with win rate, average job value, revenue forecast, and follow-ups due.</p></div>
+        <div><h3>Client CRM</h3><p>Every homeowner and GC contact in one list, with their full quote history and one tap to start the next job.</p></div>
+        <div><h3>12 trade templates</h3><p>Kitchen, bath, roofing, flooring, painting, deck, concrete, electrical, plumbing, HVAC, landscaping, and general contracting — full scoped estimates in one click.</p></div>
+        <div><h3>Assemblies &amp; price book</h3><p>Reusable assemblies like a bathroom rough-in, plus a searchable price book of unit costs you can extend with your own items.</p></div>
+        <div><h3>Phases, options &amp; allowances</h3><p>Demo, rough-in, finishes. Optional add-ons and good / better / best packages the client toggles right on the quote.</p></div>
+        <div><h3>Real estimating math</h3><p>Markup by category, overhead, contingency, tax rules, discounts, and a deposit / progress / final payment schedule.</p></div>
+        <div><h3>E-signature approval</h3><p>Clients approve with a typed signature and date, decline, or request changes — status updates instantly.</p></div>
+        <div><h3>Change orders</h3><p>Scope grows after signing? Price added and removed work against the approved quote with a revised total.</p></div>
+        <div><h3>Invoicing &amp; payments</h3><p>Convert an approved quote to an invoice, record deposits and progress payments, and always know the balance.</p></div>
+        <div><h3>Follow-up reminders</h3><p>Scheduled nudges with ready-to-send message templates, so sent quotes never go quiet.</p></div>
+        <div><h3>Win / loss reports</h3><p>Quote volume by month, win rate, and your top services by value — price the next job with evidence.</p></div>
+        <div><h3>Print &amp; CSV export</h3><p>A clean printable client quote, plus CSV line items for your accountant or spreadsheet.</p></div>
+      </div>
+      <p class="pricing-note" style="margin-top:22px"><button type="button" class="btn btn-dark" data-open-app>Open the full suite demo</button></p>
+    </section>
+
+
+    <section class="block" style="padding-top:0">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Advanced, where the money is won or lost</h2>
+        <p>The giants sell these as separate products. BuildQuote puts estimating intelligence, the crew board, real job costing, and the client experience in the same place as the quote.</p>
+      </div>
+      <div class="suite-feats">
+        <div><h3>AI estimate assistant</h3><p>Describe the walkthrough in plain words and get scoped, priced lines from your price book — with risk flags and the questions to ask before the price is final.</p></div>
+        <div><h3>Photo takeoff</h3><p>Tap the corners of a floor, wall, or shower on a job photo, add one tape measurement, and the area, waste, and material line are priced for you.</p></div>
+        <div><h3>Crew calendar</h3><p>Crews and subs booked by day and job, with double-booking blocked before Friday discovers it.</p></div>
+        <div><h3>Job costing, live</h3><p>Estimate vs actual on every line, percent complete, projected final cost, and a margin alert while there is still time to act.</p></div>
+        <div><h3>Client portal</h3><p>Progress, milestones, selections to approve, documents, payments, and messages in one link — not a text thread.</p></div>
+        <div><h3>Financing &amp; reviews</h3><p>Monthly-payment options next to the project total, then a review request ready at the final walkthrough.</p></div>
+      </div>
+      <p class="pricing-note" style="margin-top:22px"><button type="button" class="btn btn-dark" data-open-advanced>Try the AI estimator</button></p>
+    </section>
+
+    <section class="block" id="integrations" style="padding-top:0">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Best-in-class plugins for the whole job</h2>
+        <p>Accounting, deposits, signatures, schedules, files, texts, CRM, and construction project management — twelve integrations designed around how contractors actually work, from walkthrough to final payment.</p>
+      </div>
+      <div class="int-landing" id="landing-integrations"></div>
+      <div class="int-demo-note">
+        <b>Demo integrations</b>
+        <span>The connect switches and sync logs in this demo are simulated in your browser session. No account is linked, no credentials are requested, and no data is sent to QuickBooks, Stripe, Procore, or any other service.</span>
+      </div>
+      <p class="pricing-note" style="margin-top:22px"><button type="button" class="btn btn-dark" data-open-integrations>Try the demo integrations</button></p>
+    </section>
+
+    <section class="block" id="pricing" style="padding-top:0">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Start free. Upgrade when it pays for itself.</h2>
+        <p>Start free — no payment required, no card needed. When you want more quotes, the full suite, or your crew on board, paid upgrades start at $9 a month — less than one box of screws. Flat per business, no per-quote fees, no percentage of your jobs, cancel anytime.</p>
+        <div class="tier-row" id="billing-toggle" role="group" aria-label="Billing period" style="margin-top:16px">
+          <button type="button" class="toggle" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="toggle" data-billing="annual" aria-pressed="false">Annual — save ~20%</button>
+        </div>
+      </div>
+      <div class="plans">
+        <article class="plan free">
+          <span class="tag">No payment required</span><h3>Free</h3>
+          <p class="who">For getting started and quoting your first jobs.</p>
+          <div class="price"><b>$0</b><span>/ month</span></div><p class="who">Free at first — no card needed</p>
+          <ul>
+            <li>Up to 5 quotes a month</li>
+            <li>Core line-item quote builder with presets</li>
+            <li>Markup, tax, discount &amp; deposit math</li>
+            <li>Printable client quote with signature line</li>
+            <li>1 user</li>
+          </ul>
+          <button type="button" class="btn btn-primary" data-open-app>Start free</button>
+        </article>
+        <article class="plan">
+          <span class="tag">Solo</span><h3>Starter</h3>
+          <p class="who">For solo handymen and one-truck operations.</p>
+          <div class="price"><b data-monthly="$9" data-annual="$7">$9</b><span>/ month</span></div><p class="who bill-note">Billed monthly</p>
+          <ul>
+            <li>Up to 15 quotes a month</li>
+            <li>Line-item builder with presets</li>
+            <li>Markup, tax, discount &amp; deposit</li>
+            <li>Printable client quote with signature line</li>
+            <li>1 user</li>
+          </ul>
+          <button type="button" class="btn" data-open-app>Start with the demo</button>
+        </article>
+        <article class="plan featured">
+          <span class="tag">Most popular</span><h3>Pro</h3>
+          <p class="who">For remodelers and small GCs quoting every week.</p>
+          <div class="price"><b data-monthly="$19" data-annual="$15">$19</b><span>/ month</span></div><p class="who bill-note">Billed monthly</p>
+          <ul>
+            <li>Unlimited quotes</li>
+            <li>Live profit check &amp; margin warnings</li>
+            <li>Your own saved line-item templates</li>
+            <li>Custom terms, validity &amp; deposit rules</li>
+            <li>Pipeline dashboard, client CRM &amp; 12 trade templates</li>
+            <li>E-signature approval, change orders &amp; invoicing</li>
+            <li>Follow-up reminders and win / loss reports</li>
+            <li>Up to 3 users</li>
+          </ul>
+          <button type="button" class="btn btn-primary" data-open-app>Try Pro in the demo</button>
+        </article>
+        <article class="plan">
+          <span class="tag">Crews</span><h3>Team</h3>
+          <p class="who">For crews where more than one person prices work.</p>
+          <div class="price"><b data-monthly="$39" data-annual="$31">$39</b><span>/ month</span></div><p class="who bill-note">Billed monthly</p>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Shared templates, assemblies &amp; price book</li>
+            <li>Good / better / best options and allowances</li>
+            <li>Owner approval before a quote goes out</li>
+            <li>Margin floors your team can't quote under</li>
+            <li>Up to 10 users</li>
+          </ul>
+          <button type="button" class="btn" data-open-app>See it in the demo</button>
+        </article>
+      </div>
+      <p class="pricing-note">Free $0 — no payment required, no card needed. Optional upgrades: Starter $9/mo · Pro $19/mo · Team $39/mo; annual billing drops the paid plans to $7 / $15 / $31 a month. Prices in USD. The working demo on this page is free too — no account, no card.</p>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Straight answers</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Is BuildQuote really free to start?</summary><p>Yes. The Free plan is $0 — no payment required and no card needed. You get the core quote builder with presets, markup, tax, discount and deposit math, and a printable client quote for up to 5 quotes a month. Starter ($9/mo), Pro ($19/mo), and Team ($39/mo) are optional upgrades for more quotes, the full suite, and more users — only if and when you want them.</p></details>
+        <details><summary>Will my client see my costs or markup?</summary><p>Never. Costs, markup, and the profit check live on your side of BuildQuote. The client copy shows the scope, the price for each line, totals, deposit, and terms — nothing about what the job costs you.</p></details>
+        <details><summary>I'm not a computer person. How hard is this?</summary><p>If you can text, you can quote. Pick a preset or type the work, enter a quantity and what it costs you, and BuildQuote does the arithmetic. Most quotes are a handful of lines and one markup percentage.</p></details>
+        <details><summary>Can I quote from my phone on site?</summary><p>Yes — that's the point. The builder is designed phone-first, so you can price the job during or right after the walkthrough instead of reconstructing it from memory days later.</p></details>
+        <details><summary>How does tax work?</summary><p>You set the rate and choose whether it applies to the full amount or materials only, since rules differ by state and job type. Tax is kept out of your profit calculation, because it was never your money.</p></details>
+        <details><summary>What does the demo on this page do?</summary><p>It's the real builder with a sample kitchen remodel loaded. Everything calculates live and you can download the finished quote. Demo entries live only in this session — nothing is saved or sent — so don't type a real client's private details into it.</p></details>
+        <details><summary>Are the integrations live in this demo?</summary><p>No — they are clearly labeled demo integrations. You can flip every connect switch, run a simulated sync, and inspect the activity log, but it all happens in this browser session. Nothing asks for a password and no quote, client, or payment data leaves the page.</p></details>
+        <details><summary>What if I only quote a few jobs a month?</summary><p>Then start on Free — $0, no card needed, up to 5 quotes a month. If you outgrow it, Starter is $9 a month ($7 on annual billing) and covers 15 quotes a month; Pro is $19 and Team $39. Winning one extra job because you quoted the same day — or catching one underpriced job before you send it — covers years of an upgrade.</p></details>
+      </div>
+    </section>
+
+    <div class="cta-band">
+      <div>
+        <h2>Start free — no payment required</h2>
+        <p>No card needed. Price your next job in minutes — the kitchen remodel is already loaded, make it yours.</p>
+      </div>
+      <button type="button" class="btn btn-dark" data-open-app>Start free</button>
+    </div>
+
+    <footer>BuildQuote — professional quotes for small contractors. Working demo; sample business and client shown.</footer>
+  </div>
+</main>
+
+<!-- ================= APP ================= -->
+<main id="app" class="hidden">
+  <div class="wrap">
+    <div class="app-head">
+      <div>
+        <span class="demo-chip">Working demo · sample data</span>
+        <h2>Quote builder</h2>
+        <p>Edit anything. Totals, profit, and the client copy update as you type. Entries stay in this session only.</p>
+      </div>
+      <div class="app-actions">
+        <button type="button" class="btn btn-sm" id="btn-sample">Reload sample job</button>
+        <button type="button" class="btn btn-sm" id="btn-blank">Start blank quote</button>
+      </div>
+    </div>
+
+    <nav class="subnav" aria-label="BuildQuote suite" id="subnav">
+      <button type="button" data-view="dashboard" aria-selected="false">Dashboard</button>
+      <button type="button" data-view="ai" aria-selected="false">AI estimator &amp; takeoff</button>
+      <button type="button" data-view="builder" aria-selected="true">Estimate builder</button>
+      <button type="button" data-view="clients" aria-selected="false">Clients</button>
+      <button type="button" data-view="templates" aria-selected="false">Templates</button>
+      <button type="button" data-view="pricebook" aria-selected="false">Price book</button>
+      <button type="button" data-view="operations" aria-selected="false">Crew &amp; job costing</button>
+      <button type="button" data-view="portal" aria-selected="false">Client portal</button>
+      <button type="button" data-view="jobs" aria-selected="false">Change orders &amp; invoices</button>
+      <button type="button" data-view="reports" aria-selected="false">Reports</button>
+      <button type="button" data-view="integrations" aria-selected="false">Integrations</button>
+    </nav>
+    <section class="suite hidden" id="view-dashboard"></section>
+    <section class="suite hidden" id="view-clients"></section>
+    <section class="suite hidden" id="view-templates"></section>
+    <section class="suite hidden" id="view-pricebook"></section>
+    <section class="suite hidden" id="view-jobs"></section>
+    <section class="suite hidden" id="view-reports"></section>
+    <section class="suite hidden" id="view-integrations"></section>
+    <section class="suite hidden" id="view-ai"></section>
+    <section class="suite hidden" id="view-operations"></section>
+    <section class="suite hidden" id="view-portal"></section>
+
+    <div class="app-grid" id="view-builder">
+      <div class="builder-col">
+
+        <section class="panel" aria-labelledby="h-company">
+          <h3 id="h-company"><span class="stepn">1</span> Your business</h3>
+          <div class="fields">
+            <div class="full"><label>Business name<input id="f-company" type="text" autocomplete="off"></label></div>
+            <div><label>Phone<input id="f-phone" type="tel" autocomplete="off"></label></div>
+            <div><label>Email<input id="f-email" type="email" autocomplete="off"></label></div>
+            <div><label>License # (optional)<input id="f-license" type="text" autocomplete="off"></label></div>
+            <div><label>Quote #<input id="f-number" type="text" autocomplete="off"></label></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-client">
+          <h3 id="h-client"><span class="stepn">2</span> Client &amp; project</h3>
+          <div class="fields">
+            <div><label>Client name<input id="f-client" type="text" autocomplete="off"></label></div>
+            <div><label>Client phone or email<input id="f-client-contact" type="text" autocomplete="off"></label></div>
+            <div class="full"><label>Project<input id="f-project" type="text" autocomplete="off"></label></div>
+            <div class="full"><label>Job site address<input id="f-address" type="text" autocomplete="off"></label></div>
+            <div>
+              <label id="status-label">Quote status</label>
+              <div class="status-seg" role="group" aria-labelledby="status-label" id="status-seg">
+                <button type="button" data-status="Draft">Draft</button>
+                <button type="button" data-status="Sent">Sent</button>
+                <button type="button" data-status="Viewed">Viewed</button>
+                <button type="button" data-status="Approved">Approved</button>
+                <button type="button" data-status="Declined">Declined</button>
+              </div>
+            </div>
+            <div><label>Price valid for (days)<input id="f-validity" type="number" min="1" max="365" step="1"></label></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-lines">
+          <h3 id="h-lines"><span class="stepn">3</span> The work</h3>
+          <p class="hint">Enter what each line costs <em>you</em>. Your markup is added in step 4 — the client only ever sees the final price.</p>
+          <div class="templates" id="templates"><span class="tlabel">Add a preset</span></div>
+          <div class="lines" id="lines"></div>
+          <div class="add-row">
+            <button type="button" class="btn btn-dark btn-sm" id="btn-add">+ Add line item</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-money">
+          <h3 id="h-money"><span class="stepn">4</span> Markup, overhead, tax &amp; payments</h3>
+          <p class="hint">The main markup sets every category; fine-tune materials, labor, equipment, and other below. Tax can cover the full job, materials only, or be exempt. Deposit + progress + final always add up to the total.</p>
+          <div class="fields">
+            <div><label>Markup %<input id="f-markup" type="number" min="0" max="300" step="0.5"></label></div>
+            <div><label>Deposit due %<input id="f-deposit" type="number" min="0" max="100" step="1"></label></div>
+            <div><label>Tax %<input id="f-tax" type="number" min="0" max="30" step="0.125"></label></div>
+            <div><label>Tax applies to
+              <select id="f-tax-scope">
+                <option value="full">Full amount</option>
+                <option value="materials">Materials only</option>
+                <option value="none">No tax</option>
+              </select></label></div>
+            <div><label>Discount<input id="f-discount" type="number" min="0" step="1"></label></div>
+            <div><label>Overhead %<input id="f-overhead" type="number" min="0" max="60" step="0.5"></label></div>
+            <div><label>Contingency %<input id="f-contingency" type="number" min="0" max="40" step="0.5"></label></div>
+            <div><label>Progress payment %<input id="f-progress" type="number" min="0" max="100" step="1"></label></div>
+            <div><label>Materials markup %<input id="cm-Materials" type="number" min="0" max="300" step="0.5"></label></div>
+            <div><label>Labor markup %<input id="cm-Labor" type="number" min="0" max="300" step="0.5"></label></div>
+            <div><label>Equipment markup %<input id="cm-Equipment" type="number" min="0" max="300" step="0.5"></label></div>
+            <div><label>Other markup %<input id="cm-Other" type="number" min="0" max="300" step="0.5"></label></div>
+            <div><label>Discount type
+              <select id="f-discount-type">
+                <option value="amount">Dollars ($)</option>
+                <option value="percent">Percent (%)</option>
+              </select></label></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-terms">
+          <h3 id="h-options"><span class="stepn">5</span> Options, allowances &amp; attachments</h3>
+          <p class="hint">Good / better / best packages and optional add-ons appear on the client copy — the client toggles them and the total updates. Add your own add-on or allowance here.</p>
+          <div class="inline-form">
+            <div><label>New add-on<input id="addon-name" type="text" placeholder="Heated floor"></label></div>
+            <div><label>Client price ($)<input id="addon-price" type="number" min="0" step="1" placeholder="1800"></label></div>
+            <button type="button" class="btn btn-dark btn-sm" id="btn-addon">Add add-on</button>
+          </div>
+          <div class="inline-form">
+            <div><label>Allowance<input id="allow-name" type="text" placeholder="Lighting fixtures allowance"></label></div>
+            <div><label>Allowance ($)<input id="allow-amt" type="number" min="0" step="1" placeholder="1200"></label></div>
+            <button type="button" class="btn btn-sm" id="btn-allow">Add allowance</button>
+          </div>
+          <div class="attach-tiles" aria-hidden="true"><div>Site photos</div><div>Plans &amp; specs</div></div>
+          <div class="fields"><div class="full"><label>Attach files (this session only)<input id="f-files" type="file" multiple></label></div></div>
+          <div id="attach-list"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-terms">
+          <h3 id="h-terms"><span class="stepn">6</span> Notes &amp; terms</h3>
+          <p class="hint">Printed on the client copy. Say what's included, what isn't, and how changes get priced.</p>
+          <div class="fields">
+            <div class="full"><label>Terms &amp; conditions library
+              <select id="f-terms-lib">
+                <option value="">Choose a template…</option>
+                <option value="standard">Standard remodel terms</option>
+                <option value="roofing">Roofing — weather &amp; decking</option>
+                <option value="tm">Time &amp; materials</option>
+                <option value="gc">General contracting — permits, change orders, warranty</option>
+              </select></label></div>
+            <div class="full"><label>Notes / terms<textarea id="f-terms"></textarea></label></div>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <div class="sticky">
+          <section class="summary" aria-labelledby="h-summary">
+            <h3 id="h-summary">Your numbers</h3>
+            <div class="sum-rows" id="sum-rows"></div>
+            <div class="sum-total"><span class="cond">Client total</span><b id="sum-total">$0</b></div>
+            <div class="deposit-line"><span id="deposit-label">Deposit due at signing</span><span id="sum-deposit">$0</span></div>
+            <div class="deposit-line"><span style="color:#aab1bb" id="progress-label">Progress payment</span><span id="sum-progress">$0</span></div>
+            <div class="deposit-line"><span style="color:#aab1bb">Final on completion</span><span id="sum-balance">$0</span></div>
+            <div class="profit" id="profit"></div>
+            <div class="cat-sums" id="cat-sums"></div>
+          </section>
+        </div>
+
+        <section class="preview-wrap" aria-labelledby="h-preview">
+          <h3 id="h-preview">What the client gets</h3>
+          <p class="hint">No costs, no markup — just scope, price, and a place to sign.</p>
+          <div class="paper" id="paper"></div>
+          <div class="preview-actions">
+            <button type="button" class="btn btn-primary" id="btn-download">Download quote</button>
+            <button type="button" class="btn" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn" id="btn-csv">CSV line items</button>
+          </div>
+          <p class="hint" style="margin-top:10px">The download is a clean quote file you can open, print, or save as a PDF from your browser.</p>
+          <div class="approval" aria-labelledby="h-approve">
+            <h3 id="h-approve">Client approval</h3>
+            <p class="hint">This is what your client does with the quote you sent. Type a name to sign, or send it back.</p>
+            <div class="fields">
+              <div class="full"><label>Typed e-signature (full name)<input id="f-signature" type="text" autocomplete="off" placeholder="Dana Whitfield"></label></div>
+              <div class="full"><label>Message / requested changes<input id="f-approval-note" type="text" autocomplete="off" placeholder="Can we move the start date?"></label></div>
+            </div>
+            <div class="preview-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-approve">Approve &amp; sign</button>
+              <button type="button" class="btn btn-sm" id="btn-changes">Request changes</button>
+              <button type="button" class="btn btn-sm" id="btn-decline">Decline</button>
+            </div>
+            <div id="approval-msg"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var CATEGORIES=["Materials","Labor","Equipment","Other"];
+var PHASES=["Demo & prep","Rough-in","Finishes","General"];
+var UNITS=["each","lot","hr","day","sq ft","lin ft","cu yd","gal","box","allowance"];
+var PRESETS=[
+  {name:"Demolition",desc:"Demolition & disposal of existing finishes",cat:"Labor",qty:1,unit:"lot",cost:1600},
+  {name:"Dumpster",desc:"Dumpster rental & hauling",cat:"Equipment",qty:1,unit:"each",cost:650},
+  {name:"Drywall",desc:"Drywall hang, tape & finish",cat:"Labor",qty:400,unit:"sq ft",cost:2.40},
+  {name:"Painting",desc:"Interior painting, primer + two coats",cat:"Labor",qty:600,unit:"sq ft",cost:2.10},
+  {name:"Flooring",desc:"LVP flooring, supplied & installed",cat:"Materials",qty:350,unit:"sq ft",cost:6.75},
+  {name:"Tile",desc:"Tile, setting materials & installation",cat:"Materials",qty:120,unit:"sq ft",cost:14.50},
+  {name:"Electrical",desc:"Electrical rough-in & trim-out",cat:"Labor",qty:1,unit:"lot",cost:2200},
+  {name:"Plumbing",desc:"Plumbing rough-in & fixtures set",cat:"Labor",qty:1,unit:"lot",cost:1800},
+  {name:"Permits",desc:"Permits & inspections",cat:"Other",qty:1,unit:"allowance",cost:450},
+  {name:"Cleanup",desc:"Final clean & punch list",cat:"Labor",qty:1,unit:"lot",cost:380}
+];
+var DEFAULT_TERMS="Price includes all labor, materials, and disposal listed above. Work not listed — including structural, mold, or rot repair found after demolition — is quoted as a written change order before it begins.\nPayments follow the schedule above: deposit at signing, progress payment at the milestone shown, and the final balance on completion. Materials are ordered after the deposit clears. This price is held through the validity date above.";
+
+function defaultAddons(){return [
+  {name:"Under-cabinet LED lighting",desc:"Dimmable LED strips, wired to a wall switch",price:950,selected:false},
+  {name:"Pot filler over range",desc:"Plumbing run plus fixture",price:1400,selected:false},
+  {name:"Pantry pull-out shelving",desc:"Four full-extension pull-outs",price:780,selected:false}]}
+function extraState(markup){return {overhead:0,contingency:0,progress:40,tier:"Better",
+  catMarkup:{Materials:markup,Labor:markup,Equipment:markup,Other:markup},
+  addons:defaultAddons(),attachments:[],signature:"",signedDate:"",approvalNote:""}}
+function phaseOf(l){
+  if(l.phase&&PHASES.indexOf(l.phase)>=0)return l.phase;
+  var d=(l.desc||"").toLowerCase();
+  if(/demol|dumpster|tear|excavat|prep|removal/.test(d))return "Demo & prep";
+  if(/rough|electrical|plumbing|hvac|framing|duct|wiring|pipe/.test(d))return "Rough-in";
+  if(/permit|inspection|clean|punch/.test(d))return "General";
+  return "Finishes";
+}
+function sample(){var base={
+  company:"Rivera Remodeling Co.",phone:"(617) 555-0148",email:"quotes@riveraremodeling.example",license:"MA HIC #000000",number:"BQ-1042",
+  client:"Dana Whitfield",clientContact:"dana@example.com",project:"Kitchen remodel — cabinets, quartz & floors",address:"14 Maple Street, Somerville, MA",
+  status:"Viewed",validity:30,markup:15,deposit:30,tax:6.25,taxScope:"materials",discount:0,discountType:"amount",
+  terms:DEFAULT_TERMS,
+  lines:[
+    {desc:"Demolition & disposal of existing kitchen",cat:"Labor",qty:1,unit:"lot",cost:1600},
+    {desc:"Shaker cabinets, supplied & installed",cat:"Materials",qty:12,unit:"each",cost:800},
+    {desc:"Quartz countertop, templated & installed",cat:"Materials",qty:48,unit:"sq ft",cost:80},
+    {desc:"Electrical rough-in, recessed lights & GFCI",cat:"Labor",qty:1,unit:"lot",cost:2200},
+    {desc:"Plumbing rough-in, sink & faucet set",cat:"Labor",qty:1,unit:"lot",cost:1800},
+    {desc:"LVP flooring, supplied & installed",cat:"Materials",qty:320,unit:"sq ft",cost:6.75},
+    {desc:"Subway tile backsplash",cat:"Materials",qty:45,unit:"sq ft",cost:18},
+    {desc:"Drywall patch, prime & paint",cat:"Labor",qty:1,unit:"lot",cost:1450},
+    {desc:"Dumpster rental & hauling",cat:"Equipment",qty:1,unit:"each",cost:650},
+    {desc:"Permits & inspections",cat:"Other",qty:1,unit:"allowance",cost:450}
+  ]};
+  var x=extraState(15);Object.keys(x).forEach(function(k){base[k]=x[k]});return base;}
+function blank(){var s=sample();var base={
+  company:"",phone:"",email:"",license:"",number:"BQ-1043",client:"",clientContact:"",project:"",address:"",
+  status:"Draft",validity:30,markup:20,deposit:30,tax:0,taxScope:"full",discount:0,discountType:"amount",
+  terms:s.terms,lines:[{desc:"",cat:"Materials",qty:1,unit:"each",cost:0,phase:"General"}]};
+  var x=extraState(20);x.addons=[];Object.keys(x).forEach(function(k){base[k]=x[k]});return base;}
+
+var state=sample();
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function money(n){var neg=n<0;n=Math.abs(n);
+  var s=n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  return (neg?"−$":"$")+s}
+function money0(n){return (n<0?"−$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US")}
+function pct(n){return (Math.round(n*10)/10).toString().replace(/\.0$/,"")+"%"}
+function fmtDate(d){return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
+
+/* ---------- view switching ---------- */
+function show(view){
+  $("landing").classList.toggle("hidden",view!=="landing");
+  $("app").classList.toggle("hidden",view!=="app");
+  $("tab-landing").setAttribute("aria-selected",view==="landing"?"true":"false");
+  $("tab-app").setAttribute("aria-selected",view==="app"?"true":"false");
+  window.scrollTo(0,0);
+}
+$("tab-landing").addEventListener("click",function(){show("landing")});
+$("tab-app").addEventListener("click",function(){show("app")});
+Array.prototype.forEach.call(document.querySelectorAll("[data-open-app]"),function(b){
+  b.addEventListener("click",function(){show("app")});
+});
+
+/* ---------- math ---------- */
+function catFactor(cat){
+  var m=state.catMarkup&&state.catMarkup[cat]!=null?num(state.catMarkup[cat]):num(state.markup);
+  return 1+m/100;
+}
+function linePrice(l){return num(l.qty)*num(l.cost)*catFactor(l.cat)}
+function calc(){
+  var costBase=0,marked=0,byCat={},matMarked=0;
+  CATEGORIES.forEach(function(c){byCat[c]=0});
+  state.lines.forEach(function(l){
+    var t=num(l.qty)*num(l.cost);costBase+=t;marked+=linePrice(l);
+    if(byCat[l.cat]!=null)byCat[l.cat]+=t;
+    if(l.cat==="Materials")matMarked+=linePrice(l);
+  });
+  var markupAmt=marked-costBase;
+  var overheadAmt=costBase*num(state.overhead)/100;
+  var contingencyAmt=costBase*num(state.contingency)/100;
+  var basePrice=marked+overheadAmt+contingencyAmt;
+  var tierAdj=state.tier==="Good"?-matMarked*0.10:state.tier==="Best"?matMarked*0.18:0;
+  var addonsAmt=(state.addons||[]).reduce(function(a,o){return a+(o.selected?num(o.price):0)},0);
+  var price=Math.max(0,basePrice+tierAdj+addonsAmt);
+  var cost=costBase+addonsAmt*0.70+tierAdj*0.75;
+  var discount=state.discountType==="percent"?price*num(state.discount)/100:num(state.discount);
+  discount=Math.max(0,Math.min(discount,price));
+  var net=price-discount;
+  var taxBase=0;
+  if(state.taxScope==="full")taxBase=net;
+  else if(state.taxScope==="materials")taxBase=price>0?Math.max(0,matMarked+tierAdj)*(net/price):0;
+  var tax=taxBase*num(state.tax)/100;
+  var total=net+tax;
+  var depPct=Math.max(0,Math.min(100,num(state.deposit)));
+  var progPct=Math.max(0,Math.min(100-depPct,num(state.progress)));
+  var deposit=total*depPct/100, progress=total*progPct/100;
+  var profit=net-cost;
+  return {cost:cost,costBase:costBase,byCat:byCat,markupAmt:markupAmt,overheadAmt:overheadAmt,
+    contingencyAmt:contingencyAmt,basePrice:basePrice,tierAdj:tierAdj,addonsAmt:addonsAmt,
+    price:price,discount:discount,net:net,tax:tax,taxBase:taxBase,total:total,
+    deposit:deposit,progress:progress,progPct:progPct,balance:total-deposit-progress,
+    profit:profit,margin:net>0?profit/net*100:0,factor:1+num(state.markup)/100};
+}
+
+/* ---------- fields ---------- */
+var FIELDS={company:"f-company",phone:"f-phone",email:"f-email",license:"f-license",number:"f-number",
+  client:"f-client",clientContact:"f-client-contact",project:"f-project",address:"f-address",
+  validity:"f-validity",markup:"f-markup",deposit:"f-deposit",tax:"f-tax",taxScope:"f-tax-scope",
+  discount:"f-discount",discountType:"f-discount-type",terms:"f-terms",
+  overhead:"f-overhead",contingency:"f-contingency",progress:"f-progress"};
+Object.keys(FIELDS).forEach(function(k){
+  $(FIELDS[k]).addEventListener("input",function(e){
+    state[k]=e.target.value;
+    if(k==="markup"){CATEGORIES.forEach(function(c){state.catMarkup[c]=e.target.value;var i=$("cm-"+c);if(i)i.value=e.target.value});refreshLineTotals()}
+    renderOutputs();
+  });
+});
+function syncFields(){
+  Object.keys(FIELDS).forEach(function(k){$(FIELDS[k]).value=state[k]});
+  Array.prototype.forEach.call($("status-seg").children,function(b){
+    b.setAttribute("aria-pressed",b.dataset.status===state.status?"true":"false");
+  });
+  CATEGORIES.forEach(function(c){var i=$("cm-"+c);if(i)i.value=state.catMarkup[c]});
+  renderAttachments();
+}
+CATEGORIES.forEach(function(c){
+  $("cm-"+c).addEventListener("input",function(e){state.catMarkup[c]=e.target.value;refreshLineTotals();renderOutputs()});
+});
+function renderAttachments(){
+  var el=$("attach-list");if(!el)return;
+  el.innerHTML=(state.attachments||[]).length
+    ? '<div class="note-box">Attached this session: '+state.attachments.map(esc).join(", ")+"</div>" : "";
+}
+$("status-seg").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-status]");if(!b)return;
+  state.status=b.dataset.status;syncFields();renderOutputs();
+});
+
+/* ---------- templates ---------- */
+PRESETS.forEach(function(p){
+  var b=document.createElement("button");
+  b.type="button";b.className="chip";b.textContent="+ "+p.name;
+  b.addEventListener("click",function(){
+    state.lines.push({desc:p.desc,cat:p.cat,qty:p.qty,unit:p.unit,cost:p.cost});
+    renderLines();renderOutputs();toast(p.name+" added — adjust the numbers to your job.");
+  });
+  $("templates").appendChild(b);
+});
+
+/* ---------- lines ---------- */
+function options(list,sel){return list.map(function(o){
+  return '<option value="'+esc(o)+'"'+(o===sel?" selected":"")+">"+esc(o)+"</option>"}).join("")}
+
+function renderLines(){
+  var box=$("lines");
+  if(!state.lines.length){
+    box.innerHTML='<div class="empty"><b>No line items yet.</b><br>Tap a preset above or add your own line.</div>';
+    return;
+  }
+  box.innerHTML=state.lines.map(function(l,i){
+    return '<div class="line" data-i="'+i+'">'
+      +'<div class="line-top">'
+      +'<label>Description<input type="text" data-k="desc" value="'+esc(l.desc)+'" placeholder="What the client is getting"></label>'
+      +'<label>Category<select data-k="cat">'+options(CATEGORIES,l.cat)+"</select></label>"
+      +'<label>Phase<select data-k="phase">'+options(PHASES,phaseOf(l))+"</select></label>"
+      +"</div>"
+      +'<div class="line-grid">'
+      +'<label>Qty<input type="number" data-k="qty" min="0" step="any" value="'+esc(l.qty)+'"></label>'
+      +'<label>Unit<select data-k="unit">'+options(UNITS,l.unit)+"</select></label>"
+      +'<label>Your cost / unit ($)<input type="number" data-k="cost" min="0" step="any" value="'+esc(l.cost)+'"></label>'
+      +'<div class="line-total"><small>Line cost</small><b data-role="cost"></b><span class="client" data-role="client"></span></div>'
+      +"</div>"
+      +'<div class="line-tools">'
+      +'<button type="button" class="tool" data-act="dup">Duplicate</button>'
+      +'<button type="button" class="tool danger" data-act="del">Remove</button>'
+      +"</div></div>";
+  }).join("");
+  refreshLineTotals();
+}
+function refreshLineTotals(){
+  Array.prototype.forEach.call($("lines").querySelectorAll(".line"),function(el){
+    var l=state.lines[+el.dataset.i];if(!l)return;
+    var t=num(l.qty)*num(l.cost);
+    el.querySelector('[data-role="cost"]').textContent=money(t);
+    el.querySelector('[data-role="client"]').textContent="client "+money(linePrice(l));
+  });
+}
+$("lines").addEventListener("input",function(e){
+  var el=e.target.closest(".line");if(!el||!e.target.dataset.k)return;
+  state.lines[+el.dataset.i][e.target.dataset.k]=e.target.value;
+  refreshLineTotals();renderOutputs();
+});
+$("lines").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-act]");if(!b)return;
+  var i=+b.closest(".line").dataset.i;
+  if(b.dataset.act==="del"){state.lines.splice(i,1)}
+  else{var l=state.lines[i];state.lines.splice(i+1,0,{desc:l.desc,cat:l.cat,qty:l.qty,unit:l.unit,cost:l.cost,phase:phaseOf(l)})}
+  renderLines();renderOutputs();
+});
+$("btn-add").addEventListener("click",function(){
+  state.lines.push({desc:"",cat:"Materials",qty:1,unit:"each",cost:0});
+  renderLines();renderOutputs();
+  var inputs=$("lines").querySelectorAll('[data-k="desc"]');
+  if(inputs.length)inputs[inputs.length-1].focus();
+});
+$("btn-sample").addEventListener("click",function(){state=sample();syncFields();renderLines();renderOutputs();toast("Sample kitchen remodel reloaded.")});
+$("btn-blank").addEventListener("click",function(){state=blank();syncFields();renderLines();renderOutputs();toast("Blank quote — add your business and the work.")});
+
+/* ---------- outputs ---------- */
+function renderOutputs(){
+  var c=calc();
+  var rows=[
+    ["Your job cost ("+state.lines.length+(state.lines.length===1?" line":" lines")+")",money(c.cost)],
+    ["Markup at "+pct(num(state.markup)),"+"+money(c.markupAmt)]
+  ];
+  if(c.overheadAmt>0)rows.push(["Overhead at "+pct(num(state.overhead)),"+"+money(c.overheadAmt)]);
+  if(c.contingencyAmt>0)rows.push(["Contingency at "+pct(num(state.contingency)),"+"+money(c.contingencyAmt)]);
+  if(c.tierAdj!==0)rows.push([state.tier+" package",(c.tierAdj>0?"+":"−")+money(Math.abs(c.tierAdj))]);
+  if(c.addonsAmt>0)rows.push(["Selected add-ons","+"+money(c.addonsAmt)]);
+  if(c.discount>0)rows.push(["Discount","−"+money(c.discount)]);
+  rows.push(["Subtotal",money(c.net)]);
+  if(state.taxScope!=="none"&&num(state.tax)>0)
+    rows.push(["Tax "+pct(num(state.tax))+(state.taxScope==="materials"?" (materials)":""),"+"+money(c.tax)]);
+  $("sum-rows").innerHTML=rows.map(function(r){
+    return "<div><span>"+esc(r[0])+"</span><span>"+esc(r[1])+"</span></div>"}).join("");
+  $("sum-total").textContent=money(c.total);
+  $("deposit-label").textContent="Deposit due at signing ("+pct(num(state.deposit))+")";
+  $("sum-deposit").textContent=money(c.deposit);
+  $("sum-balance").textContent=money(c.balance);
+  $("sum-progress").textContent=money(c.progress);
+  $("progress-label").textContent="Progress payment ("+pct(c.progPct)+")";
+
+  var p=$("profit"),cls,title,msg;
+  if(c.cost<=0){cls="ok";title="Add the work to see your profit";msg="Enter line items and what they cost you. Your margin shows up here, live."}
+  else if(c.profit<=0){cls="bad";title="This job loses money";msg="At this price you are paying to work. Raise the markup or pull the discount back before this goes out."}
+  else if(c.margin<12){cls="bad";title="Margin too thin";msg="One surprise behind a wall wipes this out. Most small contractors need 15–25% gross margin to cover overhead and still get paid."}
+  else if(c.margin<20){cls="ok";title="Workable, watch the extras";msg="There is profit here, but not much room for callbacks or material price jumps. Price change orders firmly."}
+  else{cls="good";title="Healthy margin";msg="This price covers the work, your overhead, and a real profit. Send it with confidence."}
+  var costShare=c.net>0?Math.max(0,Math.min(100,c.cost/c.net*100)):0;
+  p.className="profit "+cls;
+  p.innerHTML='<b class="title">'+esc(title)+"</b>"+esc(msg)
+    +'<div class="nums"><span>Profit '+money0(c.profit)+"</span><span>Margin "+pct(c.margin)+"</span></div>"
+    +(c.cost>0?'<div class="bar" aria-hidden="true"><i class="c" style="width:'+costShare+'%"></i><i class="p" style="width:'+(100-costShare)+'%"></i></div>'
+      +'<div class="bar-legend"><span>■ Your cost '+money0(c.cost)+'</span><span>■ Gross profit '+money0(Math.max(0,c.profit))+"</span></div>":"");
+
+  $("cat-sums").innerHTML=CATEGORIES.filter(function(k){return c.byCat[k]>0}).map(function(k){
+    return "<div><span>"+k+" cost · markup "+pct(num(state.catMarkup[k]))+"</span><span>"+money(c.byCat[k])+"</span></div>"}).join("");
+
+  renderPaper(c);
+  if(typeof updateSuite==="function")updateSuite();
+}
+
+function renderPaper(c){
+  var today=new Date();
+  var until=new Date(today.getTime()+Math.max(1,num(state.validity)||30)*86400000);
+  var contact=[state.phone,state.email,state.license].filter(Boolean).join("  ·  ");
+  var clientLine=[state.clientContact,state.address].filter(Boolean).join("  ·  ");
+  var body="";
+  PHASES.forEach(function(ph){
+    var ls=state.lines.filter(function(l){return phaseOf(l)===ph&&(l.desc||num(l.cost)>0)});
+    if(!ls.length)return;
+    body+='<div class="qcat">'+esc(ph)+"</div>";
+    ls.forEach(function(l){
+      var unitPrice=num(l.cost)*catFactor(l.cat), amt=num(l.qty)*unitPrice;
+      body+='<div class="qrow"><div><div class="d">'+esc(l.desc||"Line item")+'</div>'
+        +'<div class="q">'+esc(l.cat)+" · "+esc(l.qty)+" "+esc(l.unit)+" × "+money(unitPrice)
+        +(l.unit==="allowance"?" · allowance":"")+"</div></div>"
+        +'<div class="a">'+money(amt)+"</div></div>";
+    });
+  });
+  if(!body)body='<div class="empty" style="color:#68707a">Line items will appear here as you build the job.</div>';
+
+  var tiers=[["Good","Quality stock materials"],["Better","Mid-grade, most popular"],["Best","Premium materials & finishes"]];
+  var opts='<div class="terms"><h5>Choose your package</h5><div class="tier-row">'
+    +tiers.map(function(t){
+        return '<button type="button" class="toggle" data-tier="'+t[0]+'" aria-pressed="'+(state.tier===t[0])+'">'+t[0]+"</button>"}).join("")
+    +'</div><p style="font-size:.88rem;color:#68707a">'+esc(tiers.filter(function(t){return t[0]===state.tier})[0][1])
+    +(c.tierAdj!==0?" · "+(c.tierAdj>0?"+":"−")+money(Math.abs(c.tierAdj))+" vs Better":" · included in price")+"</p>";
+  if((state.addons||[]).length){
+    opts+='<h5 style="margin-top:16px">Optional add-ons</h5>'
+      +state.addons.map(function(o,i){
+        return '<div class="opt-row"><div><b>'+esc(o.name)+"</b>"
+          +(o.desc?'<small>'+esc(o.desc)+"</small>":"")
+          +'<small>'+money(num(o.price))+'</small></div>'
+          +'<button type="button" class="toggle" data-addon="'+i+'" aria-pressed="'+!!o.selected+'">'
+          +(o.selected?"Added ✓":"Add")+"</button></div>"}).join("");
+  }
+  opts+="</div>";
+
+  var totals='<div><span>Base scope</span><span>'+money(c.basePrice)+"</span></div>";
+  if(c.tierAdj!==0)totals+='<div><span>'+esc(state.tier)+' package</span><span>'+(c.tierAdj>0?"+":"−")+money(Math.abs(c.tierAdj))+"</span></div>";
+  if(c.addonsAmt>0)totals+='<div><span>Add-ons selected</span><span>+'+money(c.addonsAmt)+"</span></div>";
+  if(c.discount>0)totals+='<div><span>Discount</span><span>−'+money(c.discount)+"</span></div>";
+  if(state.taxScope!=="none"&&num(state.tax)>0)
+    totals+='<div><span>Tax '+pct(num(state.tax))+(state.taxScope==="materials"?" (materials)":"")+"</span><span>"+money(c.tax)+"</span></div>";
+  totals+='<div class="grand"><span>Project total</span><span>'+money(c.total)+"</span></div>";
+  totals+='<div class="due"><span>Deposit due at signing</span><span>'+money(c.deposit)+"</span></div>"
+    +'<div><span>Progress payment</span><span>'+money(c.progress)+"</span></div>"
+    +'<div><span>Final on completion</span><span>'+money(c.balance)+"</span></div>";
+
+  var sign=state.signature
+    ? '<div class="sign"><div><span class="sig">'+esc(state.signature)+'</span><br>Signed electronically</div><div>'+esc(state.signedDate)+"<br>Date</div></div>"
+    : '<div class="sign"><div>Client signature</div><div>Date</div></div>';
+
+  $("paper").innerHTML=
+    '<div class="paper-head"><div class="co">'+esc(state.company||"Your business name")+"</div>"
+    +(contact?'<div class="contact">'+esc(contact)+"</div>":"")
+    +'<div class="paper-meta">'
+    +"<div><small>Quote</small><span class=\"mono\">"+esc(state.number||"—")+"</span></div>"
+    +"<div><small>Issued</small>"+fmtDate(today)+"</div>"
+    +"<div><small>Price valid until</small>"+fmtDate(until)+"</div>"
+    +'<div><small>Status</small><span class="status-badge '+state.status.toLowerCase()+'">'+esc(state.status)+"</span></div>"
+    +"</div></div>"
+    +'<div class="paper-body">'
+    +'<div class="for">Prepared for '+(esc(state.client)||"your client")+"</div>"
+    +"<h4>"+(esc(state.project)||"Project quote")+"</h4>"
+    +(clientLine?'<div class="client">'+esc(clientLine)+"</div>":"")
+    +'<div class="qtable">'+body+"</div>"
+    +opts
+    +'<div class="qtotals">'+totals+"</div>"
+    +(state.terms?'<div class="terms"><h5>Notes &amp; terms</h5><p>'+esc(state.terms)+"</p></div>":"")
+    +sign
+    +"</div>";
+}
+$("paper").addEventListener("click",function(e){
+  var t=e.target.closest("[data-tier]"), a=e.target.closest("[data-addon]");
+  if(t){state.tier=t.dataset.tier;renderOutputs();toast(state.tier+" package selected — total updated.")}
+  else if(a){var o=state.addons[+a.dataset.addon];o.selected=!o.selected;renderOutputs()}
+});
+
+/* ---------- toast, download, copy ---------- */
+var toastTimer;
+function toast(msg){
+  var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3200);
+}
+$("btn-download").addEventListener("click",function(){
+  var css="body{font-family:Arial,Helvetica,sans-serif;color:#1b1e22;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.5}"
+    +".paper-head{background:#1d2025;color:#fff;padding:22px 24px;border-bottom:5px solid #f5a800}"
+    +".co{font-size:26px;font-weight:700;text-transform:uppercase}.contact{color:#aab1bb;font-size:14px;margin-top:5px}"
+    +".paper-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:16px;font-size:14px}"
+    +".paper-meta small{display:block;color:#8f97a2;text-transform:uppercase;letter-spacing:.08em;font-size:11px}"
+    +".status-badge{font-weight:700;text-transform:uppercase;font-size:12px}"
+    +".paper-body{padding:24px 4px}.for{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#8a919b}"
+    +"h4{font-size:26px;text-transform:uppercase;margin:4px 0 2px}.client{color:#5b6169}"
+    +".qcat{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c24e08;margin:16px 0 4px}"
+    +".qrow{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #e5e7ea}"
+    +".d{font-weight:600}.q{color:#68707a;font-size:14px}.a{font-weight:600;white-space:nowrap}"
+    +".qtotals{margin:18px 0 0 auto;max-width:300px}.qtotals div{display:flex;justify-content:space-between;gap:16px;padding:6px 0}"
+    +".grand{border-top:2.5px solid #1b1e22;margin-top:6px;padding-top:12px;font-weight:700;font-size:18px}"
+    +".due{background:#fdf0d2;border-radius:8px;padding:10px 12px;margin-top:10px;font-weight:700}"
+    +".terms{margin-top:24px;border-top:1px solid #e5e7ea;padding-top:16px}.terms p{white-space:pre-line;color:#454b53;font-size:14px}"
+    +".sign{display:flex;gap:28px;margin-top:44px}.sign div{flex:1;border-top:1.5px solid #1b1e22;padding-top:7px;font-size:13px;color:#68707a}";
+  var clone=$("paper").cloneNode(true);
+  Array.prototype.forEach.call(clone.querySelectorAll("button"),function(b){
+    var sp=document.createElement("span");sp.textContent=b.getAttribute("aria-pressed")==="true"?b.textContent+" (selected)":b.textContent;b.parentNode.replaceChild(sp,b)});
+  var paperClean=clone.innerHTML;
+  var doc="<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>"
+    +esc((state.number||"Quote")+" — "+(state.project||"Project quote"))+"</title><style>"+css+"</style></head><body>"
+    +paperClean+"</body></html>";
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([doc],{type:"text/html"}));
+  a.download=((state.number||"quote")+"-"+(state.client||"client")).replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+".html";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("Quote downloaded — open it to print or save as PDF.");
+});
+$("btn-copy").addEventListener("click",function(){
+  var c=calc();
+  var text=(state.company||"Quote")+" — "+(state.number||"")+"\n"+(state.project||"Project")
+    +(state.client?"\nPrepared for "+state.client:"")
+    +"\nProject total: "+money(c.total)
+    +(c.deposit>0?"\nDeposit due at signing: "+money(c.deposit)+"\nBalance on completion: "+money(c.balance):"")
+    +"\nPrice valid for "+(num(state.validity)||30)+" days. Status: "+state.status;
+  function done(){toast("Quote summary copied — paste it into a text or email.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done()}catch(e){toast(text)}ta.remove();
+  }
+});
+
+/* ================= SUITE: dashboard, CRM, templates, price book, jobs, reports ================= */
+var STATUSES=["Draft","Sent","Viewed","Approved","Declined"];
+var quotes=[
+ {id:"BQ-1042",client:"Dana Whitfield",project:"Kitchen remodel",value:29423,status:"Viewed",month:"Dec",service:"Kitchen remodel",follow:"Dec 16"},
+ {id:"BQ-1041",client:"Marcus Lee",project:"Bathroom renovation",value:18750,status:"Approved",month:"Dec",service:"Bathroom",follow:"—"},
+ {id:"BQ-1040",client:"Priya Nair",project:"Roof replacement, architectural shingle",value:16900,status:"Sent",month:"Dec",service:"Roofing",follow:"Dec 15"},
+ {id:"BQ-1039",client:"Tom O'Brien",project:"Composite deck, 320 sq ft",value:22400,status:"Draft",month:"Nov",service:"Deck",follow:"—"},
+ {id:"BQ-1038",client:"Sarah Kim",project:"LVP flooring, whole first floor",value:9800,status:"Approved",month:"Nov",service:"Flooring",follow:"—"},
+ {id:"BQ-1037",client:"James Carter",project:"Interior painting, 3 bed",value:6400,status:"Declined",month:"Nov",service:"Painting",follow:"—"},
+ {id:"BQ-1036",client:"Marcus Lee",project:"Concrete driveway",value:13200,status:"Approved",month:"Oct",service:"Concrete",follow:"—"},
+ {id:"BQ-1035",client:"Elena Rossi",project:"Panel upgrade, 200A",value:4800,status:"Sent",month:"Oct",service:"Electrical",follow:"Dec 17"},
+ {id:"BQ-1034",client:"Dana Whitfield",project:"Powder room refresh",value:5600,status:"Approved",month:"Sep",service:"Bathroom",follow:"—"},
+ {id:"BQ-1033",client:"James Carter",project:"Kitchen remodel",value:31800,status:"Declined",month:"Sep",service:"Kitchen remodel",follow:"—"},
+ {id:"BQ-1032",client:"Priya Nair",project:"HVAC heat pump install",value:15400,status:"Approved",month:"Aug",service:"HVAC",follow:"—"},
+ {id:"BQ-1031",client:"Sarah Kim",project:"Landscaping & paver patio",value:11700,status:"Approved",month:"Aug",service:"Landscaping",follow:"—"}
+];
+var clients=[
+ {name:"Dana Whitfield",email:"dana@example.com",phone:"(617) 555-0112",city:"Somerville, MA",note:"Repeat client — kitchen in progress"},
+ {name:"Marcus Lee",email:"marcus@example.com",phone:"(617) 555-0143",city:"Malden, MA",note:"Bathroom + driveway"},
+ {name:"Priya Nair",email:"priya@example.com",phone:"(781) 555-0177",city:"Medford, MA",note:"Roof quote sent"},
+ {name:"Tom O'Brien",email:"tom@example.com",phone:"(617) 555-0190",city:"Everett, MA",note:"Deck, spring start"},
+ {name:"Sarah Kim",email:"sarah@example.com",phone:"(857) 555-0121",city:"Cambridge, MA",note:"Flooring + patio"},
+ {name:"James Carter",email:"james@example.com",phone:"(617) 555-0166",city:"Boston, MA",note:"Price-sensitive"},
+ {name:"Elena Rossi",email:"elena@example.com",phone:"(781) 555-0139",city:"Melrose, MA",note:"Panel upgrade"}
+];
+var selectedClient="Dana Whitfield";
+function L(desc,cat,qty,unit,cost,phase){return {desc:desc,cat:cat,qty:qty,unit:unit,cost:cost,phase:phase}}
+var TEMPLATES=[
+ {name:"Kitchen remodel",trade:"Remodeling",addon:"Under-cabinet LED lighting",lines:[
+   L("Demolition & disposal","Labor",1,"lot",1600,"Demo & prep"),L("Shaker cabinets, supplied & installed","Materials",12,"each",800,"Finishes"),
+   L("Quartz countertop","Materials",48,"sq ft",80,"Finishes"),L("Electrical rough-in & recessed lights","Labor",1,"lot",2200,"Rough-in"),
+   L("Plumbing rough-in, sink & faucet","Labor",1,"lot",1800,"Rough-in"),L("LVP flooring","Materials",320,"sq ft",6.75,"Finishes"),
+   L("Dumpster & permits","Other",1,"allowance",1100,"General")]},
+ {name:"Bathroom renovation",trade:"Remodeling",addon:"Heated tile floor",lines:[
+   L("Demolition to studs & disposal","Labor",1,"lot",1200,"Demo & prep"),L("Plumbing rough-in, tub/shower & toilet","Labor",1,"lot",2800,"Rough-in"),
+   L("Waterproofing & cement board","Materials",140,"sq ft",6.5,"Rough-in"),L("Porcelain tile, floor & shower","Materials",160,"sq ft",16,"Finishes"),
+   L("Vanity, top, mirror & fixtures","Materials",1,"lot",2400,"Finishes"),L("Electrical, GFCI & exhaust fan","Labor",1,"lot",1100,"Rough-in"),
+   L("Paint & final clean","Labor",1,"lot",650,"General")]},
+ {name:"Roof replacement",trade:"Roofing",addon:"Ice & water shield, full deck",lines:[
+   L("Tear-off existing shingles & disposal","Labor",18,"lot",140,"Demo & prep"),L("Architectural shingles, installed","Materials",18,"lot",420,"Finishes"),
+   L("Underlayment & ice barrier","Materials",18,"lot",85,"Rough-in"),L("Flashing, drip edge & ridge vent","Materials",1,"lot",950,"Finishes"),
+   L("Decking repair allowance","Other",1,"allowance",800,"General"),L("Dumpster & permits","Equipment",1,"each",750,"General")]},
+ {name:"Flooring install",trade:"Flooring",addon:"New baseboards throughout",lines:[
+   L("Removal of existing flooring","Labor",800,"sq ft",1.2,"Demo & prep"),L("Subfloor prep & leveling","Labor",800,"sq ft",0.9,"Demo & prep"),
+   L("LVP flooring, supplied & installed","Materials",800,"sq ft",6.75,"Finishes"),L("Transitions & trim","Materials",1,"lot",480,"Finishes"),
+   L("Disposal & final clean","Other",1,"lot",350,"General")]},
+ {name:"Interior painting",trade:"Painting",addon:"Cabinet painting",lines:[
+   L("Prep, patch & sand","Labor",1,"lot",900,"Demo & prep"),L("Primer + two coats, walls","Labor",2400,"sq ft",2.1,"Finishes"),
+   L("Trim & doors, enamel","Labor",1,"lot",1200,"Finishes"),L("Paint & sundries","Materials",18,"gal",58,"Finishes"),
+   L("Masking, cleanup & touch-ups","Labor",1,"lot",400,"General")]},
+ {name:"Composite deck",trade:"Decks",addon:"Deck lighting package",lines:[
+   L("Excavation & concrete footings","Labor",8,"each",220,"Demo & prep"),L("Pressure-treated framing","Materials",320,"sq ft",9.5,"Rough-in"),
+   L("Composite decking & hidden fasteners","Materials",320,"sq ft",14,"Finishes"),L("Railing & stairs","Materials",48,"lin ft",65,"Finishes"),
+   L("Permits & inspections","Other",1,"allowance",550,"General")]},
+ {name:"Concrete driveway",trade:"Concrete",addon:"Stamped border",lines:[
+   L("Demolition & haul-off, old slab","Labor",1,"lot",1800,"Demo & prep"),L("Excavation, gravel base & compaction","Equipment",1,"lot",1400,"Demo & prep"),
+   L("Forms, rebar & wire mesh","Materials",600,"sq ft",2.4,"Rough-in"),L("4,000 PSI concrete, placed & finished","Materials",8,"cu yd",720,"Finishes"),
+   L("Saw cuts, cure & seal","Labor",1,"lot",650,"General")]},
+ {name:"Electrical panel & wiring",trade:"Electrical",addon:"Whole-home surge protection",lines:[
+   L("200A panel upgrade & breakers","Materials",1,"lot",1850,"Rough-in"),L("Service entrance & grounding","Labor",1,"lot",1200,"Rough-in"),
+   L("New circuits, kitchen & bath GFCI","Labor",6,"each",280,"Rough-in"),L("Recessed lights, supplied & installed","Materials",10,"each",145,"Finishes"),
+   L("Permit & inspection","Other",1,"allowance",350,"General")]},
+ {name:"Plumbing rough & finish",trade:"Plumbing",addon:"Tankless water heater",lines:[
+   L("DWV rough-in, kitchen & bath","Labor",1,"lot",2600,"Rough-in"),L("PEX supply lines & shutoffs","Materials",1,"lot",1150,"Rough-in"),
+   L("Water heater, 50 gal installed","Materials",1,"each",1650,"Rough-in"),L("Fixtures set & trim-out","Labor",1,"lot",1300,"Finishes"),
+   L("Permit & inspection","Other",1,"allowance",320,"General")]},
+ {name:"HVAC heat pump",trade:"HVAC",addon:"Smart thermostat & zoning",lines:[
+   L("Remove & dispose old system","Labor",1,"lot",750,"Demo & prep"),L("Cold-climate heat pump & air handler","Materials",1,"lot",8200,"Rough-in"),
+   L("Duct modifications & sealing","Labor",1,"lot",1600,"Rough-in"),L("Line set, condensate & electrical","Labor",1,"lot",1400,"Rough-in"),
+   L("Start-up, balancing & permit","Other",1,"lot",600,"General")]},
+ {name:"Landscaping & patio",trade:"Landscaping",addon:"Landscape lighting",lines:[
+   L("Excavation & base prep","Equipment",1,"lot",1500,"Demo & prep"),L("Paver patio, supplied & installed","Materials",300,"sq ft",18,"Finishes"),
+   L("Plantings, mulch & edging","Materials",1,"lot",2200,"Finishes"),L("Sod / lawn restoration","Materials",600,"sq ft",2.2,"Finishes"),
+   L("Cleanup & disposal","Other",1,"lot",400,"General")]},
+ {name:"General contracting — addition",trade:"General contracting",addon:"Finished basement rough-in",lines:[
+   L("Site prep, excavation & foundation","Labor",1,"lot",14500,"Demo & prep"),L("Framing, roof & sheathing","Materials",480,"sq ft",38,"Rough-in"),
+   L("Electrical, plumbing & HVAC rough-in","Labor",1,"lot",12800,"Rough-in"),L("Insulation & drywall","Labor",480,"sq ft",7.5,"Rough-in"),
+   L("Windows, siding & trim","Materials",1,"lot",9600,"Finishes"),L("Flooring, paint & fixtures","Materials",480,"sq ft",16,"Finishes"),
+   L("Permits, engineering & inspections","Other",1,"allowance",2800,"General")]}
+];
+var priceBook=[
+ L("Drywall hang, tape & finish","Labor",1,"sq ft",2.4,"Rough-in"),L("Interior painting, 2 coats","Labor",1,"sq ft",2.1,"Finishes"),
+ L("LVP flooring installed","Materials",1,"sq ft",6.75,"Finishes"),L("Hardwood flooring installed","Materials",1,"sq ft",11.5,"Finishes"),
+ L("Porcelain tile installed","Materials",1,"sq ft",16,"Finishes"),L("Quartz countertop","Materials",1,"sq ft",80,"Finishes"),
+ L("Shaker cabinet, installed","Materials",1,"each",800,"Finishes"),L("Recessed light, installed","Materials",1,"each",145,"Finishes"),
+ L("GFCI outlet","Labor",1,"each",95,"Rough-in"),L("Toilet, supplied & set","Materials",1,"each",620,"Finishes"),
+ L("Water heater 50 gal","Materials",1,"each",1650,"Rough-in"),L("Dumpster 20 yd","Equipment",1,"each",650,"General"),
+ L("Concrete 4,000 PSI placed","Materials",1,"cu yd",720,"Finishes"),L("Composite decking","Materials",1,"sq ft",14,"Finishes"),
+ L("Architectural shingles","Materials",1,"lot",420,"Finishes"),L("Carpenter, hourly","Labor",1,"hr",75,"General"),
+ L("Electrician, hourly","Labor",1,"hr",110,"Rough-in"),L("Plumber, hourly","Labor",1,"hr",115,"Rough-in"),
+ L("Permit allowance","Other",1,"allowance",450,"General"),L("Final clean","Labor",1,"lot",380,"General")
+];
+var ASSEMBLIES=[
+ {name:"Bathroom rough-in",desc:"Plumbing, waterproofing, cement board, fan & GFCI",lines:[
+   L("Plumbing rough-in, bath","Labor",1,"lot",2800,"Rough-in"),L("Waterproofing & cement board","Materials",140,"sq ft",6.5,"Rough-in"),
+   L("Exhaust fan & GFCI","Labor",1,"lot",650,"Rough-in")]},
+ {name:"Kitchen electrical package",desc:"Circuits, recessed lights, GFCI, under-cabinet prep",lines:[
+   L("Kitchen circuits & GFCI","Labor",6,"each",280,"Rough-in"),L("Recessed lights","Materials",8,"each",145,"Finishes")]},
+ {name:"Demo & disposal",desc:"Tear-out, dumpster, protection & cleanup",lines:[
+   L("Demolition labor","Labor",1,"lot",1600,"Demo & prep"),L("Dumpster 20 yd","Equipment",1,"each",650,"Demo & prep"),
+   L("Floor protection & dust control","Materials",1,"lot",240,"Demo & prep")]},
+ {name:"Deck framing",desc:"Footings, posts, beams, joists & hardware",lines:[
+   L("Concrete footings","Labor",8,"each",220,"Demo & prep"),L("Pressure-treated framing","Materials",320,"sq ft",9.5,"Rough-in")]},
+ {name:"Paint a room",desc:"Prep, primer, two coats, trim",lines:[
+   L("Prep & patch","Labor",1,"lot",300,"Demo & prep"),L("Paint walls, 2 coats","Labor",400,"sq ft",2.1,"Finishes"),
+   L("Paint & sundries","Materials",3,"gal",58,"Finishes")]},
+ {name:"Job closeout",desc:"Punch list, final clean, walkthrough",lines:[
+   L("Punch list labor","Labor",6,"hr",75,"General"),L("Final clean","Labor",1,"lot",380,"General")]}
+];
+var changeOrder=null, invoice=null;
+var reminders=[
+ {quote:"BQ-1040 · Priya Nair — Roof replacement",date:"Dec 15, 2026",tpl:"Friendly nudge"},
+ {quote:"BQ-1042 · Dana Whitfield — Kitchen remodel",date:"Dec 16, 2026",tpl:"Viewed, no reply"}
+];
+var FOLLOW_TEMPLATES={
+ "Friendly nudge":"Hi {name}, just checking in on the quote I sent for {project}. Happy to walk through the scope or adjust options — what questions can I answer?",
+ "Viewed, no reply":"Hi {name}, I saw you had a chance to look at the {project} quote. The price is held through the validity date, and my schedule is filling — want me to hold a start week?",
+ "Price expires soon":"Hi {name}, a heads-up that pricing on {project} expires soon as material quotes reset. Approving this week locks the number and your place in the schedule.",
+ "Final check-in":"Hi {name}, closing the loop on {project}. If the timing or scope changed, tell me and I'll re-price it — no pressure either way."
+};
+
+function showView(v){
+  ["dashboard","ai","builder","clients","templates","pricebook","operations","portal","jobs","reports","integrations"].forEach(function(k){
+    $("view-"+k).classList.toggle("hidden",k!==v);
+  });
+  Array.prototype.forEach.call($("subnav").children,function(b){
+    b.setAttribute("aria-selected",b.dataset.view===v?"true":"false")});
+}
+$("subnav").addEventListener("click",function(e){
+  var b=e.target.closest("[data-view]");if(b)showView(b.dataset.view);
+});
+function sum(a){return a.reduce(function(x,q){return x+q.value},0)}
+function pill(st){return '<span class="pill '+st.toLowerCase()+'">'+esc(st)+"</span>"}
+
+function renderDashboard(){
+  var approved=quotes.filter(function(q){return q.status==="Approved"});
+  var declined=quotes.filter(function(q){return q.status==="Declined"});
+  var open=quotes.filter(function(q){return q.status==="Sent"||q.status==="Viewed"});
+  var win=(approved.length+declined.length)?approved.length/(approved.length+declined.length)*100:0;
+  var forecast=sum(approved)+sum(open)*0.4;
+  $("view-dashboard").innerHTML=
+    '<h3 class="big">Dashboard</h3><p class="hint" style="color:var(--muted)">Sample pipeline for Rivera Remodeling Co. — session demo data. Your current quote: <b>'
+    +esc(state.number)+" · "+esc(state.project||"untitled")+" · "+money0(calc().total)+" · "+esc(state.status)+"</b></p>"
+    +'<div class="kpis">'
+    +'<div class="kpi"><small>Win rate</small><b>'+pct(win)+'</b><span>'+approved.length+" approved · "+declined.length+' declined</span></div>'
+    +'<div class="kpi"><small>Average job value</small><b>'+money0(sum(quotes)/quotes.length)+'</b><span>across '+quotes.length+' quotes</span></div>'
+    +'<div class="kpi"><small>Revenue forecast</small><b>'+money0(forecast)+'</b><span>approved + 40% of open quotes</span></div>'
+    +'<div class="kpi"><small>Follow-ups due</small><b>'+reminders.length+'</b><span>'+money0(sum(open))+' sitting in sent / viewed</span></div></div>'
+    +'<div class="pipeline">'+STATUSES.map(function(st){
+        var qs=quotes.filter(function(q){return q.status===st});
+        return '<div class="pipe-col"><h4>'+st+" <span>"+qs.length+" · "+money0(sum(qs))+"</span></h4>"
+          +(qs.length?qs.map(function(q){
+              return '<div class="qcard"><b>'+esc(q.project)+"</b><small>"+esc(q.id)+" · "+esc(q.client)+"</small>"
+                +'<span class="v">'+money0(q.value)+"</span>"
+                +(q.follow!=="—"?"<small>Follow up "+esc(q.follow)+"</small>":"")+"</div>"}).join("")
+            :'<p style="color:var(--muted);font-size:.9rem;margin:0">Nothing here.</p>')
+          +"</div>"}).join("")+"</div>"
+    +'<div class="panel" style="margin-top:18px"><h3>Follow-ups due</h3>'
+    +reminders.map(function(r){return '<div class="rowline"><div><b>'+esc(r.quote)+"</b><small>"+esc(r.tpl)+'</small></div><span class="amt">'+esc(r.date)+"</span></div>"}).join("")
+    +'<p class="hint">Schedule and copy follow-up messages under Change orders &amp; invoices.</p></div>';
+}
+
+function renderClients(){
+  var c=clients.filter(function(x){return x.name===selectedClient})[0]||clients[0];
+  var hist=quotes.filter(function(q){return q.client===c.name});
+  $("view-clients").innerHTML=
+    '<h3 class="big">Clients</h3><p style="color:var(--muted)">Sample CRM — contacts, history, and lifetime value. Session only.</p>'
+    +'<div class="grid2" style="margin-top:18px"><div class="panel"><h3>Client list ('+clients.length+")</h3>"
+    +clients.map(function(x){
+        var qs=quotes.filter(function(q){return q.client===x.name});
+        return '<div class="rowline"><div><b>'+esc(x.name)+"</b><small>"+esc(x.city)+" · "+esc(x.email)+" · "+esc(x.phone)+"</small>"
+          +"<small>"+qs.length+" quotes · "+money0(sum(qs))+' quoted</small></div>'
+          +'<button type="button" class="btn btn-sm" data-client="'+esc(x.name)+'">Open</button></div>'}).join("")
+    +'<h3 style="margin-top:22px">Add client</h3><div class="inline-form">'
+    +'<div><label>Name<input id="nc-name" type="text"></label></div>'
+    +'<div><label>Email<input id="nc-email" type="email"></label></div>'
+    +'<div><label>Phone<input id="nc-phone" type="tel"></label></div>'
+    +'<div><label>City<input id="nc-city" type="text"></label></div>'
+    +'<button type="button" class="btn btn-dark btn-sm" id="btn-client">Add client</button></div></div>'
+    +'<div class="panel"><h3>'+esc(c.name)+'</h3><p class="hint">'+esc(c.city)+" · "+esc(c.email)+" · "+esc(c.phone)
+    +(c.note?"<br>"+esc(c.note):"")+'</p><h3 style="margin-top:18px">Quote history</h3>'
+    +(hist.length?hist.map(function(q){
+        return '<div class="rowline"><div><b>'+esc(q.project)+"</b><small>"+esc(q.id)+" · "+esc(q.month)+" · "+esc(q.service)+"</small></div>"
+          +"<div>"+pill(q.status)+' <span class="amt">'+money0(q.value)+"</span></div></div>"}).join("")
+      :'<p class="hint">No quotes yet for this client.</p>')
+    +'<div class="preview-actions"><button type="button" class="btn btn-primary btn-sm" id="btn-quote-client">Start a quote for '+esc(c.name.split(" ")[0])+"</button></div>"
+    +"</div></div>";
+}
+$("view-clients").addEventListener("click",function(e){
+  var b=e.target.closest("[data-client]");
+  if(b){selectedClient=b.dataset.client;renderClients();return}
+  if(e.target.id==="btn-client"){
+    var name=$("nc-name").value.trim();if(!name){toast("Enter the client's name first.");return}
+    clients.push({name:name,email:$("nc-email").value||"—",phone:$("nc-phone").value||"—",city:$("nc-city").value||"—",note:"New client"});
+    selectedClient=name;renderClients();toast(name+" added to your clients.");
+  }
+  if(e.target.id==="btn-quote-client"){
+    var c=clients.filter(function(x){return x.name===selectedClient})[0];
+    state.client=c.name;state.clientContact=c.email;state.address=c.city;state.status="Draft";
+    state.signature="";syncFields();renderOutputs();showView("builder");
+    toast("Quote started for "+c.name+" — pick a template or build the lines.");
+  }
+});
+
+function renderTemplates(){
+  $("view-templates").innerHTML=
+    '<h3 class="big">Templates by trade</h3><p style="color:var(--muted)">One click loads a full scoped estimate into the builder — phases, categories, and starting unit costs you adjust to your market.</p>'
+    +'<div class="grid3" style="margin-top:18px">'
+    +TEMPLATES.map(function(t,i){
+        var cost=t.lines.reduce(function(a,l){return a+num(l.qty)*num(l.cost)},0);
+        return '<article class="card"><span class="pill">'+esc(t.trade)+"</span><h4 style=\"margin-top:10px\">"+esc(t.name)+"</h4>"
+          +"<p>"+t.lines.slice(0,3).map(function(l){return esc(l.desc)}).join(" · ")+"…</p>"
+          +'<div class="meta">'+t.lines.length+" lines · est. cost "+money0(cost)+"</div>"
+          +'<button type="button" class="btn btn-dark btn-sm" data-template="'+i+'">Load estimate</button></article>'}).join("")
+    +"</div>";
+}
+$("view-templates").addEventListener("click",function(e){
+  var b=e.target.closest("[data-template]");if(!b)return;
+  var t=TEMPLATES[+b.dataset.template];
+  state.lines=t.lines.map(function(l){return {desc:l.desc,cat:l.cat,qty:l.qty,unit:l.unit,cost:l.cost,phase:l.phase}});
+  state.project=t.name;state.status="Draft";state.signature="";state.tier="Better";
+  state.addons=[{name:t.addon,desc:"Optional upgrade for this job",price:1200,selected:false},
+    {name:"Extended workmanship warranty — 2 years",desc:"",price:650,selected:false},
+    {name:"Expedited schedule",desc:"Priority start date",price:900,selected:false}];
+  changeOrder=null;invoice=null;
+  syncFields();renderLines();renderOutputs();showView("builder");
+  toast(t.name+" loaded — adjust quantities and costs to your job.");
+});
+
+function priceListHTML(q){
+  var items=priceBook.map(function(it,i){return {it:it,i:i}}).filter(function(x){
+    return !q||(x.it.desc+" "+x.it.cat+" "+x.it.phase).toLowerCase().indexOf(q.toLowerCase())>=0});
+  return items.length?items.map(function(x){
+    return '<div class="rowline"><div><b>'+esc(x.it.desc)+"</b><small>"+esc(x.it.cat)+" · "+esc(x.it.phase)+" · per "+esc(x.it.unit)+'</small></div>'
+      +'<div><span class="amt">'+money(num(x.it.cost))+'</span> <button type="button" class="btn btn-sm" data-price="'+x.i+'">Add</button></div></div>'}).join("")
+    :'<p class="hint">No price-book items match that search.</p>';
+}
+function renderPricebook(){
+  $("view-pricebook").innerHTML=
+    '<h3 class="big">Assemblies &amp; price book</h3><p style="color:var(--muted)">Reusable assemblies add several lines at once. The price book holds your unit costs — search it, add items, save your own.</p>'
+    +'<div class="grid3" style="margin:18px 0">'
+    +ASSEMBLIES.map(function(a,i){
+        var cost=a.lines.reduce(function(x,l){return x+num(l.qty)*num(l.cost)},0);
+        return '<article class="card"><h4>'+esc(a.name)+"</h4><p>"+esc(a.desc)+'</p><div class="meta">'
+          +a.lines.length+" lines · cost "+money0(cost)+'</div><button type="button" class="btn btn-dark btn-sm" data-assembly="'+i+'">Add assembly</button></article>'}).join("")
+    +'</div><div class="panel"><h3>Price book</h3>'
+    +'<div class="fields"><div class="full"><label>Search items<input id="pb-search" type="search" placeholder="tile, electrician, dumpster…"></label></div></div>'
+    +'<div id="pb-list">'+priceListHTML("")+"</div>"
+    +'<h3 style="margin-top:22px">Add your own item</h3><div class="inline-form">'
+    +'<div><label>Item<input id="pb-name" type="text"></label></div>'
+    +'<div><label>Category<select id="pb-cat">'+options(CATEGORIES,"Materials")+"</select></label></div>"
+    +'<div><label>Unit<select id="pb-unit">'+options(UNITS,"each")+"</select></label></div>"
+    +'<div><label>Unit cost ($)<input id="pb-cost" type="number" min="0" step="any"></label></div>'
+    +'<button type="button" class="btn btn-dark btn-sm" id="btn-pb">Save item</button></div></div>';
+}
+$("view-pricebook").addEventListener("input",function(e){
+  if(e.target.id==="pb-search")$("pb-list").innerHTML=priceListHTML(e.target.value);
+});
+$("view-pricebook").addEventListener("click",function(e){
+  var a=e.target.closest("[data-assembly]"), p=e.target.closest("[data-price]");
+  if(a){var asm=ASSEMBLIES[+a.dataset.assembly];
+    asm.lines.forEach(function(l){state.lines.push({desc:l.desc,cat:l.cat,qty:l.qty,unit:l.unit,cost:l.cost,phase:l.phase})});
+    renderLines();renderOutputs();toast(asm.name+" added to the estimate ("+asm.lines.length+" lines).");return}
+  if(p){var it=priceBook[+p.dataset.price];
+    state.lines.push({desc:it.desc,cat:it.cat,qty:1,unit:it.unit,cost:it.cost,phase:it.phase});
+    renderLines();renderOutputs();toast(it.desc+" added — set the quantity in the builder.");return}
+  if(e.target.id==="btn-pb"){
+    var name=$("pb-name").value.trim();if(!name){toast("Name the item first.");return}
+    priceBook.unshift(L(name,$("pb-cat").value,1,$("pb-unit").value,num($("pb-cost").value),"General"));
+    renderPricebook();toast(name+" saved to your price book.");
+  }
+});
+
+function revisedTotal(){
+  if(!changeOrder)return calc().total;
+  return changeOrder.base+changeOrder.lines.reduce(function(a,l){return a+l.amount},0);
+}
+function renderJobs(){
+  var c=calc(), approved=state.status==="Approved";
+  var co='<div class="panel"><h3>Change orders</h3>'
+    +'<p class="hint">Current quote '+esc(state.number)+" · "+esc(state.project||"untitled")+" · "+money(c.total)+" · "+esc(state.status)
+    +(approved?". Approved — scope changes get priced here.":". Approve it in the builder's client approval box to unlock change orders.")+"</p>";
+  if(!changeOrder){
+    co+='<div class="preview-actions"><button type="button" class="btn btn-dark btn-sm" id="btn-co">Create change order CO-1</button></div>';
+  }else{
+    co+='<div class="rowline"><div><b>CO-1 against '+esc(state.number)+'</b><small>Approved total</small></div><span class="amt">'+money(changeOrder.base)+"</span></div>"
+      +changeOrder.lines.map(function(l,i){
+          return '<div class="rowline"><div><b>'+esc(l.desc)+"</b><small>"+(l.amount>=0?"Added work":"Removed work")+'</small></div>'
+            +'<div><span class="amt">'+(l.amount>=0?"+":"−")+money(Math.abs(l.amount))+'</span> <button type="button" class="tool danger" data-co-del="'+i+'">Remove</button></div></div>'}).join("")
+      +'<div class="rowline"><div><b>Revised contract total</b></div><span class="amt">'+money(revisedTotal())+"</span></div>"
+      +'<div class="inline-form"><div><label>Change<input id="co-desc" type="text" placeholder="Add recessed lights, hallway"></label></div>'
+      +'<div><label>Type<select id="co-type"><option value="1">Added work (+)</option><option value="-1">Removed work (−)</option></select></label></div>'
+      +'<div><label>Amount ($)<input id="co-amt" type="number" min="0" step="1"></label></div>'
+      +'<button type="button" class="btn btn-dark btn-sm" id="btn-co-line">Add to CO-1</button></div>';
+  }
+  co+="</div>";
+
+  var inv='<div class="panel"><h3>Invoicing &amp; payments</h3>';
+  if(!invoice){
+    inv+='<p class="hint">Convert the approved quote'+(changeOrder?" (including CO-1)":"")+' into an invoice with the deposit / progress / final schedule.</p>'
+      +'<div class="preview-actions"><button type="button" class="btn btn-primary btn-sm" id="btn-invoice">Convert to invoice</button></div>';
+  }else{
+    var paid=invoice.payments.reduce(function(a,p){return a+p.amount},0);
+    inv+='<div class="rowline"><div><b>'+esc(invoice.id)+" · "+esc(state.client||"Client")+'</b><small>'+esc(state.project||"")
+      +' · '+(paid>=invoice.total?"Paid in full":paid>0?"Partially paid":"Unpaid")+'</small></div><span class="amt">'+money(invoice.total)+"</span></div>"
+      +invoice.payments.map(function(p){
+          return '<div class="rowline"><div><b>'+esc(p.label)+"</b><small>"+esc(p.method)+" · "+esc(p.date)+'</small></div><span class="amt">−'+money(p.amount)+"</span></div>"}).join("")
+      +'<div class="rowline"><div><b>Balance due</b></div><span class="amt">'+money(Math.max(0,invoice.total-paid))+"</span></div>"
+      +'<div class="inline-form"><div><label>Payment ($)<input id="pay-amt" type="number" min="0" step="1"></label></div>'
+      +'<div><label>For<select id="pay-label"><option>Deposit</option><option>Progress payment</option><option>Final payment</option><option>Change order</option></select></label></div>'
+      +'<div><label>Method<select id="pay-method"><option>ACH</option><option>Card</option><option>Check</option><option>Cash</option></select></label></div>'
+      +'<button type="button" class="btn btn-dark btn-sm" id="btn-pay">Record payment</button></div>';
+  }
+  inv+="</div>";
+
+  var open=quotes.filter(function(q){return q.status==="Sent"||q.status==="Viewed"});
+  var fu='<div class="panel"><h3>Follow-up reminders</h3><p class="hint">Schedule a nudge and copy a ready-to-send message. Demo only — nothing is sent.</p>'
+    +reminders.map(function(r,i){
+        return '<div class="rowline"><div><b>'+esc(r.quote)+"</b><small>"+esc(r.date)+" · "+esc(r.tpl)+'</small></div>'
+          +'<button type="button" class="btn btn-sm" data-copy-fu="'+i+'">Copy message</button></div>'}).join("")
+    +'<div class="inline-form"><div><label>Open quote<select id="fu-quote">'
+    +open.map(function(q){return '<option value="'+esc(q.id+" · "+q.client+" — "+q.project)+'">'+esc(q.id+" · "+q.client+" — "+q.project)+"</option>"}).join("")
+    +'</select></label></div><div><label>Date<input id="fu-date" type="date"></label></div>'
+    +'<div><label>Template<select id="fu-tpl">'+Object.keys(FOLLOW_TEMPLATES).map(function(k){return "<option>"+esc(k)+"</option>"}).join("")+"</select></label></div>"
+    +'<button type="button" class="btn btn-dark btn-sm" id="btn-fu">Schedule</button></div></div>';
+
+  $("view-jobs").innerHTML='<h3 class="big">Change orders, invoices &amp; follow-ups</h3>'
+    +'<p style="color:var(--muted)">What happens after the client signs — priced changes, money in, and no quote left hanging.</p>'
+    +'<div style="margin-top:18px">'+co+inv+fu+"</div>";
+}
+$("view-jobs").addEventListener("click",function(e){
+  var del=e.target.closest("[data-co-del]"), cp=e.target.closest("[data-copy-fu]");
+  if(del){changeOrder.lines.splice(+del.dataset.coDel,1);renderJobs();return}
+  if(cp){
+    var r=reminders[+cp.dataset.copyFu];
+    var name=(r.quote.split("·")[1]||"there").split("—")[0].trim().split(" ")[0];
+    var project=(r.quote.split("—")[1]||"your project").trim().toLowerCase();
+    var msg=FOLLOW_TEMPLATES[r.tpl].replace("{name}",name).replace("{project}",project);
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(msg).then(function(){toast("Follow-up message copied.")},function(){toast(msg)});
+    else toast(msg);
+    return;
+  }
+  if(e.target.id==="btn-co"){
+    if(state.status!=="Approved"){toast("Approve the quote first — client approval box in the builder.");return}
+    changeOrder={base:calc().total,lines:[{desc:"Add recessed lights, hallway (4)",amount:780}]};
+    renderJobs();toast("CO-1 created against the approved total.");
+  }
+  if(e.target.id==="btn-co-line"){
+    var d=$("co-desc").value.trim(), amt=num($("co-amt").value);
+    if(!d||amt<=0){toast("Describe the change and enter an amount.");return}
+    changeOrder.lines.push({desc:d,amount:amt*num($("co-type").value)});renderJobs();
+  }
+  if(e.target.id==="btn-invoice"){
+    if(state.status!=="Approved"){toast("Only an approved quote becomes an invoice — sign it in the builder first.");return}
+    invoice={id:"INV-"+String(state.number||"1042").replace(/\D/g,""),total:revisedTotal(),payments:[]};
+    renderJobs();toast(invoice.id+" created for "+money(invoice.total)+".");
+  }
+  if(e.target.id==="btn-pay"){
+    var amt=num($("pay-amt").value);if(amt<=0){toast("Enter the payment amount.");return}
+    invoice.payments.push({amount:amt,label:$("pay-label").value,method:$("pay-method").value,date:fmtDate(new Date())});
+    renderJobs();toast("Payment recorded — balance updated.");
+  }
+  if(e.target.id==="btn-fu"){
+    var d=$("fu-date").value;
+    reminders.push({quote:$("fu-quote").value,
+      date:d?fmtDate(new Date(d+"T12:00:00")):fmtDate(new Date(Date.now()+3*86400000)),tpl:$("fu-tpl").value});
+    renderJobs();renderDashboard();toast("Follow-up scheduled.");
+  }
+});
+
+function bars(rows,fmt){
+  var max=Math.max.apply(null,rows.map(function(r){return r[1]}).concat([1]));
+  return rows.map(function(r){
+    return '<div class="hbar"><span>'+esc(r[0])+'</span><div class="track"><div class="fill" style="width:'
+      +Math.round(r[1]/max*100)+'%"></div></div><span class="n">'+fmt(r[1])+"</span></div>"}).join("");
+}
+function renderReports(){
+  var months=["Aug","Sep","Oct","Nov","Dec"];
+  var vol=months.map(function(m){return [m,quotes.filter(function(q){return q.month===m}).length]});
+  var val=months.map(function(m){return [m,sum(quotes.filter(function(q){return q.month===m}))]});
+  var services={};quotes.forEach(function(q){services[q.service]=(services[q.service]||0)+q.value});
+  var top=Object.keys(services).map(function(k){return [k,services[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,6);
+  var approved=quotes.filter(function(q){return q.status==="Approved"});
+  var declined=quotes.filter(function(q){return q.status==="Declined"});
+  $("view-reports").innerHTML=
+    '<h3 class="big">Reports</h3><p style="color:var(--muted)">From the sample pipeline — the numbers that tell you where to aim the next quote.</p>'
+    +'<div class="kpis">'
+    +'<div class="kpi"><small>Quotes sent</small><b>'+quotes.length+'</b><span>Aug – Dec</span></div>'
+    +'<div class="kpi"><small>Win rate</small><b>'+pct(approved.length/(approved.length+declined.length)*100)+'</b><span>'+approved.length+" won · "+declined.length+' lost</span></div>'
+    +'<div class="kpi"><small>Won revenue</small><b>'+money0(sum(approved))+'</b><span>approved quotes</span></div>'
+    +'<div class="kpi"><small>Lost value</small><b>'+money0(sum(declined))+'</b><span>declined quotes</span></div></div>'
+    +'<div class="grid2"><div class="panel"><h3>Quote volume by month</h3>'+bars(vol,function(n){return n+" quotes"})
+    +'<h3 style="margin-top:20px">Quoted value by month</h3>'+bars(val,money0)+"</div>"
+    +'<div class="panel"><h3>Top services by quoted value</h3>'+bars(top,money0)
+    +'<h3 style="margin-top:20px">Win / loss</h3>'
+    +bars([["Approved",sum(approved)],["Declined",sum(declined)],
+           ["Still open",sum(quotes.filter(function(q){return q.status==="Sent"||q.status==="Viewed"}))]],money0)
+    +'<p class="hint">Kitchens and bathrooms carry the pipeline; the biggest loss was the highest ticket in the pipeline — qualify budget earlier on big remodels.</p>'
+    +"</div></div>";
+}
+
+function updateSuite(){
+  var q=quotes.filter(function(x){return x.id===state.number})[0];
+  if(q){q.status=state.status;q.value=Math.round(calc().total);if(state.client)q.client=state.client}
+  renderDashboard();renderJobs();renderReports();renderClients();renderOperations();renderPortal();
+}
+$("billing-toggle").addEventListener("click",function(e){
+  var b=e.target.closest("[data-billing]");if(!b)return;
+  var mode=b.dataset.billing;
+  Array.prototype.forEach.call($("billing-toggle").children,function(x){
+    x.setAttribute("aria-pressed",x===b?"true":"false")});
+  Array.prototype.forEach.call(document.querySelectorAll(".price b[data-monthly]"),function(el){
+    el.textContent=el.dataset[mode]});
+  Array.prototype.forEach.call(document.querySelectorAll(".bill-note"),function(el){
+    el.textContent=mode==="annual"?"Per month, billed annually":"Billed monthly"});
+});
+
+/* ---- builder extras: add-ons, allowances, attachments, terms, approval, CSV ---- */
+$("btn-addon").addEventListener("click",function(){
+  var n=$("addon-name").value.trim(), p=num($("addon-price").value);
+  if(!n||p<=0){toast("Name the add-on and give it a client price.");return}
+  state.addons.push({name:n,desc:"",price:p,selected:false});
+  $("addon-name").value="";$("addon-price").value="";renderOutputs();
+  toast("Add-on on the client copy — they can toggle it.");
+});
+$("btn-allow").addEventListener("click",function(){
+  var n=$("allow-name").value.trim(), a=num($("allow-amt").value);
+  if(!n||a<=0){toast("Name the allowance and enter the amount.");return}
+  state.lines.push(L(n,"Other",1,"allowance",a,"Finishes"));
+  $("allow-name").value="";$("allow-amt").value="";renderLines();renderOutputs();
+  toast("Allowance added as a line item.");
+});
+$("f-files").addEventListener("change",function(e){
+  state.attachments=Array.prototype.map.call(e.target.files,function(f){return f.name});
+  renderAttachments();
+  if(state.attachments.length)toast(state.attachments.length+" file(s) attached for this session.");
+});
+var TERMS_LIB={
+ standard:DEFAULT_TERMS,
+ roofing:"Price includes tear-off, disposal, underlayment, flashing, and architectural shingles. Rotten decking found after tear-off is replaced at the per-sheet rate in the allowance and documented with photos before covering.\nWork is weather-dependent; the roof is dried-in the same day tear-off begins. Deposit due at signing, balance on completion.",
+ tm:"Time & materials: labor billed at the hourly rates in this quote, materials at cost plus the markup shown. Invoices are issued weekly with receipts and a daily log. Either party may pause work with 48 hours' notice; work completed to date is due on receipt.",
+ gc:"Permits and inspections are included as listed; engineering beyond the allowance is a change order. All scope changes are priced in writing and approved before work begins — no verbal extras.\nPayment schedule: deposit at signing, progress payment at rough-in inspection, final on punch-list completion. Workmanship warranty: 1 year; manufacturer warranties pass through to the owner."
+};
+$("f-terms-lib").addEventListener("change",function(e){
+  if(!TERMS_LIB[e.target.value])return;
+  state.terms=TERMS_LIB[e.target.value];$("f-terms").value=state.terms;renderOutputs();
+  toast("Terms template applied — edit them to fit.");
+});
+function approvalMsg(html){$("approval-msg").innerHTML=html?'<div class="note-box">'+html+"</div>":""}
+$("btn-approve").addEventListener("click",function(){
+  var name=$("f-signature").value.trim();
+  if(!name){toast("Type a full name to sign.");$("f-signature").focus();return}
+  state.status="Approved";state.signature=name;state.signedDate=fmtDate(new Date());
+  syncFields();renderOutputs();
+  approvalMsg("<b>Approved and signed by "+esc(name)+"</b> on "+esc(state.signedDate)
+    +" for "+money(calc().total)+". Change orders and invoicing are now unlocked.");
+  toast("Quote approved — open Change orders & invoices.");
+});
+$("btn-decline").addEventListener("click",function(){
+  state.status="Declined";state.signature="";syncFields();renderOutputs();
+  approvalMsg("Quote declined"+($("f-approval-note").value?": "+esc($("f-approval-note").value):".")
+    +" It stays in the pipeline for win / loss reporting.");
+});
+$("btn-changes").addEventListener("click",function(){
+  state.status="Viewed";syncFields();renderOutputs();
+  approvalMsg("<b>Changes requested:</b> "+esc($("f-approval-note").value||"Client asked for a revision.")
+    +" Adjust the estimate and re-send.");
+});
+$("btn-csv").addEventListener("click",function(){
+  function q(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+  var rows=[["Phase","Category","Description","Qty","Unit","Unit cost","Line cost","Client price"].join(",")];
+  state.lines.forEach(function(l){
+    rows.push([q(phaseOf(l)),q(l.cat),q(l.desc),num(l.qty),q(l.unit),num(l.cost).toFixed(2),
+      (num(l.qty)*num(l.cost)).toFixed(2),linePrice(l).toFixed(2)].join(","))});
+  var c=calc();
+  rows.push("");rows.push([q("Project total"),c.total.toFixed(2)].join(","));
+  rows.push([q("Deposit"),c.deposit.toFixed(2)].join(","));
+  rows.push([q("Progress"),c.progress.toFixed(2)].join(","));
+  rows.push([q("Final"),c.balance.toFixed(2)].join(","));
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));
+  a.download=((state.number||"quote")+"-line-items").replace(/[^A-Za-z0-9]+/g,"-")+".csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("CSV line items downloaded.");
+});
+/* ---- demo integrations: simulated in-session, no accounts or data leave the page ---- */
+var INTEGRATIONS=[
+ {id:"quickbooks",name:"QuickBooks",mark:"QB",brand:"#14713a",cat:"Accounting",group:"Money",
+  purpose:"Send approved quotes, invoices, deposits, and progress payments to the books without retyping a line.",
+  syncs:["Clients","Estimates","Invoices","Payments","Tax"],
+  events:["Matched {clients} sample clients and mapped materials, labor, and equipment accounts.",
+          "Prepared {quote} for {client} as a {total} estimate.",
+          "Checked deposit and progress-payment accounts for {project}."]},
+ {id:"stripe",name:"Stripe",mark:"S",brand:"#5548d8",cat:"Card & ACH payments",group:"Money",
+  purpose:"Put card and ACH payment links on approved quotes and invoices, then reconcile each deposit to its job.",
+  syncs:["Deposits","ACH","Cards","Receipts"],
+  events:["Prepared a {deposit} deposit link for {quote}.",
+          "Matched payment settings for deposit, progress, and final invoices.",
+          "Checked receipt details for {client} — {project}."]},
+ {id:"square",name:"Square",mark:"Sq",brand:"#16181b",cat:"On-site payments",group:"Money",
+  purpose:"Take a card deposit in the driveway or on site and attach the receipt straight to the signed job.",
+  syncs:["Tap to pay","Deposits","Receipts","Refunds"],
+  events:["Prepared the {deposit} on-site deposit for {quote}.",
+          "Matched the sample location and receipt settings.",
+          "Checked payment status fields for {project}."]},
+ {id:"docusign",name:"DocuSign",mark:"DS",brand:"#8a6100",cat:"E-signature",group:"Contracts & files",
+  purpose:"Send quotes and change orders for signature, track the envelope, and file the signed copy with the job.",
+  syncs:["Quotes","Change orders","Signed PDFs","Audit trail"],
+  events:["Prepared {quote} for {client} to sign.",
+          "Mapped signature, date, and initials fields on the client copy.",
+          "Checked change-order approval routing for {project}."]},
+ {id:"gcal",name:"Google Calendar",mark:"GC",brand:"#1762c4",cat:"Scheduling",group:"Operations",
+  purpose:"Turn walkthroughs, quote follow-ups, start dates, and crew milestones into calendar events.",
+  syncs:["Walkthroughs","Follow-ups","Start dates","Milestones"],
+  events:["Prepared follow-up events for the open sample quotes.",
+          "Mapped the {project} start-date and milestone fields.",
+          "Checked crew calendar availability for {quote}."]},
+ {id:"gdrive",name:"Google Drive",mark:"GD",brand:"#14713a",cat:"Job files",group:"Contracts & files",
+  purpose:"File every quote, plan, permit, contract, and job photo in one folder per client and project.",
+  syncs:["Quotes","Plans","Permits","Photos"],
+  events:["Prepared the {client} — {project} job folder.",
+          "Indexed sample quote and permit folders for {quotes} quotes.",
+          "Checked attachment naming for {quote}."]},
+ {id:"dropbox",name:"Dropbox",mark:"Db",brand:"#0057c2",cat:"Plans & sharing",group:"Contracts & files",
+  purpose:"Share plans, specs, selections, and progress photos with clients, crews, and subcontractors.",
+  syncs:["Plans","Specs","Photos","Shared folders"],
+  events:["Prepared a shared folder for {project}.",
+          "Mapped client, crew, and subcontractor folders.",
+          "Checked plan and specification files for {quote}."]},
+ {id:"slack",name:"Slack",mark:"Sl",brand:"#5b2166",cat:"Team alerts",group:"Communication",
+  purpose:"Alert the office the moment a quote is viewed, approved, declined, or needs a margin check.",
+  syncs:["Viewed","Approved","Declined","Margin alerts"],
+  events:["Prepared a status alert for {quote} · {project}.",
+          "Mapped sales, office, and production channels.",
+          "Checked margin-approval alerts for the sample pipeline."]},
+ {id:"twilio",name:"Twilio SMS",mark:"Tw",brand:"#c41425",cat:"Client texting",group:"Communication",
+  purpose:"Text quote links, friendly follow-ups, signature reminders, and deposit requests from one job record.",
+  syncs:["Quote links","Reminders","Deposit requests","Replies"],
+  events:["Drafted a quote-link text for {client} — nothing sent.",
+          "Prepared follow-up templates for sent and viewed quotes.",
+          "Checked deposit-reminder wording for {quote}."]},
+ {id:"zapier",name:"Zapier",mark:"Z",brand:"#b93d08",cat:"Automation",group:"Operations",
+  purpose:"Use quote viewed, approved, paid, and follow-up events to automate the other apps your business runs on.",
+  syncs:["Triggers","Actions","Webhooks","Automations"],
+  events:["Loaded quote viewed, approved, declined, and paid triggers.",
+          "Prepared a sample automation for {quote}.",
+          "Checked client and invoice fields for downstream apps."]},
+ {id:"hubspot",name:"HubSpot",mark:"HS",brand:"#a93412",cat:"CRM & pipeline",group:"Operations",
+  purpose:"Keep leads, clients, deals, quote values, and follow-up dates in step with your sales pipeline.",
+  syncs:["Leads","Clients","Deals","Follow-ups"],
+  events:["Matched {clients} sample clients to CRM contacts.",
+          "Prepared {quote} as a {total} deal for {client}.",
+          "Checked pipeline stages against {quotes} sample quotes."]},
+ {id:"procore",name:"Procore",mark:"Pc",brand:"#23262b",cat:"Construction management",group:"Operations",
+  purpose:"Carry the approved estimate into the construction project as budget lines, documents, and change orders.",
+  syncs:["Budgets","Change orders","Documents","Projects"],
+  events:["Mapped {lines} estimate lines from {quote} to budget codes.",
+          "Prepared the {project} project, documents, and contract total.",
+          "Checked change-order fields against the approved scope."]}
+];
+var intFilter="All", intQuery="", intLastActivity="Sample session";
+function intTime(){return new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
+function intText(s){
+  var c=calc(), vals={quote:state.number||"the current quote",project:state.project||"the current project",
+    client:state.client||"the client",total:money0(c.total),deposit:money0(c.deposit),
+    clients:clients.length,quotes:quotes.length,lines:state.lines.length};
+  Object.keys(vals).forEach(function(k){s=s.split("{"+k+"}").join(vals[k])});
+  return s;
+}
+function intLog(it,text,time){
+  it.logs.unshift({time:time||intTime(),text:text});
+  if(!time)intLastActivity=intTime();
+}
+function intSyncEvent(it){
+  var text=intText(it.events[it.eventIndex%it.events.length]);
+  it.eventIndex++;intLog(it,"Simulated sync: "+text);
+}
+INTEGRATIONS.forEach(function(it){it.connected=false;it.busy="";it.logs=[];it.eventIndex=0});
+["quickbooks","gdrive","slack"].forEach(function(id){
+  var it=INTEGRATIONS.filter(function(x){return x.id===id})[0];
+  it.connected=true;
+  intLog(it,"Demo connection switched on for the sample workspace.","Sample");
+  it.logs.unshift({time:"Sample",text:"Simulated sync: "+intText(it.events[0])});
+  it.eventIndex=1;
+});
+function renderLandingIntegrations(){
+  $("landing-integrations").innerHTML=INTEGRATIONS.map(function(it){
+    return '<article class="int-mini" style="--brand:'+it.brand+'"><div class="int-mark" aria-hidden="true">'+esc(it.mark)+"</div>"
+      +"<h3>"+esc(it.name)+'</h3><span class="cat">'+esc(it.cat)+"</span><p>"+esc(it.purpose)+"</p></article>"}).join("");
+}
+function intCard(it){
+  var status=it.busy||(it.connected?"Connected · demo":"Not connected");
+  var sub=it.busy?"Working in this browser session…":(it.logs.length?"Last activity "+it.logs[0].time:"No account linked");
+  return '<article class="int-card'+(it.connected?" on":"")+'" style="--brand:'+it.brand+'">'
+    +'<div class="int-head"><div class="int-mark" aria-hidden="true">'+esc(it.mark)+'</div><div><span class="cat">'+esc(it.cat)+"</span><h4>"+esc(it.name)+"</h4></div></div>"
+    +'<p class="int-purpose">'+esc(it.purpose)+'</p><div class="int-syncs" aria-label="What syncs">'
+    +it.syncs.map(function(s){return "<span>"+esc(s)+"</span>"}).join("")+"</div>"
+    +'<div class="int-statusrow"><div class="int-status'+(it.connected&&!it.busy?" on":"")+'"><i aria-hidden="true"></i><span>'+esc(status)+"<small>"+esc(sub)+"</small></span></div>"
+    +'<button type="button" class="int-switch" role="switch" aria-checked="'+(it.connected?"true":"false")+'" aria-label="'+(it.connected?"Disconnect":"Connect")+" "+esc(it.name)+' demo integration" data-int-toggle="'+it.id+'"'+(it.busy?" disabled":"")+"></button></div>"
+    +'<div class="int-actions"><button type="button" class="btn btn-sm'+(it.connected?" btn-dark":"")+'" data-int-sync="'+it.id+'"'+(!it.connected||it.busy?" disabled":"")+">"
+    +(it.busy==="Syncing…"?"Syncing…":"Sync now (demo)")+"</button></div>"
+    +'<div class="int-log"><h5><span>Connect &amp; sync log</span><span>'+it.logs.length+"</span></h5>"
+    +(it.logs.length?"<ul>"+it.logs.slice(0,3).map(function(l){
+        return "<li><time>"+esc(l.time)+"</time><span>"+esc(l.text)+"</span></li>"}).join("")+"</ul>"
+      :"<p>No activity yet. Flip the switch to run a simulated connection.</p>")
+    +"</div></article>";
+}
+function updateIntegrations(){
+  var connected=INTEGRATIONS.filter(function(it){return it.connected});
+  var events=INTEGRATIONS.reduce(function(a,it){return a+it.logs.length},0);
+  $("int-summary").innerHTML=
+      '<div class="kpi"><small>Connected</small><b>'+connected.length+" / "+INTEGRATIONS.length+'</b><span>demo switches on</span></div>'
+    +'<div class="kpi"><small>Categories</small><b>4</b><span>money · files · comms · ops</span></div>'
+    +'<div class="kpi"><small>Log events</small><b>'+events+'</b><span>this browser session</span></div>'
+    +'<div class="kpi"><small>Last activity</small><b style="font-size:1.15rem;padding-top:7px">'+esc(intLastActivity)+'</b><span>simulated only</span></div>';
+  Array.prototype.forEach.call(document.querySelectorAll("[data-int-filter]"),function(b){
+    b.setAttribute("aria-pressed",b.dataset.intFilter===intFilter?"true":"false")});
+  var q=intQuery.trim().toLowerCase();
+  var shown=INTEGRATIONS.filter(function(it){
+    return (intFilter==="All"||it.group===intFilter)
+      &&(!q||(it.name+" "+it.cat+" "+it.group+" "+it.purpose+" "+it.syncs.join(" ")).toLowerCase().indexOf(q)>=0)});
+  $("int-grid").innerHTML=shown.length?shown.map(intCard).join("")
+    :'<div class="empty int-empty"><b>No integrations match.</b><br>Try another search or category.</div>';
+  $("int-sync-all").disabled=!connected.length||INTEGRATIONS.some(function(it){return it.busy});
+}
+function renderIntegrations(){
+  var groups=["All","Money","Contracts & files","Communication","Operations"];
+  $("view-integrations").innerHTML=
+      '<h3 class="big">Integrations</h3><p style="color:var(--muted);max-width:46rem">The best-quality plugin stack for a contractor: books, payments, signatures, scheduling, files, client texts, automation, CRM, and construction management.</p>'
+    +'<div class="int-demo-note"><b>Demo integrations</b><span>Every switch, sync, and log entry below is simulated in this session. No credentials are requested, no account is linked, and no data is sent anywhere.</span></div>'
+    +'<div class="kpis" id="int-summary"></div>'
+    +'<div class="int-controls"><label>Search integrations<input id="int-search" type="search" placeholder="payments, plans, CRM, Procore…"></label>'
+    +'<button type="button" class="btn btn-dark" id="int-sync-all">Sync all connected (demo)</button></div>'
+    +'<div class="int-filters" role="group" aria-label="Integration categories">'
+    +groups.map(function(g){return '<button type="button" data-int-filter="'+esc(g)+'" aria-pressed="'+(g==="All")+'">'+esc(g)+"</button>"}).join("")
+    +'</div><div class="int-grid" id="int-grid"></div>';
+  updateIntegrations();
+}
+$("view-integrations").addEventListener("input",function(e){
+  if(e.target.id==="int-search"){intQuery=e.target.value;updateIntegrations()}
+});
+$("view-integrations").addEventListener("click",function(e){
+  var f=e.target.closest("[data-int-filter]"), t=e.target.closest("[data-int-toggle]"), s=e.target.closest("[data-int-sync]");
+  if(f){intFilter=f.dataset.intFilter;updateIntegrations();return}
+  if(e.target.id==="int-sync-all"){
+    var on=INTEGRATIONS.filter(function(it){return it.connected});
+    if(!on.length)return;
+    on.forEach(function(it){it.busy="Syncing…"});updateIntegrations();
+    setTimeout(function(){on.forEach(function(it){it.busy="";intSyncEvent(it)});updateIntegrations();
+      toast(on.length+" demo integrations synced — check each activity log.")},550);
+    return;
+  }
+  var id=t?t.dataset.intToggle:(s?s.dataset.intSync:null);if(!id)return;
+  var it=INTEGRATIONS.filter(function(x){return x.id===id})[0];
+  if(!it||it.busy)return;
+  if(s){
+    if(!it.connected)return;
+    it.busy="Syncing…";updateIntegrations();
+    setTimeout(function(){it.busy="";intSyncEvent(it);updateIntegrations();
+      toast(it.name+" demo sync complete.")},500);
+    return;
+  }
+  if(it.connected){
+    it.connected=false;intLog(it,"Demo connection switched off. Its session log is kept below.");
+    updateIntegrations();toast(it.name+" demo integration disconnected.");return;
+  }
+  it.busy="Connecting…";updateIntegrations();
+  setTimeout(function(){
+    it.busy="";it.connected=true;
+    intLog(it,"Demo connection switched on — no account linked.");
+    intSyncEvent(it);updateIntegrations();
+    toast(it.name+" connected in the demo — initial sync logged.");
+  },500);
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-open-integrations]"),function(b){
+  b.addEventListener("click",function(){show("app");showView("integrations")});
+});
+renderLandingIntegrations();renderIntegrations();
+
+
+/* ---------- advanced: AI estimator, takeoff, operations, portal ---------- */
+var aiResult=null, aiText="12x14 kitchen remodel, 180 sq ft, shaker cabinets, quartz counters, LVP floors, tile backsplash, move one plumbing line, mid-range finishes";
+var takeoff={photo:"",width:14,depth:12,waste:10,material:"LVP flooring installed",points:[{x:12,y:18},{x:88,y:18},{x:88,y:84},{x:12,y:84}]};
+var TAKEOFF_RATES={"LVP flooring installed":6.75,"Porcelain tile installed":16,"Hardwood flooring installed":11.5,"Drywall hang, tape & finish":2.4,"Interior painting, 2 coats":2.1};
+function takeoffArea(){
+  var p=takeoff.points;if(p.length<3)return 0;var a=0;
+  p.forEach(function(q,i){var n=p[(i+1)%p.length];a+=q.x*n.y-n.x*q.y});
+  return Math.abs(a/2)/10000*num(takeoff.width)*num(takeoff.depth);
+}
+function aiEstimate(text,finish,region){
+  var t=text.toLowerCase(), m=t.match(/(\d+(?:\.\d+)?)\s*(?:sq\.?\s*ft|square feet|sf\b)/), d=t.match(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/);
+  var sqft=m?+m[1]:(d?+d[1]*+d[2]:180);
+  var type=/bath|shower|toilet/.test(t)?"Bathroom":/deck|patio/.test(t)?"Deck":/roof|shingle/.test(t)?"Roofing":/paint/.test(t)&&!/kitchen|bath/.test(t)?"Painting":/floor|lvp|hardwood/.test(t)&&!/kitchen|bath/.test(t)?"Flooring":"Kitchen";
+  var f={"Builder grade":.82,"Mid-range":1,"High-end":1.38}[finish]||1, r=num(region)||1, k=f*r, lines=[], risks=[], questions=[];
+  function add(desc,cat,qty,unit,cost,phase){lines.push(L(desc,cat,Math.round(qty*10)/10,unit,Math.round(cost*k*100)/100,phase))}
+  if(type==="Kitchen"){
+    add("Demolition & disposal of existing kitchen","Labor",1,"lot",1600,"Demo & prep");
+    add("Shaker cabinets, supplied & installed","Materials",Math.max(6,Math.round(sqft/15)),"each",800,"Finishes");
+    add(/quartz|granite|marble/.test(t)?"Stone countertop, templated & installed":"Countertop, supplied & installed","Materials",Math.max(24,sqft*.27),"sq ft",/quartz|granite|marble/.test(t)?80:42,"Finishes");
+    add("Electrical rough-in, recessed lights & GFCI","Labor",1,"lot",2200,"Rough-in");
+    add("Plumbing rough-in, sink & faucet set","Labor",1,"lot",/move|relocat/.test(t)?2600:1800,"Rough-in");
+    add("Flooring, supplied & installed","Materials",sqft,"sq ft",6.75,"Finishes");
+    if(/tile|backsplash/.test(t))add("Tile backsplash","Materials",Math.max(25,sqft*.25),"sq ft",18,"Finishes");
+    if(/island/.test(t))add("Kitchen island, cabinetry & stone top","Materials",1,"lot",4200,"Finishes");
+    add("Drywall patch, prime & paint","Labor",1,"lot",1450,"Finishes");
+    risks.push("Hidden rot or out-of-plumb walls behind existing cabinets","Panel capacity for new kitchen circuits","Cabinet lead time drives the whole schedule");
+    questions.push("Are appliances staying, or is a new package in scope?","Gas or electric range — and is the line already there?");
+  }else if(type==="Bathroom"){
+    add("Bathroom demolition & disposal","Labor",1,"lot",1200,"Demo & prep");
+    add("Plumbing rough-in, bath","Labor",1,"lot",/move|relocat/.test(t)?3800:2800,"Rough-in");
+    add("Waterproofing & cement board","Materials",sqft*2.2,"sq ft",6.5,"Rough-in");
+    add("Porcelain tile, floor & shower","Materials",sqft*2.4,"sq ft",16,"Finishes");
+    add("Vanity, top, toilet & fixtures","Materials",1,"lot",3400,"Finishes");
+    if(/heated|radiant/.test(t))add("Heated floor mat & thermostat","Materials",sqft,"sq ft",14,"Rough-in");
+    add("Exhaust fan, GFCI & lighting","Labor",1,"lot",950,"Rough-in");
+    risks.push("Subfloor rot around toilet and tub","Old cast-iron or galvanized drain condition","Vent routing for the exhaust fan");
+    questions.push("Tub, walk-in shower, or both?","Is the layout staying exactly where it is?");
+  }else if(type==="Deck"){
+    add("Excavation & concrete footings","Labor",Math.max(6,Math.round(sqft/40)),"each",220,"Demo & prep");
+    add("Pressure-treated framing","Materials",sqft,"sq ft",9.5,"Rough-in");
+    add(/composite|trex/.test(t)?"Composite decking & hidden fasteners":"Deck boards & fasteners","Materials",sqft,"sq ft",/composite|trex/.test(t)?14:8.5,"Finishes");
+    add("Railing & stairs","Materials",Math.round(Math.sqrt(sqft)*3),"lin ft",65,"Finishes");
+    risks.push("Ledger attachment and house rim-joist condition","Setbacks, wetlands, or HOA review","Rock or ledge at footing depth");
+    questions.push("How high is the deck off grade?","Stairs on one side or two?");
+  }else if(type==="Roofing"){
+    add("Tear-off & disposal, existing shingles","Labor",sqft,"sq ft",1.6,"Demo & prep");
+    add("Underlayment & ice barrier","Materials",sqft,"sq ft",.85,"Rough-in");
+    add("Architectural shingles, installed","Materials",sqft,"sq ft",4.2,"Finishes");
+    add("Flashing, drip edge & ridge vent","Materials",1,"lot",950,"Finishes");
+    add("Decking repair allowance","Other",1,"allowance",800,"General");
+    risks.push("Soft or rotted decking found at tear-off","Number of existing shingle layers","Chimney and valley flashing condition");
+    questions.push("How many layers are on the roof now?","Any active leaks or stains inside?");
+  }else{
+    add("Surface prep, patch & protection","Labor",sqft,"sq ft",.9,"Demo & prep");
+    add(type==="Painting"?"Primer + two coats, walls & trim":"Flooring, supplied & installed",type==="Painting"?"Labor":"Materials",sqft,"sq ft",type==="Painting"?2.1:6.75,"Finishes");
+    add("Trim, transitions & touch-ups","Materials",1,"lot",480,"Finishes");
+    add("Disposal & final clean","Other",1,"lot",350,"General");
+    risks.push("Subfloor or wall condition under existing finishes","Furniture moving and occupied-home protection");
+    questions.push("Will the rooms be empty on start day?","Any pet, smoke, or water damage to seal first?");
+  }
+  add("Dumpster rental & hauling","Equipment",1,"each",650,"Demo & prep");
+  add("Permits & inspections","Other",1,"allowance",450,"General");
+  var details=[m||d,/quartz|tile|composite|heated|island|shaker|hardwood|lvp/.test(t),/move|relocat|remove|wall/.test(t),text.length>70,text.length>130].filter(Boolean).length;
+  return {type:type,sqft:sqft,lines:lines,risks:risks,questions:questions,confidence:Math.min(92,58+details*7),
+    cost:lines.reduce(function(a,l){return a+l.qty*l.cost},0),finish:finish};
+}
+function renderAI(){
+  var area=takeoffArea(), qty=area*(1+num(takeoff.waste)/100), rate=TAKEOFF_RATES[takeoff.material]||6.75;
+  $("view-ai").innerHTML=
+  '<h3 class="big">AI estimate assistant</h3><p class="hint" style="color:var(--muted)">Describe the walkthrough in plain words. The assistant scopes it against your price book, flags what usually bites, and hands you editable lines — you stay the estimator.</p>'
+  +'<div class="adv-note"><b>Honest demo:</b> this assistant runs estimating rules in your browser from the description and price book on this page. Nothing is uploaded and no external AI service is called.</div>'
+  +'<div class="grid2"><section class="panel"><h3>Describe the job</h3>'
+  +'<div class="fields"><label class="full">Walkthrough notes<textarea id="ai-text">'+esc(aiText)+'</textarea></label>'
+  +'<label>Finish level<select id="ai-finish"><option>Builder grade</option><option selected>Mid-range</option><option>High-end</option></select></label>'
+  +'<label>Local cost factor<input id="ai-region" type="number" step="0.05" min="0.6" max="1.8" value="1.10"></label></div>'
+  +'<div class="templates"><span class="tlabel">Try one</span>'
+  +["8x10 bathroom, walk-in tile shower, heated floor, move the toilet","320 sq ft composite deck with stairs and railing","1800 sq ft roof replacement, architectural shingles","Kitchen 220 sq ft with island, quartz, tile backsplash"].map(function(x){return '<button type="button" class="chip" data-ai-example="'+esc(x)+'">'+esc(x.split(",")[0])+'</button>'}).join("")
+  +'</div><div class="adv-actions"><button type="button" class="btn btn-primary" id="ai-run">Build the estimate</button></div>'
+  +(aiResult?'<div class="ai-out"><b>'+esc(aiResult.type)+' · '+esc(aiResult.sqft)+' sq ft · '+esc(aiResult.finish)+'</b>'
+    +'<div class="conf"><i style="width:'+aiResult.confidence+'%"></i></div><small style="color:var(--muted)">Scope confidence '+aiResult.confidence+'% — more walkthrough detail raises it. Estimated direct cost <b>'+money0(aiResult.cost)+'</b> before your markup, tax, and deposit rules.</small>'
+    +aiResult.lines.map(function(l){return '<div class="rowline"><div><b>'+esc(l.desc)+'</b><small>'+esc(l.phase)+' · '+l.qty+' '+esc(l.unit)+' × '+money(l.cost)+'</small></div><span class="amt">'+money0(l.qty*l.cost)+'</span></div>'}).join("")
+    +'<h4 style="margin:16px 0 0">Risk flags</h4><ul>'+aiResult.risks.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ul>'
+    +'<h4 style="margin:14px 0 0">Ask before you price it final</h4><ul>'+aiResult.questions.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ul>'
+    +'<div class="adv-actions"><button type="button" class="btn btn-primary" id="ai-replace">Use as this quote</button><button type="button" class="btn" id="ai-append">Add to current lines</button></div></div>'
+    :'<p class="hint" style="margin-top:14px">Your scoped lines, risk flags, and clarifying questions will appear here.</p>')
+  +'</section>'
+  +'<section class="panel"><h3>Photo takeoff</h3><p class="hint">Add a job photo, set the room size you measured, then tap the corners of the surface. BuildQuote measures the shape and prices it with waste.</p>'
+  +'<div class="fields"><label class="full">Job photo (stays on this device)<input id="tk-photo" type="file" accept="image/*"></label></div>'
+  +'<div class="takeoff-stage" id="tk-stage" role="button" tabindex="0" aria-label="Tap to add a takeoff point" style="margin-top:14px">'
+  +(takeoff.photo?'<img src="'+takeoff.photo+'" alt="Your uploaded job photo with takeoff points">':"")
+  +'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+  +(takeoff.points.length>2?'<polygon points="'+takeoff.points.map(function(p){return p.x+","+p.y}).join(" ")+'" fill="rgba(245,168,0,.28)" stroke="#d95d0f" stroke-width="0.7"/>':"")
+  +takeoff.points.map(function(p,i){return '<circle cx="'+p.x+'" cy="'+p.y+'" r="1.7" fill="#16181b" stroke="#ffb51e" stroke-width="0.8"/><text x="'+(p.x+2)+'" y="'+(p.y-2)+'" font-size="3.4" fill="#16181b" font-weight="700">'+(i+1)+'</text>'}).join("")
+  +'</svg><span class="takeoff-label">'+(takeoff.photo?"Tap corners to measure":"Sample room grid — tap corners, or add a photo")+'</span></div>'
+  +'<div class="fields"><label>Room width (ft)<input id="tk-width" type="number" min="1" step="0.5" value="'+esc(takeoff.width)+'"></label>'
+  +'<label>Room depth (ft)<input id="tk-depth" type="number" min="1" step="0.5" value="'+esc(takeoff.depth)+'"></label>'
+  +'<label>Waste %<input id="tk-waste" type="number" min="0" max="40" value="'+esc(takeoff.waste)+'"></label>'
+  +'<label>Material<select id="tk-material">'+Object.keys(TAKEOFF_RATES).map(function(x){return '<option'+(x===takeoff.material?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select></label></div>'
+  +'<div class="ai-out"><b>'+area.toFixed(1)+' sq ft measured</b><br><span style="color:var(--muted)">'+qty.toFixed(1)+' sq ft to order with '+esc(takeoff.waste)+'% waste · '+money(rate)+' / sq ft · </span><b>'+money0(qty*rate)+'</b>'
+  +'<br><small style="color:var(--muted)">Measurement is only as good as the room size you enter — confirm one wall with a tape before ordering.</small></div>'
+  +'<div class="adv-actions"><button type="button" class="btn btn-primary" id="tk-add">Add takeoff to quote</button><button type="button" class="btn" id="tk-undo">Undo point</button><button type="button" class="btn" id="tk-clear">Clear points</button></div>'
+  +'</section></div>';
+}
+$("view-ai").addEventListener("click",function(e){
+  var ex=e.target.closest("[data-ai-example]");
+  if(ex){aiText=ex.dataset.aiExample;renderAI();return}
+  if(e.target.id==="ai-run"){aiText=$("ai-text").value.trim();if(!aiText){toast("Describe the job first.");return}
+    aiResult=aiEstimate(aiText,$("ai-finish").value,$("ai-region").value);renderAI();toast(aiResult.type+" estimate scoped — review every line before sending.");return}
+  if((e.target.id==="ai-replace"||e.target.id==="ai-append")&&aiResult){
+    var copy=aiResult.lines.map(function(l){return Object.assign({},l)});
+    if(e.target.id==="ai-replace"){state.lines=copy;state.project=aiResult.type+" — "+aiResult.sqft+" sq ft, "+aiResult.finish.toLowerCase()}
+    else state.lines=state.lines.concat(copy);
+    syncFields();renderLines();renderOutputs();renderOperations();showView("builder");toast("Lines loaded in the builder — your markup and profit check are live.");return}
+  if(e.target.id==="tk-stage"||e.target.closest("#tk-stage")){
+    var s=$("tk-stage"),b=s.getBoundingClientRect();
+    takeoff.points.push({x:Math.round((e.clientX-b.left)/b.width*1000)/10,y:Math.round((e.clientY-b.top)/b.height*1000)/10});renderAI();return}
+  if(e.target.id==="tk-undo"){takeoff.points.pop();renderAI();return}
+  if(e.target.id==="tk-clear"){takeoff.points=[];renderAI();return}
+  if(e.target.id==="tk-add"){
+    var qty=takeoffArea()*(1+num(takeoff.waste)/100);
+    if(qty<=0){toast("Tap at least three corners first.");return}
+    state.lines.push(L(takeoff.material+" (photo takeoff, incl. "+takeoff.waste+"% waste)",/drywall|painting/i.test(takeoff.material)?"Labor":"Materials",Math.round(qty*10)/10,"sq ft",TAKEOFF_RATES[takeoff.material],"Finishes"));
+    renderLines();renderOutputs();renderOperations();toast("Takeoff line added to the current quote.");}
+});
+$("view-ai").addEventListener("change",function(e){
+  if(e.target.id==="tk-photo"&&e.target.files&&e.target.files[0]){
+    var rd=new FileReader();rd.onload=function(){takeoff.photo=rd.result;takeoff.points=[];renderAI();toast("Photo loaded on this device — tap the corners.")};rd.readAsDataURL(e.target.files[0]);return}
+  [["tk-width","width"],["tk-depth","depth"],["tk-waste","waste"],["tk-material","material"]].forEach(function(x){if(e.target.id===x[0])takeoff[x[1]]=e.target.value});
+  if(/^tk-/.test(e.target.id))renderAI();
+});
+
+var CREWS=["Crew A — carpentry","Crew B — finishes","Electrical sub","Plumbing sub"];
+var DAYS=["Mon Dec 14","Tue Dec 15","Wed Dec 16","Thu Dec 17","Fri Dec 18"];
+var schedule=[
+ {day:0,crew:CREWS[0],job:"Whitfield kitchen",task:"Cabinet install",hours:8},
+ {day:0,crew:CREWS[2],job:"Rossi panel",task:"200A panel swap",hours:6},
+ {day:1,crew:CREWS[0],job:"Whitfield kitchen",task:"Crown, fillers & hardware",hours:8},
+ {day:1,crew:CREWS[3],job:"Lee bathroom",task:"Rough-in inspection",hours:3},
+ {day:2,crew:CREWS[1],job:"Lee bathroom",task:"Tile shower walls",hours:8},
+ {day:3,crew:CREWS[1],job:"Whitfield kitchen",task:"LVP flooring",hours:8},
+ {day:4,crew:CREWS[1],job:"Whitfield kitchen",task:"Backsplash & punch list",hours:6}];
+var actualSeed=[1.06,.98,1,1.12,.95,1.03,.9,1.08,1,1], completeSeed=[100,80,20,100,90,35,0,25,100,100];
+var costState={};
+function costLine(l,i){
+  var est=num(l.qty)*num(l.cost), key=i+"|"+l.desc;
+  if(!costState[key])costState[key]={actual:Math.round(est*(actualSeed[i%actualSeed.length])*(completeSeed[i%completeSeed.length]/100)),complete:completeSeed[i%completeSeed.length]};
+  var c=costState[key], projected=c.complete>0?c.actual/(c.complete/100):est;
+  return {key:key,est:est,actual:c.actual,complete:c.complete,projected:projected,variance:projected-est};
+}
+function renderOperations(){
+  var rows=state.lines.map(costLine), est=rows.reduce(function(a,x){return a+x.est},0),
+      act=rows.reduce(function(a,x){return a+x.actual},0), proj=rows.reduce(function(a,x){return a+x.projected},0),
+      price=calc().net, hours=schedule.reduce(function(a,x){return a+num(x.hours)},0);
+  $("view-operations").innerHTML=
+  '<h3 class="big">Crew schedule &amp; job costing</h3><p class="hint" style="color:var(--muted)">Sample week for Rivera Remodeling Co. Assignments and actuals you enter stay in this session.</p>'
+  +'<div class="kpis"><div class="kpi"><small>Crew hours booked</small><b>'+hours+'</b><span>across '+CREWS.length+' crews &amp; subs</span></div>'
+  +'<div class="kpi"><small>Estimated cost</small><b>'+money0(est)+'</b><span>'+esc(state.number)+' direct cost</span></div>'
+  +'<div class="kpi"><small>Actual so far</small><b>'+money0(act)+'</b><span>labor, materials &amp; subs entered</span></div>'
+  +'<div class="kpi"><small>Projected margin</small><b>'+(price?((price-proj)/price*100).toFixed(1):"0")+'%</b><span>projected cost '+money0(proj)+'</span></div></div>'
+  +'<section class="panel"><h3>Crew calendar — week of Dec 14, 2026</h3><p class="hint">A crew cannot be booked past 10 hours in a day. BuildQuote blocks the double-booking instead of letting Friday discover it.</p>'
+  +'<div class="cal">'+DAYS.map(function(d,i){
+      var items=schedule.map(function(s,j){return {s:s,j:j}}).filter(function(x){return x.s.day===i});
+      return '<div class="cal-day"><h4>'+d+'</h4>'+(items.length?items.map(function(x){
+        return '<div class="shift"><b>'+esc(x.s.job)+'</b><small>'+esc(x.s.task)+'</small><small>'+esc(x.s.crew)+' · '+x.s.hours+' hrs</small><button type="button" class="tool danger" data-shift-del="'+x.j+'">Remove</button></div>'}).join("")
+        :'<p style="color:var(--muted);font-size:.9rem;margin:0">Open</p>')+'</div>'}).join("")+'</div>'
+  +'<div class="inline-form"><label>Day<select id="sch-day">'+DAYS.map(function(d,i){return '<option value="'+i+'">'+d+'</option>'}).join("")+'</select></label>'
+  +'<label>Crew<select id="sch-crew">'+CREWS.map(function(c){return "<option>"+esc(c)+"</option>"}).join("")+'</select></label>'
+  +'<label>Job<input id="sch-job" value="Whitfield kitchen"></label><label>Task<input id="sch-task" placeholder="Countertop template"></label>'
+  +'<label>Hours<input id="sch-hours" type="number" min="1" max="12" value="4"></label>'
+  +'<button type="button" class="btn btn-primary" id="sch-add">Schedule it</button></div></section>'
+  +'<section class="panel"><h3>Job costing — estimate vs actual</h3><p class="hint">Enter what a line has really cost and how complete it is. Projected final cost shows the overrun while there is still time to fix it.</p>'
+  +(proj>est*1.03?'<div class="adv-note"><b>Margin alert:</b> projected cost is '+money0(proj-est)+' over estimate. Check the red lines before the next material order.</div>':"")
+  +state.lines.map(function(l,i){var x=rows[i];
+      return '<div class="cost-row"><div><b>'+esc(l.desc||"Untitled line")+'</b><small>'+esc(l.cat)+' · estimate '+money0(x.est)+'</small></div>'
+      +'<label>Actual $<input type="number" min="0" step="10" value="'+Math.round(x.actual)+'" data-cost-actual="'+i+'"></label>'
+      +'<label>% complete<input type="number" min="0" max="100" value="'+x.complete+'" data-cost-complete="'+i+'"></label>'
+      +'<div class="num"><small>Projected</small>'+money0(x.projected)+'</div>'
+      +'<div class="num '+(x.variance>25?"over":x.variance<-25?"under":"")+'"><small>Variance</small>'+(x.variance>0?"+":"")+money0(x.variance)+'</div></div>'}).join("")
+  +'<p class="hint" style="margin-top:12px">Contract value before tax '+money0(price)+' · projected gross profit <b>'+money0(price-proj)+'</b>. Change orders belong in the contract value, not buried in actuals.</p></section>';
+}
+$("view-operations").addEventListener("click",function(e){
+  var del=e.target.closest("[data-shift-del]");
+  if(del){schedule.splice(+del.dataset.shiftDel,1);renderOperations();return}
+  if(e.target.id!=="sch-add")return;
+  var day=+$("sch-day").value,crew=$("sch-crew").value,hours=num($("sch-hours").value),task=$("sch-task").value.trim(),job=$("sch-job").value.trim();
+  if(!job||!task||hours<=0){toast("Add the job, task, and hours.");return}
+  var booked=schedule.filter(function(s){return s.day===day&&s.crew===crew}).reduce(function(a,s){return a+num(s.hours)},0);
+  if(booked+hours>10){toast(crew+" already has "+booked+" hrs that day — that booking would break the 10-hour limit.");return}
+  schedule.push({day:day,crew:crew,job:job,task:task,hours:hours});renderOperations();toast("Crew scheduled for "+DAYS[day]+".");
+});
+$("view-operations").addEventListener("change",function(e){
+  var a=e.target.dataset.costActual,c=e.target.dataset.costComplete,i=a!=null?+a:c!=null?+c:null;
+  if(i==null||!state.lines[i])return;
+  var x=costLine(state.lines[i],i);
+  if(a!=null)costState[x.key].actual=Math.max(0,num(e.target.value));
+  if(c!=null)costState[x.key].complete=Math.max(0,Math.min(100,num(e.target.value)));
+  renderOperations();
+});
+
+var portalMessages=[
+ {who:"Rivera Remodeling Co.",when:"Dec 14, 2026",text:"Cabinets are in and level. Countertop template is Thursday morning — please keep the driveway clear."},
+ {who:"Dana Whitfield",when:"Dec 14, 2026",text:"Looks great. Can we confirm the faucet finish before trim-out?"}];
+var selections=[
+ {item:"Quartz — Calacatta style, eased edge",status:"Approved"},
+ {item:"Faucet — brushed nickel",status:"Needs your OK"},
+ {item:"Backsplash — handmade-look subway, warm grout",status:"Needs your OK"},
+ {item:"LVP — white oak",status:"Approved"}];
+var fin={months:36,apr:9.9,down:20};
+var reviewJobs=[
+ {job:"Sarah Kim — LVP flooring",value:9800,status:"Ready to ask",stars:0},
+ {job:"Marcus Lee — concrete driveway",value:13200,status:"Requested",stars:0},
+ {job:"Dana Whitfield — powder room",value:5600,status:"Reviewed",stars:5},
+ {job:"Priya Nair — heat pump",value:15400,status:"Ready to ask",stars:0}];
+function reviewText(j){return "Hi "+j.job.split(" — ")[0].split(" ")[0]+", thank you for trusting "+(state.company||"us")+" with your "+(j.job.split(" — ")[1]||"project")+". If we earned it, a short Google review helps other homeowners find a contractor who shows up and finishes clean. And if anything is not right, reply here first and we will make it right."}
+function renderPortal(){
+  var c=calc(), principal=Math.max(0,c.total*(1-num(fin.down)/100)), rate=num(fin.apr)/100/12, n=+fin.months;
+  var monthly=rate>0?principal*rate/(1-Math.pow(1+rate,-n)):(n?principal/n:0);
+  var milestones=[["Deposit & permits","Paid · permits posted","done"],["Demolition & rough-in","Electrical and plumbing inspected","done"],
+    ["Cabinets & countertop template","Cabinets in · template Thursday","now"],["Flooring, tile & paint","Starts after counters land",""],["Punch list & final walkthrough","Final payment due on completion",""]];
+  $("view-portal").innerHTML=
+  '<h3 class="big">Client portal</h3><p class="hint" style="color:var(--muted)">What '+(esc(state.client)||"your client")+' sees for '+esc(state.number)+' — progress, selections, payments, and messages in one link, instead of a text thread.</p>'
+  +'<div class="grid2"><div><section class="panel"><span class="demo-chip">Client view · sample job</span><h3>'+esc(state.project||"Your project")+'</h3>'
+  +'<p class="hint">'+esc(state.address||"")+' · contract '+money0(c.total)+' · '+esc(state.company||"")+'</p>'
+  +'<div class="conf" style="margin-top:16px"><i style="width:58%"></i></div><small style="color:var(--muted)">58% complete · on schedule</small>'
+  +'<div class="timeline">'+milestones.map(function(m){return '<div class="tl '+m[2]+'"><i></i><div><b>'+m[0]+'</b><small>'+m[1]+'</small></div><span class="pill '+(m[2]==="done"?"approved":m[2]==="now"?"viewed":"")+'">'+(m[2]==="done"?"Done":m[2]==="now"?"This week":"Upcoming")+'</span></div>'}).join("")+'</div>'
+  +'<h3 style="margin-top:22px">Selections</h3>'
+  +selections.map(function(s,i){return '<div class="rowline"><div><b>'+esc(s.item)+'</b><small>'+esc(s.status)+'</small></div>'
+      +(s.status==="Approved"?'<span class="pill approved">Approved</span>':'<button type="button" class="btn btn-sm btn-primary" data-selection="'+i+'">Approve</button>')+'</div>'}).join("")
+  +'<h3 style="margin-top:22px">Documents &amp; payments</h3>'
+  +[["Signed quote "+state.number,"Scope, terms & signature"],["Permit card","Posted on site"],["Deposit — "+money0(c.deposit),"Paid"],["Progress — "+money0(c.progress),"Due at countertop install"],["Final — "+money0(c.balance),"Due on completion"]].map(function(d){
+      return '<div class="rowline"><div><b>'+esc(d[0])+'</b><small>'+esc(d[1])+'</small></div></div>'}).join("")
+  +'</section></div><div>'
+  +'<section class="panel"><h3>Messages</h3><p class="hint">Demo thread — messages stay in this session and are not sent.</p>'
+  +portalMessages.map(function(m){return '<div class="msg"><b>'+esc(m.who)+'</b><small>'+esc(m.when)+'</small>'+esc(m.text)+'</div>'}).join("")
+  +'<div class="fields"><label class="full">Reply as the contractor<textarea id="portal-msg" placeholder="Faucet is brushed nickel — approving it above locks the order."></textarea></label></div>'
+  +'<div class="adv-actions"><button type="button" class="btn btn-primary" id="portal-send">Add to thread</button></div></section>'
+  +'<section class="panel"><h3>Financing options</h3><p class="hint">Show the monthly number next to the project total — big jobs get easier to say yes to.</p>'
+  +'<div class="fields"><label>Term<select id="fin-months">'+[12,24,36,60,84].map(function(x){return '<option value="'+x+'"'+(x===+fin.months?" selected":"")+'>'+x+' months</option>'}).join("")+'</select></label>'
+  +'<label>APR %<input id="fin-apr" type="number" min="0" max="30" step="0.1" value="'+esc(fin.apr)+'"></label>'
+  +'<label>Down payment %<input id="fin-down" type="number" min="0" max="90" value="'+esc(fin.down)+'"></label></div>'
+  +'<div class="ai-out"><b style="font-family:\'IBM Plex Mono\',monospace;font-size:1.5rem">'+money(monthly)+' / month</b><br>'
+  +'<span style="color:var(--muted)">'+money0(c.total*num(fin.down)/100)+' down · '+money0(principal)+' financed · '+n+' months at '+esc(fin.apr)+'% APR · total interest '+money0(monthly*n-principal)+'</span>'
+  +'<br><small style="color:var(--muted)">Illustrative math only, not a loan offer or approval. Real financing runs through a lender the contractor connects, with its own underwriting and disclosures.</small></div>'
+  +'<div class="tier-row">'+[12,36,60].map(function(x){var p=rate>0?principal*rate/(1-Math.pow(1+rate,-x)):principal/x;return '<span class="pill">'+x+' mo · '+money0(p)+'/mo</span>'}).join("")+'</div></section>'
+  +'<section class="panel"><h3>Review requests</h3><p class="hint">Ask at the final walkthrough, while the kitchen still smells new. Copy the message or mark it requested — this demo sends nothing.</p>'
+  +reviewJobs.map(function(j,i){return '<div class="rowline"><div><b>'+esc(j.job)+'</b><small>'+money0(j.value)+' · '+esc(j.status)+(j.stars?' · <span class="stars">'+"★★★★★".slice(0,j.stars)+'</span>':"")+'</small></div>'
+      +'<span style="display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="tool" data-review-copy="'+i+'">Copy request</button>'
+      +(j.status==="Ready to ask"?'<button type="button" class="tool" data-review-mark="'+i+'">Mark requested</button>':"")+'</span></div>'}).join("")
+  +'<div class="fields"><label class="full">Request message<textarea id="review-text" readonly>'+esc(reviewText(reviewJobs[0]))+'</textarea></label></div>'
+  +'</section></div></div>';
+}
+$("view-portal").addEventListener("click",function(e){
+  var s=e.target.closest("[data-selection]"),cp=e.target.closest("[data-review-copy]"),mk=e.target.closest("[data-review-mark]");
+  if(s){selections[+s.dataset.selection].status="Approved";renderPortal();toast("Selection approved in the portal.");return}
+  if(mk){reviewJobs[+mk.dataset.reviewMark].status="Requested";renderPortal();toast("Marked requested — follow up once, then let it rest.");return}
+  if(cp){var t=reviewText(reviewJobs[+cp.dataset.reviewCopy]);$("review-text").value=t;
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("Review request copied.")},function(){toast("Message is in the box below — copy it from there.")});
+    else toast("Message is in the box below — copy it from there.");return}
+  if(e.target.id==="portal-send"){var v=$("portal-msg").value.trim();if(!v){toast("Write the reply first.");return}
+    portalMessages.push({who:state.company||"Contractor",when:"This session",text:v});renderPortal();toast("Added to the demo thread.");}
+});
+$("view-portal").addEventListener("change",function(e){
+  if(e.target.id==="fin-months")fin.months=+e.target.value;
+  else if(e.target.id==="fin-apr")fin.apr=e.target.value;
+  else if(e.target.id==="fin-down")fin.down=e.target.value;
+  else return;
+  renderPortal();
+});
+renderAI();renderOperations();renderPortal();
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-open-advanced]"),function(b){b.addEventListener("click",function(){show("app");showView("ai")})});
+
+renderClients();renderTemplates();renderPricebook();
+
+
+syncFields();renderLines();renderOutputs();
+})();
+</script>
+</body>
+</html>
