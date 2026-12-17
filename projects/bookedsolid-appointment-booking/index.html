@@ -1,0 +1,2075 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="BookedSolid is appointment booking with deposits, reminders, and client reliability history for salons, barbers, and clinics." />
+  <link rel="icon" href="data:," />
+  <title>BookedSolid Appointment Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      color-scheme:light dark;
+      --bg:#f3f5f2;
+      --bg-2:#e9eee9;
+      --surface:#ffffff;
+      --surface-2:#f7f8f6;
+      --surface-3:#edf1ec;
+      --ink:#171b18;
+      --ink-2:#2d3530;
+      --muted:#626d66;
+      --faint:#8a958e;
+      --line:#dce2da;
+      --line-strong:#c8d1c7;
+      --teal:#155e52;
+      --teal-strong:#0e463d;
+      --teal-soft:#e0ede8;
+      --copper:#b45f2d;
+      --copper-strong:#8f451d;
+      --copper-soft:#f6e7dc;
+      --gold:#c68a1d;
+      --danger:#b42318;
+      --danger-soft:#fbe7e3;
+      --success:#177245;
+      --success-soft:#e1f0e6;
+      --warning:#9a6206;
+      --warning-soft:#f7ead0;
+      --shadow:0 24px 70px rgba(23,35,29,.12);
+      --shadow-small:0 10px 30px rgba(23,35,29,.08);
+      --radius:22px;
+      --radius-small:14px;
+    }
+    @media (prefers-color-scheme:dark){
+      :root{
+        --bg:#0f1210;
+        --bg-2:#151916;
+        --surface:#181d1a;
+        --surface-2:#1d2320;
+        --surface-3:#242b27;
+        --ink:#f1f4f0;
+        --ink-2:#dbe2dc;
+        --muted:#aeb9b1;
+        --faint:#87938b;
+        --line:#2b332e;
+        --line-strong:#3a443e;
+        --teal:#5fc0ab;
+        --teal-strong:#8ad8c6;
+        --teal-soft:#17332d;
+        --copper:#e08a4c;
+        --copper-strong:#f0a66d;
+        --copper-soft:#3a271a;
+        --gold:#e3b45c;
+        --danger:#ff9a8a;
+        --danger-soft:#3d201c;
+        --success:#7bd6a2;
+        --success-soft:#173326;
+        --warning:#f0c36d;
+        --warning-soft:#382d16;
+        --shadow:0 24px 70px rgba(0,0,0,.34);
+        --shadow-small:0 10px 30px rgba(0,0,0,.24);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--line) 34%, transparent) 1px, transparent 1px),
+        var(--bg);
+      background-size:72px 72px, auto;
+      color:var(--ink);
+      font-family:Archivo, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height:1.55;
+      padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    }
+    a{color:inherit}
+    button,input,select{font:inherit}
+    button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+    button{cursor:pointer}
+    button:disabled{cursor:not-allowed}
+    :focus-visible{outline:3px solid color-mix(in srgb, var(--copper) 72%, transparent);outline-offset:3px}
+    .page{width:min(1280px,100%);margin:0 auto;padding:0 24px 56px}
+    .skip{position:absolute;left:16px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:700}
+    .skip:focus{top:14px}
+    .topnav{
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+      padding:20px 0 10px;
+    }
+    .nav-note{display:flex;align-items:center;gap:10px;margin:0;color:var(--muted);font-size:.92rem;font-weight:600}
+    .pole-dot{
+      width:28px;height:28px;border-radius:999px;flex:0 0 auto;border:1px solid var(--line-strong);
+      background:repeating-linear-gradient(135deg,var(--teal) 0 6px,var(--surface) 6px 11px,var(--copper) 11px 17px,var(--surface) 17px 22px);
+    }
+    .nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .nav-links a{
+      display:inline-flex;align-items:center;min-height:38px;padding:7px 12px;border-radius:999px;
+      color:var(--muted);font-size:.92rem;font-weight:700;text-decoration:none;
+    }
+    .nav-links a:hover{background:var(--surface);color:var(--ink)}
+    .nav-links .nav-cta{background:var(--ink);color:var(--bg);padding-inline:16px}
+    .nav-links .nav-cta:hover{background:var(--teal-strong);color:#fff}
+    .hero{
+      display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.72fr);gap:42px;align-items:center;
+      padding:54px 0 46px;
+    }
+    .pill{
+      display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;padding:7px 12px;
+      border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 86%, transparent);
+      color:var(--teal-strong);font-size:.88rem;font-weight:800;
+    }
+    .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--copper)}
+    h1,h2,h3,h4,p{margin-top:0}
+    h1{
+      max-width:760px;margin-bottom:22px;
+      font-family:Newsreader, Georgia, serif;font-size:clamp(3.2rem,7vw,6.6rem);
+      line-height:.92;letter-spacing:-.045em;font-weight:600;
+    }
+    h1 em{color:var(--teal);font-weight:500}
+    .lede{max-width:680px;color:var(--muted);font-size:clamp(1.05rem,1.6vw,1.25rem);margin-bottom:28px}
+    .lede strong{color:var(--ink)}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;
+      padding:12px 20px;border-radius:999px;border:1px solid transparent;
+      font-weight:800;text-decoration:none;transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--teal);color:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--teal) 28%, transparent)}
+    .btn-primary:hover{background:var(--teal-strong)}
+    .btn-secondary{background:var(--surface);border-color:var(--line);color:var(--ink)}
+    .btn-secondary:hover{border-color:var(--line-strong)}
+    .hero-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px;margin:0;padding:0;list-style:none}
+    .hero-points li{border-top:1px solid var(--line-strong);padding-top:13px;color:var(--muted);font-size:.94rem}
+    .hero-points strong{display:block;color:var(--ink);font-size:1rem;margin-bottom:2px}
+    .calculator{
+      position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);
+      border-radius:30px;box-shadow:var(--shadow);padding:28px;
+    }
+    .calculator::before{
+      content:"";position:absolute;inset:0 0 auto;height:8px;
+      background:repeating-linear-gradient(135deg,var(--teal) 0 14px,var(--surface) 14px 24px,var(--copper) 24px 38px,var(--surface) 38px 48px);
+    }
+    .eyebrow,.panel-kicker{
+      margin-bottom:8px;color:var(--copper-strong);font-size:.82rem;font-weight:800;letter-spacing:.02em;
+    }
+    .calculator h2{font-family:Newsreader,Georgia,serif;font-size:2.25rem;line-height:1.02;letter-spacing:-.03em;margin-bottom:24px}
+    .calc-control{padding:15px 0;border-top:1px solid var(--line)}
+    .calc-label{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-bottom:8px}
+    .calc-label label{font-weight:700;color:var(--ink-2)}
+    .calc-label output{font-weight:800;color:var(--teal-strong);white-space:nowrap}
+    input[type="range"]{width:100%;accent-color:var(--teal);min-height:36px;margin:0}
+    .calc-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .calc-result{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:16px}
+    .calc-result span{display:block;color:var(--muted);font-size:.84rem;font-weight:700;margin-bottom:4px}
+    .calc-result strong{font-size:1.65rem;letter-spacing:-.04em}
+    .calc-result.wide{grid-column:1/-1;background:var(--teal-soft);border-color:color-mix(in srgb,var(--teal) 24%, var(--line))}
+    .calc-result.wide strong{color:var(--teal-strong)}
+    .small-note{color:var(--muted);font-size:.88rem;margin:14px 0 0}
+    .principles{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+      border-block:1px solid var(--line-strong);margin:18px 0 76px;
+    }
+    .principle{padding:28px 28px 30px 0}
+    .principle + .principle{border-left:1px solid var(--line);padding-left:28px}
+    .principle-number{color:var(--copper);font-family:Newsreader,Georgia,serif;font-size:1.5rem;font-style:italic}
+    .principle h2{font-size:1.28rem;letter-spacing:-.025em;margin:8px 0 8px}
+    .principle p{color:var(--muted);margin:0}
+    .section{padding:34px 0 72px;scroll-margin-top:18px}
+    .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,430px);gap:34px;align-items:end;margin-bottom:28px}
+    .section-head h2{
+      font-family:Newsreader,Georgia,serif;font-size:clamp(2.5rem,5vw,4.5rem);
+      line-height:.98;letter-spacing:-.04em;margin:0;font-weight:600;
+    }
+    .section-head p{color:var(--muted);margin:0;font-size:1.02rem}
+    .demo-shell{
+      display:grid;grid-template-columns:268px minmax(0,1fr);overflow:hidden;
+      background:var(--surface);border:1px solid var(--line);border-radius:32px;box-shadow:var(--shadow);
+    }
+    .demo-rail{
+      display:flex;flex-direction:column;gap:22px;padding:24px;
+      background:linear-gradient(180deg,var(--surface-3),var(--surface-2));
+      border-right:1px solid var(--line);
+    }
+    .shop-card{display:flex;gap:14px;align-items:center}
+    .shop-mark{
+      display:grid;place-items:center;width:56px;height:56px;flex:0 0 auto;border-radius:18px;
+      background:var(--ink);color:var(--bg);font-family:Newsreader,Georgia,serif;font-size:1.05rem;font-weight:600;
+      box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bg) 18%, transparent);
+    }
+    .shop-card h3{font-size:1.05rem;line-height:1.2;margin:0 0 3px;letter-spacing:-.02em}
+    .shop-card p{color:var(--muted);font-size:.88rem;margin:0}
+    .demo-badge{
+      border:1px dashed color-mix(in srgb,var(--copper) 55%, var(--line));background:var(--copper-soft);
+      color:var(--copper-strong);border-radius:14px;padding:11px 12px;font-size:.86rem;font-weight:700;line-height:1.4;
+    }
+    .demo-tabs{display:grid;gap:7px}
+    .demo-tab{
+      width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--muted);
+      border-radius:16px;padding:12px 13px;
+    }
+    .demo-tab strong{display:block;color:inherit;font-size:.98rem}
+    .demo-tab span{display:block;font-size:.82rem;line-height:1.35;margin-top:2px}
+    .demo-tab:hover{background:var(--surface);color:var(--ink)}
+    .demo-tab.is-active{background:var(--surface);border-color:var(--line);color:var(--ink);box-shadow:var(--shadow-small)}
+    .demo-tab.is-active strong{color:var(--teal-strong)}
+    .rail-policy{margin-top:auto;border-top:1px solid var(--line-strong);padding-top:18px}
+    .rail-policy p{color:var(--faint);font-size:.8rem;font-weight:800;margin-bottom:5px}
+    .rail-policy strong{display:block;margin-bottom:4px}
+    .rail-policy span{color:var(--muted);font-size:.9rem}
+    .demo-main{min-width:0;padding:28px}
+    .panel{display:none}
+    .panel.is-active{display:block;animation:panelIn .22s ease both}
+    @keyframes panelIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .panel-head{display:flex;justify-content:space-between;gap:22px;align-items:flex-end;margin-bottom:22px}
+    .panel-head h3{font-family:Newsreader,Georgia,serif;font-size:clamp(2rem,3.4vw,3rem);line-height:1;letter-spacing:-.035em;margin:0}
+    .panel-head .panel-sub{color:var(--muted);margin:8px 0 0;max-width:650px}
+    .field{display:grid;gap:7px;color:var(--ink-2);font-size:.9rem;font-weight:700}
+    .field.compact{min-width:190px}
+    select,input[type="text"],input[type="tel"],input[type="search"]{
+      width:100%;min-height:46px;border:1px solid var(--line-strong);border-radius:13px;
+      background:var(--surface);color:var(--ink);padding:10px 12px;
+    }
+    select:hover,input:hover{border-color:var(--faint)}
+    .date-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:18px}
+    .date-button{
+      min-height:72px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);
+      border-radius:17px;padding:9px 5px;text-align:center;
+    }
+    .date-button span,.date-button small{display:block;font-size:.76rem;font-weight:800}
+    .date-button strong{display:block;color:var(--ink);font-size:1.35rem;line-height:1.05;margin:2px 0}
+    .date-button:hover{border-color:var(--line-strong);background:var(--surface)}
+    .date-button.is-selected{background:var(--ink);border-color:var(--ink);color:color-mix(in srgb,var(--bg) 72%, transparent)}
+    .date-button.is-selected strong{color:var(--bg)}
+    .stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+    .stat-card{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:16px}
+    .stat-card span{display:block;color:var(--muted);font-size:.82rem;font-weight:800;margin-bottom:4px}
+    .stat-card strong{display:block;font-size:1.65rem;line-height:1.05;letter-spacing:-.04em}
+    .stat-card small{display:block;color:var(--muted);margin-top:5px;line-height:1.35}
+    .schedule-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+    .schedule-board.single{grid-template-columns:minmax(0,560px)}
+    .chair-column{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:12px;min-width:0}
+    .chair-head{display:flex;gap:10px;align-items:center;padding:4px 4px 13px;border-bottom:1px solid var(--line);margin-bottom:10px}
+    .avatar{
+      display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:50%;
+      background:var(--teal-soft);color:var(--teal-strong);font-size:.82rem;font-weight:800;
+      border:1px solid color-mix(in srgb,var(--teal) 22%, var(--line));
+    }
+    .avatar.copper{background:var(--copper-soft);color:var(--copper-strong);border-color:color-mix(in srgb,var(--copper) 24%, var(--line))}
+    .avatar.gold{background:var(--warning-soft);color:var(--warning);border-color:color-mix(in srgb,var(--gold) 28%, var(--line))}
+    .chair-head h4{font-size:.96rem;line-height:1.15;margin:0}
+    .chair-head p{color:var(--muted);font-size:.78rem;line-height:1.25;margin:2px 0 0}
+    .appointment{
+      background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px;
+      box-shadow:0 5px 16px rgba(23,35,29,.045);
+    }
+    .appointment.risk{border-color:color-mix(in srgb,var(--danger) 38%, var(--line));background:color-mix(in srgb,var(--danger-soft) 42%, var(--surface))}
+    .appointment-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:7px}
+    .appointment time{font-size:.82rem;font-weight:800;color:var(--teal-strong);line-height:1.3}
+    .appointment h5{font-size:.98rem;line-height:1.2;margin:0 0 3px;letter-spacing:-.015em}
+    .appointment p{color:var(--muted);font-size:.86rem;line-height:1.4;margin:0}
+    .appointment .money-line{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:.8rem;font-weight:700;color:var(--ink-2)}
+    .risk-note{color:var(--danger)!important;font-weight:700;margin-top:6px!important}
+    .status{
+      display:inline-flex;align-items:center;min-height:24px;padding:3px 8px;border-radius:999px;
+      font-size:.72rem;font-weight:800;line-height:1.1;white-space:nowrap;
+    }
+    .status.confirmed,.status.reliable{background:var(--success-soft);color:var(--success)}
+    .status.deposit-due,.status.watch{background:var(--warning-soft);color:var(--warning)}
+    .status.deposit{background:var(--danger-soft);color:var(--danger)}
+    .status.new{background:var(--teal-soft);color:var(--teal-strong)}
+    .empty{border:1px dashed var(--line-strong);border-radius:16px;padding:18px;color:var(--muted);text-align:center;font-size:.9rem}
+    .legend{color:var(--muted);font-size:.86rem;margin:16px 0 0}
+    .booking-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+    fieldset{border:0;padding:0;margin:0 0 24px;min-width:0}
+    legend{font-weight:800;letter-spacing:-.02em;margin-bottom:12px;padding:0}
+    legend span{color:var(--copper);font-family:Newsreader,Georgia,serif;font-style:italic;margin-right:7px}
+    .service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .service-card{
+      text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:18px;
+      padding:15px;color:var(--ink);min-height:128px;
+    }
+    .service-card:hover{border-color:var(--line-strong);background:var(--surface)}
+    .service-card.is-selected{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+    .service-card strong{display:block;letter-spacing:-.02em;margin-bottom:4px}
+    .service-card p{color:var(--muted);font-size:.86rem;line-height:1.4;margin-bottom:12px}
+    .service-meta{display:flex;gap:6px;flex-wrap:wrap}
+    .chip{display:inline-flex;align-items:center;min-height:26px;padding:4px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.78rem;font-weight:800;color:var(--ink-2)}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:24px}
+    .form-grid.one{grid-template-columns:1fr}
+    .time-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+    .slot{
+      min-height:44px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+      border-radius:999px;font-weight:800;font-size:.88rem;padding:8px 6px;
+    }
+    .slot:hover:not(:disabled){border-color:var(--teal);color:var(--teal-strong)}
+    .slot.is-selected{background:var(--teal);border-color:var(--teal);color:#fff}
+    .slot:disabled{background:var(--surface-3);border-color:transparent;color:var(--faint);text-decoration:line-through}
+    .slot-note{color:var(--muted);font-size:.88rem;margin:10px 0 0}
+    .client-flag{
+      border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:14px 15px;
+      color:var(--muted);font-size:.92rem;margin:-8px 0 22px;
+    }
+    .client-flag strong{color:var(--ink)}
+    .client-flag.risk{background:var(--danger-soft);border-color:color-mix(in srgb,var(--danger) 30%, var(--line))}
+    .booking-summary{
+      position:sticky;top:18px;background:var(--ink);color:var(--bg);border-radius:24px;padding:22px;
+      box-shadow:var(--shadow-small);overflow:hidden;
+    }
+    .booking-summary::before{
+      content:"";display:block;height:7px;margin:-22px -22px 20px;
+      background:repeating-linear-gradient(135deg,var(--teal) 0 13px,#fff 13px 22px,var(--copper) 22px 35px,#fff 35px 44px);
+    }
+    .summary-kicker{color:color-mix(in srgb,var(--bg) 66%, transparent);font-size:.8rem;font-weight:800;margin-bottom:6px}
+    .booking-summary h4{font-family:Newsreader,Georgia,serif;font-size:2rem;line-height:1;letter-spacing:-.03em;margin-bottom:18px}
+    .summary-lines{display:grid;gap:0;margin-bottom:18px}
+    .summary-line{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--bg) 16%, transparent);font-size:.92rem}
+    .summary-line span{color:color-mix(in srgb,var(--bg) 68%, transparent)}
+    .summary-line strong{text-align:right}
+    .summary-total{background:color-mix(in srgb,var(--bg) 9%, transparent);border:1px solid color-mix(in srgb,var(--bg) 14%, transparent);border-radius:16px;padding:14px;margin-bottom:14px}
+    .summary-total span{display:block;color:color-mix(in srgb,var(--bg) 68%, transparent);font-size:.82rem;font-weight:800}
+    .summary-total strong{display:block;font-size:2rem;letter-spacing:-.045em;line-height:1.05}
+    .summary-total small{color:color-mix(in srgb,var(--bg) 72%, transparent)}
+    .summary-policy{color:color-mix(in srgb,var(--bg) 74%, transparent);font-size:.86rem;margin-bottom:16px}
+    .booking-summary .btn{width:100%;background:var(--bg);color:var(--ink)}
+    .booking-summary .btn:hover{background:#fff}
+    .form-error{background:var(--danger-soft);color:var(--danger);border-radius:12px;padding:10px 12px;font-size:.88rem;font-weight:700;margin-bottom:12px}
+    .success{
+      margin-top:22px;border:1px solid color-mix(in srgb,var(--success) 34%, var(--line));
+      background:var(--success-soft);border-radius:20px;padding:20px;
+    }
+    .success h4{font-size:1.2rem;margin-bottom:6px}
+    .success p{color:var(--ink-2);margin-bottom:14px}
+    .controls{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;margin-bottom:18px}
+    .client-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .client-card{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}
+    .client-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:15px}
+    .client-head h4{margin:0 0 2px;letter-spacing:-.02em}
+    .client-head p{color:var(--muted);font-size:.86rem;margin:0}
+    .client-head .status{margin-left:auto}
+    .client-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+    .client-stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}
+    .client-stat strong{display:block;font-size:1.15rem;line-height:1}
+    .client-stat span{color:var(--muted);font-size:.72rem;font-weight:800}
+    .reliability{display:flex;justify-content:space-between;gap:12px;font-size:.82rem;font-weight:800;margin-bottom:6px}
+    .reliability span{color:var(--muted)}
+    .meter{height:8px;background:var(--surface-3);border-radius:999px;overflow:hidden;margin-bottom:12px}
+    .meter i{display:block;height:100%;border-radius:inherit;background:var(--teal)}
+    .meter i.watch{background:var(--gold)}
+    .meter i.deposit{background:var(--danger)}
+    .client-note{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+    .text-button{
+      display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;
+      border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:800;font-size:.88rem;
+    }
+    .text-button:hover{border-color:var(--teal);color:var(--teal-strong)}
+    .reminder-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+    .cadence{display:grid;gap:10px;margin-bottom:26px}
+    .cadence-card{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:15px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:19px;padding:16px}
+    .cadence-time{
+      display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:var(--teal-soft);
+      color:var(--teal-strong);font-family:Newsreader,Georgia,serif;font-weight:600;text-align:center;line-height:1;
+    }
+    .cadence-card h4{margin:0 0 3px;letter-spacing:-.02em}
+    .cadence-card p{color:var(--muted);font-size:.9rem;margin:0}
+    .channel-toggles{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .toggle{
+      min-height:36px;padding:7px 11px;border-radius:999px;border:1px solid var(--line-strong);
+      background:var(--surface);color:var(--muted);font-size:.82rem;font-weight:800;
+    }
+    .toggle[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+    .subhead{font-size:1.08rem;letter-spacing:-.02em;margin:0 0 12px}
+    .queue{display:grid;gap:9px}
+    .queue-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:13px 15px}
+    .queue-item strong{display:block;letter-spacing:-.015em}
+    .queue-item p{color:var(--muted);font-size:.86rem;margin:2px 0 0}
+    .queue-times{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+    .phone-wrap{position:sticky;top:18px}
+    .template-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+    .template-tab{min-height:38px;padding:8px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);font-weight:800;font-size:.85rem}
+    .template-tab.is-active{background:var(--teal);border-color:var(--teal);color:#fff}
+    .phone{
+      background:#111512;border:1px solid #2b332e;border-radius:36px;padding:13px;box-shadow:var(--shadow-small);
+    }
+    .phone-screen{background:#f4f5f2;color:#171b18;border-radius:27px;padding:20px;min-height:390px}
+    .phone-top{display:flex;justify-content:space-between;color:#6b756e;font-size:.76rem;font-weight:800;margin-bottom:24px}
+    .phone-shop{text-align:center;margin-bottom:22px}
+    .phone-shop .avatar{margin:0 auto 8px;background:#171b18;color:#f4f5f2;border-color:#171b18}
+    .phone-shop strong{display:block}
+    .phone-shop span{color:#6b756e;font-size:.8rem}
+    .message{background:#e4e8e2;border-radius:20px 20px 20px 6px;padding:15px;font-size:.94rem;line-height:1.5}
+    .message-link{display:block;margin-top:12px;background:#fff;border:1px solid #d8ded6;border-radius:13px;padding:10px;color:#0e463d;font-weight:800;font-size:.86rem}
+    .insights-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.75fr);gap:16px;align-items:stretch}
+    .chart-card,.policy-card{background:var(--surface-2);border:1px solid var(--line);border-radius:22px;padding:20px}
+    .chart-card h4,.policy-card h4{font-size:1.12rem;letter-spacing:-.02em;margin-bottom:5px}
+    .chart-card>p,.policy-card>p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+    .chart{display:flex;align-items:flex-end;gap:10px;height:230px;padding-top:18px;border-bottom:1px solid var(--line-strong)}
+    .bar-wrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:7px}
+    .bar-value{font-size:.76rem;font-weight:800;color:var(--muted)}
+    .bar{width:min(42px,100%);border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,var(--copper),var(--teal));min-height:18px}
+    .bar-label{font-size:.74rem;color:var(--faint);font-weight:800;padding-bottom:2px}
+    .policy-fields{display:grid;gap:13px}
+    .policy-statement{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;color:var(--muted);font-size:.92rem}
+    .policy-statement strong{color:var(--ink)}
+    .policy-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+    .policy-detail{border-top:1px solid var(--line-strong);padding-top:15px}
+    .policy-detail h4{margin-bottom:5px;letter-spacing:-.02em}
+    .policy-detail p{color:var(--muted);font-size:.9rem;margin:0}
+    .day-one{
+      display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:42px;align-items:start;
+      background:var(--ink);color:var(--bg);border-radius:32px;padding:42px;margin:6px 0 76px;overflow:hidden;position:relative;
+    }
+    .day-one::after{
+      content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+      border:34px solid color-mix(in srgb,var(--teal) 34%, transparent);opacity:.55;
+    }
+    .day-one h2{font-family:Newsreader,Georgia,serif;font-size:clamp(2.4rem,4.5vw,4.2rem);line-height:.98;letter-spacing:-.04em;margin:0;position:relative;z-index:1}
+    .day-one .eyebrow{color:var(--copper)}
+    .change-list{display:grid;gap:0;position:relative;z-index:1}
+    .change{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--bg) 16%, transparent)}
+    .change:first-child{border-top:0;padding-top:2px}
+    .change strong{letter-spacing:-.02em}
+    .change p{color:color-mix(in srgb,var(--bg) 72%, transparent);margin:0}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+    .price-card{
+      display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+      border-radius:26px;padding:26px;box-shadow:var(--shadow-small);
+    }
+    .price-card.featured{background:var(--teal-strong);border-color:var(--teal-strong);color:#fff;transform:translateY(-10px)}
+    .plan-name{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+    .plan-name h3{font-size:1.15rem;margin:0;letter-spacing:-.02em}
+    .popular{background:#fff;color:var(--teal-strong);border-radius:999px;padding:5px 9px;font-size:.74rem;font-weight:800}
+    .price{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+    .price strong{font-family:Newsreader,Georgia,serif;font-size:3.6rem;line-height:1;letter-spacing:-.05em}
+    .price span{color:var(--muted);font-weight:700}
+    .featured .price span,.featured .plan-desc{color:rgba(255,255,255,.74)}
+    .plan-desc{color:var(--muted);margin-bottom:22px}
+    .price-card ul{display:grid;gap:11px;list-style:none;padding:0;margin:0 0 26px}
+    .price-card li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;font-size:.94rem}
+    .price-card li::before{content:"✓";color:var(--teal);font-weight:800}
+    .featured li::before{color:#9be3d2}
+    .price-card .btn{margin-top:auto;width:100%}
+    .featured .btn{background:#fff;color:var(--teal-strong);border-color:#fff}
+    .pricing-note{color:var(--muted);font-size:.9rem;margin:18px 0 0;text-align:center}
+    .faq-layout{display:grid;grid-template-columns:minmax(260px,.65fr) minmax(0,1.35fr);gap:44px;align-items:start}
+    .faq-layout h2{font-family:Newsreader,Georgia,serif;font-size:clamp(2.5rem,5vw,4.4rem);line-height:.98;letter-spacing:-.04em;margin:0}
+    .faq-list{border-top:1px solid var(--line-strong)}
+    details{border-bottom:1px solid var(--line)}
+    summary{
+      display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;
+      padding:17px 2px;font-weight:800;letter-spacing:-.02em;cursor:pointer;list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font-family:Newsreader,Georgia,serif;font-size:1.7rem;color:var(--copper);line-height:1}
+    details[open] summary::after{content:"–"}
+    details p{color:var(--muted);max-width:760px;margin:-4px 34px 20px 2px}
+    .final-cta{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;
+      border:1px solid var(--line);background:var(--surface);border-radius:30px;padding:36px;box-shadow:var(--shadow-small);
+    }
+    .final-cta h2{font-family:Newsreader,Georgia,serif;font-size:clamp(2.2rem,4vw,3.7rem);line-height:1;letter-spacing:-.04em;margin-bottom:10px}
+    .final-cta p{color:var(--muted);margin:0;max-width:680px}
+    .final-actions{display:grid;gap:10px;min-width:210px}
+    footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;padding:28px 2px 0}
+    footer p{margin:0}
+    footer a{font-weight:800;color:var(--ink);text-underline-offset:3px}
+    @media (max-width:1180px){
+      .schedule-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .booking-layout{grid-template-columns:minmax(0,1fr) 290px}
+    }
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;padding-top:38px}
+      .calculator{max-width:680px}
+      .section-head{grid-template-columns:1fr;gap:14px}
+      .demo-shell{grid-template-columns:1fr}
+      .demo-rail{border-right:0;border-bottom:1px solid var(--line)}
+      .demo-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .demo-tab span{display:none}
+      .demo-tab{text-align:center;padding:11px 7px}
+      .demo-tab strong{font-size:.88rem}
+      .rail-policy{margin-top:0}
+      .booking-layout,.reminder-layout,.insights-layout{grid-template-columns:1fr}
+      .booking-summary,.phone-wrap{position:static}
+      .phone-wrap{max-width:380px}
+      .day-one{grid-template-columns:1fr}
+      .faq-layout{grid-template-columns:1fr;gap:24px}
+    }
+    @media (max-width:760px){
+      .page{padding-inline:16px}
+      .topnav{align-items:flex-start;flex-direction:column;gap:8px}
+      .nav-links{justify-content:flex-start}
+      .hero{gap:30px;padding:34px 0 38px}
+      h1{font-size:clamp(3rem,15vw,4.6rem)}
+      .hero-points{grid-template-columns:1fr;gap:10px}
+      .calculator{padding:24px 20px;border-radius:24px}
+      .principles{grid-template-columns:1fr;margin-bottom:56px}
+      .principle{padding:22px 0}
+      .principle + .principle{border-left:0;border-top:1px solid var(--line);padding-left:0}
+      .section{padding-bottom:56px}
+      .demo-shell{border-radius:24px}
+      .demo-rail,.demo-main{padding:19px}
+      .demo-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .panel-head{display:grid;gap:16px}
+      .field.compact{min-width:0}
+      .date-strip{gap:5px}
+      .date-button{min-height:66px;border-radius:14px;padding-inline:2px}
+      .date-button span{font-size:.68rem}
+      .date-button small{display:none}
+      .date-button strong{font-size:1.12rem}
+      .stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .schedule-board{grid-template-columns:1fr}
+      .service-grid,.form-grid,.client-grid,.policy-details{grid-template-columns:1fr}
+      .controls{grid-template-columns:1fr}
+      .cadence-card{grid-template-columns:48px minmax(0,1fr)}
+      .channel-toggles{grid-column:2;justify-content:flex-start}
+      .queue-item{grid-template-columns:1fr}
+      .queue-times{justify-content:flex-start}
+      .day-one{padding:28px 22px;border-radius:24px;margin-bottom:56px}
+      .change{grid-template-columns:1fr;gap:5px}
+      .pricing-grid{grid-template-columns:1fr}
+      .price-card.featured{transform:none}
+      .final-cta{grid-template-columns:1fr;padding:28px 22px}
+      .final-actions{min-width:0}
+      .chart{gap:5px;height:205px}
+      .bar-value{font-size:.66rem;transform:rotate(-38deg);margin-bottom:5px}
+    }
+    @media (max-width:430px){
+      .calc-results{grid-template-columns:1fr}
+      .calc-result.wide{grid-column:auto}
+      .demo-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .stat-card{padding:13px}
+      .stat-card strong{font-size:1.38rem}
+      .client-head{flex-wrap:wrap}
+      .client-head .status{margin-left:52px}
+      .hero-actions .btn{width:100%}
+    }
+    /* ---- Premium polish layer: one consistent design system ---- */
+    :root{
+      --ease:cubic-bezier(.22,1,.36,1);
+      --ring:0 0 0 1px color-mix(in srgb,var(--ink) 5%, transparent);
+      --lift:0 18px 44px -18px rgba(14,40,34,.28), 0 4px 14px -6px rgba(14,40,34,.14);
+      --lift-hover:0 26px 56px -20px rgba(14,40,34,.34), 0 8px 20px -8px rgba(14,40,34,.18);
+    }
+    body{
+      font-feature-settings:"ss01" 1,"cv11" 1,"kern" 1;
+      text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+      background:
+        radial-gradient(1100px 520px at 88% -8%, color-mix(in srgb,var(--teal) 13%, transparent), transparent 62%),
+        radial-gradient(820px 460px at -6% 22%, color-mix(in srgb,var(--copper) 10%, transparent), transparent 60%),
+        linear-gradient(90deg, color-mix(in srgb,var(--line) 30%, transparent) 1px, transparent 1px),
+        var(--bg);
+      background-size:auto,auto,72px 72px,auto;
+    }
+    ::selection{background:var(--teal);color:#fff}
+    h1,h2,h3{text-wrap:balance;font-optical-sizing:auto}
+    p{text-wrap:pretty}
+    .price strong,.calc-result strong,.stat-card strong,.appointment time,.date-button strong,output{font-variant-numeric:tabular-nums lining-nums}
+    h1{letter-spacing:-.052em}
+    h1 em{
+      font-style:italic;
+      background:linear-gradient(96deg,var(--teal-strong) 8%,var(--teal) 46%,var(--copper) 108%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .lede{line-height:1.62}
+    .pill{box-shadow:var(--ring),0 8px 22px -12px rgba(14,40,34,.35);backdrop-filter:blur(8px)}
+    .eyebrow,.panel-kicker{letter-spacing:.09em;text-transform:uppercase;font-size:.76rem}
+    @media (min-width:761px){
+      .topnav{
+        position:sticky;top:12px;z-index:30;margin-top:12px;padding:10px 12px 10px 16px;
+        border:1px solid color-mix(in srgb,var(--line) 82%, transparent);border-radius:999px;
+        background:color-mix(in srgb,var(--surface) 82%, transparent);
+        backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
+        box-shadow:0 14px 36px -20px rgba(14,40,34,.35);
+      }
+    }
+    .nav-links a{transition:background .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+    .nav-links a:active{transform:translateY(1px)}
+    .btn{letter-spacing:-.01em;transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease),border-color .22s var(--ease)}
+    .btn:active{transform:translateY(1px) scale(.99)}
+    .btn-primary{
+      background:linear-gradient(160deg,#1c7a68,#0e463d);color:#fff;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 32px -12px color-mix(in srgb,var(--teal) 62%, transparent);
+    }
+    .btn-primary:hover{background:linear-gradient(160deg,#218772,#11584c);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 20px 38px -12px color-mix(in srgb,var(--teal) 70%, transparent)}
+    .btn-secondary{box-shadow:0 8px 20px -14px rgba(14,40,34,.35)}
+    .icon-badge{
+      display:grid;place-items:center;width:42px;height:42px;margin-bottom:12px;border-radius:14px;
+      color:var(--teal-strong);border:1px solid color-mix(in srgb,var(--teal) 24%, var(--line));
+      background:linear-gradient(150deg,color-mix(in srgb,var(--teal-soft) 92%, #fff),var(--teal-soft));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 20px -14px rgba(14,70,61,.55);
+    }
+    .icon-badge.copper{color:var(--copper-strong);border-color:color-mix(in srgb,var(--copper) 30%, var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--copper-soft) 92%, #fff),var(--copper-soft))}
+    .icon-badge svg{width:21px;height:21px}
+    .hero-points li{border-top-color:color-mix(in srgb,var(--teal) 30%, var(--line-strong))}
+    .principle-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:6px}
+    .principle-top .icon-badge{margin-bottom:0}
+    .calculator,.demo-shell,.final-cta{box-shadow:var(--ring),var(--lift)}
+    .calculator{background:linear-gradient(172deg,var(--surface),color-mix(in srgb,var(--surface) 88%, var(--teal-soft)))}
+    .calc-result{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%, transparent)}
+    .calc-result.wide{background:linear-gradient(140deg,var(--teal-soft),color-mix(in srgb,var(--teal-soft) 62%, var(--copper-soft)))}
+    input[type="range"]{cursor:pointer}
+    .demo-rail{background:linear-gradient(178deg,color-mix(in srgb,var(--surface-3) 82%, var(--teal-soft)),var(--surface-2) 58%)}
+    .demo-tab{transition:background .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease)}
+    .demo-tab:hover{transform:translateX(2px)}
+    .demo-tab.is-active{box-shadow:inset 3px 0 0 var(--copper),var(--shadow-small)}
+    .shop-mark{background:linear-gradient(150deg,color-mix(in srgb,var(--ink) 82%, var(--teal)),var(--ink));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 26px -14px rgba(0,0,0,.55)}
+    select,input[type="text"],input[type="tel"],input[type="search"]{transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+    select:focus,input[type="text"]:focus,input[type="tel"]:focus,input[type="search"]:focus{
+      border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 16%, transparent);outline:none;
+    }
+    .date-button,.appointment,.service-card,.client-card,.stat-card,.cadence-card,.queue-item,.chart-card,.policy-card{
+      transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease),background .22s var(--ease);
+    }
+    .date-button:hover,.service-card:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+    .appointment:hover,.client-card:hover{transform:translateY(-2px);box-shadow:var(--lift);border-color:var(--line-strong)}
+    .slot,.toggle,.template-tab,.text-button{transition:all .18s var(--ease)}
+    .slot:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(14,70,61,.5)}
+    .slot:active:not(:disabled){transform:translateY(1px)}
+    .booking-summary{background:linear-gradient(168deg,color-mix(in srgb,var(--ink) 84%, var(--teal-strong)),var(--ink) 62%);box-shadow:var(--lift)}
+    .day-one{
+      background:
+        radial-gradient(640px 340px at 96% -10%, color-mix(in srgb,var(--teal) 46%, transparent), transparent 64%),
+        radial-gradient(520px 300px at -4% 112%, color-mix(in srgb,var(--copper) 30%, transparent), transparent 62%),
+        var(--ink);
+      box-shadow:var(--lift);
+    }
+    .price-card{transition:transform .26s var(--ease),box-shadow .26s var(--ease),border-color .26s var(--ease)}
+    .price-card:hover{transform:translateY(-5px);box-shadow:var(--lift-hover);border-color:var(--line-strong)}
+    .price-card.featured{
+      background:
+        radial-gradient(420px 240px at 108% -8%, rgba(224,138,76,.34), transparent 62%),
+        linear-gradient(165deg,#1a6d5e,#0e463d 58%,#09332c);color:#fff;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 30px 60px -24px rgba(9,51,44,.65);
+    }
+    .price-card.featured:hover{transform:translateY(-15px)}
+    @media (max-width:760px){.price-card.featured:hover{transform:translateY(-5px)}.demo-tab:hover{transform:none}}
+    .popular{color:#0e463d;box-shadow:0 8px 18px -8px rgba(0,0,0,.4);letter-spacing:.04em}
+    .price-card.featured .btn{color:#0e463d}
+    .price strong{letter-spacing:-.06em}
+    details{transition:background .2s var(--ease)}
+    summary{transition:color .18s var(--ease)}
+    summary:hover{color:var(--teal-strong)}
+    .final-cta{background:linear-gradient(150deg,var(--surface),color-mix(in srgb,var(--surface) 84%, var(--teal-soft)) 72%,color-mix(in srgb,var(--surface) 86%, var(--copper-soft)))}
+    .bar{background:linear-gradient(180deg,var(--copper),var(--teal));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+    .meter i{background:linear-gradient(90deg,var(--teal-strong),var(--teal))}
+    .phone{box-shadow:0 30px 60px -26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+    .svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    }
+
+    /* ---- Integrations / plugins ---- */
+    .plugin-bar{
+      display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;
+      background:linear-gradient(140deg,var(--teal-soft),color-mix(in srgb,var(--teal-soft) 62%, var(--copper-soft)));
+      border:1px solid color-mix(in srgb,var(--teal) 24%, var(--line));border-radius:20px;padding:16px 18px;margin-bottom:16px;
+    }
+    .plugin-bar strong{font-size:1.25rem;letter-spacing:-.03em;color:var(--teal-strong)}
+    .plugin-bar p{color:var(--muted);font-size:.88rem;margin:2px 0 0;max-width:520px}
+    .plugin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .plugin-card{
+      display:flex;flex-direction:column;background:var(--surface-2);border:1px solid var(--line);
+      border-radius:20px;padding:17px;min-width:0;
+      transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease),background .22s var(--ease);
+    }
+    .plugin-card:hover{transform:translateY(-2px);box-shadow:var(--lift);border-color:var(--line-strong)}
+    .plugin-card.is-on{border-color:color-mix(in srgb,var(--teal) 45%, var(--line));background:linear-gradient(165deg,var(--surface),color-mix(in srgb,var(--surface) 82%, var(--teal-soft)))}
+    .plugin-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+    .plugin-mark{
+      display:grid;place-items:center;width:46px;height:46px;flex:0 0 auto;border-radius:15px;
+      font-family:Newsreader,Georgia,serif;font-size:1rem;font-weight:600;letter-spacing:-.02em;
+      color:var(--teal-strong);border:1px solid color-mix(in srgb,var(--teal) 26%, var(--line));
+      background:linear-gradient(150deg,color-mix(in srgb,var(--teal-soft) 92%, #fff),var(--teal-soft));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px -14px rgba(14,70,61,.55);
+    }
+    .plugin-mark.copper{color:var(--copper-strong);border-color:color-mix(in srgb,var(--copper) 32%, var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--copper-soft) 92%, #fff),var(--copper-soft))}
+    .plugin-mark.gold{color:var(--warning);border-color:color-mix(in srgb,var(--gold) 36%, var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--warning-soft) 92%, #fff),var(--warning-soft))}
+    .plugin-mark.ink{color:var(--bg);border-color:var(--ink);background:linear-gradient(150deg,color-mix(in srgb,var(--ink) 80%, var(--teal)),var(--ink))}
+    .plugin-top h4{font-size:1.02rem;line-height:1.15;margin:0 0 2px;letter-spacing:-.02em}
+    .plugin-top p{color:var(--faint);font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0}
+    .plugin-card>p{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:14px}
+    .plugin-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:auto;padding-top:13px;border-top:1px solid var(--line)}
+    .plugin-status{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:800;color:var(--muted)}
+    .plugin-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--line-strong);flex:0 0 auto}
+    .is-on .plugin-status{color:var(--success)}
+    .is-on .plugin-status::before{background:var(--success);box-shadow:0 0 0 4px color-mix(in srgb,var(--success) 18%, transparent)}
+    .switch{
+      position:relative;width:58px;height:36px;min-height:36px;flex:0 0 auto;padding:0;border-radius:999px;
+      border:1px solid var(--line-strong);background:var(--surface-3);transition:background .2s var(--ease),border-color .2s var(--ease);
+    }
+    .switch::after{
+      content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;
+      background:var(--surface);box-shadow:0 3px 8px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.8);
+      transition:transform .24s var(--ease);
+    }
+    .switch[aria-checked="true"]{background:linear-gradient(160deg,#1c7a68,#0e463d);border-color:#0e463d}
+    .switch[aria-checked="true"]::after{transform:translateX(22px)}
+    .sync-log-card{margin-top:16px;background:var(--ink);color:var(--bg);border-radius:22px;padding:20px;box-shadow:var(--lift)}
+    .sync-log-card h4{font-size:1.08rem;letter-spacing:-.02em;margin-bottom:4px}
+    .sync-log-card>p{color:color-mix(in srgb,var(--bg) 68%, transparent);font-size:.86rem;margin-bottom:14px}
+    .sync-log{display:grid;gap:0;margin:0;padding:0;list-style:none;max-height:264px;overflow-y:auto}
+    .sync-log li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--bg) 15%, transparent);font-size:.9rem}
+    .sync-log time{color:color-mix(in srgb,var(--bg) 60%, transparent);font-size:.8rem;font-weight:800;font-variant-numeric:tabular-nums;padding-top:2px}
+    .sync-log strong{letter-spacing:-.01em}
+    .sync-log span{color:color-mix(in srgb,var(--bg) 74%, transparent)}
+    .integrations-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:44px;align-items:start}
+    .integrations-layout h2{font-family:Newsreader,Georgia,serif;font-size:clamp(2.5rem,5vw,4.4rem);line-height:.98;letter-spacing:-.04em;margin:0 0 16px;font-weight:600}
+    .integrations-layout .intro{color:var(--muted);margin-bottom:22px;max-width:460px}
+    .integration-rows{border-top:1px solid var(--line-strong)}
+    .integration-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:19px 0;border-bottom:1px solid var(--line)}
+    .integration-row h3{font-size:1rem;letter-spacing:-.02em;margin:2px 0 0}
+    .integration-names{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+    .integration-names .chip{min-height:30px;padding:5px 11px;background:var(--surface);font-size:.84rem}
+    .integration-row p{color:var(--muted);font-size:.92rem;margin:0}
+    .integrations-note{color:var(--faint);font-size:.84rem;margin:16px 0 0}
+    @media (max-width:980px){.integrations-layout{grid-template-columns:1fr;gap:26px}}
+    @media (max-width:760px){
+      .plugin-grid{grid-template-columns:1fr}
+      .integration-row{grid-template-columns:1fr;gap:8px}
+      .sync-log li{grid-template-columns:72px minmax(0,1fr);gap:10px}
+      .plugin-bar .btn{width:100%}
+    }
+    /* ---- Free to start ---- */
+    .hero-free{display:flex;align-items:center;gap:9px;margin:-12px 0 28px;color:var(--teal-strong);font-weight:800;font-size:.95rem}
+    .hero-free::before{content:"\2713";display:grid;place-items:center;width:24px;height:24px;flex:0 0 auto;border-radius:50%;background:var(--success-soft);color:var(--success);font-size:.82rem}
+    .section-head p strong{color:var(--ink)}
+    .pricing-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .price-card{padding:24px 22px}
+    .price-card.free{border-color:color-mix(in srgb,var(--copper) 42%, var(--line));background:linear-gradient(168deg,var(--surface),color-mix(in srgb,var(--surface) 86%, var(--copper-soft)))}
+    .free-badge{background:var(--copper-soft);color:var(--copper-strong);border:1px solid color-mix(in srgb,var(--copper) 34%, var(--line));border-radius:999px;padding:5px 9px;font-size:.74rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+    .price-card.free li::before{color:var(--copper)}
+    @media (max-width:1180px){
+      .pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .price-card.featured{transform:none}
+      .price-card.featured:hover{transform:translateY(-5px)}
+    }
+    @media (max-width:760px){.pricing-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6V11c0 4.6-2.9 7.9-7 10-4.1-2.1-7-5.4-7-10V5.6L12 3z"/><path d="m9 11.8 2.1 2.1L15.4 9.6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15.5v-4.7a6 6 0 1 0-12 0v4.7L4 19h16l-2-3.5z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 12V7.5"/><path d="M12 7.5V12l3.2 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.2 15.4 2 2 3.8-3.8"/></symbol>
+  </svg>
+  <a class="skip" href="#demo">Skip to the demo</a>
+  <div class="page">
+    <nav class="topnav" aria-label="Page">
+      <p class="nav-note"><span class="pole-dot" aria-hidden="true"></span> For salons, barbers &amp; clinics</p>
+      <div class="nav-links">
+        <a href="#calculator">Loss calculator</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#demo">Try the demo</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="pill">Appointment booking + no-show protection</p>
+          <h1>Empty chairs shouldn’t be a <em>business expense.</em></h1>
+          <p class="lede"><strong>BookedSolid</strong> gives clients a fast way to book, asks for a deposit before the chair is held, sends reminders at the moments people actually act, and remembers who keeps disappearing.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">Open the working demo</a>
+            <a class="btn btn-secondary" href="#pricing">See pricing</a>
+          </div>
+          <p class="hero-free">Start free — no payment required, no card needed</p>
+          <ul class="hero-points">
+            <li><span class="icon-badge"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><strong>Deposit to book</strong> A card commitment before prime time leaves the calendar.</li>
+            <li><span class="icon-badge copper"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><strong>Three useful reminders</strong> Confirmation, 24 hours before, and a final 2-hour nudge.</li>
+            <li><span class="icon-badge"><svg aria-hidden="true"><use href="#i-history"/></svg></span><strong>Client memory</strong> No-shows and late cancels follow the client, not the front desk.</li>
+          </ul>
+        </div>
+
+        <div class="calculator" id="calculator" aria-labelledby="calculator-title">
+          <p class="eyebrow">No-show loss calculator</p>
+          <h2 id="calculator-title">What are empty chairs costing you?</h2>
+          <div class="calc-control">
+            <div class="calc-label">
+              <label for="calcAppointments">Appointments each week</label>
+              <output id="calcAppointmentsOut" for="calcAppointments">120</output>
+            </div>
+            <input id="calcAppointments" type="range" min="20" max="320" step="5" value="120" />
+          </div>
+          <div class="calc-control">
+            <div class="calc-label">
+              <label for="calcTicket">Average ticket</label>
+              <output id="calcTicketOut" for="calcTicket">$55</output>
+            </div>
+            <input id="calcTicket" type="range" min="20" max="220" step="5" value="55" />
+          </div>
+          <div class="calc-control">
+            <div class="calc-label">
+              <label for="calcRate">No-show rate</label>
+              <output id="calcRateOut" for="calcRate">12%</output>
+            </div>
+            <input id="calcRate" type="range" min="2" max="30" step="1" value="12" />
+          </div>
+          <div class="calc-results" aria-live="polite">
+            <div class="calc-result"><span>Revenue lost each month</span><strong id="lostMonth">$3,432</strong></div>
+            <div class="calc-result"><span>Revenue lost each year</span><strong id="lostYear">$41,184</strong></div>
+            <div class="calc-result wide"><span>If no-shows fell by half, the annual difference would be</span><strong id="recoveredYear">$20,592</strong></div>
+          </div>
+          <p class="small-note">Your numbers, your math. The last line is a scenario, not a promise — it simply shows what cutting no-shows in half would be worth.</p>
+        </div>
+      </section>
+
+      <section class="principles" aria-label="How BookedSolid protects the calendar">
+        <article class="principle">
+          <div class="principle-top"><span class="icon-badge"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="principle-number">01</span></div>
+          <h2>Deposits that mean business</h2>
+          <p>Set a deposit by service. New clients commit up front, and repeat no-shows can be moved to full prepay automatically.</p>
+        </article>
+        <article class="principle">
+          <div class="principle-top"><span class="icon-badge copper"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><span class="principle-number">02</span></div>
+          <h2>Reminders with an exit ramp</h2>
+          <p>Every reminder makes confirming or rescheduling easier than ghosting, so cancelled time has a chance to be sold again.</p>
+        </article>
+        <article class="principle">
+          <div class="principle-top"><span class="icon-badge"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="principle-number">03</span></div>
+          <h2>Know the risk before Saturday</h2>
+          <p>Reliability history, unpaid deposits, and at-risk bookings are visible while there is still time to protect the day.</p>
+        </article>
+      </section>
+
+      <section class="section" id="demo">
+        <div class="section-head">
+          <h2>Try the shop floor, not a screenshot.</h2>
+          <p>This is a working sample barbershop. Change the day, book a chair, inspect client history, adjust reminders, and rewrite the cancellation policy. Nothing is saved after you refresh.</p>
+        </div>
+
+        <div class="demo-shell">
+          <aside class="demo-rail">
+            <div class="shop-card">
+              <div class="shop-mark" aria-hidden="true">F&amp;Co</div>
+              <div>
+                <h3>Fade &amp; Co. Barbershop</h3>
+                <p>Sample shop · 4 chairs · 9 AM–6 PM</p>
+              </div>
+            </div>
+            <div class="demo-badge">Session-only demo — sample people, sample money, refresh resets everything.</div>
+            <nav class="demo-tabs" aria-label="BookedSolid demo">
+              <button class="demo-tab is-active" type="button" data-panel="schedule" aria-current="page"><strong>Schedule</strong><span>Day view by chair</span></button>
+              <button class="demo-tab" type="button" data-panel="book"><strong>Book</strong><span>Service, deposit &amp; time</span></button>
+              <button class="demo-tab" type="button" data-panel="clients"><strong>Clients</strong><span>Reliability history</span></button>
+              <button class="demo-tab" type="button" data-panel="reminders"><strong>Reminders</strong><span>Confirmation, 24h, 2h</span></button>
+              <button class="demo-tab" type="button" data-panel="insights"><strong>Policy &amp; stats</strong><span>Rules and no-show rate</span></button>
+              <button class="demo-tab" type="button" data-panel="plugins"><strong>Plugins</strong><span>Calendar, payments &amp; more</span></button>
+            </nav>
+            <div class="rail-policy">
+              <p>HOUSE POLICY</p>
+              <strong id="railPolicyTitle">Deposit to book</strong>
+              <span id="railPolicyText">Free rescheduling until 12 hours before. Late cancels and no-shows forfeit the deposit.</span>
+            </div>
+          </aside>
+
+          <div class="demo-main">
+            <section class="panel is-active" id="panel-schedule" aria-labelledby="scheduleTitle">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Calendar / day view</p>
+                  <h3 id="scheduleTitle">Today at Fade &amp; Co.</h3>
+                  <p class="panel-sub" id="scheduleSubtitle"></p>
+                </div>
+                <label class="field compact">Chair
+                  <select id="barberFilter"></select>
+                </label>
+              </div>
+              <div class="date-strip" id="dateStrip" aria-label="Choose a day"></div>
+              <div class="stat-row" id="scheduleStats"></div>
+              <div class="schedule-board" id="scheduleBoard"></div>
+              <p class="legend"><strong>At-risk</strong> means the deposit is still due or the client has two or more previous no-shows. Open time stays visible so the front desk can fill it.</p>
+            </section>
+
+            <section class="panel" id="panel-book" aria-labelledby="bookTitle">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Book appointment</p>
+                  <h3 id="bookTitle">Hold the chair properly.</h3>
+                  <p class="panel-sub">Availability checks the sample calendar, service length, and the client’s history before it calculates the deposit.</p>
+                </div>
+              </div>
+              <form id="bookingForm" novalidate>
+                <div class="booking-layout">
+                  <div>
+                    <fieldset>
+                      <legend><span>1</span>Choose a service</legend>
+                      <div class="service-grid" id="serviceGrid"></div>
+                    </fieldset>
+
+                    <div class="form-grid">
+                      <label class="field">Barber
+                        <select id="bookingBarber"></select>
+                      </label>
+                      <label class="field">Date
+                        <select id="bookingDate"></select>
+                      </label>
+                    </div>
+
+                    <fieldset>
+                      <legend><span>2</span>Pick an open time</legend>
+                      <div class="time-slots" id="timeSlots"></div>
+                      <p class="slot-note" id="slotNote"></p>
+                    </fieldset>
+
+                    <div class="form-grid one">
+                      <label class="field">Client
+                        <select id="bookingClient"></select>
+                      </label>
+                    </div>
+                    <div class="form-grid" id="newClientFields" hidden>
+                      <label class="field">New client name
+                        <input id="newClientName" type="text" autocomplete="name" placeholder="Alex Morgan" />
+                      </label>
+                      <label class="field">Mobile number
+                        <input id="newClientPhone" type="tel" autocomplete="tel" placeholder="(555) 014-2200" />
+                      </label>
+                    </div>
+                    <div class="client-flag" id="clientFlag"></div>
+                  </div>
+                  <aside class="booking-summary" id="bookingSummary" aria-live="polite"></aside>
+                </div>
+              </form>
+              <div class="success" id="bookingSuccess" hidden></div>
+            </section>
+
+            <section class="panel" id="panel-clients" aria-labelledby="clientsTitle">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Client list</p>
+                  <h3 id="clientsTitle">The calendar remembers.</h3>
+                  <p class="panel-sub">Reliable clients get an easy booking. Repeat no-shows meet a firmer policy before they take another prime slot.</p>
+                </div>
+              </div>
+              <div class="controls">
+                <label class="field">Search clients
+                  <input id="clientSearch" type="search" placeholder="Name, phone, or note" />
+                </label>
+                <label class="field">Show
+                  <select id="clientFilter">
+                    <option value="all">Everyone</option>
+                    <option value="reliable">Reliable</option>
+                    <option value="watch">Watch list</option>
+                    <option value="deposit">Deposit required</option>
+                    <option value="new">New clients</option>
+                  </select>
+                </label>
+              </div>
+              <div class="stat-row" id="clientSummary"></div>
+              <div class="client-grid" id="clientGrid"></div>
+            </section>
+
+            <section class="panel" id="panel-reminders" aria-labelledby="remindersTitle">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Reminder schedule</p>
+                  <h3 id="remindersTitle">Three chances to show up.</h3>
+                  <p class="panel-sub">Turn SMS and email on or off for each message. In this demo the queue is simulated; a live shop connects its messaging provider.</p>
+                </div>
+              </div>
+              <div class="reminder-layout">
+                <div>
+                  <div class="cadence" id="reminderCadence"></div>
+                  <h4 class="subhead">Upcoming reminder queue</h4>
+                  <div class="queue" id="reminderQueue"></div>
+                </div>
+                <aside class="phone-wrap" aria-label="Reminder message preview">
+                  <div class="template-tabs" id="templateTabs"></div>
+                  <div class="phone">
+                    <div class="phone-screen">
+                      <div class="phone-top"><span>9:41</span><span>BookedSolid</span></div>
+                      <div class="phone-shop">
+                        <div class="avatar" aria-hidden="true">F&amp;Co</div>
+                        <strong>Fade &amp; Co. Barbershop</strong>
+                        <span>Appointment messages</span>
+                      </div>
+                      <div class="message" id="messagePreview"></div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </section>
+
+            <section class="panel" id="panel-insights" aria-labelledby="insightsTitle">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Policy &amp; stats</p>
+                  <h3 id="insightsTitle">Rules clients can understand.</h3>
+                  <p class="panel-sub">Adjust the policy and watch the booking deposit, reminder copy, and house rules update together.</p>
+                </div>
+              </div>
+              <div class="stat-row" id="insightStats"></div>
+              <div class="insights-layout">
+                <section class="chart-card" aria-labelledby="chartTitle">
+                  <h4 id="chartTitle">No-show rate, last 8 weeks</h4>
+                  <p>Sample shop history after deposits and reminders were introduced.</p>
+                  <div class="chart" id="noShowChart" role="img" aria-label="Bar chart showing the sample no-show rate falling from 14.2 percent to 7.1 percent over eight weeks"></div>
+                  <p class="small-note">Demo data only. Your shop’s result depends on clientele, policy, pricing, and how consistently the rules are enforced.</p>
+                </section>
+                <section class="policy-card" aria-labelledby="policyTitle">
+                  <h4 id="policyTitle">Deposit &amp; cancellation policy</h4>
+                  <p>Clear enough to show before payment. Firm enough to protect the chair.</p>
+                  <div class="policy-fields">
+                    <label class="field">Who pays a deposit?
+                      <select id="policyDepositRule">
+                        <option value="all">Every online booking</option>
+                        <option value="risk">New and watch-list clients only</option>
+                      </select>
+                    </label>
+                    <label class="field">Free rescheduling until
+                      <select id="policyWindow">
+                        <option value="4">4 hours before</option>
+                        <option value="12" selected>12 hours before</option>
+                        <option value="24">24 hours before</option>
+                        <option value="48">48 hours before</option>
+                      </select>
+                    </label>
+                    <label class="field">Late-arrival grace period
+                      <select id="policyGrace">
+                        <option value="5">5 minutes</option>
+                        <option value="10" selected>10 minutes</option>
+                        <option value="15">15 minutes</option>
+                      </select>
+                    </label>
+                    <label class="field">After two no-shows
+                      <select id="policyRepeat">
+                        <option value="full">Full service prepay</option>
+                        <option value="double">Double deposit</option>
+                        <option value="approval">Manager approval</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="policy-statement" id="policyStatement"></div>
+                </section>
+              </div>
+              <div class="policy-details" id="policyDetails"></div>
+            </section>
+
+            <section class="panel" id="panel-plugins" aria-labelledby="pluginsTitle">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Plugins &amp; integrations</p>
+                  <h3 id="pluginsTitle">Plug in the tools you already run.</h3>
+                  <p class="panel-sub">Flip a switch to see what each connection would do for the sample shop. This is a simulation — no accounts are linked, no credentials are asked for, and nothing leaves this page.</p>
+                </div>
+              </div>
+              <div class="plugin-bar">
+                <div>
+                  <strong id="pluginCount">3 of 10 connected</strong>
+                  <p id="pluginBarNote">Sample connections for Fade &amp; Co. In a live setup you authorize each tool with your own account.</p>
+                </div>
+                <button class="btn btn-primary" type="button" id="runSync">Run simulated sync</button>
+              </div>
+              <div class="plugin-grid" id="pluginGrid"></div>
+              <div class="sync-log-card">
+                <h4>Sync log</h4>
+                <p>Simulated activity, newest first. Refreshing the page resets every switch and this log.</p>
+                <ul class="sync-log" id="syncLog" aria-live="polite"></ul>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="day-one" aria-labelledby="day-one-title">
+        <div>
+          <p class="eyebrow">What changes first</p>
+          <h2 id="day-one-title">Less chasing. Fewer awkward calls.</h2>
+        </div>
+        <div class="change-list">
+          <div class="change">
+            <strong>At booking</strong>
+            <p>The client sees the price, deposit, and cancellation rule before the appointment exists. No policy is buried in a PDF.</p>
+          </div>
+          <div class="change">
+            <strong>The day before</strong>
+            <p>A reminder gives uncertain clients a clean way to reschedule while the slot can still be offered to somebody else.</p>
+          </div>
+          <div class="change">
+            <strong>When someone ghosts</strong>
+            <p>The deposit rule is already agreed, the history is recorded, and the next booking can require stronger commitment.</p>
+          </div>
+          <div class="change">
+            <strong>At the front desk</strong>
+            <p>Staff stop relying on memory. The day view shows unpaid deposits and risky bookings before the chair goes empty.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="integrations">
+        <div class="integrations-layout">
+          <div>
+            <p class="eyebrow">Best-quality plugins</p>
+            <h2>Your calendar, till, and inbox — already speaking.</h2>
+            <p class="intro">BookedSolid is designed to sit on top of the tools a shop already trusts, instead of asking you to replace them. Connect a calendar so chairs never double-book, a payment processor so deposits are real, and messaging so reminders arrive where clients actually look.</p>
+            <button class="btn btn-primary" type="button" data-open-panel="plugins">Try the connect switches</button>
+            <p class="integrations-note">Demo connections are simulated. A live installation authorizes your own accounts during setup; product names belong to their owners, and no affiliation or endorsement is implied.</p>
+          </div>
+          <div class="integration-rows">
+            <div class="integration-row">
+              <h3>Calendars</h3>
+              <div><div class="integration-names"><span class="chip">Google Calendar</span><span class="chip">Outlook Calendar</span></div>
+              <p>Two-way sync per chair: bookings, time off, and personal blocks stay in step, so an online client can never take a slot that is already gone.</p></div>
+            </div>
+            <div class="integration-row">
+              <h3>Payments</h3>
+              <div><div class="integration-names"><span class="chip">Stripe</span><span class="chip">Square</span></div>
+              <p>Deposits and full prepay by card at booking, applied to the final bill — and forfeited by the policy the client agreed to, not by an awkward phone call.</p></div>
+            </div>
+            <div class="integration-row">
+              <h3>Messages</h3>
+              <div><div class="integration-names"><span class="chip">Twilio SMS</span><span class="chip">WhatsApp</span></div>
+              <p>The confirmation, 24-hour, and 2-hour reminders delivered by text or WhatsApp, each with a confirm-or-reschedule path built in.</p></div>
+            </div>
+            <div class="integration-row">
+              <h3>Social booking</h3>
+              <div><div class="integration-names"><span class="chip">Instagram</span><span class="chip">Facebook</span></div>
+              <p>A “Book now” path from the profile and page where clients already find you, landing on the same deposit-protected calendar.</p></div>
+            </div>
+            <div class="integration-row">
+              <h3>Automation &amp; CRM</h3>
+              <div><div class="integration-names"><span class="chip">Zapier</span><span class="chip">HubSpot</span></div>
+              <p>New bookings, no-shows, and deposits can trigger your other tools, and client history can flow into your CRM without retyping a thing.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="section-head">
+          <h2>Priced like a tool, not a tax.</h2>
+          <p><strong>Start free — no payment required, no card needed.</strong> Get your first chair booking online for $0, then upgrade to very low, affordable plans from just $9 a month when you want deposits, reminders, and the whole shop. Payment processing and message fees depend on the providers connected during live setup.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card free">
+            <div class="plan-name"><h3>Free</h3><span class="free-badge">No card needed</span></div>
+            <div class="price"><strong>$0</strong><span>/ month</span></div>
+            <p class="plan-desc">Start free — no payment required, no card needed. For getting your first chair booking online.</p>
+            <ul>
+              <li>1 provider or chair</li>
+              <li>Online booking page</li>
+              <li>Appointment calendar</li>
+              <li>Client list and booking history</li>
+              <li>Upgrade only when you are ready</li>
+            </ul>
+            <a class="btn btn-primary" href="#demo">Start free</a>
+          </article>
+          <article class="price-card">
+            <div class="plan-name"><h3>Solo</h3></div>
+            <div class="price"><strong>$9</strong><span>/ month</span></div>
+            <p class="plan-desc">For an independent barber, stylist, therapist, or practitioner.</p>
+            <ul>
+              <li>1 provider or chair</li>
+              <li>Online booking page</li>
+              <li>Service deposits and cancellation rules</li>
+              <li>Confirmation, 24-hour, and 2-hour reminders</li>
+              <li>Client no-show history</li>
+            </ul>
+            <a class="btn btn-secondary" href="#demo">Try Solo in the demo</a>
+          </article>
+          <article class="price-card featured">
+            <div class="plan-name"><h3>Shop</h3><span class="popular">Most useful</span></div>
+            <div class="price"><strong>$19</strong><span>/ month</span></div>
+            <p class="plan-desc">For a barbershop, salon, studio, or small clinic with a team calendar.</p>
+            <ul>
+              <li>Up to 8 providers or chairs</li>
+              <li>Everything in Solo</li>
+              <li>Day view by team member</li>
+              <li>Reliability scores and watch list</li>
+              <li>Repeat no-show prepay rules</li>
+              <li>No-show and deposit reporting</li>
+            </ul>
+            <a class="btn" href="#demo">Try the shop demo</a>
+          </article>
+          <article class="price-card">
+            <div class="plan-name"><h3>Multi-location</h3></div>
+            <div class="price"><strong>$39</strong><span>/ month</span></div>
+            <p class="plan-desc">For owners who need the same booking discipline across locations.</p>
+            <ul>
+              <li>Multiple locations</li>
+              <li>Everything in Shop</li>
+              <li>Location-level policies and services</li>
+              <li>Central no-show reporting</li>
+              <li>Manager roles and permissions</li>
+              <li>Priority setup support</li>
+            </ul>
+            <a class="btn btn-secondary" href="#demo">Explore the workflow</a>
+          </article>
+        </div>
+        <p class="pricing-note">Free means free: no payment required and no card on file, so there is nothing to auto-charge. The demo does not take payment or send messages. A live installation connects the shop’s payment processor, SMS/email provider, services, staff, and real calendar.</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="faq-layout">
+          <div>
+            <p class="eyebrow">Questions owners ask</p>
+            <h2>Before the deposit goes live.</h2>
+          </div>
+          <div class="faq-list">
+            <details open>
+              <summary>Is it really free to start?</summary>
+              <p>Yes. The Free plan is $0 — start free, no payment required, no card needed, so there is no card on file and nothing that can auto-charge you later. You only pay if you choose to upgrade: Solo at $9 a month for deposits and reminders, Shop at $19 for a team calendar, or Multi-location at $39. Client deposits are separate — those are what your clients pay your shop once you turn deposits on.</p>
+            </details>
+            <details>
+              <summary>Will deposits scare good clients away?</summary>
+              <p>They can if the rule feels hidden or excessive. BookedSolid shows the deposit beside the service, applies it to the final bill, and can limit deposits to new or watch-list clients. Reliable regulars do not have to be treated like strangers.</p>
+            </details>
+            <details>
+              <summary>What happens when a client needs to reschedule?</summary>
+              <p>The reminder includes a reschedule path. Inside the free-change window, the deposit moves with the appointment. After the cutoff, the shop’s stated late-cancellation rule applies.</p>
+            </details>
+            <details>
+              <summary>How are repeat no-shows handled?</summary>
+              <p>The client history records no-shows and late cancels. After two no-shows, the shop can require full prepay, a double deposit, or manager approval before another prime slot is held.</p>
+            </details>
+            <details>
+              <summary>Does this work outside barbershops?</summary>
+              <p>Yes. The sample is a barbershop, but the same model fits salons, nail studios, tattoo artists, massage practices, dental and aesthetic clinics, consultants, and any business selling time.</p>
+            </details>
+            <details>
+              <summary>Is the demo using real clients or real money?</summary>
+              <p>No. Fade &amp; Co., its clients, appointments, deposits, and statistics are sample data. Bookings you make exist only in this browser session and disappear when the page refreshes.</p>
+            </details>
+            <details>
+              <summary>What does a live setup need?</summary>
+              <p>The business’s services, staff hours, cancellation policy, payment processor, and SMS/email provider. Then the booking page can be linked from Google, Instagram, the shop website, or a QR code at the front desk.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div>
+          <h2>Your next no-show already has a price.</h2>
+          <p>Start free — no payment required, no card needed. Run the calculator, book a sample chair, and see how a deposit changes the conversation before the appointment is missed.</p>
+        </div>
+        <div class="final-actions">
+          <a class="btn btn-primary" href="#demo">Open the demo</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/tope-b-47b53a2a5/" target="_blank" rel="noopener">Talk to Tope</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>BookedSolid demo · Sample data only · No bookings or payments are processed here.</p>
+      <p>Built by <a href="https://www.linkedin.com/in/tope-b-47b53a2a5/" target="_blank" rel="noopener">Tope Badejo</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      "use strict";
+
+      var services = [
+        {id:"signature", name:"Signature Cut", duration:45, price:45, deposit:15, desc:"Consultation, precision cut, wash and style."},
+        {id:"fade", name:"Skin Fade", duration:50, price:50, deposit:15, desc:"Detailed fade, line-up and finished style."},
+        {id:"beard", name:"Beard Sculpt", duration:30, price:30, deposit:10, desc:"Shape, razor detail, oils and hot towel."},
+        {id:"cut-beard", name:"Cut + Beard", duration:75, price:70, deposit:20, desc:"The full reset: cut, beard sculpt and style."},
+        {id:"shave", name:"Hot Towel Shave", duration:45, price:55, deposit:20, desc:"Traditional shave with hot towels and balm."},
+        {id:"kids", name:"Kids Cut", duration:30, price:32, deposit:10, desc:"Patient, clean cut for clients under 12."}
+      ];
+
+      var barbers = [
+        {id:"marcus", name:"Marcus Reed", role:"Owner · Master barber", initials:"MR", tone:""},
+        {id:"jae", name:"Jae Park", role:"Fades · Texture", initials:"JP", tone:"copper"},
+        {id:"luis", name:"Luis Ortega", role:"Beards · Shaves", initials:"LO", tone:"gold"},
+        {id:"tanya", name:"Tanya Brooks", role:"Precision cuts", initials:"TB", tone:""}
+      ];
+
+      var clients = [
+        {id:"andre", name:"Andre Collins", phone:"(555) 014-1102", visits:18, noShows:0, lateCancels:1, lastVisit:"2 weeks ago", notes:"Prefers Marcus. Usually books the first Saturday slot."},
+        {id:"maya", name:"Maya Thompson", phone:"(555) 014-1188", visits:12, noShows:0, lateCancels:0, lastVisit:"Last week", notes:"Always confirms the day-before reminder."},
+        {id:"jordan", name:"Jordan Ellis", phone:"(555) 014-1214", visits:9, noShows:2, lateCancels:1, lastVisit:"5 weeks ago", notes:"Missed two Saturday appointments without calling."},
+        {id:"priya", name:"Priya Nair", phone:"(555) 014-1261", visits:15, noShows:0, lateCancels:0, lastVisit:"3 weeks ago", notes:"Reliable regular. Prefers a quieter morning chair."},
+        {id:"chris", name:"Chris Donovan", phone:"(555) 014-1307", visits:7, noShows:1, lateCancels:2, lastVisit:"4 weeks ago", notes:"Work schedule changes often; deposit recommended."},
+        {id:"samir", name:"Samir Haddad", phone:"(555) 014-1350", visits:21, noShows:0, lateCancels:1, lastVisit:"Last week", notes:"Long-time cut and beard client."},
+        {id:"elena", name:"Elena Rossi", phone:"(555) 014-1409", visits:10, noShows:0, lateCancels:0, lastVisit:"2 weeks ago", notes:"Books ahead and reschedules early when needed."},
+        {id:"tyler", name:"Tyler Brooks", phone:"(555) 014-1466", visits:5, noShows:3, lateCancels:1, lastVisit:"7 weeks ago", notes:"Three no-shows. Full prepay before prime time."},
+        {id:"nina", name:"Nina Park", phone:"(555) 014-1511", visits:14, noShows:0, lateCancels:1, lastVisit:"Last week", notes:"Prefers Jae for texture work."},
+        {id:"omar", name:"Omar Farouk", phone:"(555) 014-1574", visits:8, noShows:1, lateCancels:0, lastVisit:"3 weeks ago", notes:"One missed visit after a flight delay."},
+        {id:"grace", name:"Grace Liu", phone:"(555) 014-1620", visits:11, noShows:0, lateCancels:0, lastVisit:"2 weeks ago", notes:"Consistent weekday client."},
+        {id:"noah", name:"Noah Bennett", phone:"(555) 014-1683", visits:6, noShows:0, lateCancels:1, lastVisit:"4 weeks ago", notes:"Newer regular; building a good record."},
+        {id:"fatima", name:"Fatima Ali", phone:"(555) 014-1739", visits:13, noShows:0, lateCancels:0, lastVisit:"Last week", notes:"Prefers Tanya and books two visits ahead."},
+        {id:"leo", name:"Leo Martins", phone:"(555) 014-1792", visits:9, noShows:1, lateCancels:0, lastVisit:"6 weeks ago", notes:"Hot towel shave client. Needs the 2-hour nudge."}
+      ];
+
+      var appointmentSeed = [
+        [0,540,"andre","signature","marcus","confirmed"], [0,600,"jordan","fade","marcus","deposit-due"],
+        [0,690,"samir","cut-beard","marcus","confirmed"], [0,840,"tyler","signature","marcus","confirmed"],
+        [0,570,"maya","fade","jae","confirmed"], [0,660,"nina","signature","jae","confirmed"],
+        [0,780,"chris","fade","jae","deposit-due"], [0,900,"omar","beard","jae","confirmed"],
+        [0,540,"leo","shave","luis","confirmed"], [0,630,"noah","beard","luis","confirmed"],
+        [0,720,"fatima","signature","luis","confirmed"], [0,570,"priya","signature","tanya","confirmed"],
+        [0,660,"elena","signature","tanya","confirmed"], [0,810,"grace","signature","tanya","confirmed"],
+
+        [1,570,"grace","signature","marcus","confirmed"], [1,660,"chris","cut-beard","marcus","confirmed"],
+        [1,840,"nina","fade","marcus","confirmed"], [1,600,"tyler","fade","jae","deposit-due"],
+        [1,720,"andre","signature","jae","confirmed"], [1,930,"fatima","signature","jae","confirmed"],
+        [1,540,"samir","shave","luis","confirmed"], [1,690,"omar","beard","luis","confirmed"],
+        [1,840,"leo","cut-beard","luis","confirmed"], [1,600,"maya","signature","tanya","confirmed"],
+        [1,780,"priya","signature","tanya","confirmed"], [1,960,"elena","signature","tanya","confirmed"],
+
+        [2,600,"noah","signature","marcus","confirmed"], [2,780,"jordan","signature","marcus","confirmed"],
+        [2,570,"elena","fade","jae","confirmed"], [2,720,"samir","signature","jae","confirmed"],
+        [2,900,"grace","signature","jae","confirmed"], [2,660,"andre","beard","luis","confirmed"],
+        [2,870,"chris","shave","luis","deposit-due"], [2,540,"fatima","signature","tanya","confirmed"],
+        [2,750,"nina","signature","tanya","confirmed"], [2,900,"maya","signature","tanya","confirmed"],
+
+        [3,540,"priya","signature","marcus","confirmed"], [3,690,"leo","cut-beard","marcus","confirmed"],
+        [3,900,"omar","fade","marcus","confirmed"], [3,630,"grace","signature","jae","confirmed"],
+        [3,840,"tyler","signature","jae","confirmed"], [3,570,"jordan","beard","luis","confirmed"],
+        [3,780,"samir","shave","luis","confirmed"], [3,660,"andre","signature","tanya","confirmed"],
+        [3,870,"nina","signature","tanya","confirmed"],
+
+        [4,600,"maya","signature","marcus","confirmed"], [4,780,"fatima","signature","marcus","confirmed"],
+        [4,540,"noah","fade","jae","confirmed"], [4,720,"elena","signature","jae","confirmed"],
+        [4,900,"chris","fade","jae","deposit-due"], [4,660,"tyler","beard","luis","confirmed"],
+        [4,840,"grace","signature","luis","confirmed"], [4,570,"samir","signature","tanya","confirmed"],
+        [4,780,"priya","signature","tanya","confirmed"],
+
+        [5,570,"andre","cut-beard","marcus","confirmed"], [5,720,"nina","signature","marcus","confirmed"],
+        [5,900,"leo","shave","marcus","confirmed"], [5,600,"priya","signature","jae","confirmed"],
+        [5,810,"omar","fade","jae","confirmed"], [5,540,"chris","beard","luis","confirmed"],
+        [5,750,"maya","signature","luis","confirmed"], [5,660,"grace","signature","tanya","confirmed"],
+        [5,840,"fatima","signature","tanya","confirmed"],
+
+        [6,600,"elena","signature","marcus","confirmed"], [6,780,"samir","cut-beard","marcus","confirmed"],
+        [6,570,"jordan","fade","jae","deposit-due"], [6,750,"noah","signature","jae","confirmed"],
+        [6,660,"fatima","signature","luis","confirmed"], [6,840,"andre","shave","luis","confirmed"],
+        [6,540,"tyler","signature","tanya","confirmed"], [6,720,"maya","signature","tanya","confirmed"],
+        [6,900,"priya","signature","tanya","confirmed"]
+      ];
+
+      var reminderTypes = [
+        {id:"confirmation", short:"Now", title:"Booking confirmation", timing:"Immediately after booking", desc:"Service, provider, deposit paid, address, and the cancellation rule in plain language."},
+        {id:"day", short:"24h", title:"Day-before reminder", timing:"24 hours before", desc:"The useful one: confirm, reschedule, or release the slot while it can still be sold."},
+        {id:"two", short:"2h", title:"Final nudge", timing:"2 hours before", desc:"A short arrival message with the grace period and directions."}
+      ];
+
+      var state = {
+        selectedDay:0,
+        barberFilter:"all",
+        booking:{serviceId:"signature", barberId:"marcus", dayOffset:1, start:null, clientId:"maya"},
+        bookingError:"",
+        selectedTemplate:"confirmation",
+        channels:{
+          confirmation:{sms:true,email:true},
+          day:{sms:true,email:false},
+          two:{sms:true,email:false}
+        },
+        policy:{depositRule:"all", window:12, grace:10, repeat:"full"}
+      };
+
+      var today = new Date();
+      today.setHours(12,0,0,0);
+      var money = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+      var weekdayLong = new Intl.DateTimeFormat("en-US",{weekday:"long"});
+      var weekdayShort = new Intl.DateTimeFormat("en-US",{weekday:"short"});
+      var monthShort = new Intl.DateTimeFormat("en-US",{month:"short"});
+      var dateLong = new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric"});
+      var dateMedium = new Intl.DateTimeFormat("en-US",{weekday:"short",month:"short",day:"numeric"});
+
+      function $(selector, root){ return (root || document).querySelector(selector); }
+      function $$(selector, root){ return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
+      function byId(list,id){ return list.find(function(item){ return item.id === id; }); }
+      function serviceById(id){ return byId(services,id); }
+      function barberById(id){ return byId(barbers,id); }
+      function clientById(id){ return byId(clients,id); }
+      function escapeHtml(value){
+        return String(value == null ? "" : value).replace(/[&<>"']/g,function(ch){
+          return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[ch];
+        });
+      }
+      function dateForOffset(offset){
+        var d = new Date(today);
+        d.setDate(d.getDate() + Number(offset));
+        return d;
+      }
+      function formatTime(minutes){
+        var h = Math.floor(minutes / 60);
+        var m = minutes % 60;
+        var suffix = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+        return h + ":" + String(m).padStart(2,"0") + " " + suffix;
+      }
+      function initials(name){
+        return name.trim().split(/\s+/).slice(0,2).map(function(part){ return part.charAt(0).toUpperCase(); }).join("") || "New";
+      }
+      function clientStatus(client){
+        if(!client || client.visits === 0) return {key:"new", label:"New client"};
+        if(client.noShows >= 2) return {key:"deposit", label:"Deposit required"};
+        if(client.noShows === 1 || client.lateCancels >= 2) return {key:"watch", label:"Watch list"};
+        return {key:"reliable", label:"Reliable"};
+      }
+      function reliability(client){
+        if(!client || client.visits === 0) return null;
+        return Math.max(32, Math.min(100, 100 - client.noShows * 17 - client.lateCancels * 6));
+      }
+      function isAtRisk(appointment){
+        var client = clientById(appointment.clientId);
+        return appointment.status === "deposit-due" || (client && client.noShows >= 2);
+      }
+      function appointmentDate(appointment){
+        var d = dateForOffset(appointment.dayOffset);
+        d.setHours(Math.floor(appointment.start / 60), appointment.start % 60, 0, 0);
+        return d;
+      }
+      function statCard(label,value,note){
+        return '<div class="stat-card"><span>' + escapeHtml(label) + '</span><strong>' + escapeHtml(value) + '</strong><small>' + escapeHtml(note) + '</small></div>';
+      }
+
+      var appointments = appointmentSeed.map(function(row,index){
+        var service = serviceById(row[3]);
+        var client = clientById(row[2]);
+        var paid = row[5] === "deposit-due" ? 0 : (client && client.noShows >= 2 ? service.price : service.deposit);
+        return {
+          id:"sample-" + index,
+          dayOffset:row[0],
+          start:row[1],
+          clientId:row[2],
+          serviceId:row[3],
+          barberId:row[4],
+          status:row[5],
+          depositPaid:paid
+        };
+      });
+
+      function updateCalculator(){
+        var appts = Number($("#calcAppointments").value);
+        var ticket = Number($("#calcTicket").value);
+        var rate = Number($("#calcRate").value);
+        var annual = appts * ticket * (rate / 100) * 52;
+        $("#calcAppointmentsOut").textContent = appts;
+        $("#calcTicketOut").textContent = money.format(ticket);
+        $("#calcRateOut").textContent = rate + "%";
+        $("#lostMonth").textContent = money.format(annual / 12);
+        $("#lostYear").textContent = money.format(annual);
+        $("#recoveredYear").textContent = money.format(annual / 2);
+      }
+
+      function activatePanel(name, focusPanel){
+        $$(".demo-tab").forEach(function(tab){
+          var active = tab.dataset.panel === name;
+          tab.classList.toggle("is-active",active);
+          if(active) tab.setAttribute("aria-current","page"); else tab.removeAttribute("aria-current");
+        });
+        $$(".panel").forEach(function(panel){
+          panel.classList.toggle("is-active",panel.id === "panel-" + name);
+        });
+        if(focusPanel){
+          var panel = $("#panel-" + name);
+          if(panel) panel.scrollIntoView({behavior:"smooth",block:"start"});
+        }
+      }
+
+      function populateControls(){
+        $("#barberFilter").innerHTML = '<option value="all">All four chairs</option>' + barbers.map(function(b){
+          return '<option value="' + b.id + '">' + escapeHtml(b.name) + '</option>';
+        }).join("");
+        $("#bookingBarber").innerHTML = barbers.map(function(b){
+          return '<option value="' + b.id + '">' + escapeHtml(b.name) + ' — ' + escapeHtml(b.role) + '</option>';
+        }).join("");
+        $("#bookingDate").innerHTML = [0,1,2,3,4,5,6].map(function(offset){
+          var label = offset === 0 ? "Today · " : offset === 1 ? "Tomorrow · " : "";
+          return '<option value="' + offset + '">' + label + dateLong.format(dateForOffset(offset)) + '</option>';
+        }).join("");
+        populateClients();
+        $("#bookingBarber").value = state.booking.barberId;
+        $("#bookingDate").value = String(state.booking.dayOffset);
+      }
+
+      function populateClients(){
+        var current = state.booking.clientId;
+        $("#bookingClient").innerHTML = clients.map(function(c){
+          var status = clientStatus(c);
+          return '<option value="' + c.id + '">' + escapeHtml(c.name) + ' — ' + escapeHtml(status.label) + '</option>';
+        }).join("") + '<option value="new">New client…</option>';
+        $("#bookingClient").value = current;
+      }
+
+      function renderDateStrip(){
+        $("#dateStrip").innerHTML = [0,1,2,3,4,5,6].map(function(offset){
+          var d = dateForOffset(offset);
+          var count = appointments.filter(function(a){ return a.dayOffset === offset; }).length;
+          return '<button type="button" class="date-button' + (offset === state.selectedDay ? ' is-selected' : '') + '" data-day="' + offset + '" aria-pressed="' + (offset === state.selectedDay) + '">' +
+            '<span>' + (offset === 0 ? "Today" : weekdayShort.format(d)) + '</span>' +
+            '<strong>' + d.getDate() + '</strong>' +
+            '<small>' + monthShort.format(d) + ' · ' + count + ' booked</small>' +
+          '</button>';
+        }).join("");
+        $$("#dateStrip .date-button").forEach(function(button){
+          button.addEventListener("click",function(){
+            state.selectedDay = Number(button.dataset.day);
+            renderSchedule();
+          });
+        });
+      }
+
+      function renderSchedule(){
+        renderDateStrip();
+        var d = dateForOffset(state.selectedDay);
+        $("#scheduleTitle").textContent = state.selectedDay === 0 ? "Today at Fade & Co." : weekdayLong.format(d) + " at Fade & Co.";
+        $("#scheduleSubtitle").textContent = dateLong.format(d) + " · Sample calendar, 9:00 AM to 6:00 PM. Deposits and risky bookings are visible before the day starts.";
+
+        var visibleBarbers = state.barberFilter === "all" ? barbers : barbers.filter(function(b){ return b.id === state.barberFilter; });
+        var visible = appointments.filter(function(a){
+          return a.dayOffset === state.selectedDay && (state.barberFilter === "all" || a.barberId === state.barberFilter);
+        });
+        var bookedMinutes = visible.reduce(function(sum,a){ return sum + serviceById(a.serviceId).duration; },0);
+        var capacity = visibleBarbers.length * 540;
+        var deposits = visible.reduce(function(sum,a){ return sum + a.depositPaid; },0);
+        var risky = visible.filter(isAtRisk).length;
+        var revenue = visible.reduce(function(sum,a){ return sum + serviceById(a.serviceId).price; },0);
+
+        $("#scheduleStats").innerHTML =
+          statCard("Appointments", String(visible.length), visibleBarbers.length === 1 ? "On this chair" : "Across four chairs") +
+          statCard("Chair time booked", Math.round(bookedMinutes / capacity * 100) + "%", Math.floor(bookedMinutes / 60) + "h " + (bookedMinutes % 60) + "m committed") +
+          statCard("Deposits held", money.format(deposits), "Against " + money.format(revenue) + " in services") +
+          statCard("At-risk bookings", String(risky), risky ? "Deposit due or repeat no-show" : "No warnings for this view");
+
+        var board = $("#scheduleBoard");
+        board.className = "schedule-board" + (visibleBarbers.length === 1 ? " single" : "");
+        board.innerHTML = visibleBarbers.map(function(barber){
+          var items = visible.filter(function(a){ return a.barberId === barber.id; }).sort(function(a,b){ return a.start - b.start; });
+          var cards = items.length ? items.map(function(a){
+            var service = serviceById(a.serviceId);
+            var client = clientById(a.clientId);
+            var risk = isAtRisk(a);
+            var statusLabel = a.status === "deposit-due" ? "Deposit due" : "Confirmed";
+            var riskText = "";
+            if(client && client.noShows >= 2) riskText = client.noShows + " previous no-shows";
+            else if(a.status === "deposit-due") riskText = "Chair is not fully secured";
+            return '<article class="appointment' + (risk ? ' risk' : '') + '">' +
+              '<div class="appointment-top"><time>' + formatTime(a.start) + '–' + formatTime(a.start + service.duration) + '</time>' +
+              '<span class="status ' + a.status + '">' + statusLabel + '</span></div>' +
+              '<h5>' + escapeHtml(service.name) + '</h5>' +
+              '<p>' + escapeHtml(client ? client.name : "Client") + ' · ' + service.duration + ' min</p>' +
+              (riskText ? '<p class="risk-note">' + escapeHtml(riskText) + '</p>' : '') +
+              '<p class="money-line">' + money.format(service.price) + ' service · ' + (a.depositPaid ? money.format(a.depositPaid) + ' held' : 'nothing held') + '</p>' +
+            '</article>';
+          }).join("") : '<div class="empty">No appointments on this chair yet.</div>';
+
+          return '<section class="chair-column" aria-label="' + escapeHtml(barber.name) + ' schedule">' +
+            '<div class="chair-head"><div class="avatar ' + barber.tone + '" aria-hidden="true">' + barber.initials + '</div>' +
+            '<div><h4>' + escapeHtml(barber.name) + '</h4><p>' + escapeHtml(barber.role) + ' · ' + items.length + ' booked</p></div></div>' +
+            cards +
+          '</section>';
+        }).join("");
+      }
+
+      function renderServices(){
+        $("#serviceGrid").innerHTML = services.map(function(service){
+          var selected = service.id === state.booking.serviceId;
+          return '<button type="button" class="service-card' + (selected ? ' is-selected' : '') + '" data-service="' + service.id + '" aria-pressed="' + selected + '">' +
+            '<strong>' + escapeHtml(service.name) + '</strong>' +
+            '<p>' + escapeHtml(service.desc) + '</p>' +
+            '<span class="service-meta"><span class="chip">' + service.duration + ' min</span><span class="chip">' + money.format(service.price) + '</span><span class="chip">' + money.format(service.deposit) + ' deposit</span></span>' +
+          '</button>';
+        }).join("");
+        $$("#serviceGrid .service-card").forEach(function(button){
+          button.addEventListener("click",function(){
+            state.booking.serviceId = button.dataset.service;
+            state.bookingError = "";
+            renderBooking();
+          });
+        });
+      }
+
+      function hasConflict(barberId, dayOffset, start, duration){
+        return appointments.some(function(a){
+          if(a.barberId !== barberId || a.dayOffset !== dayOffset) return false;
+          var existing = serviceById(a.serviceId);
+          return start < a.start + existing.duration && start + duration > a.start;
+        });
+      }
+
+      function renderTimeSlots(){
+        var service = serviceById(state.booking.serviceId);
+        var slots = [];
+        for(var start = 540; start + service.duration <= 1080; start += 30){
+          slots.push({start:start, open:!hasConflict(state.booking.barberId,state.booking.dayOffset,start,service.duration)});
+        }
+        if(state.booking.start !== null && !slots.some(function(s){ return s.start === state.booking.start && s.open; })){
+          state.booking.start = null;
+        }
+        $("#timeSlots").innerHTML = slots.map(function(slot){
+          var selected = slot.start === state.booking.start;
+          return '<button type="button" class="slot' + (selected ? ' is-selected' : '') + '" data-start="' + slot.start + '" ' + (slot.open ? '' : 'disabled') + ' aria-pressed="' + selected + '">' + formatTime(slot.start) + '</button>';
+        }).join("");
+        var open = slots.filter(function(s){ return s.open; }).length;
+        $("#slotNote").textContent = open + " open start times for " + barberById(state.booking.barberId).name + " on " + dateMedium.format(dateForOffset(state.booking.dayOffset)) + ". Crossed-out times conflict with the sample calendar.";
+        $$("#timeSlots .slot:not(:disabled)").forEach(function(button){
+          button.addEventListener("click",function(){
+            state.booking.start = Number(button.dataset.start);
+            state.bookingError = "";
+            renderTimeSlots();
+            renderBookingSummary();
+          });
+        });
+      }
+
+      function bookingClient(){
+        return state.booking.clientId === "new" ? null : clientById(state.booking.clientId);
+      }
+
+      function calculateDeposit(service, client){
+        if(client && client.noShows >= 2){
+          if(state.policy.repeat === "full") return {amount:service.price, reason:"Full prepay after " + client.noShows + " no-shows"};
+          if(state.policy.repeat === "double") return {amount:Math.min(service.price, service.deposit * 2), reason:"Double deposit after " + client.noShows + " no-shows"};
+          return {amount:service.deposit, reason:"Deposit plus manager approval after " + client.noShows + " no-shows"};
+        }
+        if(state.policy.depositRule === "all") return {amount:service.deposit, reason:"Standard service deposit"};
+        if(!client || client.visits === 0) return {amount:service.deposit, reason:"New-client deposit"};
+        if(clientStatus(client).key !== "reliable") return {amount:service.deposit, reason:"Watch-list deposit"};
+        return {amount:0, reason:"Waived for a reliable client"};
+      }
+
+      function renderClientFlag(){
+        var client = bookingClient();
+        var flag = $("#clientFlag");
+        $("#newClientFields").hidden = state.booking.clientId !== "new";
+        if(!client){
+          flag.className = "client-flag";
+          flag.innerHTML = "<strong>New client.</strong> BookedSolid asks for the service deposit, sends the policy with the confirmation, and starts a reliability record.";
+          return;
+        }
+        var status = clientStatus(client);
+        flag.className = "client-flag" + (status.key === "deposit" || status.key === "watch" ? " risk" : "");
+        flag.innerHTML = "<strong>" + escapeHtml(client.name) + " · " + escapeHtml(status.label) + ".</strong> " +
+          client.visits + " visits, " + client.noShows + " no-shows, " + client.lateCancels + " late cancels. " + escapeHtml(client.notes);
+      }
+
+      function renderBookingSummary(){
+        var service = serviceById(state.booking.serviceId);
+        var barber = barberById(state.booking.barberId);
+        var client = bookingClient();
+        var deposit = calculateDeposit(service, client);
+        var clientName = client ? client.name : ($("#newClientName").value.trim() || "New client");
+        var when = dateMedium.format(dateForOffset(state.booking.dayOffset)) + (state.booking.start === null ? " · choose a time" : " · " + formatTime(state.booking.start));
+        var balance = Math.max(0, service.price - deposit.amount);
+
+        $("#bookingSummary").innerHTML =
+          '<p class="summary-kicker">BOOKING SUMMARY</p>' +
+          '<h4>' + escapeHtml(service.name) + '</h4>' +
+          '<div class="summary-lines">' +
+            '<div class="summary-line"><span>Client</span><strong>' + escapeHtml(clientName) + '</strong></div>' +
+            '<div class="summary-line"><span>Barber</span><strong>' + escapeHtml(barber.name) + '</strong></div>' +
+            '<div class="summary-line"><span>When</span><strong>' + escapeHtml(when) + '</strong></div>' +
+            '<div class="summary-line"><span>Length</span><strong>' + service.duration + ' minutes</strong></div>' +
+            '<div class="summary-line"><span>Service price</span><strong>' + money.format(service.price) + '</strong></div>' +
+            '<div class="summary-line"><span>Balance at shop</span><strong>' + money.format(balance) + '</strong></div>' +
+          '</div>' +
+          '<div class="summary-total"><span>DUE TO HOLD THE CHAIR</span><strong>' + money.format(deposit.amount) + '</strong><small>' + escapeHtml(deposit.reason) + '</small></div>' +
+          '<p class="summary-policy">Free rescheduling until ' + state.policy.window + ' hours before. Late cancels and no-shows forfeit the amount held. Chairs are held for ' + state.policy.grace + ' minutes.</p>' +
+          (state.bookingError ? '<p class="form-error" role="alert">' + escapeHtml(state.bookingError) + '</p>' : '') +
+          '<button class="btn" type="submit">' + (deposit.amount ? 'Pay ' + money.format(deposit.amount) + ' & book demo' : 'Book demo appointment') + '</button>' +
+          '<p class="summary-policy" style="margin:12px 0 0;text-align:center">Demo only — no card is charged.</p>';
+      }
+
+      function renderBooking(){
+        renderServices();
+        renderTimeSlots();
+        renderClientFlag();
+        renderBookingSummary();
+      }
+
+      function handleBooking(event){
+        event.preventDefault();
+        var service = serviceById(state.booking.serviceId);
+        var client = bookingClient();
+        var newName = $("#newClientName").value.trim();
+        var newPhone = $("#newClientPhone").value.trim();
+
+        if(state.booking.start === null){
+          state.bookingError = "Choose an open time before booking.";
+          renderBookingSummary();
+          return;
+        }
+        if(state.booking.clientId === "new" && (!newName || !newPhone)){
+          state.bookingError = "Add the new client’s name and mobile number so reminders have somewhere to go.";
+          renderBookingSummary();
+          return;
+        }
+        if(hasConflict(state.booking.barberId,state.booking.dayOffset,state.booking.start,service.duration)){
+          state.bookingError = "That time was just taken in the sample calendar. Choose another slot.";
+          state.booking.start = null;
+          renderBooking();
+          return;
+        }
+
+        if(state.booking.clientId === "new"){
+          client = {
+            id:"client-" + Date.now(),
+            name:newName,
+            phone:newPhone,
+            visits:0,
+            noShows:0,
+            lateCancels:0,
+            lastVisit:"First booking",
+            notes:"First booking created in the BookedSolid demo."
+          };
+          clients.push(client);
+          state.booking.clientId = client.id;
+          populateClients();
+          $("#newClientName").value = "";
+          $("#newClientPhone").value = "";
+        }
+
+        var deposit = calculateDeposit(service, client);
+        var appointment = {
+          id:"booking-" + Date.now(),
+          dayOffset:state.booking.dayOffset,
+          start:state.booking.start,
+          clientId:client.id,
+          serviceId:service.id,
+          barberId:state.booking.barberId,
+          status:"confirmed",
+          depositPaid:deposit.amount
+        };
+        appointments.push(appointment);
+        state.selectedDay = appointment.dayOffset;
+        state.bookingError = "";
+
+        var success = $("#bookingSuccess");
+        success.hidden = false;
+        success.innerHTML =
+          '<h4>Chair held for ' + escapeHtml(client.name) + '.</h4>' +
+          '<p><strong>' + escapeHtml(service.name) + '</strong> with ' + escapeHtml(barberById(appointment.barberId).name) + ' on ' +
+          dateLong.format(dateForOffset(appointment.dayOffset)) + ' at ' + formatTime(appointment.start) + '. ' +
+          (deposit.amount ? money.format(deposit.amount) + ' is marked as held in the demo. ' : 'No deposit was required under the current policy. ') +
+          'Confirmation, 24-hour, and 2-hour reminders are now in the simulated queue.</p>' +
+          '<button class="text-button" type="button" id="viewBookedSchedule">View it on the schedule</button>';
+        $("#viewBookedSchedule").addEventListener("click",function(){ activatePanel("schedule",true); });
+
+        renderSchedule();
+        renderBooking();
+        renderClients();
+        renderReminders();
+        renderInsights();
+        success.scrollIntoView({behavior:"smooth",block:"nearest"});
+      }
+
+      function renderClients(){
+        var query = $("#clientSearch").value.trim().toLowerCase();
+        var filter = $("#clientFilter").value;
+        var counts = {reliable:0,watch:0,deposit:0,new:0};
+        clients.forEach(function(c){ counts[clientStatus(c).key]++; });
+        $("#clientSummary").innerHTML =
+          statCard("Clients", String(clients.length), "In the sample book") +
+          statCard("Reliable", String(counts.reliable), "Easy booking") +
+          statCard("Watch list", String(counts.watch), "Deposit recommended") +
+          statCard("Firm policy", String(counts.deposit), "Two or more no-shows");
+
+        var visible = clients.filter(function(c){
+          var status = clientStatus(c);
+          var haystack = (c.name + " " + c.phone + " " + c.notes).toLowerCase();
+          return (filter === "all" || status.key === filter) && (!query || haystack.indexOf(query) !== -1);
+        });
+
+        $("#clientGrid").innerHTML = visible.length ? visible.map(function(c){
+          var status = clientStatus(c);
+          var score = reliability(c);
+          var meter = score === null ?
+            '<div class="reliability"><span>Reliability</span><strong>New record</strong></div><div class="meter"><i style="width:18%"></i></div>' :
+            '<div class="reliability"><span>Reliability</span><strong>' + score + ' / 100</strong></div><div class="meter"><i class="' + status.key + '" style="width:' + score + '%"></i></div>';
+          return '<article class="client-card">' +
+            '<div class="client-head"><div class="avatar" aria-hidden="true">' + escapeHtml(initials(c.name)) + '</div>' +
+            '<div><h4>' + escapeHtml(c.name) + '</h4><p>' + escapeHtml(c.phone) + ' · Last visit: ' + escapeHtml(c.lastVisit) + '</p></div>' +
+            '<span class="status ' + status.key + '">' + escapeHtml(status.label) + '</span></div>' +
+            '<div class="client-stats">' +
+              '<div class="client-stat"><strong>' + c.visits + '</strong><span>VISITS</span></div>' +
+              '<div class="client-stat"><strong>' + c.noShows + '</strong><span>NO-SHOWS</span></div>' +
+              '<div class="client-stat"><strong>' + c.lateCancels + '</strong><span>LATE CANCELS</span></div>' +
+            '</div>' + meter +
+            '<p class="client-note">' + escapeHtml(c.notes) + '</p>' +
+            '<button class="text-button" type="button" data-book-client="' + c.id + '">Book ' + escapeHtml(c.name.split(" ")[0]) + '</button>' +
+          '</article>';
+        }).join("") : '<div class="empty">No sample clients match that search.</div>';
+
+        $$("#clientGrid [data-book-client]").forEach(function(button){
+          button.addEventListener("click",function(){
+            state.booking.clientId = button.dataset.bookClient;
+            $("#bookingClient").value = state.booking.clientId;
+            state.bookingError = "";
+            $("#bookingSuccess").hidden = true;
+            renderBooking();
+            activatePanel("book",true);
+          });
+        });
+      }
+
+      function reminderAppointment(){
+        return appointments.slice().sort(function(a,b){
+          return a.dayOffset - b.dayOffset || a.start - b.start;
+        }).find(function(a){ return a.dayOffset >= 1 && a.status === "confirmed"; }) || appointments[0];
+      }
+
+      function messageFor(type){
+        var a = reminderAppointment();
+        var client = clientById(a.clientId);
+        var service = serviceById(a.serviceId);
+        var barber = barberById(a.barberId);
+        var first = client.name.split(" ")[0];
+        var when = dateMedium.format(dateForOffset(a.dayOffset)) + " at " + formatTime(a.start);
+        if(type === "confirmation"){
+          return "Hi " + first + ", you’re booked at Fade & Co. for a " + service.name + " with " + barber.name + " on " + when + ". " +
+            (a.depositPaid ? money.format(a.depositPaid) + " is held and comes off your bill. " : "") +
+            "Need to move it? Reschedule free up to " + state.policy.window + " hours before.";
+        }
+        if(type === "day"){
+          return "Reminder, " + first + ": your " + service.name + " with " + barber.name + " is " + when + ". Reply C to confirm, or use the link below to reschedule before the " + state.policy.window + "-hour cutoff.";
+        }
+        return "See you soon, " + first + ". Your " + service.name + " starts at " + formatTime(a.start) + " with " + barber.name + ". Please arrive five minutes early — we hold chairs for " + state.policy.grace + " minutes.";
+      }
+
+      function renderReminders(){
+        $("#reminderCadence").innerHTML = reminderTypes.map(function(type){
+          var channels = state.channels[type.id];
+          return '<article class="cadence-card">' +
+            '<div class="cadence-time">' + type.short + '</div>' +
+            '<div><h4>' + escapeHtml(type.title) + '</h4><p><strong>' + escapeHtml(type.timing) + '.</strong> ' + escapeHtml(type.desc) + '</p></div>' +
+            '<div class="channel-toggles" aria-label="' + escapeHtml(type.title) + ' channels">' +
+              '<button class="toggle" type="button" data-reminder="' + type.id + '" data-channel="sms" aria-pressed="' + channels.sms + '">SMS</button>' +
+              '<button class="toggle" type="button" data-reminder="' + type.id + '" data-channel="email" aria-pressed="' + channels.email + '">Email</button>' +
+            '</div></article>';
+        }).join("");
+
+        $$("#reminderCadence .toggle").forEach(function(button){
+          button.addEventListener("click",function(){
+            var type = button.dataset.reminder;
+            var channel = button.dataset.channel;
+            state.channels[type][channel] = !state.channels[type][channel];
+            renderReminders();
+          });
+        });
+
+        $("#templateTabs").innerHTML = reminderTypes.map(function(type){
+          return '<button class="template-tab' + (state.selectedTemplate === type.id ? ' is-active' : '') + '" type="button" data-template="' + type.id + '">' + escapeHtml(type.short === "Now" ? "Confirmation" : type.short + " before") + '</button>';
+        }).join("");
+        $$("#templateTabs .template-tab").forEach(function(button){
+          button.addEventListener("click",function(){
+            state.selectedTemplate = button.dataset.template;
+            renderReminders();
+          });
+        });
+
+        var channels = state.channels[state.selectedTemplate];
+        var channelText = [channels.sms ? "SMS" : "", channels.email ? "email" : ""].filter(Boolean).join(" + ") || "No channel selected";
+        $("#messagePreview").innerHTML = escapeHtml(messageFor(state.selectedTemplate)) +
+          '<span class="message-link">Confirm or reschedule · ' + escapeHtml(channelText) + '</span>';
+
+        var upcoming = appointments.slice().sort(function(a,b){
+          return a.dayOffset - b.dayOffset || a.start - b.start;
+        }).filter(function(a){ return a.dayOffset >= 1; }).slice(0,6);
+
+        $("#reminderQueue").innerHTML = upcoming.map(function(a){
+          var client = clientById(a.clientId);
+          var service = serviceById(a.serviceId);
+          var when = appointmentDate(a);
+          var dayBefore = new Date(when.getTime() - 24 * 60 * 60 * 1000);
+          var twoBefore = new Date(when.getTime() - 2 * 60 * 60 * 1000);
+          function stamp(d){ return weekdayShort.format(d) + " " + formatTime(d.getHours() * 60 + d.getMinutes()); }
+          return '<article class="queue-item"><div><strong>' + escapeHtml(client.name) + ' · ' + escapeHtml(service.name) + '</strong>' +
+            '<p>' + dateMedium.format(dateForOffset(a.dayOffset)) + ' at ' + formatTime(a.start) + ' with ' + escapeHtml(barberById(a.barberId).name) + '</p></div>' +
+            '<div class="queue-times"><span class="chip">Confirmed</span><span class="chip">24h · ' + stamp(dayBefore) + '</span><span class="chip">2h · ' + stamp(twoBefore) + '</span></div></article>';
+        }).join("");
+      }
+
+      function repeatPolicyText(){
+        if(state.policy.repeat === "full") return "full service prepay";
+        if(state.policy.repeat === "double") return "a double deposit";
+        return "manager approval plus a deposit";
+      }
+
+      function renderInsights(){
+        var deposits = appointments.reduce(function(sum,a){ return sum + a.depositPaid; },0);
+        var risky = appointments.filter(isAtRisk).length;
+        var bookedValue = appointments.reduce(function(sum,a){ return sum + serviceById(a.serviceId).price; },0);
+        $("#insightStats").innerHTML =
+          statCard("No-show rate", "7.1%", "Sample week 8, down from 14.2%") +
+          statCard("Late cancels", "3.4%", "Sample trailing 30 days") +
+          statCard("Deposits held", money.format(deposits), "Across the visible 7 days") +
+          statCard("At-risk bookings", String(risky), money.format(bookedValue) + " in sample services booked");
+
+        var rates = [14.2,13.1,12.4,10.8,9.6,8.9,7.8,7.1];
+        $("#noShowChart").innerHTML = rates.map(function(rate,index){
+          var height = Math.round(rate / 16 * 165);
+          return '<div class="bar-wrap"><span class="bar-value">' + rate.toFixed(1) + '%</span><div class="bar" style="height:' + height + 'px"></div><span class="bar-label">W' + (index + 1) + '</span></div>';
+        }).join("");
+
+        var who = state.policy.depositRule === "all" ? "Every online booking pays the service deposit" : "New and watch-list clients pay the service deposit; reliable clients may book without one";
+        $("#policyStatement").innerHTML = "<strong>Client-facing policy:</strong> " + who + ". You may reschedule free until <strong>" +
+          state.policy.window + " hours before</strong> your appointment. Later cancellations and no-shows forfeit the amount held. We hold chairs for <strong>" +
+          state.policy.grace + " minutes</strong>. After two no-shows, booking requires <strong>" + repeatPolicyText() + "</strong>.";
+
+        $("#policyDetails").innerHTML =
+          '<article class="policy-detail"><h4>Deposits</h4><p>' + escapeHtml(who) + '. The amount comes off the final bill.</p></article>' +
+          '<article class="policy-detail"><h4>Cancellations</h4><p>Free changes until ' + state.policy.window + ' hours before. The reminder arrives while there is still a useful choice to make.</p></article>' +
+          '<article class="policy-detail"><h4>Repeat no-shows</h4><p>Two missed appointments move the client to ' + escapeHtml(repeatPolicyText()) + ' before prime time is held again.</p></article>';
+
+        $("#railPolicyTitle").textContent = state.policy.depositRule === "all" ? "Deposit to book" : "Risk-based deposits";
+        $("#railPolicyText").textContent = "Free rescheduling until " + state.policy.window + " hours before. Late cancels and no-shows forfeit the amount held.";
+      }
+
+      function bindEvents(){
+        ["calcAppointments","calcTicket","calcRate"].forEach(function(id){
+          $("#" + id).addEventListener("input",updateCalculator);
+        });
+        $$(".demo-tab").forEach(function(tab){
+          tab.addEventListener("click",function(){ activatePanel(tab.dataset.panel,false); });
+        });
+        $("#barberFilter").addEventListener("change",function(event){
+          state.barberFilter = event.target.value;
+          renderSchedule();
+        });
+        $("#bookingBarber").addEventListener("change",function(event){
+          state.booking.barberId = event.target.value;
+          state.booking.start = null;
+          state.bookingError = "";
+          renderBooking();
+        });
+        $("#bookingDate").addEventListener("change",function(event){
+          state.booking.dayOffset = Number(event.target.value);
+          state.booking.start = null;
+          state.bookingError = "";
+          renderBooking();
+        });
+        $("#bookingClient").addEventListener("change",function(event){
+          state.booking.clientId = event.target.value;
+          state.bookingError = "";
+          $("#bookingSuccess").hidden = true;
+          renderBooking();
+        });
+        $("#newClientName").addEventListener("input",renderBookingSummary);
+        $("#newClientPhone").addEventListener("input",function(){ state.bookingError = ""; renderBookingSummary(); });
+        $("#bookingForm").addEventListener("submit",handleBooking);
+        $("#clientSearch").addEventListener("input",renderClients);
+        $("#clientFilter").addEventListener("change",renderClients);
+        $("#policyDepositRule").addEventListener("change",function(event){
+          state.policy.depositRule = event.target.value;
+          renderInsights(); renderBookingSummary(); renderReminders();
+        });
+        $("#policyWindow").addEventListener("change",function(event){
+          state.policy.window = Number(event.target.value);
+          renderInsights(); renderBookingSummary(); renderReminders();
+        });
+        $("#policyGrace").addEventListener("change",function(event){
+          state.policy.grace = Number(event.target.value);
+          renderInsights(); renderBookingSummary(); renderReminders();
+        });
+        $("#policyRepeat").addEventListener("change",function(event){
+          state.policy.repeat = event.target.value;
+          renderInsights(); renderBookingSummary();
+        });
+      }
+
+      populateControls();
+      bindEvents();
+      updateCalculator();
+      renderSchedule();
+      renderBooking();
+      renderClients();
+      renderReminders();
+      renderInsights();
+    })();
+  </script>
+
+  <script>
+    (function(){
+      "use strict";
+      var plugins=[
+        {id:"gcal",name:"Google Calendar",cat:"Calendar",mark:"Gc",tone:"",on:true,
+         purpose:"Two-way sync for every chair. Bookings appear in Google, and time off or personal blocks close online slots automatically.",
+         sync:"Pushed this week’s chair bookings and pulled staff time-off blocks."},
+        {id:"outlook",name:"Outlook Calendar",cat:"Calendar",mark:"Ou",tone:"ink",on:false,
+         purpose:"The same two-way calendar sync for shops and clinics that live in Microsoft 365.",
+         sync:"Matched provider calendars and checked for double-booked slots."},
+        {id:"stripe",name:"Stripe",cat:"Payments",mark:"St",tone:"copper",on:true,
+         purpose:"Card deposits and full prepay at booking, held against the policy and applied to the final bill.",
+         sync:"Reconciled deposits held for upcoming appointments."},
+        {id:"square",name:"Square",cat:"Payments",mark:"Sq",tone:"gold",on:false,
+         purpose:"Deposits and checkout through the Square reader already sitting on the front desk.",
+         sync:"Matched in-shop payments to today’s appointments."},
+        {id:"twilio",name:"Twilio SMS",cat:"Messages",mark:"Tw",tone:"",on:true,
+         purpose:"Confirmation, 24-hour, and 2-hour reminder texts, each with a confirm-or-reschedule link.",
+         sync:"Queued the next reminder batch from the sample calendar."},
+        {id:"whatsapp",name:"WhatsApp",cat:"Messages",mark:"Wa",tone:"copper",on:false,
+         purpose:"The same reminder cadence on WhatsApp for clients who ignore SMS but never miss a chat.",
+         sync:"Prepared reminder templates for upcoming bookings."},
+        {id:"instagram",name:"Instagram",cat:"Social booking",mark:"Ig",tone:"gold",on:false,
+         purpose:"A Book now path from your profile straight into the deposit-protected calendar.",
+         sync:"Refreshed the profile booking link and service list."},
+        {id:"facebook",name:"Facebook",cat:"Social booking",mark:"Fb",tone:"ink",on:false,
+         purpose:"Booking from your Facebook Page, with services and hours kept in step with the shop.",
+         sync:"Updated page hours and the booking button destination."},
+        {id:"zapier",name:"Zapier",cat:"Automation",mark:"Za",tone:"copper",on:false,
+         purpose:"Trigger your other tools when a booking is made, a deposit lands, or a client no-shows.",
+         sync:"Sent sample booking and no-show events to your zaps."},
+        {id:"hubspot",name:"HubSpot",cat:"CRM",mark:"Hs",tone:"",on:false,
+         purpose:"Client contacts, visit history, and reliability notes flow into your CRM without retyping.",
+         sync:"Synced sample client contacts and visit history."}
+      ];
+      var grid=document.getElementById("pluginGrid");
+      var logEl=document.getElementById("syncLog");
+      var countEl=document.getElementById("pluginCount");
+      if(!grid||!logEl) return;
+      var log=[];
+      function stamp(){
+        return new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"});
+      }
+      function addLog(title,detail){
+        log.unshift({time:stamp(),title:title,detail:detail});
+        if(log.length>30) log.length=30;
+        logEl.innerHTML=log.map(function(e){
+          return "<li><time>"+e.time+"</time><div><strong>"+e.title+"</strong> <span>— "+e.detail+"</span></div></li>";
+        }).join("");
+      }
+      function render(){
+        var on=plugins.filter(function(x){return x.on;}).length;
+        countEl.textContent=on+" of "+plugins.length+" connected";
+        grid.innerHTML=plugins.map(function(x){
+          return '<article class="plugin-card'+(x.on?" is-on":"")+'">'+
+            '<div class="plugin-top"><span class="plugin-mark '+x.tone+'" aria-hidden="true">'+x.mark+'</span>'+
+            "<div><h4>"+x.name+"</h4><p>"+x.cat+"</p></div></div>"+
+            "<p>"+x.purpose+"</p>"+
+            '<div class="plugin-foot"><span class="plugin-status">'+(x.on?"Connected (demo)":"Not connected")+"</span>"+
+            '<button class="switch" type="button" role="switch" aria-checked="'+x.on+'" data-plugin="'+x.id+'" aria-label="Connect '+x.name+' in this demo"></button>'+
+            "</div></article>";
+        }).join("");
+        Array.prototype.forEach.call(grid.querySelectorAll("[data-plugin]"),function(btn){
+          btn.addEventListener("click",function(){
+            var x=plugins.filter(function(q){return q.id===btn.dataset.plugin;})[0];
+            x.on=!x.on;
+            render();
+            if(x.on) addLog(x.name+" connected", x.sync+" (Simulated — no account was linked.)");
+            else addLog(x.name+" disconnected","Sync paused for the sample shop. Existing bookings are untouched.");
+          });
+        });
+      }
+      document.getElementById("runSync").addEventListener("click",function(){
+        var on=plugins.filter(function(x){return x.on;});
+        if(!on.length){ addLog("Nothing to sync","Flip at least one switch on, then run the sync again."); return; }
+        on.slice().reverse().forEach(function(x){ addLog(x.name, x.sync); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-open-panel]"),function(btn){
+        btn.addEventListener("click",function(){
+          var tab=document.querySelector('.demo-tab[data-panel="'+btn.dataset.openPanel+'"]');
+          if(tab) tab.click();
+          var demo=document.getElementById("demo");
+          if(demo) demo.scrollIntoView({behavior:"smooth",block:"start"});
+        });
+      });
+      render();
+      addLog("Twilio SMS","Queued the next reminder batch from the sample calendar.");
+      addLog("Stripe","Reconciled deposits held for upcoming appointments.");
+      addLog("Google Calendar","Pushed this week’s chair bookings and pulled staff time-off blocks.");
+    })();
+  </script>
+</body>
+</html>
