@@ -8,6 +8,12 @@
 <meta name="robots" content="index, follow" />
 <meta name="author" content="Tope Badejo" />
 <meta name="theme-color" content="#0c6b4d" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Tope Compliance" />
 <link rel="canonical" href="https://tope-compliance.netlify.app/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c6b4d'/%3E%3Cpath d='M18 33l10 10 18-20' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
@@ -515,6 +521,11 @@
   .mini-ring svg{width:62px;height:62px;transform:rotate(-90deg)}
   .mini-ring strong{display:block;font-size:.82rem;margin-top:2px}
   .mini-ring span{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+  .savebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .savebar .sb-status{font-size:.9rem;font-weight:700;color:var(--accent)}
+  .savebar .sb-note{font-size:.85rem;color:var(--muted);flex:1 1 260px}
+  .savebar button{min-height:40px;padding:7px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:.88rem;cursor:pointer}
+  .savebar button:hover{border-color:var(--accent)}
   .heatmap{margin-top:14px}
   .heatmap-label{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
   .heat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
@@ -881,7 +892,14 @@
       </dl>
     </div>
 
-    <div class="honest" aria-label="How this lab works"><span>Free to use — no account or card</span><span>Session demo: download reports to keep your work</span><span>Readiness guidance, not certification</span></div>
+    <div class="honest" aria-label="How this lab works"><span>Free to use — no account or card</span><span>Auto-saves on this device — works offline</span><span>Readiness guidance, not certification</span></div>
+    <div class="savebar" id="saveBar" aria-label="Your saved work">
+      <span class="sb-status" id="saveStatus" role="status">Auto-save on</span>
+      <span class="sb-note">Your answers save automatically in this browser, on this device only — nothing is uploaded. Close the tab and pick up where you left off, or take a backup file to another device.</span>
+      <button type="button" id="backupBtn">Download backup</button>
+      <button type="button" id="restoreBtn">Restore backup</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden aria-label="Choose a Tope Compliance backup file" />
+    </div>
     <div class="viz" aria-label="Your compliance at a glance">
       <div>
         <div class="viz-art">
@@ -896,7 +914,7 @@
 
     <div class="setup" id="setup">
       <h2>Set up your business</h2>
-      <p class="sub">Tell the lab what kind of business you run and what data you handle. It will tell you which frameworks genuinely apply to you, then — when you're ready — clear the sample answers so you can assess your own business from a clean slate. Your answers live on this page while it's open; download the posture report or action plan from the dashboard to keep a copy.</p>
+      <p class="sub">Tell the lab what kind of business you run and what data you handle. It will tell you which frameworks genuinely apply to you, then — when you're ready — clear the sample answers so you can assess your own business from a clean slate. Your answers auto-save in this browser on this device as you work, so you can close the tab and come back to them. Use Download backup in the save bar above to keep a copy or move your work to another device.</p>
       <div class="form-grid">
         <div>
           <label for="bizName">Business name</label>
@@ -4867,7 +4885,7 @@ el("useMineBtn").addEventListener("click", function(){
   for (var k in touched) delete touched[k];
   assessIdx = 0;
   el("assessDone").classList.remove("show");
-  el("setupNote").textContent = "You're now assessing " + name + ". Work through the guided assessment below — every “Yes” raises your score, every “Not yet” lands on your action plan with the fix, the effort, and the cost. Download the report or plan before you close the page to keep your work.";
+  el("setupNote").textContent = "You're now assessing " + name + ". Work through the guided assessment below — every “Yes” raises your score, every “Not yet” lands on your action plan with the fix, the effort, and the cost. Your work auto-saves on this device as you go — and you can download a backup file any time from the save bar at the top.";
   renderAll();
   el("assessment").scrollIntoView({ behavior:"smooth", block:"start" });
 });
@@ -5852,7 +5870,7 @@ el("insAsk").addEventListener("click",function(){aiToggle(true);aiAsk("How do I 
 
 /* onboarding tour */
 var TOUR=[
- ["Start with the truth","Explore the fictional sample, or set up your own business. The lab is free, session-only, and downloads are how you keep your work.","setup"],
+ ["Start with the truth","Explore the fictional sample, or set up your own business. The lab is free, auto-saves your work on this device, and works offline once loaded.","setup"],
  ["Read the score","Your dashboard scores 42 controls across NIST, ISO 27001, HIPAA, PCI DSS and CIS — implemented in full, partial at half, N/A excluded.","dashboard"],
  ["Let analytics choose the order","Insights show the weakest framework, free fixes, evidence gaps and the fewest controls needed to hit a target.","insights"],
  ["Fix, then prove it","Every gap has a concrete fix, effort and cost. Add checkable evidence so customers and auditors can verify it.","plan"],
@@ -5927,7 +5945,7 @@ aiAnswer=function(raw){
     +aiActs([{act:"goto:advanced",label:"Open evidence vault"}]);
  }
  if(has("tour","how do i use","getting started","onboard")){
-   return "<p>Start with <strong>Take the tour</strong> in the top menu. Short version: set up your business, answer the 42-question assessment, follow Insights and the action plan, add evidence, then keep alerts and reminders current. Download reports before closing — this free demo is session-only.</p>"
+   return "<p>Start with <strong>Take the tour</strong> in the top menu. Short version: set up your business, answer the 42-question assessment, follow Insights and the action plan, add evidence, then keep alerts and reminders current. Your work auto-saves on this device, and the lab keeps working offline once it has loaded.</p>"
     +aiActs([{act:"goto:setup",label:"Set up my business"},{act:"goto:assessment",label:"Start assessment"}]);
  }
  return aiAnswerBase(raw);
@@ -5945,9 +5963,99 @@ aiGreetText=function(){
  });
 });
 
+
+/* ================= ON-DEVICE SAVE, BACKUP & OFFLINE (PWA) ================= */
+/* Privacy-first persistence: work is stored only in this browser's
+   localStorage on this device. Nothing is uploaded or tracked. */
+var TC_SAVE_KEY = "topeComplianceSaveV1";
+var tcSaveTimer = null;
+function tcCollect(){
+  return {
+    app:"Tope Compliance", version:1, savedAt:new Date().toISOString(),
+    company:company, isSample:isSample,
+    controls: CONTROLS.map(function(c){ return { status:c.status, evidence:c.evidence }; }),
+    risks:RISKS, vendors:VENDORS, dataInventory:DATA_INVENTORY,
+    accessSystems:ACCESS_SYSTEMS, backups:BACKUPS, team:TEAM,
+    irContacts:IR_CONTACTS, incidentLog:INCIDENT_LOG, reminders:REMINDERS
+  };
+}
+function tcSaveNow(){
+  try {
+    localStorage.setItem(TC_SAVE_KEY, JSON.stringify(tcCollect()));
+    var s = el("saveStatus");
+    if (s) s.textContent = "Saved on this device · " + new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+  } catch(e){ /* storage full or blocked: lab still works session-only */ }
+}
+function tcSaveSoon(){
+  if (tcSaveTimer) clearTimeout(tcSaveTimer);
+  tcSaveTimer = setTimeout(tcSaveNow, 400);
+}
+function tcApply(data){
+  if (!data || data.app !== "Tope Compliance" || !data.controls) return false;
+  data.controls.forEach(function(s, i){ if (CONTROLS[i]){ CONTROLS[i].status = s.status; CONTROLS[i].evidence = s.evidence; } });
+  function refill(arr, items){ arr.length = 0; (items || []).forEach(function(x){ arr.push(x); }); }
+  refill(RISKS, data.risks); refill(VENDORS, data.vendors);
+  refill(DATA_INVENTORY, data.dataInventory); refill(ACCESS_SYSTEMS, data.accessSystems);
+  refill(BACKUPS, data.backups); refill(TEAM, data.team);
+  refill(IR_CONTACTS, data.irContacts); refill(INCIDENT_LOG, data.incidentLog);
+  refill(REMINDERS, data.reminders);
+  if (data.company && data.company.name) company = data.company;
+  isSample = !!data.isSample;
+  if (typeof cancelEditVendor === "function") cancelEditVendor();
+  if (typeof cancelEditData === "function") cancelEditData();
+  if (typeof cancelEditContact === "function") cancelEditContact();
+  if (typeof cancelEditIncident === "function") cancelEditIncident();
+  return true;
+}
+function tcRestore(){
+  try {
+    var raw = localStorage.getItem(TC_SAVE_KEY);
+    if (!raw) return;
+    var data = JSON.parse(raw);
+    if (tcApply(data)){
+      var s = el("saveStatus");
+      if (s && data.savedAt) s.textContent = "Restored your saved work from " + new Date(data.savedAt).toLocaleDateString([], {month:"short", day:"numeric"}) + " · auto-save on";
+    }
+  } catch(e){ /* corrupted save: fall back to the sample business */ }
+}
+["click","change","input"].forEach(function(type){
+  document.addEventListener(type, function(){ tcSaveSoon(); }, true);
+});
+window.addEventListener("beforeunload", tcSaveNow);
+el("backupBtn").addEventListener("click", function(){
+  tcSaveNow();
+  var blob = new Blob([JSON.stringify(tcCollect(), null, 2)], {type:"application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tope-compliance-backup.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+el("restoreBtn").addEventListener("click", function(){ el("restoreFile").click(); });
+el("restoreFile").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var data = JSON.parse(String(reader.result || ""));
+      if (tcApply(data)){ renderAll(); tcSaveNow(); el("saveStatus").textContent = "Backup restored · auto-save on"; }
+      else { el("saveStatus").textContent = "That file is not a Tope Compliance backup — nothing changed."; }
+    } catch(e){ el("saveStatus").textContent = "Could not read that backup file — nothing changed."; }
+  };
+  reader.readAsText(f);
+  this.value = "";
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){ /* offline is a bonus, never a blocker */ });
+  });
+}
+
 /* ================= INIT ================= */
 el("controlSearch").addEventListener("input", renderControls);
 snapshotSample();
+tcRestore();
 el("bizHealth").value = "yes";
 renderFilters();
 renderCompany();
