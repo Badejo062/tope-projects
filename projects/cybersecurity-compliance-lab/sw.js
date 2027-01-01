@@ -1,7 +1,7 @@
 /* Tope Compliance service worker — offline app shell.
    Cache-first for same-origin pages/assets so the lab keeps working
    with no connection; network updates refresh the cache in the background. */
-var TC_CACHE = "tope-compliance-v3-20261230";
+var TC_CACHE = "tope-compliance-v4-20270101";
 var TC_CORE = ["./", "./index.html", "./manifest.webmanifest", "./og-image.png", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(TC_CACHE).then(function(c){ return c.addAll(TC_CORE); }).then(function(){ return self.skipWaiting(); }));

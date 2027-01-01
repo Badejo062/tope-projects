@@ -1092,6 +1092,12 @@
         <p class="adv-sub">Every dated compliance signal in one timeline — reviews, restore tests, training renewals, vendor reviews, reminders and unresolved incidents. It checks the dates recorded in this lab each time the page opens; it does not connect to your external systems.</p>
         <div class="adv-controls"><div><label for="advTimelineRange">Window</label><select id="advTimelineRange"><option value="30">Overdue + next 30 days</option><option value="90" selected>Overdue + next 90 days</option><option value="all">Everything scheduled</option></select></div></div>
         <div id="advTimeline"></div>
+        <h4 style="margin:18px 0 6px">Compliance calendar — get these dates in your own calendar</h4>
+        <p class="adv-sub">This page only reminds you when you open it. Download every dated obligation above — reminders, vendor reviews, restore tests, training renewals and access reviews — as one calendar file (.ics) and import it into Google Calendar, Apple Calendar or Outlook. Your calendar then alerts you before each date, even when this lab is closed. Overdue items are placed on today so they surface immediately, with their original due date in the notes. Unscheduled items (no date recorded) are counted below but cannot be exported — give them a date in their section first. Nothing is uploaded; the file is built on this device from your current records.</p>
+        <div class="adv-controls"><div><label for="tcCalAlarm">Calendar alert</label><select id="tcCalAlarm"><option value="1">1 day before</option><option value="3" selected>3 days before</option><option value="7">7 days before</option><option value="14">14 days before</option></select></div></div>
+        <div id="tcCalSummary" aria-live="polite"></div>
+        <div class="adv-actions"><button class="btn" type="button" id="tcCalDownload">Download compliance calendar (.ics)</button></div>
+        <p class="adv-msg" id="tcCalMsg" aria-live="polite"></p>
       </article>
 
       <article class="adv-card" id="vendor-scores">
@@ -5660,6 +5666,74 @@ function advTimelineEvents(){
  INCIDENT_LOG.filter(function(i){return i.status!=="resolved";}).forEach(function(i){out.push({date:i.date,type:"Unresolved incident",title:i.title,detail:incidentStatusLabel(i.status)+" · "+incidentSeverityLabel(i.severity)+" severity",href:"#incidentlog"});});
  return out.sort(function(a,b){ if(!a.date&&b.date)return -1; if(a.date&&!b.date)return 1; return String(a.date)<String(b.date)?-1:String(a.date)>String(b.date)?1:0;});
 }
+
+/* ================= COMPLIANCE CALENDAR (.ICS) EXPORT ================= */
+/* Every dated obligation in the lab as portable calendar events with an
+   alarm, built on-device from advTimelineEvents(). Overdue dates are
+   re-anchored to today (original date kept in the description) so the
+   user's calendar surfaces them now instead of burying them in the past. */
+function tcCalDated(){
+  return advTimelineEvents().filter(function(e){ return !!e.date; });
+}
+function tcCalUnscheduled(){
+  return advTimelineEvents().filter(function(e){ return !e.date; }).length;
+}
+function tcIcsEscape(s){
+  return String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+}
+function tcIcsFold(line){
+  var out = [];
+  while (line.length > 73){ out.push(line.slice(0, 73)); line = " " + line.slice(73); }
+  out.push(line);
+  return out.join("\r\n");
+}
+function tcIcsDate(iso){ return String(iso).replace(/-/g, ""); }
+function tcIcsNextDay(iso){
+  var d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + 1);
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+}
+function tcCalBuild(){
+  var alarmDays = parseInt(el("tcCalAlarm").value, 10) || 3;
+  var todayIso = new Date().toISOString().slice(0, 10);
+  var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tope Compliance//Compliance Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Tope Compliance — due dates"];
+  var dated = tcCalDated(), exported = 0, overdueMoved = 0;
+  dated.forEach(function(e, i){
+    var overdue = advDays(e.date) < 0;
+    var startIso = overdue ? todayIso : e.date;
+    if (overdue) overdueMoved++;
+    var uid = "tc-" + tcIcsDate(e.date) + "-" + i + "-" + String(e.type + "-" + e.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40) + "@tope-compliance";
+    var desc = e.type + " · " + e.detail + (overdue ? " · Originally due " + fmtDate(e.date) + " — overdue, shown today so it is not missed." : "") + " Recorded in Tope Compliance. After you complete it, update the date in the lab and download a fresh calendar file.";
+    lines.push("BEGIN:VEVENT");
+    lines.push(tcIcsFold("UID:" + uid));
+    lines.push("DTSTAMP:" + stamp);
+    lines.push("DTSTART;VALUE=DATE:" + tcIcsDate(startIso));
+    lines.push("DTEND;VALUE=DATE:" + tcIcsNextDay(startIso));
+    lines.push(tcIcsFold("SUMMARY:" + tcIcsEscape(e.type + ": " + e.title)));
+    lines.push(tcIcsFold("DESCRIPTION:" + tcIcsEscape(desc)));
+    lines.push("BEGIN:VALARM");
+    lines.push("ACTION:DISPLAY");
+    lines.push(tcIcsFold("DESCRIPTION:" + tcIcsEscape(e.type + ": " + e.title + " is due soon")));
+    lines.push("TRIGGER:-P" + alarmDays + "D");
+    lines.push("END:VALARM");
+    lines.push("END:VEVENT");
+    exported++;
+  });
+  lines.push("END:VCALENDAR");
+  return { ics: lines.join("\r\n") + "\r\n", exported: exported, overdueMoved: overdueMoved, unscheduled: tcCalUnscheduled() };
+}
+function renderTcCal(){
+  var s = el("tcCalSummary"); if (!s) return;
+  var dated = tcCalDated();
+  var overdue = dated.filter(function(e){ return advDays(e.date) < 0; }).length;
+  var soon = dated.filter(function(e){ var d = advDays(e.date); return d >= 0 && d <= 30; }).length;
+  s.innerHTML = '<div class="counts" style="justify-content:flex-start;margin:0 0 10px"><span class="count c-good"><b>' + dated.length + '</b> dated obligations exportable</span>'
+    + (overdue ? '<span class="count c-bad"><b>' + overdue + '</b> overdue — placed on today</span>' : '')
+    + '<span class="count c-warn"><b>' + soon + '</b> due in next 30 days</span>'
+    + (tcCalUnscheduled() ? '<span class="count"><b>' + tcCalUnscheduled() + '</b> unscheduled — not exportable</span>' : '') + '</div>';
+}
+
 function advEvidenceStats(){
  var scored=CONTROLS.filter(function(c){return c.status!=="na";});
  var withEv=scored.filter(function(c){return String(c.evidence||"").trim();});
@@ -5712,6 +5786,7 @@ function renderAdvanced(){
  el("advAuditor").innerHTML='<div class="counts" style="justify-content:flex-start;margin:0 0 10px"><span class="count c-good"><b>'+st.pct+'%</b> readiness</span><span class="count c-good"><b>'+st.done+'</b> in place</span><span class="count c-warn"><b>'+st.partial+'</b> partial</span><span class="count c-bad"><b>'+st.missing+'</b> missing</span></div>'
   +(rows.length?rows.map(function(c){return '<div class="adv-item"><div class="adv-meta">'+esc(c.id)+' · '+esc(c.cat)+'</div><h4>'+esc(c.title)+' <span class="pill '+(c.status==="missing"?"missing":c.status==="partial"?"partial":"")+'" style="'+(c.status==="implemented"?"background:var(--good-bg);color:var(--good)":c.status==="na"?"background:var(--na-bg);color:var(--na)":"")+'">'+esc(statusLabel(c.status))+'</span></h4><p><b>Evidence:</b> '+esc(String(c.evidence||"").trim()||"None recorded")+'</p>'+((c.status==="missing"||c.status==="partial")&&FIXES[c.id]?'<p><b>Remediation:</b> '+esc(FIXES[c.id].fix)+'</p>':"")+'</div>';}).join(""):'<div class="no-results">No controls in this auditor filter.</div>');
 
+ renderTcCal();
  var range=el("advTimelineRange").value;
  var shown=events.filter(function(e){ if(range==="all")return true; if(!e.date)return true; return advDays(e.date)<=parseInt(range,10); });
  el("advTimeline").innerHTML=shown.length?shown.slice(0,14).map(function(e){
@@ -5777,6 +5852,16 @@ el("auditorExport").addEventListener("click",function(){
  var lines=["AUDITOR PACKET — "+company.name,"Generated: "+new Date().toLocaleString(),"Controls: "+CONTROLS.length,""];
  FRAMEWORKS.forEach(function(f){var s=frameworkStats(f.key);lines.push("== "+f.name+" — "+s.pct+"% ==");CONTROLS.filter(function(c){return c.fw===f.key;}).forEach(function(c){lines.push(c.id+" | "+c.title+" | "+statusLabel(c.status));lines.push("  Evidence: "+(String(c.evidence||"").trim()||"None recorded"));if((c.status==="missing"||c.status==="partial")&&FIXES[c.id])lines.push("  Remediation: "+FIXES[c.id].fix+" ("+FIXES[c.id].effort+", "+FIXES[c.id].cost+")");});lines.push("");});
  advDownload(lines.join("\n"),"text/plain",advFileBase()+"-auditor-packet.txt");
+});
+el("tcCalDownload").addEventListener("click", function(){
+  var built = tcCalBuild();
+  if (!built.exported){ el("tcCalMsg").textContent = "No dated obligations yet — add a date in Reminders, Vendors, Backups, Training or Access first."; return; }
+  advDownload(built.ics, "text/calendar", advFileBase() + "-compliance-calendar.ics");
+  el("tcCalMsg").textContent = "Calendar downloaded — " + built.exported + " dated obligations"
+    + (built.overdueMoved ? ", " + built.overdueMoved + " overdue placed on today" : "")
+    + (built.unscheduled ? "; " + built.unscheduled + " unscheduled item" + (built.unscheduled === 1 ? "" : "s") + " not included (no date recorded)" : "")
+    + ". Import the .ics file into Google Calendar, Apple Calendar or Outlook to switch the alerts on.";
+  if (typeof tcActLog === "function"){ tcActLog("Reminders", "Compliance calendar (.ics) downloaded — " + built.exported + " dated obligations exported with calendar alerts."); if (typeof tcSaveNow === "function") tcSaveNow(); }
 });
 el("execHtml").addEventListener("click",function(){advDownload(advExecutiveHtml(),"text/html",advFileBase()+"-executive-report.html");});
 el("execCsv").addEventListener("click",function(){
